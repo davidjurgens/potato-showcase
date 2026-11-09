@@ -105,12 +105,18 @@
 #   - Both ECG channels are drawn, as the records carry them (MLII and one
 #     of V1 or V5).
 #
-# Model-assisted rhythm labeling (signal-cnn). Open /admin/training, pick
+# Model-assisted rhythm labeling (signal-cnn). The model_training block turns
+# on training and writeback and names no trainer. Open /admin/training, pick
 # signal-cnn for the "rhythm" scheme, and train. In free mode it labels the
 # recording sample by sample from both channels, resampled to 100 Hz, trains
 # on random 30-second crops, and merges runs of one label into intervals.
-# With writeback on, it proposes rhythm intervals for recordings nobody has
-# finished, shown dashed as pre-annotations. It learns from the "rhythm"
+# Potato never writes a prediction onto an item the model trained on, and the
+# signal display shows a model's intervals only for a recording whose file
+# and item supply none of their own (signal_routes.signal_preannotations).
+# Every excerpt here carries a .atr annotation file, so no dashed model
+# proposal appears; the loop shows training and held-out scoring on
+# /admin/training. To see a proposal, use an excerpt without its .atr file.
+# It learns from the "rhythm"
 # intervals only. It ignores the "beats" point events (kind: event), so
 # beat labels are never trained or predicted. The reference labels count as
 # training labels only after an annotator saves them (press "Keep these" or
