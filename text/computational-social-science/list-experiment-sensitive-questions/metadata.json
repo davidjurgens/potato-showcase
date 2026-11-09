@@ -1,0 +1,68 @@
+{
+  "title": "List Experiment: Asking About Vote Buying Without Asking Directly",
+  "description": "A list experiment on vote buying that uses the control and sensitive statements printed in Blair, Coppock, and Moor (2020) from Kramon's 2007 Kenya survey, with Potato's conditions assigning control or treatment. Sample interview slots are illustrative, and no respondent data is included.",
+  "overview": [
+    "Respondents often under-report behavior they think others will judge, and vote buying is a standard case. The list experiment, also called the item count technique, asks how many statements on a list apply, without asking which ones. A control group sees a list of non-sensitive statements and a treatment group sees the same list plus one sensitive statement. The difference between the two groups' mean counts estimates how common the sensitive statement is. Blair and Imai (Political Analysis, 2012) develop regression estimators and assumption checks for the design, and illustrate it with a 1991 survey item about a black family moving in next door. This design uses a different instrument.",
+    "Blair, Coppock, and Moor (American Political Science Review, 2020) print the list experiment from Kramon (Electoral Studies, 2016), a survey of 1,927 Kenyans after the 2007 elections. The control list has four statements, such as \"Politicians put up posters or signs in the area where you live.\" The treatment list adds \"You received money from a party or politician.\" The design here quotes the instructions and all five statements verbatim from the open-access paper. Kramon's second treatment arm, which asked whether a bribe influenced the vote, is not built, because one Potato scheme carries one sensitive statement.",
+    "Potato assigns each participant to the control or treatment level of a list_group factor through its conditions block, removes the sensitive statement from the control group's page on the server, and stores a count. The survey_experiments export computes the difference-in-means estimate with a standard error and interval. Sample interview slots are illustrative placeholders, because no respondent-level data is redistributed. No trainer applies to this scheme, so the design has no model_training block."
+  ],
+  "datasetStats": [
+    {
+      "label": "Instrument source",
+      "value": "Blair, Coppock, and Moor, APSR 114(4), 2020, p. 1302"
+    },
+    {
+      "label": "Original survey",
+      "value": "1,927 Kenyans, 2007 postelection survey (Kramon 2016)"
+    },
+    {
+      "label": "Control list",
+      "value": "4 statements"
+    },
+    {
+      "label": "Treatment list",
+      "value": "5 statements (adds \"You received money from a party or politician.\")"
+    },
+    {
+      "label": "Sample items",
+      "value": "10 illustrative interview slots"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "list_experiment"
+  ],
+  "domain": [
+    "Computational Social Science",
+    "Political Science",
+    "Survey Research"
+  ],
+  "useCase": [
+    "Sensitive Question Measurement",
+    "Survey Experiments",
+    "Item Count Technique"
+  ],
+  "tags": [
+    "list experiment",
+    "item count technique",
+    "vote buying",
+    "sensitivity bias",
+    "kenya",
+    "conditions"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Blair et al., American Political Science Review 2020",
+  "paperUrl": "https://doi.org/10.1017/S0003055420000374",
+  "datasetUrl": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/YUXHZT",
+  "doi": "10.1017/S0003055420000374",
+  "datasetDoi": "10.7910/DVN/YUXHZT",
+  "citation": "@article{blair2020worry,\n  title = {When to Worry about Sensitivity Bias: A Social Reference Theory and Evidence from 30 Years of List Experiments},\n  author = {Blair, Graeme and Coppock, Alexander and Moor, Margaret},\n  journal = {American Political Science Review},\n  volume = {114},\n  number = {4},\n  pages = {1297--1315},\n  year = {2020},\n  publisher = {Cambridge University Press},\n  doi = {10.1017/s0003055420000374}\n}\n\n@article{kramon2016vote,\n  title = {Where is vote buying effective? Evidence from a list experiment in Kenya},\n  author = {Kramon, Eric},\n  journal = {Electoral Studies},\n  volume = {44},\n  pages = {397--408},\n  year = {2016},\n  publisher = {Elsevier},\n  doi = {10.1016/j.electstud.2016.09.006}\n}\n\n@article{blair2012statistical,\n  title = {Statistical Analysis of List Experiments},\n  author = {Blair, Graeme and Imai, Kosuke},\n  journal = {Political Analysis},\n  volume = {20},\n  number = {1},\n  pages = {47--77},\n  year = {2012},\n  publisher = {Cambridge University Press},\n  doi = {10.1093/pan/mpr048}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
