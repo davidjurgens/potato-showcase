@@ -1,0 +1,75 @@
+{
+  "title": "nuScenes: 3D Cuboid Annotation on Lidar Point Clouds",
+  "description": "Draw 3D cuboids on a lidar point cloud and label each with one of the 23 nuScenes classes plus visibility, activity and rider attributes. The ten point clouds are synthetic and illustrative, not nuScenes scans.",
+  "overview": [
+    "nuScenes was introduced by Holger Caesar and colleagues at nuTonomy in \"nuScenes: A Multimodal Dataset for Autonomous Driving\" at CVPR 2020. The paper describes 1000 scenes of 20 seconds each, recorded with 6 cameras, 5 radars and 1 lidar, and fully annotated with 3D bounding boxes for 23 classes and 8 attributes. The data is published under CC BY-NC-SA 4.0 for non-commercial research.",
+    "The paper's annotation section says keyframes are sampled at 2 Hz and each object gets a semantic category, attributes, and a cuboid modeled as x, y, z, width, length, height and yaw angle. Objects are annotated if they are covered by at least one lidar or radar point. This design uses the 23 labels of the official nuScenes annotator instructions and four attribute groups from the same document, which are Visibility, Vehicle Activity, Has Rider, and Human Activity. Annotators place tight boxes on the cloud in the 3D viewer and the orthographic slab panels.",
+    "nuScenes is licensed CC BY-NC-SA 4.0, which is non-commercial and share-alike, so no nuScenes scan is bundled. Each point cloud here was generated for this showcase from box-shaped objects on a flat road and is labeled as synthetic in media/LICENSE-media.txt. The design uses lidar only, with no camera or radar panels, no 2 Hz sequences, and no tracking across frames, so visibility is judged from the points and is for practice.",
+    "The model_training block uses the external-3d trainer. Potato does not ship a 3D detector. The trainer writes the annotated scans in OpenPCDet's custom dataset layout, runs the train and predict commands you supply for a detector such as OpenPCDet or MMDetection3D, and reads the predicted boxes back as cuboids. Potato does not install, serve or export the detector."
+  ],
+  "datasetStats": [
+    {
+      "label": "Scenes",
+      "value": "1000, each 20 s long"
+    },
+    {
+      "label": "Object classes",
+      "value": "23"
+    },
+    {
+      "label": "Attributes (paper)",
+      "value": "8"
+    },
+    {
+      "label": "Keyframes",
+      "value": "40k, sampled at 2 Hz"
+    },
+    {
+      "label": "3D boxes",
+      "value": "1.4M"
+    },
+    {
+      "label": "Sample clouds in this design",
+      "value": "10, synthetic"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "spatial_annotation"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Robotics",
+    "Autonomous Driving"
+  ],
+  "useCase": [
+    "3D Point Cloud Annotation",
+    "3D Object Detection",
+    "Lidar Cuboid Labeling",
+    "Autonomous Driving"
+  ],
+  "tags": [
+    "nuscenes",
+    "3d-point-cloud",
+    "lidar",
+    "cuboid",
+    "3d-bounding-box",
+    "autonomous-driving",
+    "attributes",
+    "synthetic-sample"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Caesar et al., CVPR 2020",
+  "paperUrl": "https://arxiv.org/abs/1903.11027",
+  "datasetUrl": "https://www.nuscenes.org/nuscenes",
+  "doi": "10.1109/CVPR42600.2020.01164",
+  "citation": "@inproceedings{Caesar_2020,\n  title = {nuScenes: A Multimodal Dataset for Autonomous Driving},\n  url = {http://dx.doi.org/10.1109/CVPR42600.2020.01164},\n  DOI = {10.1109/cvpr42600.2020.01164},\n  booktitle = {2020 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  publisher = {IEEE},\n  author = {Caesar, Holger and Bankiti, Varun and Lang, Alex H. and Vora, Sourabh and Liong, Venice Erin and Xu, Qiang and Krishnan, Anush and Pan, Yu and Baldan, Giancarlo and Beijbom, Oscar},\n  year = {2020},\n  month = June,\n  pages = {11618--11628}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
