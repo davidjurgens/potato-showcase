@@ -53,7 +53,11 @@
 # Training (optional). The torchvision-detect trainer fine-tunes a Faster R-CNN
 # on spectrogram boxes (needs `pip install 'potato-annotation[train-vision]'`).
 # It learns box positions and species labels from the boxes annotators have
-# confirmed, and writes its predictions onto unlabeled excerpts as pre-labels.
+# confirmed. Potato writes predictions only onto items outside the training
+# split, into the item's "predictions" field. The dataset's boxes are loaded
+# into that same field for every excerpt, so on an excerpt the model did not
+# train on, a prediction at or above min_confidence replaces the loaded boxes
+# for the calls scheme. Excerpts the model trained on keep no model boxes.
 # It does not serve or deploy the model. Open /admin/training with the key
 # below, pick torchvision-detect and the calls scheme, and click Train now.
 # Ten excerpts are a demonstration, not enough to train a useful detector.
