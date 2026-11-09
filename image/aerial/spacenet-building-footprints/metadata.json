@@ -1,0 +1,75 @@
+{
+  "title": "SpaceNet Building Footprints: Outlining Buildings on Satellite Scenes",
+  "description": "Outline building footprints as closed polygons on georeferenced satellite-style scenes, following the SpaceNet Challenge 2 labeling guide, with Potato's geo_annotation scheme and a polygon tool. The ten sample scenes are illustrative synthetic images, not SpaceNet imagery.",
+  "overview": [
+    "SpaceNet is a remote sensing dataset and challenge series by Van Etten, Lindenbaum, and Bacastow. Challenge 2 covers building footprints in Las Vegas, Paris, Shanghai, and Khartoum, with 24,586 scenes of 200 m by 200 m (650 px by 650 px) holding 302,701 building footprints. All SpaceNet data is distributed under a Creative Commons Attribution-ShareAlike 4.0 license.",
+    "In the original protocol, a GIS team at DigitalGlobe (now Radiant Solutions) annotated each scene to within 5 pixels for building polygon corners. One expert labeled an area and a second expert validated 100% of the areas. The guide asks for closed, non-overlapping polygons with squared corners, rooflines shifted to the base corners where the base is visible, and no attributes. This design puts the guide in the instructions and uses a geo_annotation scheme with the polygon tool and a single Building label. The sample scenes are synthetic images drawn for this design and placed at arbitrary 200 m extents, because SpaceNet is share-alike licensed. Scenes 1 and 2 carry deliberately offset suggested polygons to show a review-and-correct pass. The paper leaves annotator disagreement for future work, so the design reports no agreement figure.",
+    "The model_training block turns on training and write-back, and the torchvision-segment trainer is chosen on the admin training page. That trainer fine-tunes a torchvision Mask R-CNN on the polygons drawn over each scene's raster and predicts polygons for scenes nobody has outlined. Predictions are written back to the map as suggestions that count as an answer only when an annotator edits or accepts them. The trainer needs a raster basemap with an extent or a GeoTIFF, which is why the design uses local images instead of map tiles. It trains a model on the study's own labels and does not serve or deploy one."
+  ],
+  "datasetStats": [
+    {
+      "label": "Scenes (Challenge 2)",
+      "value": "24,586"
+    },
+    {
+      "label": "Building footprints",
+      "value": "302,701"
+    },
+    {
+      "label": "Scene size",
+      "value": "200 m x 200 m (650 px x 650 px)"
+    },
+    {
+      "label": "Areas",
+      "value": "Las Vegas, Paris, Shanghai, Khartoum"
+    },
+    {
+      "label": "Corner tolerance",
+      "value": "within 5 pixels"
+    },
+    {
+      "label": "Validation",
+      "value": "second expert on 100% of areas"
+    },
+    {
+      "label": "Sample scenes here",
+      "value": "10 illustrative synthetic scenes"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "geo_annotation"
+  ],
+  "domain": [
+    "Remote Sensing",
+    "Satellite Imagery",
+    "Mapping"
+  ],
+  "useCase": [
+    "Building Footprint Extraction",
+    "Instance Segmentation",
+    "Map Annotation"
+  ],
+  "tags": [
+    "spacenet",
+    "building-footprints",
+    "satellite",
+    "polygon",
+    "geospatial",
+    "mask-r-cnn"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Van Etten et al., arXiv 2018",
+  "paperUrl": "https://arxiv.org/abs/1807.01232",
+  "datasetUrl": "https://registry.opendata.aws/spacenet/",
+  "doi": "10.48550/arXiv.1807.01232",
+  "citation": "@misc{vanetten2018spacenet,\n  doi = {10.48550/ARXIV.1807.01232},\n  url = {https://arxiv.org/abs/1807.01232},\n  author = {Van Etten, Adam and Lindenbaum, Dave and Bacastow, Todd M.},\n  title = {SpaceNet: A Remote Sensing Dataset and Challenge Series},\n  publisher = {arXiv},\n  year = {2018}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
