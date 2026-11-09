@@ -1,0 +1,73 @@
+{
+  "title": "Natural Stories: Self-Paced Reading with Comprehension Questions",
+  "description": "A word-by-word moving-window reading task followed by a two-choice comprehension question, built with Potato's trial_timing and radio schemes after the Natural Stories corpus. The passages and questions are illustrative and written for this showcase, because the corpus is CC BY-NC-SA.",
+  "overview": [
+    "The Natural Stories corpus was made by Richard Futrell, Edward Gibson, Harry Tily, Idan Blank, Anastasia Vishnevetsky, Steven Piantadosi, and Evelina Fedorenko and published in Language Resources and Evaluation in 2020. It holds 10 stories of about 1000 words each, 10,245 lexical word tokens in 485 sentences. The stories were made by editing publicly available texts to contain rare or marked syntactic constructions such as object-extracted relative clauses, clefts, topicalized structures, and local structural ambiguity, while keeping them fluent. The corpus adds parse trees, aligned audio, and self-paced reading times from 181 native English speakers.",
+    "The paper describes the reading task this way. \"Text was presented in a dashed moving window display, with masked spaces. For each word, we recorded its reading time (RT) as the amount of time taken by the reader to press the button to advance to the next word.\" It adds that \"each story was accompanied by 6 comprehension questions, where participants chose the correct answer from a set of two.\" This design reproduces that procedure with trial_timing in moving_window mode, which masks every word with dashes, reveals one word per space press, and records each word's reading time. A radio scheme answered with F or J holds the two-choice question. Potato's response scheme has one fixed label list, so the labels read First option and Second option and the question text names the two choices. A per-item choice list would need a Potato extension.",
+    "The corpus is released under CC BY-NC-SA 4.0, so no corpus text or question appears here. The ten passages and ten questions were written for this showcase in a similar style and are illustrative. Each item is a short paragraph with one question, where the paper asked six questions per story of about 1000 words, and the paper's exclusion rules are left to analysis. The design has no model_training block, because no registered trainer predicts reading times or comprehension answers. The reading times are in the trials and regions exports."
+  ],
+  "datasetStats": [
+    {
+      "label": "Stories",
+      "value": "10, about 1000 words each (paper, section 3.1)"
+    },
+    {
+      "label": "Word tokens",
+      "value": "10,245 lexical tokens in 485 sentences (paper, section 3.1)"
+    },
+    {
+      "label": "Readers",
+      "value": "181 native English speakers (paper, section 3.3)"
+    },
+    {
+      "label": "Questions per story",
+      "value": "6, two answer choices each (paper, section 3.3)"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY-NC-SA 4.0"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative paragraphs with one question each, not corpus text"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "trial_timing",
+    "radio"
+  ],
+  "domain": [
+    "Psycholinguistics",
+    "Sentence Processing",
+    "Cognitive Science"
+  ],
+  "useCase": [
+    "Self-Paced Reading",
+    "Reading Time Measurement",
+    "Comprehension Questions"
+  ],
+  "tags": [
+    "natural stories",
+    "self-paced reading",
+    "moving window",
+    "reading time",
+    "psycholinguistics",
+    "syntactic processing",
+    "comprehension questions"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Futrell et al., Language Resources and Evaluation 2020",
+  "paperUrl": "https://doi.org/10.1007/s10579-020-09503-7",
+  "datasetUrl": "https://github.com/languageMIT/naturalstories",
+  "doi": "10.1007/s10579-020-09503-7",
+  "citation": "@article{Futrell_2020,\n  title = {The Natural Stories corpus: a reading-time corpus of English texts containing rare syntactic constructions},\n  volume = {55},\n  number = {1},\n  DOI = {10.1007/s10579-020-09503-7},\n  url = {http://dx.doi.org/10.1007/s10579-020-09503-7},\n  journal = {Language Resources and Evaluation},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Futrell, Richard and Gibson, Edward and Tily, Harry J. and Blank, Idan and Vishnevetsky, Anastasia and Piantadosi, Steven T. and Fedorenko, Evelina},\n  year = {2020},\n  month = {Sept},\n  pages = {63--77}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
