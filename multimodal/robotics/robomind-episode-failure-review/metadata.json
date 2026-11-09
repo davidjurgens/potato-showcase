@@ -1,0 +1,74 @@
+{
+  "title": "RoboMIND: Robot Episode Failure Review",
+  "description": "Review synthetic robot manipulation episodes that borrow the embodiment names and failure categories of RoboMIND, a multi-embodiment teleoperation dataset, by marking phases, judging success or failure, and naming the cause from the paper's nine failure categories. The episodes are illustrative and generated for this design.",
+  "overview": [
+    "RoboMIND is a robot manipulation dataset from the Beijing Innovation Center of Humanoid Robotics and Peking University, published at RSS 2025. The paper describes 107k human-teleoperated demonstration trajectories across 479 tasks and 96 object classes, collected on four embodiments (the Franka Emika Panda, the X-Humanoid Tien Kung humanoid, the AgileX dual-arm robot, and the UR5e). The dataset also includes 5k real-world failure demonstrations, each accompanied by detailed causes. The dataset card lists the data as Apache-2.0 but gates access, so this design contains no RoboMIND data.",
+    "The paper's failure analysis predefines nine failure categories and records the reason for failed test rollouts of the ACT policy. The categories come from that test-rollout analysis and not from the 5k released failure demonstrations. This design takes those nine labels verbatim as the failure-cause list of an episode_annotation scheme, with a success or failure outcome and a phase segmentation along the timeline. The eleven episodes are synthetic and illustrative. They are written in Potato's episode manifest format with two camera streams and joint, gripper, and wrist-force series, and each failure episode carries one signature (a gripper that never closes, a force trace that drops mid-transport, a spike followed by frozen joints). The embodiment labels are only labels, and the signals do not model those robots.",
+    "The sibling design lerobot-episode-annotation reviews single-embodiment LeRobot demonstrations with three outcomes and a six-item cause list. This design differs in its cause taxonomy, which comes from a multi-embodiment benchmark, in the two-way outcome, and in the shared lane names that let one display configuration serve several robots. The reward layer is dropped, and a free-text instruction layer stands in for the paper's per-segment descriptions, which Gemini drafted and people revised.",
+    "The model_training block turns on training and write-back, and you choose the episode-model trainer on the admin training page. That trainer fits a convolution plus bidirectional GRU over each episode's recorded series. After at least five episodes are labeled, it predicts phase segments and the outcome for unlabeled episodes and writes them back as pre-filled answers to confirm or correct. It reads the series and not the video, and it does not predict the failure cause."
+  ],
+  "datasetStats": [
+    {
+      "label": "Demonstration trajectories (paper)",
+      "value": "107k"
+    },
+    {
+      "label": "Tasks / object classes (paper)",
+      "value": "479 / 96"
+    },
+    {
+      "label": "Embodiments (paper)",
+      "value": "4"
+    },
+    {
+      "label": "Failure demonstrations (paper)",
+      "value": "5k"
+    },
+    {
+      "label": "Predefined failure categories",
+      "value": "9"
+    },
+    {
+      "label": "Sample episodes in this design",
+      "value": "11 (synthetic)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "episode_annotation",
+    "text"
+  ],
+  "domain": [
+    "Robotics",
+    "Multimodal"
+  ],
+  "useCase": [
+    "Robot Failure Analysis",
+    "Episode Outcome Labeling",
+    "Phase Segmentation"
+  ],
+  "tags": [
+    "robomind",
+    "robotics",
+    "failure-analysis",
+    "multi-embodiment",
+    "teleoperation",
+    "imitation-learning",
+    "episode-annotation",
+    "illustrative"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Wu et al., RSS 2025",
+  "paperUrl": "https://doi.org/10.15607/RSS.2025.XXI.152",
+  "datasetUrl": "https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND",
+  "doi": "10.15607/RSS.2025.XXI.152",
+  "citation": "@inproceedings{wu2025robomind,\n    title = {RoboMIND: Benchmark on Multi-embodiment Intelligence Normative Data for Robot Manipulation},\n    author = {Wu, Kun and Hou, Chengkai and Liu, Jiaming and Che, Zhengping and Ju, Xiaozhu and Yang, Zhuqin and Li, Meng and Zhao, Yinuo and Xu, Zhiyuan and Yang, Guang and Fan, Shichao and Wang, Xinhua and Liao, Fei and Zhao, Zhen and Li, Guangyu and Jin, Zhao and Wang, Lecheng and Mao, Jilei and Liu, Ning and Ren, Pei and Zhang, Qiang and Lyu, Yaoxu and Liu, Mengzhen and He, Jingyang and Luo, Yulin and Gao, Zeyu and Li, Chenxuan and Gu, Chenyang and Fu, Yankai and Wu, Di and Wang, Xingyu and Chen, Sixiang and Wang, Zhenyu and An, Pengju and Qian, Siyuan and Zhang, Shanghang and Tang, Jian},\n    booktitle = {Robotics: Science and Systems XXI},\n    publisher = {Robotics: Science and Systems Foundation},\n    year = {2025},\n    month = {June},\n    doi = {10.15607/rss.2025.xxi.152},\n    url = {http://dx.doi.org/10.15607/RSS.2025.XXI.152}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

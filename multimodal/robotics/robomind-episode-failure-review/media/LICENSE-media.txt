@@ -1,0 +1,18 @@
+Media in this folder
+====================
+
+All files under episodes/ are synthetic. They were generated for this design by
+a numpy script that writes Potato episode manifests (episode.json) and renders
+two small VP9 WebM streams per episode (a simple gripper and a red block on a
+table). No frame, trajectory or signal is taken from RoboMIND or any other
+dataset.
+
+Source:       none (generated; not derived from RoboMIND data)
+Dataset:      RoboMIND is cited for its label scheme only
+              (https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND,
+              gated; Apache-2.0 on the dataset card)
+Licence:      CC0 1.0 for the generated files in this folder
+Attribution:  none required
+
+Embodiment names in the manifests (franka_panda, ur5e, agilex_cobot_magic,
+tien_kung) are labels for illustration. The signals do not model those robots.
