@@ -12,6 +12,7 @@ This category contains annotation task designs for computer vision research, inc
 |--------|-------------|-----------|
 | [bigearth-net](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial/bigearth-net) | Multi-label land cover classification from Sentinel-2 imagery | Sumbul et al., IGARSS 2019 |
 | [dota-aerial](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial/dota-aerial) | Oriented bounding box detection in aerial images | Xia et al., CVPR 2018 |
+| [spacenet-building-footprints](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial/spacenet-building-footprints) | Outline building footprints as closed polygons on satellite-style scenes with the geo_annotation… | Van Etten et al., arXiv 2018 |
 | [xview](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial/xview) | Large-scale overhead imagery object detection | Lam et al., arXiv 2018 |
 
 ### [Classification](https://github.com/davidjurgens/potato-showcase/tree/main/image/classification)
@@ -70,6 +71,12 @@ This category contains annotation task designs for computer vision research, inc
 |--------|-------------|-----------|
 | [omnidocbench-document-parsing](https://github.com/davidjurgens/potato-showcase/tree/main/image/omnidocbench-document-parsing) | Comprehensive document parsing annotation covering layout detection, text recognition, table structure,… | Ouyang et al., CVPR 2025 |
 
+### [Point Clouds](https://github.com/davidjurgens/potato-showcase/tree/main/image/point-clouds)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [nuscenes-3d-cuboids](https://github.com/davidjurgens/potato-showcase/tree/main/image/point-clouds/nuscenes-3d-cuboids) | Draw 3D cuboids on a lidar point cloud and label each with one of 23 classes plus attributes. The… | Caesar et al., CVPR 2020 |
+
 ### [Segment Anything (SA-1B) Interactive Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/image/sa1b-segment-anything)
 
 | Design | Description | Reference |
@@ -99,7 +106,9 @@ This category contains annotation task designs for computer vision research, inc
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [pixmo-points-pointing](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/pixmo-points-pointing) | Collect the pointing supervision behind Molmo: place a point on what each referring expression… | Deitke et al., 2024 |
 | [refcoco-expression](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/refcoco-expression) | Visual grounding task where annotators draw bounding boxes around objects referred to by natural language… | Yu et al., ECCV 2016 |
+| [visual-genome-region-descriptions](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/visual-genome-region-descriptions) | Draw bounding boxes on photographs and describe each boxed region, using region_caption and the… | Krishna et al., IJCV 2017 |
 
 ### [Visual QA](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa)
 
@@ -132,4 +141,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 34 image annotation tasks** across 16 subcategories
+**Total: 38 image annotation tasks** across 17 subcategories

@@ -47,10 +47,13 @@ This category contains annotation task designs for text-based NLP research, incl
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [binarized-scoring-rule-belief-elicitation](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/binarized-scoring-rule-belief-elicitation) | Report probabilities on a 0 to 100 slider in an urn task paid by the binarized scoring rule through… | Danz et al., American Economic Review 2022 |
 | [conjoint-candidate-profiles](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/conjoint-candidate-profiles) | Choice-based conjoint annotation modeled on the immigrant admission experiment in Hainmueller, Hopkins,… | Hainmueller et al., Political Analysis 2014 |
+| [freelist-cavity-nesting-birds](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/freelist-cavity-nesting-birds) | List native cavity-nesting birds with the free_list scheme and ordered entry for salience analysis.… | Bonaparte et al., Ornithological Applications 2024 |
 | [ftc-noncompete-public-comments-qda](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/ftc-noncompete-public-comments-qda) | Open coding of public comments on the FTC's Non-Compete Clause Rule (docket FTC-2023-0007) in Potato's QDA… | FTC, 89 FR 38342 (2024) |
 | [gallup-most-important-problem-coding](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/gallup-most-important-problem-coding) | Deductive coding of open-ended answers to Gallup's "most important problem" question into the Policy Agendas… | Policy Agendas Project MIP; Wlezien, Electoral Studies 2005 |
 | [human-values-arguments](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/human-values-arguments) | Identification of human values in arguments, following Kiesel et al. (ACL 2022) | Kiesel et al., ACL 2022 |
+| [list-experiment-sensitive-questions](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/list-experiment-sensitive-questions) | Run a list experiment on vote buying with conditions assigning control or treatment. The interview… | Blair et al., American Political Science Review 2020 |
 | [media-frames-analysis](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/media-frames-analysis) | The Media Frames Corpus labels U.S. news articles on immigration, smoking, and same-sex marriage with 15… | Card et al., ACL 2015 |
 | [moral-foundations-tweets](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/moral-foundations-tweets) | Classification of moral foundations in social media discourse, based on Moral Foundations Theory (Johnson… | Johnson & Goldwasser, ACL 2018 |
 | [offenseval-target-id](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/offenseval-target-id) | Multi-step offensive language annotation combining offensiveness detection, target type classification,… | Zampieri et al., NAACL 2019 (OLID) |
@@ -75,6 +78,7 @@ This category contains annotation task designs for text-based NLP research, incl
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [aya-dataset-instruction-writing](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/aya-dataset-instruction-writing) | Rate and edit prompt-completion pairs with text_edit schemes, using ten real Apache-2.0 Aya Dataset… | Singh et al., ACL 2024 |
 | [belebele-reading-comprehension](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/belebele-reading-comprehension) | Belebele is a parallel multiple-choice reading comprehension benchmark covering 122 language variants,… | Bandarkar et al., ACL 2024 |
 | [flores-mt-quality](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/flores-mt-quality) | Machine translation quality assessment using the FLORES-101 benchmark | Goyal et al., TACL 2022 |
 | [indicnlp-multilingual-sa](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/indicnlp-multilingual-sa) | Multilingual sentiment analysis for Indic languages based on the IndicNLP Suite | Kakwani et al., Findings of EMNLP 2020 |
@@ -217,6 +221,19 @@ This category contains annotation task designs for text-based NLP research, incl
 | [msmarco-passage-ranking](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-retrieval/msmarco-passage-ranking) | MS MARCO is a large-scale information retrieval benchmark of 8.8M passages and real Bing queries with… | Nguyen et al., NIPS 2016 Workshop (CoCo@NIPS) |
 | [trec-dl-passage-ranking](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-retrieval/trec-dl-passage-ranking) | Annotate query-passage relevance for information retrieval evaluation based on the TREC 2019 Deep Learning… | Craswell et al., TREC/SIGIR 2019 |
 
+### [Legal](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [cuad-contract-clause-extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal/cuad-contract-clause-extraction) | Highlight the span in a real contract excerpt that answers a clause-review question, or mark it… | Hendrycks et al., NeurIPS Datasets and Benchmarks 2021 |
+
+### [Linguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [dublin-language-garden-perceptual-dialectology](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/dublin-language-garden-perceptual-dialectology) | Complete five draw-a-map tasks for perceptual dialectology, built with Potato's geo_annotation pin… | Garnett and Lucek, Zenodo 2020 |
+| [sigmorphon-lezgi-interlinear-glossing](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/sigmorphon-lezgi-interlinear-glossing) | Segment words into morphemes and write Leipzig glosses with the interlinear_gloss scheme and… | Ginn et al., SIGMORPHON 2023 |
+
 ### [Named Entity Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition)
 
 | Design | Description | Reference |
@@ -225,6 +242,7 @@ This category contains annotation task designs for text-based NLP research, incl
 | [biomedical-ner](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/biomedical-ner) | Named entity recognition for biomedical text based on the JNLPBA shared task | Collier et al., JNLPBA/BioNLP 2004 |
 | [complex-ner](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/complex-ner) | Recognize complex and emerging named entities | Malmasi et al., SemEval 2022 |
 | [conll2003-ner-triage](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/conll2003-ner-triage) | Named entity recognition with a triage pre-annotation step, based on the CoNLL-2003 Shared Task (Tjong Kim… | Tjong Kim Sang & De Meulder, CoNLL 2003 |
+| [few-nerd-fine-grained-entities](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/few-nerd-fine-grained-entities) | Label entity spans with all 66 Few-NERD fine-grained types and run a token-classification training… | Ding et al., ACL 2021 |
 | [masakhaner-african-ner](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/masakhaner-african-ner) | Span-level named entity recognition for African-language text, following the MasakhaNER 2.0 annotation… | Adelani et al., EMNLP 2022 |
 | [wikiann-multilingual-ner](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/wikiann-multilingual-ner) | WikiANN / PAN-X is the multilingual NER dataset covering 282 languages, generated automatically from… | Pan et al., ACL 2017; Rahimi et al., ACL 2019 |
 | [wnut2017-emerging-entities](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition/wnut2017-emerging-entities) | WNUT-2017 is a named entity recognition benchmark for novel and rare entities in noisy social media text,… | Derczynski et al., W-NUT@EMNLP 2017 |
@@ -250,6 +268,12 @@ This category contains annotation task designs for text-based NLP research, incl
 | Design | Description | Reference |
 |--------|-------------|-----------|
 | [political-discourse](https://github.com/davidjurgens/potato-showcase/tree/main/text/political-media/political-discourse) | Multi-task annotation of political speeches covering sentiment, polarization, populism, topic… | Sermpezis et al., arXiv 2025 |
+
+### [Psycholinguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [natural-stories-self-paced-reading](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics/natural-stories-self-paced-reading) | Run a word-by-word moving-window reading task with a two-choice comprehension question, using… | Futrell et al., Language Resources and Evaluation 2020 |
 
 ### [Question Answering](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering)
 
@@ -295,6 +319,7 @@ This category contains annotation task designs for text-based NLP research, incl
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [raft-few-shot-text-classification](https://github.com/davidjurgens/potato-showcase/tree/main/text/topic-classification/raft-few-shot-text-classification) | Label whether a NeurIPS 2020 impact statement mentions a harmful application, using ten real RAFT… | Alex et al., NeurIPS Datasets and Benchmarks 2021 |
 | [rcv1-hierarchical-topic-coding](https://github.com/davidjurgens/potato-showcase/tree/main/text/topic-classification/rcv1-hierarchical-topic-coding) | Hierarchical multi-label Topic coding of newswire stories, based on Reuters Corpus Volume 1 (Lewis, Yang,… | Lewis et al., JMLR 2004 |
 
 ### [Word Sense](https://github.com/davidjurgens/potato-showcase/tree/main/text/word-sense)
@@ -316,4 +341,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 148 text annotation tasks** across 30 subcategories
+**Total: 158 text annotation tasks** across 33 subcategories

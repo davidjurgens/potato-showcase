@@ -13,6 +13,7 @@ This category contains annotation task designs for reinforcement learning from h
 | [constitutional-ai-harmlessness](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/constitutional-ai-harmlessness) | Evaluate AI assistant responses for harmlessness and helpfulness based on the Constitutional AI framework… | Bai et al., arXiv 2022 |
 | [dpo-preference-data](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/dpo-preference-data) | Pairwise preference annotation for Direct Preference Optimization, based on Rafailov et al., NeurIPS 2023 | Rafailov et al., NeurIPS 2023 |
 | [helpsteer-multiattribute-rating](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/helpsteer-multiattribute-rating) | Multi-dimensional response quality rating for reward model training | Wang et al., NAACL 2024 |
+| [helpsteer2-preference-reward-model](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/helpsteer2-preference-reward-model) | Judge which of two real HelpSteer2 responses is better on a -3 to 3 preference scale, flag pairs… | Wang et al., arXiv 2024 |
 | [hh-rlhf-pairwise-preference](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/hh-rlhf-pairwise-preference) | Classic pairwise preference annotation for helpfulness and harmlessness | Bai et al., 2022 |
 | [instructgpt-preference](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/instructgpt-preference) | Evaluate how well AI responses follow user instructions | Ouyang et al., NeurIPS 2022 |
 | [mmlu-pro-tiered-eval](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/mmlu-pro-tiered-eval) | Tiered evaluation for multi-subject question answering, based on MMLU-Pro | Wang et al., NeurIPS 2024 (Datasets & Benchmarks) |
@@ -69,4 +70,4 @@ Many RLHF tasks evaluate responses on:
 
 ## Task Count
 
-**Total: 18 preference learning tasks**
+**Total: 19 preference learning tasks**

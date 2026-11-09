@@ -1,6 +1,6 @@
 # Annotation Type Reference
 
-A guide to the 39 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
+A guide to the 59 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
 
 ---
 
@@ -215,6 +215,8 @@ A guide to the 39 annotation types used in this showcase, with example configura
 - [CoVoST Speech Translation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/covost-speech-translation) -- Audio segment labeling for speech translation
 - [LibriSpeech Transcription](https://github.com/davidjurgens/potato-showcase/tree/main/audio/librispeech-transcription) -- Audio segment classification by content type
 - [Speech Commands Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speech-commands-recognition) -- Keyword boundary annotation in audio clips
+- [AnuraSet Frog Calls](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/anuraset-frog-calls) -- Species-labeled call segments in tropical soundscapes
+- [DCASE Few-Shot Bioacoustic Events](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/dcase-few-shot-bioacoustic-events) -- Event boundaries for one target call class
 
 ---
 
@@ -403,6 +405,7 @@ A guide to the 39 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [JFLEG Fluency Rewriting](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/jfleg-fluency-rewriting) -- Holistic fluency rewrites of learner sentences plus a fluency rating
+- See also [Aya Dataset Instruction Writing](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/aya-dataset-instruction-writing) for editing a prompt and its completion in place
 
 ---
 
@@ -486,6 +489,7 @@ A guide to the 39 annotation types used in this showcase, with example configura
 **Example tasks:**
 - [ProcessBench Earliest-Error Identification](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/processbench-math-error-steps) -- Locate the earliest erroneous step in a math solution
 - [PRM800K Step Verification](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/prm800k-step-verification) -- Per-step positive/neutral/negative process supervision
+- See also [PRMBench Process Reward Error Types](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/prmbench-process-reward-error-types) for per-step judgments with a named error sub-category
 
 ---
 
@@ -541,3 +545,277 @@ A guide to the 39 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [MultiAgentBench Collaboration Scorecard](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/multiagentbench-collaboration-scorecard) -- Communication and planning ratings plus milestone checklist
+
+---
+
+## interval_label
+
+**Description:** Label intervals and point events on a time-series signal such as EEG, ECG, or accelerometer traces. Runs in a free mode, where annotators mark start and end times, or in a fixed-epoch mode with one label per epoch.
+
+**Required fields:**
+- `signal_field`: Data field holding the signal
+- `labels`: Non-empty list of label definitions
+- Optional `mode` (`free` or `epoch`), `epoch_length`, `allow_overlap`, `preannotation_field`
+
+**Example tasks:**
+- [CHB-MIT Seizure Onset and Offset](https://github.com/davidjurgens/potato-showcase/tree/main/science/physiology/chb-mit-seizure-onset-offset) -- Seizure intervals marked on scalp EEG
+- [MIT-BIH Arrhythmia Rhythm Episodes](https://github.com/davidjurgens/potato-showcase/tree/main/science/physiology/mit-bih-arrhythmia-rhythm-episodes) -- Rhythm episodes marked on ECG excerpts
+- [PAMAP2 Activity Intervals](https://github.com/davidjurgens/potato-showcase/tree/main/science/physiology/pamap2-activity-intervals) -- Activity intervals on wearable sensor traces
+- [PhysioNet 2018 Sleep Arousals](https://github.com/davidjurgens/potato-showcase/tree/main/science/physiology/physionet-2018-sleep-arousals) -- Arousal events on polysomnography
+- [Sleep-EDF Hypnogram Epochs](https://github.com/davidjurgens/potato-showcase/tree/main/science/physiology/sleep-edf-hypnogram-epochs) -- One sleep stage per fixed-length epoch
+
+---
+
+## geo_annotation
+
+**Description:** Map annotation: draw labelled points, lines, and polygons on a basemap, with optional suggested features to correct. Used for footprints, regions, and place-based tasks.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `task`, `tools`, `labels`, `basemap` or `basemap_field`, `preannotation_field`, `snapping`
+
+**Example tasks:**
+- [SpaceNet Building Footprints](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial/spacenet-building-footprints) -- Closed polygon outlines of buildings
+- [Dublin Language Garden](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/dublin-language-garden-perceptual-dialectology) -- Draw-a-map tasks for perceptual dialectology
+
+---
+
+## viewer_selection
+
+**Description:** Selection made inside a viewer display, such as residues in a 3D protein structure or features in a genome browser, with optional labels and selection limits.
+
+**Required fields:**
+- `viewer_field`: Data field holding the structure or locus shown in the viewer
+- Optional `labels`, `min_selections`, `max_selections`
+
+**Example tasks:**
+- [BioLiP2 Ligand Binding Site Review](https://github.com/davidjurgens/potato-showcase/tree/main/science/genomics/biolip2-ligand-binding-site-review) -- Select the residues that form a ligand's binding site
+- [ClinVar Variant Classification](https://github.com/davidjurgens/potato-showcase/tree/main/science/genomics/clinvar-variant-classification-acmg) -- Classify variants shown in a genome viewer using ACMG/AMP terms
+
+---
+
+## volume_annotation
+
+**Description:** Annotation of 3D medical volumes (DICOM series or NIfTI) with three linked slice views, window and level presets, brush masks, and polygons.
+
+**Required fields:**
+- `labels`: Non-empty list of label definitions
+- Optional `source_field`, `tools`, `default_window`, `window_presets`, `views`
+
+**Example tasks:**
+- [LIDC-IDRI Lung Nodules](https://github.com/davidjurgens/potato-showcase/tree/main/science/medical-volumes/lidc-idri-lung-nodules) -- Outline nodules slice by slice on chest CT
+- [MSD Spleen CT Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/science/medical-volumes/msd-spleen-ct-segmentation) -- Segment the spleen on abdominal CT
+
+---
+
+## trajectory_eval
+
+**Description:** Per-step evaluation of an agent trace. Each step is marked correct or incorrect, and an incorrect step gets an error category and a severity.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `steps_key`, `step_text_key`, `correctness_options`, `error_types`, `severities`, `show_score`
+
+**Example tasks:**
+- [TRAIL Agent Trace Issue Localization](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/trail-agent-trace-issue-localization) -- Span-level error taxonomy with severity weights
+
+---
+
+## peak_picking
+
+**Description:** Peak picking on a spectrum display. Annotators keep or discard suggested peaks, add peaks by hand, and fill per-peak fields such as a molecular formula.
+
+**Required fields:**
+- `viewer_field`: Data field holding the spectrum
+- Optional `peak_fields`, `min_peaks`, `max_peaks`, `require_review`, `allow_manual`
+
+**Example tasks:**
+- [MassBank MS2 Peak Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/science/spectroscopy/massbank-ms2-peak-annotation) -- Assign molecular formulas to fragment peaks
+
+---
+
+## microscopy
+
+**Description:** Multichannel microscopy viewer (OME-TIFF or OME-Zarr) with per-channel contrast, optional regions of interest, and per-cell classes. With no drawing tools it works as a viewer beside other schemes.
+
+**Required fields:**
+- `labels`: Non-empty list of region labels
+- Optional `image_key`, `channels`, `tools`, `height`, `min_rois`
+
+**Example tasks:**
+- [HPA Protein Localization](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy/hpa-protein-localization) -- Inspect four channels and select compartments in a multiselect scheme
+
+---
+
+## region_caption
+
+**Description:** Free-text description for each region drawn on an image, with caption agreement computed over matched regions.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `placeholder`, `require_all`, `agreement_distance`, `min_length`, `max_length`
+
+**Example tasks:**
+- [Visual Genome Region Descriptions](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/visual-genome-region-descriptions) -- Box a region and describe it
+
+---
+
+## rollout_evaluation
+
+**Description:** Evaluation of a generated video or world-model rollout. Annotators mark the frames where the video stops obeying physics, and the scheme can add severities and plausibility ratings.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `streams`, `fps`, `prompt_field`, `layers`, `violation_types`, `severities`, `blind`, `require_clean`
+
+**Example tasks:**
+- [VideoPhy-2 Rollout Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/robotics/videophy2-rollout-evaluation) -- Frame-level physical violations in generated video
+
+---
+
+## listening_test
+
+**Description:** Listening test for audio quality with blinded stimuli. Supports MUSHRA, BS.1116, ACR, DCR, CCR, ABX, and P.835 methods.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `method`, `reference_field`, `stimuli_field`, `anchors`, `hidden_reference`, `loop`, `require_full_playback`
+
+**Example tasks:**
+- [ODAQ MUSHRA Audio Quality](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/odaq-mushra-audio-quality) -- MUSHRA rating of processed music against a reference
+
+---
+
+## spectrogram_annotation
+
+**Description:** Time-frequency boxes drawn on a spectrogram of the item's audio. Used for bioacoustics, where one call covers a time span and a frequency band.
+
+**Required fields:**
+- `labels`: Non-empty list of label definitions
+- Optional `source_field`, `fft_size`, `colormap`, `min_freq`, `max_freq`, `min_boxes`, `max_boxes`
+
+**Example tasks:**
+- [Powdermill Bird Soundscape Boxes](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/powdermill-bird-soundscape-boxes) -- Correct species-labeled boxes on dawn-chorus excerpts
+
+---
+
+## context_attribution
+
+**Description:** Tag how each turn of a conversation uses earlier context (used correctly, hallucinated, or ignored) and link a tagged turn to the source turn it relies on.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `turns_key`, `acts`, `linked_acts`, `hint`
+
+**Example tasks:**
+- [MultiChallenge Multi-Turn Context Use](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/multichallenge-multi-turn-context-use) -- Tag context use per turn and click the source turn
+
+---
+
+## free_list
+
+**Description:** Free list: items typed one at a time in the order they come to mind, with timings. Used in cultural domain analysis.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `min_items`, `max_items`, `normalize`, `allow_duplicates`, `time_limit_s`, `placeholder`
+
+**Example tasks:**
+- [Cavity-Nesting Birds Free List](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/freelist-cavity-nesting-birds) -- Ordered list of native birds a respondent knows
+
+---
+
+## list_experiment
+
+**Description:** List experiment (item count technique) for a sensitive question. Respondents report how many items on a list apply, and the treatment group sees one extra sensitive item.
+
+**Required fields:**
+- `items`: The control list items
+- `sensitive_item`: The extra item shown to the treatment group
+- `treatment`: Item field and level that assign the treatment condition
+- Optional `count_prompt`, `sensitive_position`
+
+**Example tasks:**
+- [List Experiment on Sensitive Questions](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/list-experiment-sensitive-questions) -- Count of campaign experiences with a vote-buying item
+
+---
+
+## belief_elicitation
+
+**Description:** Probability report from 0 to 100, or a distribution over bins that sums to 100. Used for belief elicitation and scoring-rule experiments.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `mode`, `step`, `bins`, `left_label`, `right_label`
+
+**Example tasks:**
+- [Binarized Scoring Rule Belief Elicitation](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/binarized-scoring-rule-belief-elicitation) -- Probability that a selected urn is the Red urn
+
+---
+
+## interlinear_gloss
+
+**Description:** Interlinear glossed text: segment each word into morphemes and write a gloss for every morpheme, following the Leipzig glossing rules.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `source_field`, `morphemes_field`, `gloss_field`, `translation_field`, `abbreviations`, `metalanguage`
+
+**Example tasks:**
+- [SIGMORPHON Lezgi Interlinear Glossing](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/sigmorphon-lezgi-interlinear-glossing) -- Morpheme segmentation and glosses per word
+
+---
+
+## extractive_qa
+
+**Description:** SQuAD-style extractive question answering: highlight the span of a passage that answers a question, or mark the question as unanswerable.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `question_field`, `passage_field`, `allow_unanswerable`, `highlight_color`
+
+**Example tasks:**
+- [CUAD Contract Clause Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal/cuad-contract-clause-extraction) -- Highlight the contract clause that answers a review question
+
+---
+
+## grounding_eval
+
+**Description:** Grounding evaluation: bind referring expressions to image regions or points, with an explicit not-present answer.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `region_type`, `expressions_field`, `require_all`, `verdicts`
+
+**Example tasks:**
+- [PixMo-Points Pointing](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/pixmo-points-pointing) -- Place a point on what each expression refers to
+- [RefCOCO Expression Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/refcoco-expression) -- Region grounding of referring expressions
+
+---
+
+## spatial_annotation
+
+**Description:** 3D point cloud annotation with oriented cuboids, points, polylines, and per-point segments.
+
+**Required fields:**
+- `labels`: Non-empty list of label definitions
+- `tools`: Drawing tools such as `cuboid_3d`
+- Optional `source_field`, `calibration_field`, `color_mode`, `default_box_height`
+
+**Example tasks:**
+- [KITTI 3D Object Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/image/driving/kitti) -- Oriented 3D boxes around traffic participants
+- [nuScenes 3D Cuboids](https://github.com/davidjurgens/potato-showcase/tree/main/image/point-clouds/nuscenes-3d-cuboids) -- Cuboids with 23 classes and attributes on lidar
+
+---
+
+## episode_annotation
+
+**Description:** Embodied robot episode review: synchronized video streams and time-series lanes with phase, outcome, and dense-reward annotation.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `source_field`, `layers`, `phases`, `outcomes`, `failure_causes`, `reward_range`, `series_shown`
+
+**Example tasks:**
+- [LeRobot Episode Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/lerobot-episode-annotation) -- Phases, outcome, and progress curve for teleoperated demonstrations
+- [RoboMIND Episode Failure Review](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/robotics/robomind-episode-failure-review) -- Phases, success or failure, and failure cause

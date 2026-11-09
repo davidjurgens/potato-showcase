@@ -1,16 +1,17 @@
 {
  "schema": "potato-showcase-manifest/1",
- "count": 444,
+ "count": 486,
  "categories": {
-  "agentic": 26,
-  "audio": 19,
-  "evaluation": 27,
-  "image": 35,
-  "multimodal": 10,
-  "preference-learning": 18,
+  "agentic": 28,
+  "audio": 24,
+  "evaluation": 28,
+  "image": 38,
+  "multimodal": 12,
+  "preference-learning": 19,
+  "science": 18,
   "semeval": 100,
   "templates": 20,
-  "text": 148,
+  "text": 158,
   "video": 41
  },
  "annotation_types": {
@@ -18,9 +19,14 @@
    "agentic/multiagentbench-collaboration-scorecard"
   ],
   "audio_annotation": [
+   "audio/bioacoustics/anuraset-frog-calls",
+   "audio/bioacoustics/dcase-few-shot-bioacoustic-events",
    "audio/covost-speech-translation",
    "audio/librispeech-transcription",
    "audio/speech-commands-recognition"
+  ],
+  "belief_elicitation": [
+   "text/computational-social-science/binarized-scoring-rule-belief-elicitation"
   ],
   "bws": [
    "evaluation/chatbot-arena-pairwise-bws",
@@ -29,11 +35,15 @@
   "conjoint": [
    "text/computational-social-science/conjoint-candidate-profiles"
   ],
+  "context_attribution": [
+   "evaluation/multichallenge-multi-turn-context-use"
+  ],
   "coreference": [
    "text/coreference/ontonotes-coreference-resolution"
   ],
   "episode_annotation": [
-   "multimodal/lerobot-episode-annotation"
+   "multimodal/lerobot-episode-annotation",
+   "multimodal/robotics/robomind-episode-failure-review"
   ],
   "error_span": [
    "evaluation/mqm-mt-error-annotation"
@@ -41,8 +51,18 @@
   "event_annotation": [
    "text/domain-specific/bionlp-gene-regulation-events"
   ],
+  "extractive_qa": [
+   "text/legal/cuad-contract-clause-extraction"
+  ],
   "failure_attribution": [
    "agentic/whowhen-failure-attribution"
+  ],
+  "free_list": [
+   "text/computational-social-science/freelist-cavity-nesting-birds"
+  ],
+  "geo_annotation": [
+   "image/aerial/spacenet-building-footprints",
+   "text/linguistics/dublin-language-garden-perceptual-dialectology"
   ],
   "grounding_eval": [
    "image/visual-grounding/pixmo-points-pointing",
@@ -59,9 +79,24 @@
    "image/medical/camelyon-pathology",
    "image/visual-grounding/pixmo-points-pointing",
    "image/visual-grounding/refcoco-expression",
+   "image/visual-grounding/visual-genome-region-descriptions",
    "multimodal/chartinfo-chart-analysis",
+   "science/microscopy/dsb2018-nucleus-outlines",
+   "science/microscopy/nuinsseg-nuclei-ambiguous-areas",
+   "science/pathology/bracs-breast-roi-subtyping",
+   "science/pathology/panda-prostate-gleason",
    "templates/image/image-segmentation",
    "templates/image/object-detection"
+  ],
+  "interlinear_gloss": [
+   "text/linguistics/sigmorphon-lezgi-interlinear-glossing"
+  ],
+  "interval_label": [
+   "science/physiology/chb-mit-seizure-onset-offset",
+   "science/physiology/mit-bih-arrhythmia-rhythm-episodes",
+   "science/physiology/pamap2-activity-intervals",
+   "science/physiology/physionet-2018-sleep-arousals",
+   "science/physiology/sleep-edf-hypnogram-epochs"
   ],
   "likert": [
    "agentic/agentboard-progress-scoring",
@@ -84,10 +119,12 @@
    "evaluation/machine-translation-eval",
    "evaluation/mt-bench-judge-consistency",
    "evaluation/mtbench-llm-evaluation",
+   "evaluation/multichallenge-multi-turn-context-use",
    "evaluation/prometheus-rubric-evaluation",
    "evaluation/text-summarization-eval",
    "evaluation/wildbench-llm-eval",
    "image/generation-eval/t2i-compbench",
+   "multimodal/robotics/videophy2-rollout-evaluation",
    "multimodal/rt2-robotic-action-annotation",
    "multimodal/saycan-robot-planning",
    "preference-learning/alpacafarm-simulation",
@@ -157,6 +194,15 @@
    "video/vbench-generation-quality",
    "video/video-chatgpt-qa-display"
   ],
+  "list_experiment": [
+   "text/computational-social-science/list-experiment-sensitive-questions"
+  ],
+  "listening_test": [
+   "audio/listening-tests/odaq-mushra-audio-quality"
+  ],
+  "microscopy": [
+   "science/microscopy/hpa-protein-localization"
+  ],
   "multi_document_event": [
    "text/coreference/ecb-plus-cross-document-events"
   ],
@@ -218,6 +264,8 @@
    "preference-learning/beavertails-safety-preference",
    "preference-learning/pairwise-preference-rationale",
    "preference-learning/saferlhf-dual-preference",
+   "science/genomics/clinvar-variant-classification-acmg",
+   "science/microscopy/hpa-protein-localization",
    "semeval/2018/task08-cybersecurity-ner",
    "semeval/2020/task08-memotion-memes",
    "semeval/2021/task06-persuasion-multimodal",
@@ -295,12 +343,17 @@
    "evaluation/wildbench-llm-eval",
    "image/generation-eval/t2i-compbench",
    "preference-learning/dpo-preference-data",
+   "preference-learning/helpsteer2-preference-reward-model",
    "preference-learning/rewardbench-reward-model-eval",
    "preference-learning/spin-self-play",
    "templates/comparison/pairwise-preference",
    "video/vbench-generation-quality"
   ],
+  "peak_picking": [
+   "science/spectroscopy/massbank-ms2-peak-annotation"
+  ],
   "process_reward": [
+   "agentic/prmbench-process-reward-error-types",
    "agentic/processbench-math-error-steps"
   ],
   "pure_display": [
@@ -319,6 +372,7 @@
    "agentic/mind2web-web-agent-tasks",
    "agentic/osworld-desktop-agent-eval",
    "agentic/prm800k-step-verification",
+   "agentic/prmbench-process-reward-error-types",
    "agentic/r-judge-agent-safety",
    "agentic/refactorbench-multi-file-eval",
    "agentic/swe-prm-coding-process-reward",
@@ -332,8 +386,10 @@
    "agentic/whowhen-failure-attribution",
    "audio/audio-transcription",
    "audio/audiohate-speech-detection",
+   "audio/bioacoustics/anuraset-frog-calls",
    "audio/clotho-audio-captioning",
    "audio/covost-speech-translation",
+   "audio/crema-d-speech-emotion",
    "audio/displace-speaker-diarization",
    "audio/doreco-language-documentation",
    "audio/emobox-multilingual-speech-emotion",
@@ -358,6 +414,7 @@
    "evaluation/longeval-faithfulness",
    "evaluation/mmlu-knowledge-eval",
    "evaluation/mt-bench-judge-consistency",
+   "evaluation/multichallenge-multi-turn-context-use",
    "evaluation/question-answering",
    "evaluation/rewardbench-reward-eval",
    "evaluation/sorrybench-refusal-eval",
@@ -397,6 +454,7 @@
    "multimodal/mmbench-multimodal-eval",
    "multimodal/mmmu-multimodal-understanding",
    "multimodal/mocheg-multimodal-factcheck",
+   "multimodal/robotics/videophy2-rollout-evaluation",
    "multimodal/rt2-robotic-action-annotation",
    "multimodal/saycan-robot-planning",
    "multimodal/scienceqa-multimodal-reasoning",
@@ -405,6 +463,7 @@
    "preference-learning/beavertails-safety-preference",
    "preference-learning/constitutional-ai-harmlessness",
    "preference-learning/dpo-preference-data",
+   "preference-learning/helpsteer2-preference-reward-model",
    "preference-learning/hh-rlhf-pairwise-preference",
    "preference-learning/instructgpt-preference",
    "preference-learning/mmlu-pro-tiered-eval",
@@ -416,6 +475,15 @@
    "preference-learning/spin-self-play",
    "preference-learning/summary-preference-comparison",
    "preference-learning/webgpt-comparison",
+   "science/astronomy/galaxy-zoo-2-morphology-tree",
+   "science/astronomy/gravity-spy-ligo-glitch-classification",
+   "science/chemistry/odor-perception-rating-keller-vosshall",
+   "science/genomics/biolip2-ligand-binding-site-review",
+   "science/genomics/clinvar-variant-classification-acmg",
+   "science/medical-volumes/lidc-idri-lung-nodules",
+   "science/medical-volumes/msd-spleen-ct-segmentation",
+   "science/pathology/bracs-breast-roi-subtyping",
+   "science/pathology/panda-prostate-gleason",
    "semeval/2013/task09-drug-drug-interactions",
    "semeval/2014/task04-absa-original",
    "semeval/2015/task04-timeline-event-ordering",
@@ -536,6 +604,7 @@
    "text/computational-social-science/politeness-annotation",
    "text/computational-social-science/rumoureval-verification",
    "text/computational-social-science/structured-sentiment",
+   "text/cross-lingual/aya-dataset-instruction-writing",
    "text/cross-lingual/belebele-reading-comprehension",
    "text/cross-lingual/indicnlp-multilingual-sa",
    "text/cross-lingual/masakhanews-topic-classification",
@@ -613,12 +682,14 @@
    "text/natural-language-inference/multinli-genre-nli",
    "text/natural-language-inference/snli-textual-entailment",
    "text/political-media/political-discourse",
+   "text/psycholinguistics/natural-stories-self-paced-reading",
    "text/question-answering/natural-questions-qa",
    "text/question-answering/patient-forum-qa",
    "text/question-answering/triviaqa-reading-comprehension",
    "text/relation-extraction/multitacred-multilingual-relations",
    "text/tabular/feverous-structured-factcheck",
    "text/tabular/tabfact-table-verification",
+   "text/topic-classification/raft-few-shot-text-classification",
    "text/word-sense/senserel-meaning-relations",
    "text/word-sense/wsd-semeval2007",
    "video/action-recognition/epic-kitchens-egocentric",
@@ -652,6 +723,12 @@
   "ranking": [
    "evaluation/wmt15-relative-ranking"
   ],
+  "region_caption": [
+   "image/visual-grounding/visual-genome-region-descriptions"
+  ],
+  "rollout_evaluation": [
+   "multimodal/robotics/videophy2-rollout-evaluation"
+  ],
   "rubric_eval": [
    "evaluation/flask-skill-rubric-evaluation"
   ],
@@ -667,7 +744,9 @@
    "evaluation/godspeed-agent-perception"
   ],
   "slider": [
+   "audio/crema-d-speech-emotion",
    "audio/librispeech-transcription",
+   "science/chemistry/odor-perception-rating-keller-vosshall",
    "semeval/2017/task02-word-similarity",
    "semeval/2020/task03-graded-word-similarity",
    "semeval/2021/task01-lexical-complexity",
@@ -778,6 +857,7 @@
    "text/named-entity-recognition/biomedical-ner",
    "text/named-entity-recognition/complex-ner",
    "text/named-entity-recognition/conll2003-ner-triage",
+   "text/named-entity-recognition/few-nerd-fine-grained-entities",
    "text/named-entity-recognition/masakhaner-african-ner",
    "text/named-entity-recognition/wikiann-multilingual-ner",
    "text/named-entity-recognition/wnut2017-emerging-entities",
@@ -810,7 +890,11 @@
    "text/relation-extraction/scier-scientific-entity-relations"
   ],
   "spatial_annotation": [
-   "image/driving/kitti"
+   "image/driving/kitti",
+   "image/point-clouds/nuscenes-3d-cuboids"
+  ],
+  "spectrogram_annotation": [
+   "audio/bioacoustics/powdermill-bird-soundscape-boxes"
   ],
   "speech_transcript": [
    "audio/podcastfillers-disfluency-tagging"
@@ -890,12 +974,15 @@
    "multimodal/lerobot-episode-annotation",
    "multimodal/mmbench-multimodal-eval",
    "multimodal/mocheg-multimodal-factcheck",
+   "multimodal/robotics/robomind-episode-failure-review",
+   "multimodal/robotics/videophy2-rollout-evaluation",
    "multimodal/rt2-robotic-action-annotation",
    "multimodal/saycan-robot-planning",
    "multimodal/scienceqa-multimodal-reasoning",
    "multimodal/soda-eval-social-dialogue",
    "preference-learning/constitutional-ai-harmlessness",
    "preference-learning/dpo-preference-data",
+   "preference-learning/helpsteer2-preference-reward-model",
    "preference-learning/oasst-conversation-quality",
    "preference-learning/pairwise-preference-rationale",
    "preference-learning/redteam-adversarial-eval",
@@ -968,6 +1055,7 @@
    "text/financial/finbert-headline-sentiment",
    "text/information-extraction/coreference-resolution",
    "text/information-extraction/kgbert-knowledge-graph",
+   "text/linguistics/dublin-language-garden-perceptual-dialectology",
    "text/natural-language-inference/multinli-genre-nli",
    "text/natural-language-inference/snli-textual-entailment",
    "text/parsing/sigmorphon-interlinear-glossing",
@@ -1000,6 +1088,7 @@
    "video/vstar-video-dialogue"
   ],
   "text_edit": [
+   "text/cross-lingual/aya-dataset-instruction-writing",
    "text/education/jfleg-fluency-rewriting"
   ],
   "tiered_annotation": [
@@ -1007,6 +1096,9 @@
   ],
   "tool_call_review": [
    "agentic/apibank-tool-call-review"
+  ],
+  "trajectory_eval": [
+   "agentic/trail-agent-trace-issue-localization"
   ],
   "tree_annotation": [
    "text/computational-social-science/rumoureval-verification",
@@ -1060,9 +1152,17 @@
    "video/video-qa/mvbench-video-understanding",
    "video/video-qa/nextqa-temporal",
    "video/vstar-video-dialogue"
+  ],
+  "viewer_selection": [
+   "science/genomics/biolip2-ligand-binding-site-review",
+   "science/genomics/clinvar-variant-classification-acmg"
+  ],
+  "volume_annotation": [
+   "science/medical-volumes/lidc-idri-lung-nodules",
+   "science/medical-volumes/msd-spleen-ct-segmentation"
   ]
  },
- "with_instructions": 285,
+ "with_instructions": 327,
  "designs": [
   {
    "id": "agentic/agentboard-progress-scoring",
@@ -1846,6 +1946,62 @@
    "config": "agentic/prm800k-step-verification/config.yaml"
   },
   {
+   "id": "agentic/prmbench-process-reward-error-types",
+   "path": "agentic/prmbench-process-reward-error-types",
+   "category": "agentic",
+   "subcategory": null,
+   "name": "prmbench-process-reward-error-types",
+   "title": "PRMBench Process Reward Error Types",
+   "description": "Judge each step of a math solution and name the error sub-category on ten real PRMBench items, whose errors the benchmark mostly generated with GPT-4o.",
+   "complexity": "intermediate",
+   "tags": [
+    "prmbench",
+    "process-reward-model",
+    "error-taxonomy",
+    "step-verification",
+    "math-reasoning"
+   ],
+   "domain": [
+    "Mathematics",
+    "Reasoning"
+   ],
+   "use_case": [
+    "Process Reward Models",
+    "Error Taxonomy",
+    "Reasoning Evaluation"
+   ],
+   "annotation_types": [
+    "process_reward",
+    "radio"
+   ],
+   "paper_reference": "Song et al., ACL 2025",
+   "paper_url": "https://aclanthology.org/2025.acl-long.1230/",
+   "dataset_url": "https://huggingface.co/datasets/hitsmy/PRMBench_Preview",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "process_reward",
+    "radio"
+   ],
+   "display_types": [
+    "cot_trace",
+    "text"
+   ],
+   "scheme_names": [
+    "step_rewards",
+    "error_sub_category"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 64,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 1,
+   "task_name": "PRMBench Process Reward Error Types",
+   "config": "agentic/prmbench-process-reward-error-types/config.yaml"
+  },
+  {
    "id": "agentic/processbench-math-error-steps",
    "path": "agentic/processbench-math-error-steps",
    "category": "agentic",
@@ -2295,6 +2451,60 @@
    "config": "agentic/tau-bench-agent-eval/config.yaml"
   },
   {
+   "id": "agentic/trail-agent-trace-issue-localization",
+   "path": "agentic/trail-agent-trace-issue-localization",
+   "category": "agentic",
+   "subcategory": null,
+   "name": "trail-agent-trace-issue-localization",
+   "title": "TRAIL Agent Trace Issue Localization",
+   "description": "Mark each span of an agent trace as correct or incorrect, then assign an error category and impact level. The ten traces are illustrative, as TRAIL is gated.",
+   "complexity": "intermediate",
+   "tags": [
+    "trail",
+    "agent-traces",
+    "error-taxonomy",
+    "opentelemetry",
+    "span-annotation",
+    "illustrative"
+   ],
+   "domain": [
+    "Agentic AI",
+    "Software Engineering",
+    "LLM Evaluation"
+   ],
+   "use_case": [
+    "Agent Trace Debugging",
+    "Error Taxonomy Annotation",
+    "Agent Evaluation"
+   ],
+   "annotation_types": [
+    "trajectory_eval"
+   ],
+   "paper_reference": "Deshpande et al., arXiv 2025",
+   "paper_url": "https://arxiv.org/abs/2505.08638",
+   "dataset_url": "https://huggingface.co/datasets/PatronusAI/TRAIL",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "trajectory_eval"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "trace_spans"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 110,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 2,
+   "task_name": "TRAIL Agent Trace Issue Localization",
+   "config": "agentic/trail-agent-trace-issue-localization/config.yaml"
+  },
+  {
    "id": "agentic/trajeval-staged-evaluation",
    "path": "agentic/trajeval-staged-evaluation",
    "category": "agentic",
@@ -2635,6 +2845,185 @@
    "config": "audio/audiohate-speech-detection/config.yaml"
   },
   {
+   "id": "audio/bioacoustics/anuraset-frog-calls",
+   "path": "audio/bioacoustics/anuraset-frog-calls",
+   "category": "audio",
+   "subcategory": "bioacoustics",
+   "name": "anuraset-frog-calls",
+   "title": "AnuraSet Frog Call Segments and Calling Intensity",
+   "description": "Check species-labeled call segments and rate each species' calling activity from 0 to 3 on ten real frog recordings, with hf-audio-tagger training.",
+   "complexity": "intermediate",
+   "tags": [
+    "anuraset",
+    "anuran",
+    "frog calls",
+    "amphibians",
+    "neotropical",
+    "passive acoustic monitoring",
+    "bioacoustics",
+    "weak labels",
+    "strong labels",
+    "audio segments"
+   ],
+   "domain": [
+    "bioacoustics",
+    "ecology"
+   ],
+   "use_case": [
+    "frog call detection",
+    "passive acoustic monitoring",
+    "species identification",
+    "calling activity rating"
+   ],
+   "annotation_types": [
+    "audio_annotation",
+    "radio"
+   ],
+   "paper_reference": "Ca\u00f1as et al., Scientific Data 2023",
+   "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10628131",
+   "dataset_url": "https://zenodo.org/records/8342596",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "audio_annotation",
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "calls",
+    "intensity_DENMIN",
+    "intensity_BOABIS",
+    "intensity_PHYALB",
+    "intensity_SPHSUR",
+    "intensity_LEPLAT",
+    "intensity_PITAZU",
+    "intensity_BOAALB",
+    "intensity_LEPPOD"
+   ],
+   "scheme_count": 9,
+   "has_instructions": true,
+   "instruction_words": 51,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "AnuraSet frog calls: segments and calling intensity",
+   "config": "audio/bioacoustics/anuraset-frog-calls/config.yaml"
+  },
+  {
+   "id": "audio/bioacoustics/dcase-few-shot-bioacoustic-events",
+   "path": "audio/bioacoustics/dcase-few-shot-bioacoustic-events",
+   "category": "audio",
+   "subcategory": "bioacoustics",
+   "name": "dcase-few-shot-bioacoustic-events",
+   "title": "DCASE Few-Shot Bioacoustic Event Detection",
+   "description": "Mark every meerkat call of one class in ten real DCASE 2022 Task 5 windows, using a spectrogram, released pre-annotations, and hf-audio-tagger training.",
+   "complexity": "intermediate",
+   "tags": [
+    "dcase few-shot bioacoustic event detection",
+    "dcase 2022",
+    "few-shot",
+    "bioacoustics",
+    "meerkat",
+    "sound event detection",
+    "audio annotation",
+    "passive acoustic monitoring"
+   ],
+   "domain": [
+    "bioacoustics",
+    "ecology"
+   ],
+   "use_case": [
+    "few-shot sound event detection",
+    "animal call detection",
+    "bioacoustic event annotation"
+   ],
+   "annotation_types": [
+    "audio_annotation"
+   ],
+   "paper_reference": "Nolasco et al., Ecological Informatics 2023",
+   "paper_url": "https://doi.org/10.1016/j.ecoinf.2023.102258",
+   "dataset_url": "https://zenodo.org/records/6482837",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "audio_annotation"
+   ],
+   "display_types": [
+    "audio",
+    "text"
+   ],
+   "scheme_names": [
+    "events"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 63,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "DCASE 2022 few-shot bioacoustic events: meerkat calls",
+   "config": "audio/bioacoustics/dcase-few-shot-bioacoustic-events/config.yaml"
+  },
+  {
+   "id": "audio/bioacoustics/powdermill-bird-soundscape-boxes",
+   "path": "audio/bioacoustics/powdermill-bird-soundscape-boxes",
+   "category": "audio",
+   "subcategory": "bioacoustics",
+   "name": "powdermill-bird-soundscape-boxes",
+   "title": "Powdermill Bird Soundscape Species Boxes on Spectrograms",
+   "description": "Correct time-frequency boxes with species codes on ten real dawn-chorus excerpts, using Raven selection tables as pre-annotations and torchvision-detect.",
+   "complexity": "intermediate",
+   "tags": [
+    "powdermill",
+    "chronister",
+    "bird sound",
+    "soundscape",
+    "spectrogram",
+    "bioacoustics",
+    "raven",
+    "passive acoustic monitoring"
+   ],
+   "domain": [
+    "bioacoustics",
+    "ecology"
+   ],
+   "use_case": [
+    "bird sound detection",
+    "soundscape annotation",
+    "species identification"
+   ],
+   "annotation_types": [
+    "spectrogram_annotation"
+   ],
+   "paper_reference": "Chronister et al., Ecology 2021",
+   "paper_url": "https://par.nsf.gov/servlets/purl/10295221",
+   "dataset_url": "https://zenodo.org/records/4656848",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "spectrogram_annotation"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "calls"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 37,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Powdermill bird soundscapes: species boxes",
+   "config": "audio/bioacoustics/powdermill-bird-soundscape-boxes/config.yaml"
+  },
+  {
    "id": "audio/clotho-audio-captioning",
    "path": "audio/clotho-audio-captioning",
    "category": "audio",
@@ -2748,6 +3137,62 @@
    "annotators_per_item": 2,
    "task_name": "CoVoST 2 - Speech Translation Evaluation",
    "config": "audio/covost-speech-translation/config.yaml"
+  },
+  {
+   "id": "audio/crema-d-speech-emotion",
+   "path": "audio/crema-d-speech-emotion",
+   "category": "audio",
+   "subcategory": null,
+   "name": "crema-d-speech-emotion",
+   "title": "CREMA-D Crowd Ratings of Emotion in Acted Speech",
+   "description": "Rate the emotion and its intensity in short clips of actors reading neutral sentences, using an audio display, a radio scheme, and a 0 to 100 slider.",
+   "complexity": "beginner",
+   "tags": [
+    "crema-d",
+    "speech emotion",
+    "audio",
+    "crowdsourcing",
+    "perceptual ratings",
+    "affective computing"
+   ],
+   "domain": [
+    "Speech Processing",
+    "Affective Computing"
+   ],
+   "use_case": [
+    "Speech Emotion Recognition",
+    "Perceptual Rating",
+    "Crowdsourced Annotation"
+   ],
+   "annotation_types": [
+    "radio",
+    "slider"
+   ],
+   "paper_reference": "Cao et al., IEEE TAFFC 2014",
+   "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313618/",
+   "dataset_url": "https://github.com/CheyneyComputerScience/CREMA-D",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "slider"
+   ],
+   "display_types": [
+    "audio"
+   ],
+   "scheme_names": [
+    "perceived_emotion",
+    "emotion_intensity"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 57,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 3,
+   "task_name": "CREMA-D: Rate the Emotion in Acted Speech",
+   "config": "audio/crema-d-speech-emotion/config.yaml"
   },
   {
    "id": "audio/displace-speaker-diarization",
@@ -3030,6 +3475,61 @@
    "annotators_per_item": 3,
    "task_name": "LibriSpeech: Audio Transcription and Quality Rating",
    "config": "audio/librispeech-transcription/config.yaml"
+  },
+  {
+   "id": "audio/listening-tests/odaq-mushra-audio-quality",
+   "path": "audio/listening-tests/odaq-mushra-audio-quality",
+   "category": "audio",
+   "subcategory": "listening-tests",
+   "name": "odaq-mushra-audio-quality",
+   "title": "ODAQ MUSHRA Listening Test for Audio Quality",
+   "description": "Score the basic audio quality of processed music excerpts against a reference on the 0 to 100 MUSHRA scale, with a hidden reference and two low-pass anchors.",
+   "complexity": "intermediate",
+   "tags": [
+    "odaq",
+    "mushra",
+    "itu-r bs.1534",
+    "listening test",
+    "audio quality",
+    "audio coding",
+    "dialogue enhancement",
+    "hidden reference",
+    "anchors"
+   ],
+   "domain": [
+    "Audio Quality",
+    "Psychoacoustics",
+    "Audio Coding"
+   ],
+   "use_case": [
+    "MUSHRA Listening Test",
+    "Subjective Quality Assessment",
+    "Perceptual Evaluation"
+   ],
+   "annotation_types": [
+    "listening_test"
+   ],
+   "paper_reference": "Torcoli et al., ICASSP 2024",
+   "paper_url": "https://arxiv.org/abs/2401.00197",
+   "dataset_url": "https://zenodo.org/records/10405774",
+   "featured": false,
+   "sample_items": 5,
+   "annotation_types_in_config": [
+    "listening_test"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "baq"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 46,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "ODAQ MUSHRA listening test",
+   "config": "audio/listening-tests/odaq-mushra-audio-quality/config.yaml"
   },
   {
    "id": "audio/miami-code-switching",
@@ -4654,6 +5154,67 @@
    "config": "evaluation/mtbench-llm-evaluation/config.yaml"
   },
   {
+   "id": "evaluation/multichallenge-multi-turn-context-use",
+   "path": "evaluation/multichallenge-multi-turn-context-use",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "multichallenge-multi-turn-context-use",
+   "title": "MultiChallenge Multi-Turn Context Use Review",
+   "description": "Answer a yes/no question and tag which earlier turns a response uses, ignores, or invents. The conversations are real and the final responses illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "multichallenge",
+    "multi-turn",
+    "instruction-retention",
+    "self-coherence",
+    "context-attribution",
+    "rubric"
+   ],
+   "domain": [
+    "NLP",
+    "AI Evaluation"
+   ],
+   "use_case": [
+    "Multi-Turn Dialogue",
+    "LLM Evaluation",
+    "Context Use"
+   ],
+   "annotation_types": [
+    "context_attribution",
+    "radio",
+    "likert"
+   ],
+   "paper_reference": "Deshpande et al., Findings of ACL 2025",
+   "paper_url": "https://aclanthology.org/2025.findings-acl.958/",
+   "dataset_url": "https://huggingface.co/datasets/ScaleAI/MultiChallenge",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "context_attribution",
+    "likert",
+    "radio"
+   ],
+   "display_types": [
+    "dialogue",
+    "text"
+   ],
+   "scheme_names": [
+    "rubric_answer",
+    "context_use",
+    "challenge_category",
+    "naturalness"
+   ],
+   "scheme_count": 4,
+   "has_instructions": true,
+   "instruction_words": 112,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 2,
+   "task_name": "MultiChallenge Multi-Turn Context Use Review",
+   "config": "evaluation/multichallenge-multi-turn-context-use/config.yaml"
+  },
+  {
    "id": "evaluation/prometheus-rubric-evaluation",
    "path": "evaluation/prometheus-rubric-evaluation",
    "category": "evaluation",
@@ -5193,6 +5754,58 @@
    "annotators_per_item": null,
    "task_name": "DOTA Aerial Object Detection",
    "config": "image/aerial/dota-aerial/config.yaml"
+  },
+  {
+   "id": "image/aerial/spacenet-building-footprints",
+   "path": "image/aerial/spacenet-building-footprints",
+   "category": "image",
+   "subcategory": "aerial",
+   "name": "spacenet-building-footprints",
+   "title": "SpaceNet Building Footprint Outlines on Satellite Scenes",
+   "description": "Outline building footprints as closed polygons on satellite-style scenes with the geo_annotation scheme. The ten scenes are illustrative synthetic images.",
+   "complexity": "intermediate",
+   "tags": [
+    "spacenet",
+    "building-footprints",
+    "satellite",
+    "polygon",
+    "geospatial",
+    "mask-r-cnn"
+   ],
+   "domain": [
+    "Remote Sensing",
+    "Satellite Imagery",
+    "Mapping"
+   ],
+   "use_case": [
+    "Building Footprint Extraction",
+    "Instance Segmentation",
+    "Map Annotation"
+   ],
+   "annotation_types": [
+    "geo_annotation"
+   ],
+   "paper_reference": "Van Etten et al., arXiv 2018",
+   "paper_url": "https://arxiv.org/abs/1807.01232",
+   "dataset_url": "https://registry.opendata.aws/spacenet/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "geo_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "building_footprints"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 125,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "SpaceNet building footprints (illustrative scenes)",
+   "config": "image/aerial/spacenet-building-footprints/config.yaml"
   },
   {
    "id": "image/aerial/xview",
@@ -6179,6 +6792,61 @@
    "config": "image/omnidocbench-document-parsing/config.yaml"
   },
   {
+   "id": "image/point-clouds/nuscenes-3d-cuboids",
+   "path": "image/point-clouds/nuscenes-3d-cuboids",
+   "category": "image",
+   "subcategory": "point-clouds",
+   "name": "nuscenes-3d-cuboids",
+   "title": "nuScenes 3D Cuboid Annotation on Lidar Point Clouds",
+   "description": "Draw 3D cuboids on a lidar point cloud and label each with one of 23 classes plus attributes. The ten point clouds are synthetic and illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "nuscenes",
+    "3d-point-cloud",
+    "lidar",
+    "cuboid",
+    "3d-bounding-box",
+    "autonomous-driving",
+    "attributes",
+    "synthetic-sample"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Robotics",
+    "Autonomous Driving"
+   ],
+   "use_case": [
+    "3D Point Cloud Annotation",
+    "3D Object Detection",
+    "Lidar Cuboid Labeling",
+    "Autonomous Driving"
+   ],
+   "annotation_types": [
+    "spatial_annotation"
+   ],
+   "paper_reference": "Caesar et al., CVPR 2020",
+   "paper_url": "https://arxiv.org/abs/1903.11027",
+   "dataset_url": "https://www.nuscenes.org/nuscenes",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "spatial_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "objects"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 85,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "nuScenes 3D cuboids (synthetic clouds)",
+   "config": "image/point-clouds/nuscenes-3d-cuboids/config.yaml"
+  },
+  {
    "id": "image/sa1b-segment-anything",
    "path": "image/sa1b-segment-anything",
    "category": "image",
@@ -6880,6 +7548,64 @@
    "config": "image/visual-grounding/refcoco-expression/config.yaml"
   },
   {
+   "id": "image/visual-grounding/visual-genome-region-descriptions",
+   "path": "image/visual-grounding/visual-genome-region-descriptions",
+   "category": "image",
+   "subcategory": "visual-grounding",
+   "name": "visual-genome-region-descriptions",
+   "title": "Visual Genome Region Descriptions for Images",
+   "description": "Draw bounding boxes on photographs and describe each boxed region, using region_caption and the vlm-sft trainer on ten openly licensed Commons photographs.",
+   "complexity": "intermediate",
+   "tags": [
+    "visual genome",
+    "region description",
+    "dense captioning",
+    "region caption",
+    "bounding box",
+    "vlm-sft",
+    "ijcv"
+   ],
+   "domain": [
+    "Computer Vision",
+    "NLP"
+   ],
+   "use_case": [
+    "Dense Captioning",
+    "Region Description",
+    "Vision-Language Training",
+    "Image Captioning"
+   ],
+   "annotation_types": [
+    "image_annotation",
+    "region_caption"
+   ],
+   "paper_reference": "Krishna et al., IJCV 2017",
+   "paper_url": "https://doi.org/10.1007/s11263-016-0981-7",
+   "dataset_url": "https://homes.cs.washington.edu/~ranjay/visualgenome/index.html",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "image_annotation",
+    "region_caption"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "region",
+    "captions"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 118,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": {
+    "default": 2
+   },
+   "task_name": "Visual Genome - Region Descriptions",
+   "config": "image/visual-grounding/visual-genome-region-descriptions/config.yaml"
+  },
+  {
    "id": "image/visual-qa/textvqa-reading-in-images",
    "path": "image/visual-qa/textvqa-reading-in-images",
    "category": "image",
@@ -7453,6 +8179,128 @@
    "config": "multimodal/mocheg-multimodal-factcheck/config.yaml"
   },
   {
+   "id": "multimodal/robotics/robomind-episode-failure-review",
+   "path": "multimodal/robotics/robomind-episode-failure-review",
+   "category": "multimodal",
+   "subcategory": "robotics",
+   "name": "robomind-episode-failure-review",
+   "title": "RoboMIND Robot Episode Failure Review",
+   "description": "Mark phases, judge success or failure, and name the cause from nine failure categories on robot episodes. The episodes are synthetic and illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "robomind",
+    "robotics",
+    "failure-analysis",
+    "multi-embodiment",
+    "teleoperation",
+    "imitation-learning",
+    "episode-annotation",
+    "illustrative"
+   ],
+   "domain": [
+    "Robotics",
+    "Multimodal"
+   ],
+   "use_case": [
+    "Robot Failure Analysis",
+    "Episode Outcome Labeling",
+    "Phase Segmentation"
+   ],
+   "annotation_types": [
+    "episode_annotation",
+    "text"
+   ],
+   "paper_reference": "Wu et al., RSS 2025",
+   "paper_url": "https://doi.org/10.15607/RSS.2025.XXI.152",
+   "dataset_url": "https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND",
+   "featured": false,
+   "sample_items": 11,
+   "annotation_types_in_config": [
+    "episode_annotation",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "episode_review",
+    "notes"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 147,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "RoboMIND - Robot Episode Failure Review",
+   "config": "multimodal/robotics/robomind-episode-failure-review/config.yaml"
+  },
+  {
+   "id": "multimodal/robotics/videophy2-rollout-evaluation",
+   "path": "multimodal/robotics/videophy2-rollout-evaluation",
+   "category": "multimodal",
+   "subcategory": "robotics",
+   "name": "videophy2-rollout-evaluation",
+   "title": "VideoPhy-2 Generated Video Physics Evaluation",
+   "description": "Rate generated videos for semantic adherence and physical commonsense, label physical rules, and mark where the physics breaks. The clips are illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "videophy-2",
+    "videophy2",
+    "video-generation",
+    "physical-commonsense",
+    "world-model",
+    "rollout-evaluation",
+    "text-to-video",
+    "illustrative"
+   ],
+   "domain": [
+    "Video Generation",
+    "Robotics",
+    "Multimodal"
+   ],
+   "use_case": [
+    "Physical Commonsense Evaluation",
+    "Generated Video Quality",
+    "Break-Point Localization"
+   ],
+   "annotation_types": [
+    "likert",
+    "radio",
+    "rollout_evaluation",
+    "text"
+   ],
+   "paper_reference": "Bansal et al., arXiv 2025",
+   "paper_url": "https://arxiv.org/abs/2503.06800",
+   "dataset_url": "https://huggingface.co/datasets/videophysics/videophy2_test",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "likert",
+    "radio",
+    "rollout_evaluation",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "semantic_adherence",
+    "physical_commonsense",
+    "rule_1",
+    "rule_2",
+    "rule_3",
+    "break_points",
+    "notes"
+   ],
+   "scheme_count": 7,
+   "has_instructions": true,
+   "instruction_words": 156,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 3,
+   "task_name": "VideoPhy-2 - Generated Video Physics Evaluation",
+   "config": "multimodal/robotics/videophy2-rollout-evaluation/config.yaml"
+  },
+  {
    "id": "multimodal/rt2-robotic-action-annotation",
    "path": "multimodal/rt2-robotic-action-annotation",
    "category": "multimodal",
@@ -7972,6 +8820,64 @@
    "annotators_per_item": 2,
    "task_name": "HelpSteer Multi-Attribute Rating",
    "config": "preference-learning/helpsteer-multiattribute-rating/config.yaml"
+  },
+  {
+   "id": "preference-learning/helpsteer2-preference-reward-model",
+   "path": "preference-learning/helpsteer2-preference-reward-model",
+   "category": "preference-learning",
+   "subcategory": null,
+   "name": "helpsteer2-preference-reward-model",
+   "title": "HelpSteer2-Preference Seven-Point Preference Strength",
+   "description": "Judge which of two real HelpSteer2 responses is better on a -3 to 3 preference scale, flag pairs where neither response is valid, and write a justification.",
+   "complexity": "intermediate",
+   "tags": [
+    "helpsteer2",
+    "helpsteer2-preference",
+    "reward model",
+    "bradley-terry",
+    "preference strength",
+    "rlhf",
+    "pairwise"
+   ],
+   "domain": [
+    "NLP",
+    "AI Alignment"
+   ],
+   "use_case": [
+    "Reward Modeling",
+    "RLHF",
+    "Preference Learning"
+   ],
+   "annotation_types": [
+    "pairwise",
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Wang et al., arXiv 2024",
+   "paper_url": "https://arxiv.org/abs/2410.01257",
+   "dataset_url": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "pairwise",
+    "radio",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "preference_strength",
+    "validity",
+    "justification"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 152,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 3,
+   "task_name": "HelpSteer2-Preference: preference strength between two responses",
+   "config": "preference-learning/helpsteer2-preference-reward-model/config.yaml"
   },
   {
    "id": "preference-learning/hh-rlhf-pairwise-preference",
@@ -8723,6 +9629,1072 @@
    "annotators_per_item": 3,
    "task_name": "WebGPT Answer Comparison",
    "config": "preference-learning/webgpt-comparison/config.yaml"
+  },
+  {
+   "id": "science/astronomy/galaxy-zoo-2-morphology-tree",
+   "path": "science/astronomy/galaxy-zoo-2-morphology-tree",
+   "category": "science",
+   "subcategory": "astronomy",
+   "name": "galaxy-zoo-2-morphology-tree",
+   "title": "Galaxy Zoo 2 Galaxy Morphology Decision Tree",
+   "description": "Classify ten real Galaxy Zoo 2 galaxy images with an 11-question decision tree chained with display_logic, with a trainer pre-labeling the first question.",
+   "complexity": "intermediate",
+   "tags": [
+    "galaxy zoo 2",
+    "galaxy zoo",
+    "sdss",
+    "galaxy morphology",
+    "decision tree",
+    "citizen science",
+    "display_logic",
+    "consensus"
+   ],
+   "domain": [
+    "astronomy",
+    "citizen science"
+   ],
+   "use_case": [
+    "galaxy morphology classification",
+    "decision tree annotation",
+    "crowd consensus"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Willett et al., MNRAS 2013",
+   "paper_url": "https://doi.org/10.1093/mnras/stt1458",
+   "dataset_url": "https://data.galaxyzoo.org",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "image"
+   ],
+   "scheme_names": [
+    "t01_smooth_or_features",
+    "t02_edge_on",
+    "t03_bar",
+    "t04_spiral",
+    "t05_bulge_prominence",
+    "t06_odd",
+    "t07_roundness",
+    "t08_odd_feature",
+    "t09_bulge_shape",
+    "t10_spiral_winding",
+    "t11_spiral_arms"
+   ],
+   "scheme_count": 11,
+   "has_instructions": true,
+   "instruction_words": 33,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 3,
+   "task_name": "Galaxy Zoo 2 morphology tree",
+   "config": "science/astronomy/galaxy-zoo-2-morphology-tree/config.yaml"
+  },
+  {
+   "id": "science/astronomy/gravity-spy-ligo-glitch-classification",
+   "path": "science/astronomy/gravity-spy-ligo-glitch-classification",
+   "category": "science",
+   "subcategory": "astronomy",
+   "name": "gravity-spy-ligo-glitch-classification",
+   "title": "Gravity Spy LIGO Glitch Classification",
+   "description": "Classify eight real Gravity Spy spectrograms of LIGO detector glitches into 22 classes with a radio scheme, with a trainer that pre-labels new glitches.",
+   "complexity": "intermediate",
+   "tags": [
+    "gravity spy",
+    "ligo",
+    "gravitational waves",
+    "glitch classification",
+    "omega scan",
+    "spectrogram",
+    "citizen science",
+    "hf-image-classification"
+   ],
+   "domain": [
+    "astronomy",
+    "physics",
+    "citizen science"
+   ],
+   "use_case": [
+    "glitch classification",
+    "spectrogram classification",
+    "machine-learning prelabeling"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Zevin et al., Classical and Quantum Gravity 2017",
+   "paper_url": "https://arxiv.org/abs/1611.04596",
+   "dataset_url": "https://zenodo.org/records/1476551",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "image"
+   ],
+   "scheme_names": [
+    "glitch_class"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 40,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Gravity Spy LIGO glitch classification",
+   "config": "science/astronomy/gravity-spy-ligo-glitch-classification/config.yaml"
+  },
+  {
+   "id": "science/chemistry/odor-perception-rating-keller-vosshall",
+   "path": "science/chemistry/odor-perception-rating-keller-vosshall",
+   "category": "science",
+   "subcategory": "chemistry",
+   "name": "odor-perception-rating-keller-vosshall",
+   "title": "Keller and Vosshall Odor Ratings from Molecular Structure",
+   "description": "Rate how a molecule smells from its drawn structure, using sliders for intensity, pleasantness, familiarity, and five odor descriptors on ten real molecules.",
+   "complexity": "intermediate",
+   "tags": [
+    "keller and vosshall",
+    "odor perception",
+    "olfaction",
+    "pyrfume",
+    "smiles",
+    "molecule display",
+    "slider",
+    "rdkit-property"
+   ],
+   "domain": [
+    "chemistry",
+    "neuroscience"
+   ],
+   "use_case": [
+    "structure-odor relationship",
+    "perceptual rating",
+    "molecular property prediction"
+   ],
+   "annotation_types": [
+    "molecule",
+    "slider",
+    "radio"
+   ],
+   "paper_reference": "Keller and Vosshall, BMC Neuroscience 2016",
+   "paper_url": "https://doi.org/10.1186/s12868-016-0287-2",
+   "dataset_url": "https://github.com/pyrfume/pyrfume-data/tree/main/keller_2016",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "slider"
+   ],
+   "display_types": [
+    "molecule"
+   ],
+   "scheme_names": [
+    "can_smell",
+    "intensity",
+    "pleasantness",
+    "familiarity",
+    "descriptor_sweet",
+    "descriptor_fruit",
+    "descriptor_garlic",
+    "descriptor_burnt",
+    "descriptor_chemical"
+   ],
+   "scheme_count": 9,
+   "has_instructions": true,
+   "instruction_words": 66,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Odor perception rating from molecular structure",
+   "config": "science/chemistry/odor-perception-rating-keller-vosshall/config.yaml"
+  },
+  {
+   "id": "science/genomics/biolip2-ligand-binding-site-review",
+   "path": "science/genomics/biolip2-ligand-binding-site-review",
+   "category": "science",
+   "subcategory": "genomics",
+   "name": "biolip2-ligand-binding-site-review",
+   "title": "BioLiP2 Ligand Relevance and Binding Residues on PDB Structures",
+   "description": "View a ligand-bound PDB structure in 3D, mark the residues that touch a named ligand, and judge whether the ligand is biologically relevant.",
+   "complexity": "intermediate",
+   "tags": [
+    "biolip2",
+    "biolip",
+    "protein data bank",
+    "pdb",
+    "ligand binding site",
+    "protein-ligand interaction",
+    "binding residues",
+    "3dmol",
+    "protein_structure"
+   ],
+   "domain": [
+    "structural biology",
+    "bioinformatics",
+    "drug discovery"
+   ],
+   "use_case": [
+    "ligand binding site annotation",
+    "biological relevance judgment",
+    "structure curation"
+   ],
+   "annotation_types": [
+    "viewer_selection",
+    "radio"
+   ],
+   "paper_reference": "Zhang et al., Nucleic Acids Research 2023",
+   "paper_url": "https://doi.org/10.1093/nar/gkad630",
+   "dataset_url": "https://zhanggroup.org/BioLiP/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "viewer_selection"
+   ],
+   "display_types": [
+    "protein_structure",
+    "text"
+   ],
+   "scheme_names": [
+    "binding_residues",
+    "ligand_relevance"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 91,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "BioLiP2 ligand binding-site review",
+   "config": "science/genomics/biolip2-ligand-binding-site-review/config.yaml"
+  },
+  {
+   "id": "science/genomics/clinvar-variant-classification-acmg",
+   "path": "science/genomics/clinvar-variant-classification-acmg",
+   "category": "science",
+   "subcategory": "genomics",
+   "name": "clinvar-variant-classification-acmg",
+   "title": "ClinVar Variant Classification with ACMG/AMP Terms",
+   "description": "Classify variants in igv.js with five ACMG/AMP terms and tick evidence criteria. The ten cases are illustrative, beside a live ClinVar track, and not a diagnosis.",
+   "complexity": "intermediate",
+   "tags": [
+    "clinvar",
+    "acmg",
+    "amp",
+    "variant classification",
+    "genome_locus",
+    "igv.js",
+    "hg38",
+    "viewer_selection",
+    "training exercise"
+   ],
+   "domain": [
+    "genomics",
+    "clinical genetics"
+   ],
+   "use_case": [
+    "variant classification training",
+    "variant review",
+    "evidence criteria tagging"
+   ],
+   "annotation_types": [
+    "radio",
+    "multiselect",
+    "viewer_selection"
+   ],
+   "paper_reference": "Richards et al., Genetics in Medicine 2015",
+   "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4544753/",
+   "dataset_url": "https://www.ncbi.nlm.nih.gov/clinvar/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "multiselect",
+    "radio",
+    "viewer_selection"
+   ],
+   "display_types": [
+    "genome_locus",
+    "text"
+   ],
+   "scheme_names": [
+    "acmg_classification",
+    "acmg_criteria",
+    "evidence_feature"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 64,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "ClinVar variant classification (ACMG/AMP training exercise)",
+   "config": "science/genomics/clinvar-variant-classification-acmg/config.yaml"
+  },
+  {
+   "id": "science/medical-volumes/lidc-idri-lung-nodules",
+   "path": "science/medical-volumes/lidc-idri-lung-nodules",
+   "category": "science",
+   "subcategory": "medical-volumes",
+   "name": "lidc-idri-lung-nodules",
+   "title": "LIDC-IDRI Lung Nodule Outlines and Ratings on Chest CT",
+   "description": "Outline lung nodules on chest CT volumes in three linked views and rate nine characteristics, with a 3D U-Net pre-labeler. The volumes are synthetic phantoms.",
+   "complexity": "advanced",
+   "tags": [
+    "lidc-idri",
+    "lidc",
+    "lung nodule",
+    "chest ct",
+    "nifti",
+    "malignancy rating",
+    "3d u-net",
+    "synthetic data"
+   ],
+   "domain": [
+    "Medical Imaging",
+    "Radiology",
+    "Thoracic CT"
+   ],
+   "use_case": [
+    "3D Volume Segmentation",
+    "Nodule Annotation",
+    "Radiologist Rating Scales"
+   ],
+   "annotation_types": [
+    "volume_annotation",
+    "radio"
+   ],
+   "paper_reference": "Armato et al., Medical Physics 2011",
+   "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3041807/",
+   "dataset_url": "https://www.cancerimagingarchive.net/collection/lidc-idri/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "volume_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "nodule_marks",
+    "subtlety",
+    "internal_structure",
+    "calcification",
+    "sphericity",
+    "margin",
+    "lobulation",
+    "spiculation",
+    "texture",
+    "malignancy"
+   ],
+   "scheme_count": 10,
+   "has_instructions": true,
+   "instruction_words": 91,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "LIDC-IDRI lung nodules (synthetic volumes)",
+   "config": "science/medical-volumes/lidc-idri-lung-nodules/config.yaml"
+  },
+  {
+   "id": "science/medical-volumes/msd-spleen-ct-segmentation",
+   "path": "science/medical-volumes/msd-spleen-ct-segmentation",
+   "category": "science",
+   "subcategory": "medical-volumes",
+   "name": "msd-spleen-ct-segmentation",
+   "title": "MSD Spleen Segmentation on Portal-Venous CT",
+   "description": "Paint the spleen on CT volumes in three linked views with window presets, with a 3D U-Net pre-labeler. The sample volumes are synthetic, illustrative phantoms.",
+   "complexity": "intermediate",
+   "tags": [
+    "medical segmentation decathlon",
+    "msd",
+    "spleen",
+    "ct",
+    "nifti",
+    "volume segmentation",
+    "3d u-net",
+    "synthetic data"
+   ],
+   "domain": [
+    "Medical Imaging",
+    "Radiology",
+    "Abdominal CT"
+   ],
+   "use_case": [
+    "3D Volume Segmentation",
+    "Organ Segmentation",
+    "CT Annotation"
+   ],
+   "annotation_types": [
+    "volume_annotation",
+    "radio"
+   ],
+   "paper_reference": "Antonelli et al., Nature Communications 2022",
+   "paper_url": "https://doi.org/10.1038/s41467-022-30695-9",
+   "dataset_url": "http://medicaldecathlon.com/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "volume_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "spleen_mask",
+    "spleen_in_view"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 66,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "MSD Spleen CT segmentation (synthetic volumes)",
+   "config": "science/medical-volumes/msd-spleen-ct-segmentation/config.yaml"
+  },
+  {
+   "id": "science/microscopy/dsb2018-nucleus-outlines",
+   "path": "science/microscopy/dsb2018-nucleus-outlines",
+   "category": "science",
+   "subcategory": "microscopy",
+   "name": "dsb2018-nucleus-outlines",
+   "title": "BBBC038 2018 Data Science Bowl Outlines of Every Nucleus",
+   "description": "Draw one polygon per nucleus on ten real images from the CC0 2018 Data Science Bowl set, with Cellpose fine-tuning that writes outlines back as pre-labels.",
+   "complexity": "intermediate",
+   "tags": [
+    "bbbc038",
+    "data science bowl 2018",
+    "nucleus segmentation",
+    "cellpose",
+    "sam-finetune",
+    "polygon annotation"
+   ],
+   "domain": [
+    "microscopy",
+    "cell biology"
+   ],
+   "use_case": [
+    "nucleus segmentation",
+    "instance segmentation",
+    "model-assisted annotation"
+   ],
+   "annotation_types": [
+    "image_annotation"
+   ],
+   "paper_reference": "Caicedo et al., Nature Methods 2019",
+   "paper_url": "https://doi.org/10.1038/s41592-019-0612-7",
+   "dataset_url": "https://bbbc.broadinstitute.org/BBBC038",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "image_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "nuclei"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 38,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "BBBC038 nucleus outlines",
+   "config": "science/microscopy/dsb2018-nucleus-outlines/config.yaml"
+  },
+  {
+   "id": "science/microscopy/hpa-protein-localization",
+   "path": "science/microscopy/hpa-protein-localization",
+   "category": "science",
+   "subcategory": "microscopy",
+   "name": "hpa-protein-localization",
+   "title": "Human Protein Atlas Subcellular Localization Across 28 Labels",
+   "description": "Select every compartment a protein localizes to on four-channel microscopy images, using 28 HPA labels. The ten sample images are synthetic and illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "human protein atlas",
+    "hpa",
+    "protein localization",
+    "multichannel microscopy",
+    "ome-tiff",
+    "multi-label",
+    "hf-image-classification"
+   ],
+   "domain": [
+    "microscopy",
+    "cell biology",
+    "proteomics"
+   ],
+   "use_case": [
+    "subcellular localization",
+    "multi-label image classification",
+    "multichannel microscopy",
+    "model-assisted annotation"
+   ],
+   "annotation_types": [
+    "microscopy",
+    "multiselect"
+   ],
+   "paper_reference": "Ouyang et al., Nature Methods 2019",
+   "paper_url": "https://doi.org/10.1038/s41592-019-0658-6",
+   "dataset_url": "https://www.proteinatlas.org/humanproteome/subcellular/data",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "microscopy",
+    "multiselect"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "cells",
+    "localization"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 53,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "HPA protein localization",
+   "config": "science/microscopy/hpa-protein-localization/config.yaml"
+  },
+  {
+   "id": "science/microscopy/nuinsseg-nuclei-ambiguous-areas",
+   "path": "science/microscopy/nuinsseg-nuclei-ambiguous-areas",
+   "category": "science",
+   "subcategory": "microscopy",
+   "name": "nuinsseg-nuclei-ambiguous-areas",
+   "title": "NuInsSeg Nucleus and Ambiguous Area Outlines in H&E Histology",
+   "description": "Outline nuclei and mark ambiguous areas with polygons on ten real H&E patches, with Cellpose fine-tuning that writes outlines back as pre-labels.",
+   "complexity": "intermediate",
+   "tags": [
+    "nuinsseg",
+    "h&e",
+    "histology",
+    "nucleus segmentation",
+    "ambiguous area",
+    "cellpose",
+    "sam-finetune",
+    "polygon annotation"
+   ],
+   "domain": [
+    "histopathology",
+    "microscopy"
+   ],
+   "use_case": [
+    "nucleus segmentation",
+    "instance segmentation",
+    "ambiguous region marking",
+    "model-assisted annotation"
+   ],
+   "annotation_types": [
+    "image_annotation"
+   ],
+   "paper_reference": "Mahbod et al., Scientific Data 2024",
+   "paper_url": "https://doi.org/10.1038/s41597-024-03117-2",
+   "dataset_url": "https://zenodo.org/records/10518968",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "image_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "nuclei"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 53,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "NuInsSeg nuclei and ambiguous areas",
+   "config": "science/microscopy/nuinsseg-nuclei-ambiguous-areas/config.yaml"
+  },
+  {
+   "id": "science/pathology/bracs-breast-roi-subtyping",
+   "path": "science/pathology/bracs-breast-roi-subtyping",
+   "category": "science",
+   "subcategory": "pathology",
+   "name": "bracs-breast-roi-subtyping",
+   "title": "BRACS Breast Lesion Regions on a Gigapixel Whole-Slide Image",
+   "description": "Outline and label breast lesion regions with seven BRACS categories in the deep-zoom viewer, then train a tiled Mask R-CNN. The sample slide is illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "bracs",
+    "breast cancer",
+    "histopathology",
+    "whole-slide image",
+    "gigapixel",
+    "deepzoom",
+    "openslide",
+    "tiling",
+    "mask r-cnn",
+    "pathology"
+   ],
+   "domain": [
+    "Pathology",
+    "Medical Imaging",
+    "Oncology"
+   ],
+   "use_case": [
+    "Gigapixel Image Annotation",
+    "Whole-Slide Region Labeling",
+    "Histopathology Annotation"
+   ],
+   "annotation_types": [
+    "image_annotation",
+    "radio"
+   ],
+   "paper_reference": "Brancati et al., Database 2022",
+   "paper_url": "https://doi.org/10.1093/database/baac093",
+   "dataset_url": "https://www.bracs.icar.cnr.it/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "image_annotation",
+    "radio"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "lesion_regions",
+    "slide_label"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 66,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 3,
+   "task_name": "BRACS breast lesion regions on a whole slide",
+   "config": "science/pathology/bracs-breast-roi-subtyping/config.yaml"
+  },
+  {
+   "id": "science/pathology/panda-prostate-gleason",
+   "path": "science/pathology/panda-prostate-gleason",
+   "category": "science",
+   "subcategory": "pathology",
+   "name": "panda-prostate-gleason",
+   "title": "PANDA Gleason Pattern Regions and Grade Group on Biopsies",
+   "description": "Outline benign tissue and Gleason patterns 3, 4 and 5 on a prostate biopsy in the deep-zoom viewer and choose the ISUP grade. The sample slide is illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "panda",
+    "prostate cancer",
+    "gleason grading",
+    "isup grade group",
+    "histopathology",
+    "whole-slide image",
+    "gigapixel",
+    "deepzoom",
+    "openslide",
+    "tiling",
+    "mask r-cnn",
+    "pathology"
+   ],
+   "domain": [
+    "Pathology",
+    "Medical Imaging",
+    "Oncology"
+   ],
+   "use_case": [
+    "Gigapixel Image Annotation",
+    "Whole-Slide Region Labeling",
+    "Histopathology Annotation"
+   ],
+   "annotation_types": [
+    "image_annotation",
+    "radio"
+   ],
+   "paper_reference": "Bulten et al., Nature Medicine 2022",
+   "paper_url": "https://doi.org/10.1038/s41591-021-01620-2",
+   "dataset_url": "https://www.kaggle.com/c/prostate-cancer-grade-assessment/data",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "image_annotation",
+    "radio"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "gleason_regions",
+    "isup_grade_group"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 55,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PANDA prostate biopsy Gleason patterns",
+   "config": "science/pathology/panda-prostate-gleason/config.yaml"
+  },
+  {
+   "id": "science/physiology/chb-mit-seizure-onset-offset",
+   "path": "science/physiology/chb-mit-seizure-onset-offset",
+   "category": "science",
+   "subcategory": "physiology",
+   "name": "chb-mit-seizure-onset-offset",
+   "title": "CHB-MIT Seizure Onset and End Marking in Scalp EEG",
+   "description": "Mark the onset and end of seizures in ten real multichannel scalp EEG excerpts from one pediatric case, using the time_series display and signal-cnn.",
+   "complexity": "intermediate",
+   "tags": [
+    "chb-mit",
+    "chb-mit scalp eeg database",
+    "eeg",
+    "seizure",
+    "epilepsy",
+    "seizure detection",
+    "time series",
+    "edf",
+    "physionet"
+   ],
+   "domain": [
+    "Neurology",
+    "Epilepsy",
+    "Neuroscience"
+   ],
+   "use_case": [
+    "Seizure onset annotation",
+    "EEG interval labeling",
+    "Physiological signal annotation"
+   ],
+   "annotation_types": [
+    "interval_label"
+   ],
+   "paper_reference": "Shoeb and Guttag, ICML 2010",
+   "paper_url": "https://icml.cc/Conferences/2010/papers/493.pdf",
+   "dataset_url": "https://physionet.org/content/chbmit/1.0.0/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "interval_label"
+   ],
+   "display_types": [
+    "text",
+    "time_series"
+   ],
+   "scheme_names": [
+    "seizure"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 75,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "CHB-MIT: mark seizure onset and end in scalp EEG",
+   "config": "science/physiology/chb-mit-seizure-onset-offset/config.yaml"
+  },
+  {
+   "id": "science/physiology/mit-bih-arrhythmia-rhythm-episodes",
+   "path": "science/physiology/mit-bih-arrhythmia-rhythm-episodes",
+   "category": "science",
+   "subcategory": "physiology",
+   "name": "mit-bih-arrhythmia-rhythm-episodes",
+   "title": "MIT-BIH Arrhythmia Rhythm Episode and Beat Review on ECG",
+   "description": "Review rhythm episodes and beat labels on ten real two-channel ECG excerpts, using the time_series display, WFDB files, and signal-cnn rhythm labeling.",
+   "complexity": "advanced",
+   "tags": [
+    "mit-bih arrhythmia database",
+    "mit-bih",
+    "mitdb",
+    "ecg",
+    "arrhythmia",
+    "rhythm episodes",
+    "beat annotation",
+    "wfdb",
+    "time series",
+    "physionet"
+   ],
+   "domain": [
+    "Cardiology",
+    "Physiology",
+    "Biomedical signal processing"
+   ],
+   "use_case": [
+    "Arrhythmia annotation",
+    "ECG rhythm review",
+    "Physiological signal annotation"
+   ],
+   "annotation_types": [
+    "interval_label"
+   ],
+   "paper_reference": "Moody and Mark, IEEE Engineering in Medicine and Biology Magazine 2001",
+   "paper_url": "https://pubmed.ncbi.nlm.nih.gov/11446209/",
+   "dataset_url": "https://physionet.org/content/mitdb/1.0.0/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "interval_label"
+   ],
+   "display_types": [
+    "text",
+    "time_series"
+   ],
+   "scheme_names": [
+    "rhythm",
+    "beats"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 93,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "MIT-BIH Arrhythmia: review rhythm episodes and beats",
+   "config": "science/physiology/mit-bih-arrhythmia-rhythm-episodes/config.yaml"
+  },
+  {
+   "id": "science/physiology/pamap2-activity-intervals",
+   "path": "science/physiology/pamap2-activity-intervals",
+   "category": "science",
+   "subcategory": "physiology",
+   "name": "pamap2-activity-intervals",
+   "title": "PAMAP2 Activity Interval Labels on Wearable Sensor Signals",
+   "description": "Review and correct activity intervals on ten real wrist IMU and heart-rate excerpts, with interval_label pre-annotations from the dataset and signal-cnn.",
+   "complexity": "intermediate",
+   "tags": [
+    "pamap2",
+    "physical activity monitoring",
+    "activity recognition",
+    "wearable",
+    "imu",
+    "accelerometer",
+    "gyroscope",
+    "heart rate",
+    "time series",
+    "uci"
+   ],
+   "domain": [
+    "Wearable sensing",
+    "Human activity recognition",
+    "Physiology"
+   ],
+   "use_case": [
+    "Activity segmentation",
+    "Wearable IMU labeling",
+    "Physiological signal annotation"
+   ],
+   "annotation_types": [
+    "interval_label"
+   ],
+   "paper_reference": "Reiss and Stricker, ISWC 2012",
+   "paper_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+   "dataset_url": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "interval_label"
+   ],
+   "display_types": [
+    "text",
+    "time_series"
+   ],
+   "scheme_names": [
+    "activity"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 107,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PAMAP2: label activity intervals on wearable signals",
+   "config": "science/physiology/pamap2-activity-intervals/config.yaml"
+  },
+  {
+   "id": "science/physiology/physionet-2018-sleep-arousals",
+   "path": "science/physiology/physionet-2018-sleep-arousals",
+   "category": "science",
+   "subcategory": "physiology",
+   "name": "physionet-2018-sleep-arousals",
+   "title": "PhysioNet 2018 AASM Sleep Stage and Typed Arousal Scoring",
+   "description": "Score two-minute polysomnogram excerpts with AASM sleep stages in 30-second epochs, then mark typed arousal and respiratory events, using ten real excerpts.",
+   "complexity": "intermediate",
+   "tags": [
+    "physionet 2018",
+    "physionet computing in cardiology challenge 2018",
+    "polysomnography",
+    "sleep arousals",
+    "aasm",
+    "sleep staging",
+    "apnea",
+    "eeg",
+    "time series",
+    "physionet"
+   ],
+   "domain": [
+    "Sleep medicine",
+    "Neuroscience",
+    "Physiology"
+   ],
+   "use_case": [
+    "Sleep staging",
+    "Arousal and respiratory event marking",
+    "Physiological signal annotation"
+   ],
+   "annotation_types": [
+    "interval_label"
+   ],
+   "paper_reference": "Ghassemi et al., CinC 2018",
+   "paper_url": "https://doi.org/10.22489/cinc.2018.049",
+   "dataset_url": "https://physionet.org/content/challenge-2018/1.0.0/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "interval_label"
+   ],
+   "display_types": [
+    "time_series"
+   ],
+   "scheme_names": [
+    "stage",
+    "arousals"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 91,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PhysioNet 2018: score AASM sleep stages and mark arousal events",
+   "config": "science/physiology/physionet-2018-sleep-arousals/config.yaml"
+  },
+  {
+   "id": "science/physiology/sleep-edf-hypnogram-epochs",
+   "path": "science/physiology/sleep-edf-hypnogram-epochs",
+   "category": "science",
+   "subcategory": "physiology",
+   "name": "sleep-edf-hypnogram-epochs",
+   "title": "Sleep-EDF Sleep Stage Scoring in 30-Second Epochs",
+   "description": "Score ten real overnight polysomnogram excerpts one 30-second epoch at a time with Rechtschaffen and Kales stages, using epoch-mode intervals and signal-cnn.",
+   "complexity": "intermediate",
+   "tags": [
+    "sleep-edf",
+    "sleep-edfx",
+    "polysomnography",
+    "hypnogram",
+    "eeg",
+    "sleep staging",
+    "rechtschaffen and kales",
+    "time series",
+    "physionet"
+   ],
+   "domain": [
+    "Sleep medicine",
+    "Neuroscience",
+    "Physiology"
+   ],
+   "use_case": [
+    "Sleep staging",
+    "Polysomnography scoring",
+    "Physiological signal annotation"
+   ],
+   "annotation_types": [
+    "interval_label"
+   ],
+   "paper_reference": "Kemp et al., IEEE Transactions on Biomedical Engineering 2000",
+   "paper_url": "https://pubmed.ncbi.nlm.nih.gov/11008419/",
+   "dataset_url": "https://physionet.org/content/sleep-edfx/1.0.0/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "interval_label"
+   ],
+   "display_types": [
+    "time_series"
+   ],
+   "scheme_names": [
+    "stage"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 71,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Sleep-EDF: score 30-second epochs (Rechtschaffen and Kales)",
+   "config": "science/physiology/sleep-edf-hypnogram-epochs/config.yaml"
+  },
+  {
+   "id": "science/spectroscopy/massbank-ms2-peak-annotation",
+   "path": "science/spectroscopy/massbank-ms2-peak-annotation",
+   "category": "science",
+   "subcategory": "spectroscopy",
+   "name": "massbank-ms2-peak-annotation",
+   "title": "MassBank MS/MS Fragment Peaks and Formula Assignment",
+   "description": "Pick the fragment peaks of an MS/MS spectrum and assign each a formula and a status, using ten real MassBank records with peak_picking and the peak-cnn trainer.",
+   "complexity": "advanced",
+   "tags": [
+    "massbank",
+    "mass spectrometry",
+    "ms/ms",
+    "tandem mass spectrometry",
+    "fragment annotation",
+    "molecular formula",
+    "peak picking",
+    "rmassbank",
+    "spectral library"
+   ],
+   "domain": [
+    "Analytical chemistry",
+    "Mass spectrometry",
+    "Metabolomics"
+   ],
+   "use_case": [
+    "Fragment peak picking",
+    "Molecular formula assignment",
+    "Spectral library curation"
+   ],
+   "annotation_types": [
+    "peak_picking"
+   ],
+   "paper_reference": "Neumann et al., Nucleic Acids Research 2025",
+   "paper_url": "https://doi.org/10.1093/nar/gkaf1193",
+   "dataset_url": "https://github.com/MassBank/MassBank-data",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "peak_picking"
+   ],
+   "display_types": [
+    "spectrum",
+    "text"
+   ],
+   "scheme_names": [
+    "peaks"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 92,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "MassBank: pick MS2 fragment peaks and assign formulas",
+   "config": "science/spectroscopy/massbank-ms2-peak-annotation/config.yaml"
   },
   {
    "id": "semeval/2013/task09-drug-drug-interactions",
@@ -16375,6 +18347,58 @@
    "config": "text/commonsense-ethics/social-chemistry/config.yaml"
   },
   {
+   "id": "text/computational-social-science/binarized-scoring-rule-belief-elicitation",
+   "path": "text/computational-social-science/binarized-scoring-rule-belief-elicitation",
+   "category": "text",
+   "subcategory": "computational-social-science",
+   "name": "binarized-scoring-rule-belief-elicitation",
+   "title": "Binarized Scoring Rule Belief Elicitation",
+   "description": "Report probabilities on a 0 to 100 slider in an urn task paid by the binarized scoring rule through Potato's incentives block, on illustrative scenarios.",
+   "complexity": "intermediate",
+   "tags": [
+    "binarized scoring rule",
+    "belief elicitation",
+    "incentives",
+    "urn task",
+    "experimental economics",
+    "bsr"
+   ],
+   "domain": [
+    "Computational Social Science",
+    "Behavioral Economics",
+    "Survey Research"
+   ],
+   "use_case": [
+    "Incentivized Belief Elicitation",
+    "Incentive Compatibility Research",
+    "Probability Reports"
+   ],
+   "annotation_types": [
+    "belief_elicitation"
+   ],
+   "paper_reference": "Danz et al., American Economic Review 2022",
+   "paper_url": "http://ungated-research.s3.amazonaws.com/pdf/1688-AER-2022-9-Belief_Elicitation_and_Behavioral_Incentive_Compatibility.pdf",
+   "dataset_url": "https://www.aeaweb.org/doi/10.1257/aer.20201248.appx",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "belief_elicitation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "red_urn_guess"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 227,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 2,
+   "task_name": "Belief Elicitation: Binarized Scoring Rule Urn Task",
+   "config": "text/computational-social-science/binarized-scoring-rule-belief-elicitation/config.yaml"
+  },
+  {
    "id": "text/computational-social-science/conjoint-candidate-profiles",
    "path": "text/computational-social-science/conjoint-candidate-profiles",
    "category": "text",
@@ -16429,6 +18453,60 @@
    "annotators_per_item": 2,
    "task_name": "Conjoint Analysis: Immigrant Admission Preferences",
    "config": "text/computational-social-science/conjoint-candidate-profiles/config.yaml"
+  },
+  {
+   "id": "text/computational-social-science/freelist-cavity-nesting-birds",
+   "path": "text/computational-social-science/freelist-cavity-nesting-birds",
+   "category": "text",
+   "subcategory": "computational-social-science",
+   "name": "freelist-cavity-nesting-birds",
+   "title": "Cavity-Nesting Bird Freelists from Rural Children",
+   "description": "List native cavity-nesting birds with the free_list scheme and ordered entry for salience analysis. The respondent slots are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "cavity-nesting birds",
+    "freelist",
+    "free-listing",
+    "ethnobiology",
+    "atlantic forest",
+    "cultural domain",
+    "salience",
+    "survey"
+   ],
+   "domain": [
+    "Ethnobiology",
+    "Conservation Social Science",
+    "Survey Research"
+   ],
+   "use_case": [
+    "Free Listing",
+    "Cultural Domain Analysis",
+    "Salience Analysis"
+   ],
+   "annotation_types": [
+    "free_list"
+   ],
+   "paper_reference": "Bonaparte et al., Ornithological Applications 2024",
+   "paper_url": "https://doi.org/10.1093/ornithapp/duae052",
+   "dataset_url": "https://datadryad.org/dataset/doi:10.5061/dryad.kkwh70sd8",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "free_list"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "native_birds"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 49,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Free-Listing Native Cavity-Nesting Birds (Atlantic Forest)",
+   "config": "text/computational-social-science/freelist-cavity-nesting-birds/config.yaml"
   },
   {
    "id": "text/computational-social-science/ftc-noncompete-public-comments-qda",
@@ -16602,6 +18680,58 @@
    "annotators_per_item": 2,
    "task_name": "Human Values in Arguments",
    "config": "text/computational-social-science/human-values-arguments/config.yaml"
+  },
+  {
+   "id": "text/computational-social-science/list-experiment-sensitive-questions",
+   "path": "text/computational-social-science/list-experiment-sensitive-questions",
+   "category": "text",
+   "subcategory": "computational-social-science",
+   "name": "list-experiment-sensitive-questions",
+   "title": "Vote-Buying List Experiment for Sensitive Questions",
+   "description": "Run a list experiment on vote buying with conditions assigning control or treatment. The interview slots are illustrative, and no respondent data is included.",
+   "complexity": "intermediate",
+   "tags": [
+    "list experiment",
+    "item count technique",
+    "vote buying",
+    "sensitivity bias",
+    "kenya",
+    "conditions"
+   ],
+   "domain": [
+    "Computational Social Science",
+    "Political Science",
+    "Survey Research"
+   ],
+   "use_case": [
+    "Sensitive Question Measurement",
+    "Survey Experiments",
+    "Item Count Technique"
+   ],
+   "annotation_types": [
+    "list_experiment"
+   ],
+   "paper_reference": "Blair et al., American Political Science Review 2020",
+   "paper_url": "https://doi.org/10.1017/S0003055420000374",
+   "dataset_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/YUXHZT",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "list_experiment"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "campaign_list"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 78,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 2,
+   "task_name": "List Experiment: Vote Buying (Kenya 2007 Instrument)",
+   "config": "text/computational-social-science/list-experiment-sensitive-questions/config.yaml"
   },
   {
    "id": "text/computational-social-science/media-frames-analysis",
@@ -17379,6 +19509,64 @@
    "annotators_per_item": 2,
    "task_name": "OntoNotes: Coreference Resolution",
    "config": "text/coreference/ontonotes-coreference-resolution/config.yaml"
+  },
+  {
+   "id": "text/cross-lingual/aya-dataset-instruction-writing",
+   "path": "text/cross-lingual/aya-dataset-instruction-writing",
+   "category": "text",
+   "subcategory": "cross-lingual",
+   "name": "aya-dataset-instruction-writing",
+   "title": "Aya Dataset Writing and Editing Instruction-Completion Pairs",
+   "description": "Rate and edit prompt-completion pairs with text_edit schemes, using ten real Apache-2.0 Aya Dataset items in ten languages.",
+   "complexity": "intermediate",
+   "tags": [
+    "aya dataset",
+    "aya",
+    "instruction tuning",
+    "multilingual",
+    "low-resource languages",
+    "acl2024"
+   ],
+   "domain": [
+    "NLP",
+    "Multilingual",
+    "Instruction Tuning"
+   ],
+   "use_case": [
+    "Instruction Data Collection",
+    "Multilingual Data Curation",
+    "Post-Training Data"
+   ],
+   "annotation_types": [
+    "radio",
+    "text_edit"
+   ],
+   "paper_reference": "Singh et al., ACL 2024",
+   "paper_url": "https://aclanthology.org/2024.acl-long.620/",
+   "dataset_url": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "text_edit"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "pair_rating",
+    "edited_prompt",
+    "edited_completion"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 135,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Aya Dataset: Writing and Editing Instruction-Completion Pairs",
+   "config": "text/cross-lingual/aya-dataset-instruction-writing/config.yaml"
   },
   {
    "id": "text/cross-lingual/belebele-reading-comprehension",
@@ -21947,6 +24135,169 @@
    "config": "text/information-retrieval/trec-dl-passage-ranking/config.yaml"
   },
   {
+   "id": "text/legal/cuad-contract-clause-extraction",
+   "path": "text/legal/cuad-contract-clause-extraction",
+   "category": "text",
+   "subcategory": "legal",
+   "name": "cuad-contract-clause-extraction",
+   "title": "CUAD Contract Clause Extraction as Extractive QA",
+   "description": "Highlight the span in a real contract excerpt that answers a clause-review question, or mark it unanswerable, using CUAD's own wording across eight categories.",
+   "complexity": "beginner",
+   "tags": [
+    "cuad",
+    "contracts",
+    "legal",
+    "clause-extraction",
+    "extractive-qa",
+    "neurips2021"
+   ],
+   "domain": [
+    "Legal",
+    "NLP"
+   ],
+   "use_case": [
+    "Contract Review",
+    "Clause Extraction",
+    "Extractive Question Answering"
+   ],
+   "annotation_types": [
+    "extractive_qa"
+   ],
+   "paper_reference": "Hendrycks et al., NeurIPS Datasets and Benchmarks 2021",
+   "paper_url": "https://arxiv.org/abs/2103.06268",
+   "dataset_url": "https://www.atticusprojectai.org/cuad",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "extractive_qa"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "clause_span"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 34,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 2,
+   "task_name": "CUAD: Contract Clause Extraction",
+   "config": "text/legal/cuad-contract-clause-extraction/config.yaml"
+  },
+  {
+   "id": "text/linguistics/dublin-language-garden-perceptual-dialectology",
+   "path": "text/linguistics/dublin-language-garden-perceptual-dialectology",
+   "category": "text",
+   "subcategory": "linguistics",
+   "name": "dublin-language-garden-perceptual-dialectology",
+   "title": "Dublin Language Garden Map Task for Irish English Dialects",
+   "description": "Complete five draw-a-map tasks for perceptual dialectology, built with Potato's geo_annotation pin and draw tasks on blank map sheets with no participant data.",
+   "complexity": "intermediate",
+   "tags": [
+    "dublin language garden",
+    "perceptual dialectology",
+    "irish english",
+    "draw a map",
+    "hand-drawn maps",
+    "dialect map"
+   ],
+   "domain": [
+    "Sociolinguistics",
+    "Perceptual Dialectology",
+    "Irish English",
+    "Spatial Humanities"
+   ],
+   "use_case": [
+    "Draw-a-Map Task",
+    "Perceptual Dialectology Survey",
+    "Folk Linguistic Mapping"
+   ],
+   "annotation_types": [
+    "geo_annotation",
+    "text"
+   ],
+   "paper_reference": "Garnett and Lucek, Zenodo 2020",
+   "paper_url": "https://zenodo.org/records/4247829",
+   "dataset_url": "https://zenodo.org/records/4247829",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "geo_annotation",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "home",
+    "dublin_dialect",
+    "other_dialects",
+    "speaker_characteristics"
+   ],
+   "scheme_count": 4,
+   "has_instructions": true,
+   "instruction_words": 93,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Dublin Language Garden: draw a map of Irish English dialects",
+   "config": "text/linguistics/dublin-language-garden-perceptual-dialectology/config.yaml"
+  },
+  {
+   "id": "text/linguistics/sigmorphon-lezgi-interlinear-glossing",
+   "path": "text/linguistics/sigmorphon-lezgi-interlinear-glossing",
+   "category": "text",
+   "subcategory": "linguistics",
+   "name": "sigmorphon-lezgi-interlinear-glossing",
+   "title": "SIGMORPHON 2023 Lezgi Interlinear Glossing with ByT5 Pre-Labels",
+   "description": "Segment words into morphemes and write Leipzig glosses with the interlinear_gloss scheme and byt5-gloss trainer. The sentences are artificial placeholders.",
+   "complexity": "advanced",
+   "tags": [
+    "sigmorphon 2023",
+    "lezgi",
+    "interlinear glossing",
+    "leipzig glossing rules",
+    "morphology",
+    "endangered languages",
+    "byt5"
+   ],
+   "domain": [
+    "Linguistics",
+    "Computational Morphology",
+    "Language Documentation",
+    "Low-Resource Languages"
+   ],
+   "use_case": [
+    "Interlinear Glossing",
+    "Morphological Segmentation",
+    "Language Documentation"
+   ],
+   "annotation_types": [
+    "interlinear_gloss"
+   ],
+   "paper_reference": "Ginn et al., SIGMORPHON 2023",
+   "paper_url": "https://aclanthology.org/2023.sigmorphon-1.20/",
+   "dataset_url": "https://github.com/sigmorphon/2023glossingST",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "interlinear_gloss"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "igt"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 85,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Lezgi Interlinear Glossing (placeholder items)",
+   "config": "text/linguistics/sigmorphon-lezgi-interlinear-glossing/config.yaml"
+  },
+  {
    "id": "text/named-entity-recognition/adverse-drug-events",
    "path": "text/named-entity-recognition/adverse-drug-events",
    "category": "text",
@@ -22157,6 +24508,57 @@
    "annotators_per_item": 2,
    "task_name": "CoNLL-2003 NER with Triage",
    "config": "text/named-entity-recognition/conll2003-ner-triage/config.yaml"
+  },
+  {
+   "id": "text/named-entity-recognition/few-nerd-fine-grained-entities",
+   "path": "text/named-entity-recognition/few-nerd-fine-grained-entities",
+   "category": "text",
+   "subcategory": "named-entity-recognition",
+   "name": "few-nerd-fine-grained-entities",
+   "title": "Few-NERD Fine-Grained Named Entity Recognition",
+   "description": "Label entity spans with all 66 Few-NERD fine-grained types and run a token-classification training loop, on illustrative sample sentences.",
+   "complexity": "intermediate",
+   "tags": [
+    "few-nerd",
+    "ner",
+    "fine-grained",
+    "wikipedia",
+    "token-classification",
+    "few-shot"
+   ],
+   "domain": [
+    "NLP",
+    "Encyclopedic Text"
+   ],
+   "use_case": [
+    "Named Entity Recognition",
+    "Fine-Grained Entity Typing",
+    "Few-Shot Learning"
+   ],
+   "annotation_types": [
+    "span"
+   ],
+   "paper_reference": "Ding et al., ACL 2021",
+   "paper_url": "https://aclanthology.org/2021.acl-long.248/",
+   "dataset_url": "https://github.com/thunlp/Few-NERD",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "span"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "entity_spans"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 82,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 2,
+   "task_name": "Few-NERD - Fine-Grained Named Entity Recognition",
+   "config": "text/named-entity-recognition/few-nerd-fine-grained-entities/config.yaml"
   },
   {
    "id": "text/named-entity-recognition/masakhaner-african-ner",
@@ -22728,6 +25130,60 @@
    "annotators_per_item": 3,
    "task_name": "Political Discourse Analysis",
    "config": "text/political-media/political-discourse/config.yaml"
+  },
+  {
+   "id": "text/psycholinguistics/natural-stories-self-paced-reading",
+   "path": "text/psycholinguistics/natural-stories-self-paced-reading",
+   "category": "text",
+   "subcategory": "psycholinguistics",
+   "name": "natural-stories-self-paced-reading",
+   "title": "Natural Stories Self-Paced Reading with Comprehension Questions",
+   "description": "Run a word-by-word moving-window reading task with a two-choice comprehension question, using trial_timing and radio schemes. The passages are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "natural stories",
+    "self-paced reading",
+    "moving window",
+    "reading time",
+    "psycholinguistics",
+    "syntactic processing",
+    "comprehension questions"
+   ],
+   "domain": [
+    "Psycholinguistics",
+    "Sentence Processing",
+    "Cognitive Science"
+   ],
+   "use_case": [
+    "Self-Paced Reading",
+    "Reading Time Measurement",
+    "Comprehension Questions"
+   ],
+   "annotation_types": [
+    "trial_timing",
+    "radio"
+   ],
+   "paper_reference": "Futrell et al., Language Resources and Evaluation 2020",
+   "paper_url": "https://doi.org/10.1007/s10579-020-09503-7",
+   "dataset_url": "https://github.com/languageMIT/naturalstories",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "comprehension"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 79,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Natural Stories: self-paced reading with comprehension questions",
+   "config": "text/psycholinguistics/natural-stories-self-paced-reading/config.yaml"
   },
   {
    "id": "text/question-answering/natural-questions-qa",
@@ -23561,6 +26017,61 @@
    "annotators_per_item": 2,
    "task_name": "Table-Based Fact Verification (TabFact)",
    "config": "text/tabular/tabfact-table-verification/config.yaml"
+  },
+  {
+   "id": "text/topic-classification/raft-few-shot-text-classification",
+   "path": "text/topic-classification/raft-few-shot-text-classification",
+   "category": "text",
+   "subcategory": "topic-classification",
+   "name": "raft-few-shot-text-classification",
+   "title": "RAFT Few-Shot Harm Classification of NeurIPS Impact Statements",
+   "description": "Label whether a NeurIPS 2020 impact statement mentions a harmful application, using ten real RAFT items and a SetFit trainer for prelabels.",
+   "complexity": "beginner",
+   "tags": [
+    "raft",
+    "few-shot",
+    "neurips",
+    "impact-statements",
+    "setfit",
+    "text-classification",
+    "benchmark"
+   ],
+   "domain": [
+    "NLP",
+    "Few-Shot Learning",
+    "Research Ethics"
+   ],
+   "use_case": [
+    "Text Classification",
+    "Few-Shot Classification",
+    "Impact Statement Analysis"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Alex et al., NeurIPS Datasets and Benchmarks 2021",
+   "paper_url": "https://arxiv.org/abs/2109.14076",
+   "dataset_url": "https://huggingface.co/datasets/ought/raft",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "harm_mention"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 54,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 1,
+   "task_name": "RAFT: NeurIPS Impact Statement Harm Mention",
+   "config": "text/topic-classification/raft-few-shot-text-classification/config.yaml"
   },
   {
    "id": "text/topic-classification/rcv1-hierarchical-topic-coding",

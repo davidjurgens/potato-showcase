@@ -1,6 +1,6 @@
 # Audio Annotation Tasks
 
-This category contains annotation task designs for audio and speech processing research, including transcription, speaker identification, and audio classification.
+This category contains annotation task designs for audio and speech processing research, including transcription, speaker identification, audio classification, bioacoustic event annotation, and listening tests.
 
 > Run these designs in [Potato](https://www.potatoannotator.com). See the [audio annotation documentation](https://www.potatoannotator.com/docs/features/audio-annotation) to configure waveform playback and transcription tasks.
 
@@ -8,10 +8,13 @@ This category contains annotation task designs for audio and speech processing r
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [anuraset-frog-calls](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/anuraset-frog-calls) | Check species-labeled call segments and rate each species' calling activity from 0 to 3 on ten real… | Cañas et al., Scientific Data 2023 |
 | [audio-transcription](https://github.com/davidjurgens/potato-showcase/tree/main/audio/audio-transcription) | Review and correct automatic speech recognition transcriptions with waveform visualization | Template |
 | [audiohate-speech-detection](https://github.com/davidjurgens/potato-showcase/tree/main/audio/audiohate-speech-detection) | Audio hate speech detection with explanations | An et al., SIGDIAL 2024 |
 | [clotho-audio-captioning](https://github.com/davidjurgens/potato-showcase/tree/main/audio/clotho-audio-captioning) | Audio captioning and quality assessment based on the Clotho dataset | Drossos et al., ICASSP 2020 |
 | [covost-speech-translation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/covost-speech-translation) | Speech translation quality evaluation based on the CoVoST 2 dataset | Wang et al., arXiv 2020 |
+| [crema-d-speech-emotion](https://github.com/davidjurgens/potato-showcase/tree/main/audio/crema-d-speech-emotion) | Rate the emotion and its intensity in short clips of actors reading neutral sentences, using an… | Cao et al., IEEE TAFFC 2014 |
+| [dcase-few-shot-bioacoustic-events](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/dcase-few-shot-bioacoustic-events) | Mark every meerkat call of one class in ten real DCASE 2022 Task 5 windows, using a spectrogram… | Nolasco et al., Ecological Informatics 2023 |
 | [displace-speaker-diarization](https://github.com/davidjurgens/potato-showcase/tree/main/audio/displace-speaker-diarization) | Speaker and language diarization in multilingual conversational audio | Kalluri et al., INTERSPEECH 2024 |
 | [doreco-language-documentation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/doreco-language-documentation) | DoReCo is a cross-linguistic corpus of 53 spoken languages with over 100 hours of narrative speech… | Paschen et al., LREC 2020 |
 | [emobox-multilingual-speech-emotion](https://github.com/davidjurgens/potato-showcase/tree/main/audio/emobox-multilingual-speech-emotion) | Multilingual speech emotion recognition across multiple languages and corpora | Ma et al., INTERSPEECH 2024 |
@@ -19,7 +22,9 @@ This category contains annotation task designs for audio and speech processing r
 | [librispeech-transcription](https://github.com/davidjurgens/potato-showcase/tree/main/audio/librispeech-transcription) | Audio transcription quality assessment based on the LibriSpeech corpus | Panayotov et al., ICASSP 2015 |
 | [miami-code-switching](https://github.com/davidjurgens/potato-showcase/tree/main/audio/miami-code-switching) | Multi-tier annotation of Spanish-English bilingual speech for code-switching analysis | Deuchar & Parafita Couto, TalkBank 2011 |
 | [music-genre-classification](https://github.com/davidjurgens/potato-showcase/tree/main/audio/music-genre-classification) | Classify music clips into genres and subgenres with mood and instrumentation tags | Template |
+| [odaq-mushra-audio-quality](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/odaq-mushra-audio-quality) | Score the basic audio quality of processed music excerpts against a reference on the 0 to 100… | Torcoli et al., ICASSP 2024 |
 | [podcastfillers-disfluency-tagging](https://github.com/davidjurgens/potato-showcase/tree/main/audio/podcastfillers-disfluency-tagging) | Per-segment tagging of filler words and other audio events on podcast audio with time-aligned transcripts,… | Zhu et al., Interspeech 2022 |
+| [powdermill-bird-soundscape-boxes](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/powdermill-bird-soundscape-boxes) | Correct time-frequency boxes with species codes on ten real dawn-chorus excerpts, using Raven… | Chronister et al., Ecology 2021 |
 | [speaker-diarization](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speaker-diarization) | Identify and label different speakers in audio recordings with timestamp-based segment annotation | Template |
 | [speech-accent-classification](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speech-accent-classification) | Classify speaker accents from audio recordings and assess speech quality | Ardila et al., LREC 2020 |
 | [speech-commands-recognition](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speech-commands-recognition) | Google Speech Commands is a corpus of one-second spoken-word audio clips for training keyword spotting… | Warden, arXiv 2018 |
@@ -44,4 +49,4 @@ Potato draws the waveform so annotators can see amplitude over time, and gives t
 
 ## Task Count
 
-**Total: 19 audio annotation tasks**
+**Total: 24 audio annotation tasks**

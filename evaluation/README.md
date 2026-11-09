@@ -27,6 +27,7 @@ This category contains annotation task designs for evaluating AI-generated conte
 | [mqm-mt-error-annotation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mqm-mt-error-annotation) | Expert MQM (Multidimensional Quality Metrics) error annotation for machine translation based on Freitag,… | Freitag et al., TACL 2021 |
 | [mt-bench-judge-consistency](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mt-bench-judge-consistency) | Multi-turn conversation evaluation for LLM judge consistency, based on MT-Bench | Zheng et al., NeurIPS 2023 |
 | [mtbench-llm-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mtbench-llm-evaluation) | MT-Bench is an 80-question multi-turn benchmark for rating LLM chat assistants with an LLM judge, from… | Zheng et al., NeurIPS 2023 |
+| [multichallenge-multi-turn-context-use](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/multichallenge-multi-turn-context-use) | Answer a yes/no question and tag which earlier turns a response uses, ignores, or invents. The… | Deshpande et al., Findings of ACL 2025 |
 | [prometheus-rubric-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/prometheus-rubric-evaluation) | Prometheus is an open-source evaluator LM that scores a response against a user-defined rubric on a 1-5… | Kim et al., ICLR 2024 |
 | [question-answering](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/question-answering) | Annotate answer spans in text passages for reading comprehension tasks | Template |
 | [rewardbench-reward-eval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/rewardbench-reward-eval) | Evaluation of reward model preferences via pairwise comparison of chosen and rejected responses | Lambert et al., Findings of NAACL 2025 |
@@ -68,4 +69,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 27 evaluation tasks**
+**Total: 28 evaluation tasks**
