@@ -1,0 +1,24 @@
+All files in this folder are synthetic and illustrative. None is a Human Protein Atlas image.
+
+hpa_001.ome.tif ... hpa_010.ome.tif
+  Four-channel OME-TIFF (256 x 256 px, 12-bit values in uint16, one SubIFD pyramid level),
+  generated with numpy and tifffile from a fixed seed. Channels follow the HPA Kaggle
+  competition's four filters: protein (green), microtubules (red), nucleus (blue),
+  endoplasmic reticulum (yellow). Each image draws five round "cells" and gives the
+  green channel one localization-like pattern (diffuse nuclear, nucleolar spots, speckles,
+  membrane ring, cytosolic, mitochondria-like network, crescent beside the nucleus,
+  ER-like mesh, filaments). The patterns are cartoons, not biological ground truth.
+
+hpa_001_green.png ... hpa_010_green.png
+  The green (protein) channel of each OME-TIFF as an 8-bit grayscale PNG. The model_training
+  trainer reads this file because it opens images with Pillow, which cannot read the
+  four-channel OME-TIFF.
+
+Why synthetic: the Human Protein Atlas licence page
+(https://www.proteinatlas.org/about/licence) licenses "all copyrightable parts of our
+database" under CC BY 4.0, names no separate licence for images, asks users to
+"Include image credit: Human Protein Atlas", and warns that third-party-constrained data
+may be included. The showcase ships real media only under a clearly stated CC0, CC BY,
+public-domain, or ODC-By licence, so none of the competition or atlas images is copied.
+
+Licence of these generated files: CC0 1.0 (created for this showcase; no third-party content).

@@ -1,0 +1,74 @@
+{
+  "title": "Human Protein Atlas: Subcellular Protein Localization Across 28 Labels",
+  "description": "Annotators inspect four-channel confocal-style images (protein, microtubules, nucleus, endoplasmic reticulum) and select every compartment a protein localizes to, using the 28 labels of the HPA Image Classification competition. The ten sample images are synthetic and illustrative, and the design shows the multichannel microscopy display and an image-classifier training loop.",
+  "overview": [
+    "The Human Protein Atlas (HPA) maps where human proteins sit inside cells. Its Image Classification competition, analyzed by Ouyang et al. in Nature Methods in 2019, used 42,774 images sampled across 27 main cell lines, split into 31,072 training and 11,702 test images. Each image has four channels. The antibody-stained protein of interest is green, and three reference channels outline the cell, with microtubules in red, the nucleus in blue, and the endoplasmic reticulum in yellow.",
+    "The protocol applies one or more labels to each image, typically two to six, from 28 compartments that the HPA merged down from 32 organelle classes. The original labels came from two workflows, experts curated by a second expert and EVE Online gamers curated by experts. This design reproduces the label set verbatim from the competition data page. One annotator labels each image with a multiselect scheme beside a microscopy display that switches channels on and off. The microscopy scheme is a viewer, with no regions or cells drawn. The HPA licence page names CC BY 4.0 for the database but no separate image licence, so all ten sample images are synthetic OME-TIFF files made for this showcase, and they carry no gold labels.",
+    "The model_training block uses hf-image-classification, which fine-tunes a vision transformer as a multi-label classifier over the 28 labels and writes predictions back as prelabels for images nobody has labeled. It reads the green protein channel as a PNG, since Pillow cannot open the four-channel OME-TIFF, and it never sees the reference channels. The sklearn-text trainer, which classifies CLIP image embeddings, needs no extra install. With ten synthetic images the demo shows the loop and not a useful model."
+  ],
+  "datasetStats": [
+    {
+      "label": "Images",
+      "value": "42,774 in the competition dataset (31,072 training, 11,702 test)"
+    },
+    {
+      "label": "Channels per image",
+      "value": "4 (protein, microtubules, nucleus, endoplasmic reticulum)"
+    },
+    {
+      "label": "Localization labels",
+      "value": "28, merged from 32 HPA organelle classes"
+    },
+    {
+      "label": "Cell lines",
+      "value": "27 main cell lines"
+    },
+    {
+      "label": "Sample images",
+      "value": "10 synthetic, illustrative OME-TIFF images"
+    },
+    {
+      "label": "Licence",
+      "value": "HPA database CC BY 4.0, image licence not stated, so no HPA images are shipped"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "microscopy",
+    "multiselect"
+  ],
+  "domain": [
+    "microscopy",
+    "cell biology",
+    "proteomics"
+  ],
+  "useCase": [
+    "subcellular localization",
+    "multi-label image classification",
+    "multichannel microscopy",
+    "model-assisted annotation"
+  ],
+  "tags": [
+    "human protein atlas",
+    "hpa",
+    "protein localization",
+    "multichannel microscopy",
+    "ome-tiff",
+    "multi-label",
+    "hf-image-classification"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Ouyang et al., Nature Methods 2019",
+  "paperUrl": "https://doi.org/10.1038/s41592-019-0658-6",
+  "datasetUrl": "https://www.proteinatlas.org/humanproteome/subcellular/data",
+  "doi": "10.1038/s41592-019-0658-6",
+  "citation": "@article{Ouyang_2019,\n  title = {Analysis of the Human Protein Atlas Image Classification competition},\n  author = {Ouyang, Wei and Winsnes, Casper F. and Hjelmare, Martin and Cesnik, Anthony J. and \\r{A}kesson, Lovisa and Xu, Hao and Sullivan, Devin P. and Dai, Shubin and Lan, Jun and Jinmo, Park and Galib, Shaikat M. and Henkel, Christof and Hwang, Kevin and Poplavskiy, Dmytro and Tunguz, Bojan and Wolfinger, Russel D. and Gu, Yinzheng and Li, Chuanpeng and Xie, Jinbin and Buslov, Dmitry and Fironov, Sergei and Kiselev, Alexander and Panchenko, Dmytro and Cao, Xuan and Wei, Runmin and Wu, Yuanhao and Zhu, Xun and Tseng, Kuan-Lun and Gao, Zhifeng and Ju, Cheng and Yi, Xiaohan and Zheng, Hongdong and Kappel, Constantin and Lundberg, Emma},\n  journal = {Nature Methods},\n  volume = {16},\n  number = {12},\n  pages = {1254--1261},\n  year = {2019},\n  month = nov,\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1038/s41592-019-0658-6}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
