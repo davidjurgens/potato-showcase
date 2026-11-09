@@ -1,0 +1,65 @@
+Media in this folder
+====================
+
+Files: physionet2018_001.hea/.dat ... physionet2018_010.hea/.dat,
+reference-annotations.csv
+
+Source: PhysioNet/Computing in Cardiology Challenge 2018, training set.
+  https://physionet.org/content/challenge-2018/1.0.0/
+Dataset DOI: 10.13026/6phb-r450
+Licence: Open Data Commons Attribution License v1.0
+  https://opendatacommons.org/licenses/by/1-0/
+
+Each excerpt is 120 s (24,000 samples at 200 Hz) cut from the Matlab V4
+signal file of one training record, by byte-range reads. The records and the
+start of each excerpt (seconds from the start of the recording):
+
+  physionet2018_001  tr03-0434  24750
+  physionet2018_002  tr04-0332  26820
+  physionet2018_003  tr05-0627  5370
+  physionet2018_004  tr03-1050  5700
+  physionet2018_005  tr05-1238  1350
+  physionet2018_006  tr03-0532  21180
+  physionet2018_007  tr05-1034  4320
+  physionet2018_008  tr03-0473  22590
+  physionet2018_009  tr06-0166  18420
+  physionet2018_010  tr05-0356  5160
+
+Source URL pattern:
+  https://physionet.org/files/challenge-2018/1.0.0/training/<record>/<record>.mat
+
+What was changed (adaptation, ODC-By 1.0)
+-----------------------------------------
+Six of the thirteen channels were kept (C3-M2, E1-M2, Chin1-Chin2, AIRFLOW,
+CHEST, SaO2). Samples are unchanged 16-bit integers. The signals were
+rewritten as a WFDB header (.hea) and signal file (.dat, format 16); the
+header's gain, baseline and unit fields are copied from the source header,
+and the initial value and checksum are recomputed for the kept samples. The
+script is physionet2018_cut_excerpts.py in the Potato website repository
+(drafts/showcase-expansion/generators/).
+
+reference-annotations.csv lists, per excerpt, the sleep stage of each 30 s
+epoch and each event interval (in seconds from the start of the excerpt),
+taken from the record's .arousal annotation file. Stage names and event names
+are the strings stored in those files. It is a derived table of the same
+annotations and is offered under the same licence. Event end times that run
+past the 120 s excerpt are clipped to 120 s.
+
+Attribution
+-----------
+Ghassemi M, Moody B, Lehman L, Song C, Li Q, Sun H, Westover B, Clifford G.
+You Snooze, You Win: The PhysioNet/Computing in Cardiology Challenge 2018.
+2018 Computing in Cardiology Conference (CinC) 45 (2018).
+https://doi.org/10.22489/cinc.2018.049
+
+Ghassemi M, Moody B, Lehman L, Mark R, Clifford GD. You Snooze You Win: The
+PhysioNet/Computing in Cardiology Challenge 2018. PhysioNet (2022).
+https://doi.org/10.13026/6phb-r450
+
+The standard PhysioNet citation requested on the dataset page:
+Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, Johnson A, Mark RG,
+Heldt T. PhysioNet as a global platform for biomedical research. Nature
+Health 1:792-795 (2026). https://doi.org/10.1038/s44360-026-00096-z
+
+The excerpts are modified from the original files, and the authors and
+PhysioNet do not endorse this use.
