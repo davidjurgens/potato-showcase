@@ -1,0 +1,71 @@
+{
+  "title": "BioLiP2: Ligand Relevance and Binding Residues on PDB Structures",
+  "description": "Annotators view a ligand-bound PDB structure in 3D, mark the residues that touch a named ligand, and judge whether the ligand is biologically relevant or a crystallization additive. BioLiP2 asks the same question of ligands in the Protein Data Bank. The ten structures are CC0 PDB entries loaded from RCSB, and no BioLiP2 labels are included.",
+  "overview": [
+    "BioLiP2 is a database of biologically relevant ligand-protein interactions extracted from the Protein Data Bank, built by Zhang et al. at the University of Michigan and described in Nucleic Acids Research in 2023. The paper notes that many structures are determined with purification and crystallization additives unrelated to a protein's function, so it is nontrivial to pick out the biologically relevant interactions. At the time of writing, BioLiP2 held 385,160 protein chains involved in 781,684 protein-ligand interactions.",
+    "BioLiP2 makes the call with rules and literature checks, not an annotation crowd. A residue with at least two atomic contacts to a ligand is a binding residue, with contacts defined as atom pairs within the sum of van der Waals radii plus 0.5 angstroms. A ligand on a list of 463 commonly used non-biological ligands is discarded if it appears more than 15 times in the structure or its site holds only two consecutive residues, and the remaining candidates are kept only when the ligand's name appears in the title or abstract of the structure's primary citation. This design asks a person to make the same judgment by eye. Each item names one ligand in a public PDB entry. The annotator selects binding residues in the 3D view or the residue table with a viewer_selection scheme, then answers a radio question with three choices, biologically relevant, crystallization or purification additive, or cannot tell. The cannot-tell choice is an addition of this design. The labels are annotator judgments and not BioLiP2 labels.",
+    "No BioLiP2 labels are copied, as a design choice, and items carry no reference answers. The paper's data availability statement says the database and source code are available under the BSD license. The ten structures are PDB archive files, which the wwPDB releases under CC0, and the browser loads them directly from files.rcsb.org. The design has no model_training block. No Potato trainer reads a protein structure or a viewer_selection scheme, and radio trainers learn from an item's text or image, which here is only a one-line task note. The structure viewer needs WebGL, and the residue table works without it."
+  ],
+  "datasetStats": [
+    {
+      "label": "Protein chains in BioLiP2",
+      "value": "385,160"
+    },
+    {
+      "label": "Protein-ligand interactions in BioLiP2",
+      "value": "781,684"
+    },
+    {
+      "label": "Commonly used non-biological ligands on the artifact list",
+      "value": "463"
+    },
+    {
+      "label": "Binding residue rule",
+      "value": "At least two atomic contacts with the ligand"
+    },
+    {
+      "label": "Sample items",
+      "value": "10 CC0 PDB entries loaded from RCSB, no BioLiP2 labels"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "viewer_selection",
+    "radio"
+  ],
+  "domain": [
+    "structural biology",
+    "bioinformatics",
+    "drug discovery"
+  ],
+  "useCase": [
+    "ligand binding site annotation",
+    "biological relevance judgment",
+    "structure curation"
+  ],
+  "tags": [
+    "biolip2",
+    "biolip",
+    "protein data bank",
+    "pdb",
+    "ligand binding site",
+    "protein-ligand interaction",
+    "binding residues",
+    "3dmol",
+    "protein_structure"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Zhang et al., Nucleic Acids Research 2023",
+  "paperUrl": "https://doi.org/10.1093/nar/gkad630",
+  "datasetUrl": "https://zhanggroup.org/BioLiP/",
+  "doi": "10.1093/nar/gkad630",
+  "citation": "@article{Zhang_2023,\n  title = {BioLiP2: an updated structure database for biologically relevant ligand–protein interactions},\n  author = {Zhang, Chengxin and Zhang, Xi and Freddolino, Lydia and Zhang, Yang},\n  journal = {Nucleic Acids Research},\n  volume = {52},\n  number = {D1},\n  pages = {D404--D412},\n  year = {2023},\n  month = jul,\n  publisher = {Oxford University Press (OUP)},\n  doi = {10.1093/nar/gkad630}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
