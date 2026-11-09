@@ -1,0 +1,75 @@
+{
+  "title": "MassBank MS/MS Fragment Peaks and Formula Assignment",
+  "description": "Pick the fragment peaks of an MS/MS spectrum and assign each a formula and a status, using ten real MassBank records with peak_picking and the peak-cnn trainer.",
+  "overview": [
+    "MassBank is an open library of mass spectra. The library started in 2006 in Japan, and a European server followed in 2011. The current MassBank paper (Neumann et al., Nucleic Acids Research 2025) reports 119,845 spectra of 18,529 compounds from 53 contributors. Each spectrum is a text record in the MassBank Record Format, now at version 2.6.0. A record lists the compound, the instrument settings, and the precursor ion. The peak list sits in PK$PEAK as m/z, intensity, and a relative intensity from 1 to 999. The optional PK$ANNOTATION field holds the chemical annotation of peaks with molecular formula.",
+    "Contributors write the annotations themselves. Records prepared with the RMassBank software carry proposed formulas, and the format calls the automated annotation tentative. This design asks for the same judgment as a review of a deposited record. The annotator sees one MS/MS spectrum as sticks, keeps the peaks that are fragments of the compound, types a molecular formula for each, and sets a status of tentative formula, confirmed formula, or no formula fits. The status field is an addition. The record format has no per-peak status. The ten items are real records from the UFZ and University of Athens contributors, all licensed CC BY and copied unchanged. The formulas the submitters deposited sit in each item's deposited_formulas field and are withheld from annotators. The two sets of formulas can be compared afterward.",
+    "The model_training block turns training on, and the peak-cnn trainer is picked on /admin/training. The trainer learns where annotators kept peaks, using the spectrum alone, and writes predicted peak positions back as suggestions marked model on spectra nobody has finished. Positions are the only prediction. Formulas, statuses, and other peak labels are not predicted, and no model is served or deployed. Training needs five annotated spectra in the training split. Ten spectra from two laboratories therefore exercise the loop without teaching a model that generalizes to other instruments."
+  ],
+  "datasetStats": [
+    {
+      "label": "Spectra in MassBank (2025 paper)",
+      "value": "119,845"
+    },
+    {
+      "label": "Compounds",
+      "value": "18,529"
+    },
+    {
+      "label": "Contributors",
+      "value": "53"
+    },
+    {
+      "label": "Record format version",
+      "value": "2.6.0"
+    },
+    {
+      "label": "Records in this design",
+      "value": "10 MS2 spectra, all CC BY"
+    },
+    {
+      "label": "Peaks per record here",
+      "value": "17 to 25"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "peak_picking"
+  ],
+  "domain": [
+    "Analytical chemistry",
+    "Mass spectrometry",
+    "Metabolomics"
+  ],
+  "useCase": [
+    "Fragment peak picking",
+    "Molecular formula assignment",
+    "Spectral library curation"
+  ],
+  "tags": [
+    "massbank",
+    "mass spectrometry",
+    "ms/ms",
+    "tandem mass spectrometry",
+    "fragment annotation",
+    "molecular formula",
+    "peak picking",
+    "rmassbank",
+    "spectral library"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Neumann et al., Nucleic Acids Research 2025",
+  "paperUrl": "https://doi.org/10.1093/nar/gkaf1193",
+  "datasetUrl": "https://github.com/MassBank/MassBank-data",
+  "doi": "10.1093/nar/gkaf1193",
+  "datasetDoi": "10.5281/zenodo.3378723",
+  "citation": "@article{Neumann_2025,\n  title     = {MassBank: an open and FAIR mass spectral data resource},\n  volume    = {54},\n  ISSN      = {1362-4962},\n  url       = {http://dx.doi.org/10.1093/nar/gkaf1193},\n  DOI       = {10.1093/nar/gkaf1193},\n  number    = {D1},\n  journal   = {Nucleic Acids Research},\n  publisher = {Oxford University Press (OUP)},\n  author    = {Neumann, Steffen and Meier, René and Wenk, Michael and Elapavalore, Anjana and Nishioka, Takaaki and Schulze, Tobias and Stravs, Michael and Tsugawa, Hiroshi and Matsuda, Fumio and Schymanski, Emma L},\n  year      = {2025},\n  month     = nov,\n  pages     = {D601--D606}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
