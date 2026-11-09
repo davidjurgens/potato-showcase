@@ -1,0 +1,76 @@
+{
+  "title": "BRACS: Breast Lesion Regions on a Gigapixel Whole-Slide Image",
+  "description": "Outline and label breast lesion regions with the seven BRACS categories on a whole-slide image in the deep-zoom viewer, then train a tiled Mask R-CNN on the outlines. The sample slide is an openly licensed OpenSlide test slide that is not from BRACS, so the items are illustrative.",
+  "overview": [
+    "BRACS (BReAst Carcinoma Subtyping) is a dataset of hematoxylin and eosin stained breast histology from Brancati et al. (2022). It holds 547 whole-slide images from 189 patients and 4539 regions of interest extracted from 387 of those slides (151 patients), scanned at 40x on an Aperio AT2 scanner. Its labels cover seven categories, which include two atypical lesion types between benign and malignant tissue.",
+    "Three pathologists annotated both levels. Each pathologist labeled a slide with the most aggressive subtype found, the three checked every label together, and a label without consensus was discarded. Each pathologist then extracted regions in QuPath, and each region carries one category. This design reproduces the region labels as polygons or boxes on the slide in Potato's deep-zoom viewer, adds a slide-level radio scheme, and asks for three annotators per item. The licence is stated inconsistently. The dataset website says Creative Commons Attribution-NonCommercial 4.0, and the paper's data-access section refers to terms of use described as a CC0 license. This design follows the website, and no BRACS image is bundled either way. All ten sample items use CMU-1-Small-Region.svs, a CC0 slide region from the OpenSlide test data that is not from BRACS. It is a 2220 by 2967 pixel single-level file, much smaller than a real gigapixel scan, and the items are illustrative.",
+    "The model_training block shows the training loop. On the admin training page, the torchvision-segment trainer fine-tunes a Mask R-CNN on the annotators' outlines and labels. The tiling settings cut each slide into 1024-pixel tiles with 128 pixels of overlap and train a 40x scan at 20x, so the model sees tissue detail instead of a thumbnail. Predictions come back as editable polygon prelabels in whole-slide coordinates. The loop does not serve or deploy a model and makes no diagnosis."
+  ],
+  "datasetStats": [
+    {
+      "label": "Whole-slide images",
+      "value": "547"
+    },
+    {
+      "label": "Regions of interest",
+      "value": "4539"
+    },
+    {
+      "label": "Patients (all slides)",
+      "value": "189"
+    },
+    {
+      "label": "Lesion categories",
+      "value": "7"
+    },
+    {
+      "label": "Pathologist annotators",
+      "value": "3"
+    },
+    {
+      "label": "Scan resolution",
+      "value": "40x (0.25 µm/pixel)"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "image_annotation",
+    "radio"
+  ],
+  "domain": [
+    "Pathology",
+    "Medical Imaging",
+    "Oncology"
+  ],
+  "useCase": [
+    "Gigapixel Image Annotation",
+    "Whole-Slide Region Labeling",
+    "Histopathology Annotation"
+  ],
+  "tags": [
+    "bracs",
+    "breast cancer",
+    "histopathology",
+    "whole-slide image",
+    "gigapixel",
+    "deepzoom",
+    "openslide",
+    "tiling",
+    "mask r-cnn",
+    "pathology"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Brancati et al., Database 2022",
+  "paperUrl": "https://doi.org/10.1093/database/baac093",
+  "datasetUrl": "https://www.bracs.icar.cnr.it/",
+  "doi": "10.1093/database/baac093",
+  "citation": "@article{Brancati_2022,\n  title = {BRACS: A Dataset for BReAst Carcinoma Subtyping in H&E Histology Images},\n  volume = {2022},\n  ISSN = {1758-0463},\n  url = {http://dx.doi.org/10.1093/database/baac093},\n  DOI = {10.1093/database/baac093},\n  journal = {Database},\n  publisher = {Oxford University Press (OUP)},\n  author = {Brancati, Nadia and Anniciello, Anna Maria and Pati, Pushpak and Riccio, Daniel and Scognamiglio, Giosuè and Jaume, Guillaume and De Pietro, Giuseppe and Di Bonito, Maurizio and Foncubierta, Antonio and Botti, Gerardo and Gabrani, Maria and Feroce, Florinda and Frucci, Maria},\n  year = {2022},\n  month = jan\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
