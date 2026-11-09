@@ -1,0 +1,49 @@
+Media in this folder
+====================
+
+Files: sleepedf_001.edf ... sleepedf_010.edf, reference-stages.csv
+
+Source: Sleep-EDF Database Expanded, Sleep Cassette study, recording
+SC4001E0-PSG.edf and its hypnogram SC4001EC-Hypnogram.edf.
+  https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001E0-PSG.edf
+  https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001EC-Hypnogram.edf
+Dataset page: https://physionet.org/content/sleep-edfx/1.0.0/
+Dataset DOI: 10.13026/C2X676
+Licence: Open Data Commons Attribution License v1.0
+  https://opendatacommons.org/licenses/by/1-0/
+
+What was changed (adaptation, ODC-By 1.0)
+-----------------------------------------
+Each sleepedf_NNN.edf is a 10-record (300 s) excerpt of SC4001E0-PSG.edf.
+Five of the seven channels were kept (EEG Fpz-Cz, EEG Pz-Oz, EOG horizontal,
+Resp oro-nasal, EMG submental); Temp rectal and Event marker were dropped.
+Samples are byte-identical to the source. The EDF header start date and
+time were moved to the excerpt's start (night of 24-25 April 1989). The
+patient field is unchanged from the source ("X F X Female_33yr", anonymized
+by the dataset authors to sex and age).
+
+Excerpt start epochs (30 s epochs from the start of the night):
+1016, 1054, 1196, 1280, 1316, 1378, 1483, 1516, 1632, 1696.
+
+reference-stages.csv lists the stage for each epoch of each excerpt, taken
+from the hypnogram SC4001EC-Hypnogram.edf ("Sleep stage W", "Sleep stage 1",
+and so on, shortened to W, 1, 2, 3, 4, R). It is a derived table of the same
+annotations and is offered under the same licence.
+
+Attribution
+-----------
+Kemp B, Zwinderman AH, Tuk B, Kamphuisen HAC, Oberye JJL. Analysis of a
+sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the
+EEG. IEEE Transactions on Biomedical Engineering 47(9):1185-1194 (2000).
+https://doi.org/10.1109/10.867928
+
+Kemp B, Zwinderman A, Tuk B, Kamphuisen H, Oberye J. The Sleep-EDF Database
+[Expanded]. PhysioNet (2018). https://doi.org/10.13026/C2X676
+
+The standard PhysioNet citation requested on the dataset page:
+Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, Johnson A, Mark RG,
+Heldt T. PhysioNet as a global platform for biomedical research. Nature
+Health 1:792-795 (2026). https://doi.org/10.1038/s44360-026-00096-z
+
+The excerpts are modified from the original files, and the authors and
+PhysioNet do not endorse this use.

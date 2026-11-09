@@ -1,0 +1,71 @@
+{
+  "title": "Sleep-EDF: Scoring Sleep Stages in 30-Second Epochs",
+  "description": "Score overnight polysomnogram excerpts one 30-second epoch at a time with the Rechtschaffen and Kales stages used by the Sleep-EDF hypnograms. The ten real excerpts come from one Sleep Cassette night; the design shows the time_series display, epoch-mode interval labels, and signal-cnn staging.",
+  "overview": [
+    "The Sleep-EDF Database Expanded holds 197 whole-night polysomnographic recordings with EEG, EOG, chin EMG, and event markers, and some records add respiration and body temperature. Kemp and colleagues collected the Sleep Cassette part (153 files) in a 1987 to 1991 study of age effects on sleep in healthy people aged 25 to 101, recorded at home on a cassette-tape recorder. The recordings and their hypnograms are on PhysioNet under the Open Data Commons Attribution License.",
+    "The hypnograms were scored by trained technicians according to the 1968 Rechtschaffen and Kales manual, using the Fpz-Cz and Pz-Oz EEG channels. Each 30-second epoch gets one of W, R, 1, 2, 3, 4, M (movement time), or ? (not scored). This design offers those eight labels exactly. They are the R&K stages, not the AASM stages, which merge stages 3 and 4 into N3 and name the rest N1, N2, and REM. Ten 5-minute excerpts (10 epochs each) are cut from one night of one subject (recording SC4001E0). Annotators score them from scratch with the keyboard. The reference stages for the excerpts are in media/reference-stages.csv, for checking afterward. All ten excerpts keep five channels, and the EMG channel is a 1 Hz envelope in the source files.",
+    "The model_training block enables the signal-cnn trainer, which in epoch mode learns to classify each annotated epoch from the channels and writes proposed stages back as dashed pre-annotations on recordings nobody has finished. It needs at least three annotated recordings in its training split, and ten excerpts from one subject exercise the loop without teaching a model that generalizes across people."
+  ],
+  "datasetStats": [
+    {
+      "label": "Whole-night recordings (full database)",
+      "value": "197"
+    },
+    {
+      "label": "Sleep Cassette recordings",
+      "value": "153"
+    },
+    {
+      "label": "Stage labels",
+      "value": "W, R, 1, 2, 3, 4, M, ?"
+    },
+    {
+      "label": "Epoch length",
+      "value": "30 seconds"
+    },
+    {
+      "label": "Excerpts in this design",
+      "value": "10 (5 minutes each)"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "interval_label"
+  ],
+  "domain": [
+    "Sleep medicine",
+    "Neuroscience",
+    "Physiology"
+  ],
+  "useCase": [
+    "Sleep staging",
+    "Polysomnography scoring",
+    "Physiological signal annotation"
+  ],
+  "tags": [
+    "sleep-edf",
+    "sleep-edfx",
+    "polysomnography",
+    "hypnogram",
+    "eeg",
+    "sleep staging",
+    "rechtschaffen and kales",
+    "time series",
+    "physionet"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Kemp et al., IEEE Transactions on Biomedical Engineering 2000",
+  "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/11008419/",
+  "datasetUrl": "https://physionet.org/content/sleep-edfx/1.0.0/",
+  "doi": "10.1109/10.867928",
+  "datasetDoi": "10.13026/C2X676",
+  "citation": "@article{Kemp_2000,\n  title={Analysis of a sleep-dependent neuronal feedback loop: the slow-wave microcontinuity of the EEG},\n  volume={47},\n  ISSN={0018-9294},\n  url={http://dx.doi.org/10.1109/10.867928},\n  DOI={10.1109/10.867928},\n  number={9},\n  journal={IEEE Transactions on Biomedical Engineering},\n  publisher={Institute of Electrical and Electronics Engineers (IEEE)},\n  author={Kemp, B. and Zwinderman, A.H. and Tuk, B. and Kamphuisen, H.A.C. and Oberye, J.J.L.},\n  year={2000},\n  pages={1185--1194}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
