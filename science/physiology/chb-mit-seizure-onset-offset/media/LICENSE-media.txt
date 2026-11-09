@@ -1,0 +1,51 @@
+Media in this folder
+====================
+
+Files: chbmit_001.edf ... chbmit_010.edf, reference-seizures.csv
+
+Source: CHB-MIT Scalp EEG Database, case chb01, recordings chb01_01, chb01_02,
+chb01_03, chb01_04, chb01_05, chb01_15, chb01_16, chb01_18, chb01_21 and
+chb01_26, with seizure times from chb01-summary.txt.
+  https://physionet.org/files/chbmit/1.0.0/chb01/chb01_03.edf  (and the others)
+  https://physionet.org/files/chbmit/1.0.0/chb01/chb01-summary.txt
+Dataset page: https://physionet.org/content/chbmit/1.0.0/
+Dataset DOI: 10.13026/C2K01R
+Licence: Open Data Commons Attribution License v1.0
+  https://opendatacommons.org/licenses/by/1-0/
+
+What was changed (adaptation, ODC-By 1.0)
+-----------------------------------------
+Each chbmit_NNN.edf is a 60 to 141 second excerpt of one hourly source file.
+Five of the 23 channels were kept (F7-T7, T7-P7, P7-O1, F8-T8, T8-P8). Samples
+are byte-identical to the source, still 256 Hz and 16-bit. The EDF header start
+time was moved to the excerpt's start, and the record count was reduced. The
+patient and recording fields are unchanged from the source (the dataset
+authors replaced protected health information with surrogate values).
+The excerpts were cut by drafts/showcase-expansion/generators/chbmit_cut_excerpts.py
+in the potato-website repository, which reads the files by HTTP range request.
+
+reference-seizures.csv lists each excerpt's source file, start second within
+that file, length, and the seizure onset and end both within the excerpt and
+within the source file. The times are the "Seizure Start Time" and "Seizure
+End Time" values in chb01-summary.txt, which the dataset describes as the
+elapsed time in seconds from the beginning of each .edf file. Excerpts 1, 4
+and 7 come from files the summary lists with no seizure and have empty
+seizure fields. The table is a derived copy of the same annotations and is
+offered under the same licence.
+
+Attribution
+-----------
+Guttag J (Shoeb A, creator in the DataCite record). CHB-MIT Scalp EEG
+Database (version 1.0.0). PhysioNet (2010). https://doi.org/10.13026/C2K01R
+
+Shoeb A, Guttag J. Application of Machine Learning To Epileptic Seizure
+Detection. 27th International Conference on Machine Learning (ICML), 2010.
+https://icml.cc/Conferences/2010/papers/493.pdf
+
+The standard PhysioNet citation requested on the dataset page:
+Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, Johnson A, Mark RG,
+Heldt T. PhysioNet as a global platform for biomedical research. Nature
+Health 1:792-795 (2026). https://doi.org/10.1038/s44360-026-00096-z
+
+The excerpts are modified from the original files, and the authors and
+PhysioNet do not endorse this use.
