@@ -1,0 +1,80 @@
+{
+  "title": "PAMAP2 Physical Activity Monitoring: Labeling Activity Intervals on Wearable Signals",
+  "description": "Review and correct activity intervals on ten 150 second excerpts of real wrist IMU and heart-rate recordings from the PAMAP2 dataset. The design shows the time_series display with CSV signals, interval_label pre-annotations from the dataset's own labels, and signal-cnn activity labeling.",
+  "overview": [
+    "PAMAP2 is a wearable activity recognition dataset by Attila Reiss and Didier Stricker. Nine subjects, mostly employees or students at DFKI, wore three inertial measurement units (one over the wrist on the dominant arm, one on the chest, one on the dominant side's ankle, each sampled at 100 Hz) and a heart-rate monitor at about 9 Hz. The subjects followed a protocol of 12 activities, and some also performed optional ones, for 18 activities in all. Over 10 hours of data were collected, nearly 8 hours of them labeled. The dataset is released on the UCI Machine Learning Repository under CC BY 4.0.",
+    "PAMAP2's labels did not come from annotators inspecting the signals. The activity labels were entered through a GUI on the companion unit (a Viliv S5 UMPC) as the session went on. Segments between activities carry activityID 0, \"other (transient activities)\", which the dataset says to discard in any analysis. This design is therefore a re-labeling exercise on wearable IMU activity data, and it differs from the clinical ECG, EEG, and polysomnography designs in the same folder. Each of ten 150 second excerpts, cut from the Protocol recordings of seven subjects, shows heart rate, the wrist accelerometer, and the wrist gyroscope in stacked lanes, 30 seconds at a time. The dataset's own activity labels load as pre-annotations, and annotators move the boundaries to where the movement changes. The scheme offers all 19 activity names from the readme, and the excerpts use 13 of them. The signals are real, averaged from 100 Hz to 25 Hz and trimmed to seven of the 52 sensor columns, as media/LICENSE-media.txt records.",
+    "The model_training block turns on training and writeback. The signal-cnn trainer is chosen for the activity scheme on the /admin/training page. In free mode the trainer labels each recording sample by sample from all seven channels, trains on random 30-second crops, merges runs of one label into intervals. It trains on saved labels, and Potato never writes a prediction onto an item the model trained on. The signal display shows a model's intervals only for a recording whose events file and item supply none, and every excerpt here carries an events file, so no dashed proposal appears until an item's events entry is removed. The trainer needs at least three annotated recordings in its training split. Ten short excerpts from seven subjects exercise the loop and do not support a recognizer that generalizes to new people."
+  ],
+  "datasetStats": [
+    {
+      "label": "Subjects",
+      "value": "9"
+    },
+    {
+      "label": "Activities",
+      "value": "18 performed, 19 label IDs including \"other\""
+    },
+    {
+      "label": "Inertial units",
+      "value": "3 (wrist, chest, ankle) at 100 Hz"
+    },
+    {
+      "label": "Heart-rate monitor",
+      "value": "about 9 Hz"
+    },
+    {
+      "label": "Data collected",
+      "value": "over 10 hours, nearly 8 labeled"
+    },
+    {
+      "label": "Columns per row",
+      "value": "54"
+    },
+    {
+      "label": "Excerpts in this design",
+      "value": "10 (150 seconds each, 25 Hz, 7 channels)"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "interval_label"
+  ],
+  "domain": [
+    "Wearable sensing",
+    "Human activity recognition",
+    "Physiology"
+  ],
+  "useCase": [
+    "Activity segmentation",
+    "Wearable IMU labeling",
+    "Physiological signal annotation"
+  ],
+  "tags": [
+    "pamap2",
+    "physical activity monitoring",
+    "activity recognition",
+    "wearable",
+    "imu",
+    "accelerometer",
+    "gyroscope",
+    "heart rate",
+    "time series",
+    "uci"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Reiss and Stricker, ISWC 2012",
+  "paperUrl": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+  "datasetUrl": "https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring",
+  "doi": "10.1109/ISWC.2012.13",
+  "datasetDoi": "10.24432/C5NW2H",
+  "citation": "@inproceedings{Reiss_2012,\n  title={Introducing a New Benchmarked Dataset for Activity Monitoring},\n  url={http://dx.doi.org/10.1109/ISWC.2012.13},\n  DOI={10.1109/iswc.2012.13},\n  booktitle={2012 16th International Symposium on Wearable Computers},\n  publisher={IEEE},\n  author={Reiss, Attila and Stricker, Didier},\n  year={2012},\n  month=jun,\n  pages={108--109}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

@@ -1,0 +1,60 @@
+Media in this folder
+====================
+
+Files: pamap2_001 ... pamap2_010, each as .csv (sensor channels) and
+_events.tsv (the dataset's own activity labels). Twenty files, about 1.8 MB.
+
+Source: PAMAP2 Physical Activity Monitoring dataset, Protocol folder.
+  https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip
+Dataset page: https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring
+Dataset DOI: 10.24432/C5NW2H
+Creators: Attila Reiss (DFKI), with Didier Stricker
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), as stated
+  on the dataset page.
+  https://creativecommons.org/licenses/by/4.0/
+
+What was changed (adaptation, CC BY 4.0)
+----------------------------------------
+Each pamap2_NNN is a 150 second excerpt of one subject's Protocol recording
+(the source files are subject101.dat to subject109.dat). Start times are the
+source file's own timestamps, in seconds:
+
+  pamap2_001  subject 101,  249.98 s
+  pamap2_002  subject 102,  520.00 s
+  pamap2_003  subject 104,  799.99 s
+  pamap2_004  subject 105, 1189.98 s
+  pamap2_005  subject 108, 1899.97 s
+  pamap2_006  subject 106, 2519.97 s
+  pamap2_007  subject 101, 3039.98 s
+  pamap2_008  subject 105, 3559.98 s
+  pamap2_009  subject 102, 3480.00 s
+  pamap2_010  subject 107, 1320.00 s
+
+Of the 52 sensor columns, seven were kept: heart rate (column 3), and from the
+hand IMU the 3D acceleration with the +-16 g scale (columns 5-7) and the 3D
+gyroscope (columns 11-13). The chest and ankle IMUs, temperature, the +-6 g
+accelerometer, the magnetometer and the orientation columns were dropped.
+
+The 100 Hz rows were reduced to 25 Hz by averaging each 4 consecutive rows
+(NaN values ignored). Where a block had no value (heart rate is sampled at
+about 9 Hz, and the wireless IMUs drop samples), the previous row's value was
+repeated. Values were rounded (heart rate to 0.1 bpm, the IMU channels to 3
+decimals). Time starts at 0 in each excerpt.
+
+The _events.tsv files list the dataset's activityID column for the excerpt as
+one row per run of one label (onset and duration in seconds, trial_type = the
+activity name from readme.pdf, section II.2). ActivityID 0 is written as
+"other (transient activities)".
+
+The excerpts are modified from the original files, and the dataset's creators
+do not endorse this use. The excerpts were cut by a script kept outside
+this repository, and the transform is described above.
+
+Attribution
+-----------
+Reiss A, Stricker D. Introducing a New Benchmarked Dataset for Activity
+Monitoring. 16th International Symposium on Wearable Computers (ISWC), 2012.
+https://doi.org/10.1109/ISWC.2012.13
+
+Reiss A. PAMAP2 Physical Activity Monitoring. UCI Machine Learning
+Repository (2012). https://doi.org/10.24432/C5NW2H
