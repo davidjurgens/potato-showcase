@@ -1,0 +1,80 @@
+{
+  "title": "MultiChallenge: Multi-Turn Context Use Review",
+  "description": "Review MultiChallenge conversations by answering the benchmark's yes/no rubric question and tagging which earlier turns a response uses, ignores, or invents. The ten conversations are real CC BY 4.0 items, and the final candidate response on each is illustrative.",
+  "overview": [
+    "MultiChallenge is a multi-turn conversation benchmark from Scale AI, introduced by Deshpande, Sirdeshmukh, and colleagues in Findings of ACL 2025. It tests four challenge categories, instruction retention, inference memory of user information, reliable versioned editing, and self-coherence. The Hugging Face release holds 266 test conversations under CC BY 4.0, while the paper's Table 1 reports 273.",
+    "For automatic scoring the authors have human raters write one binary rubric question per conversation, answerable with only yes or no and judged on the final model response alone. A yes means the response passed. This design shows each real conversation with its rubric question verbatim, adds one illustrative candidate response as the last Assistant turn (the released data contains no model responses), and asks raters for the rubric answer, the challenge category, and a naturalness rating that mirror two of the paper's three review aspects. It also adds a context_attribution scheme, which the paper does not use. Raters tag turns as used_context_correctly, hallucinated_context, or ignored_context and click the earlier turn each tag draws on.",
+    "No trainer in Potato consumes context_attribution, so this design has no model_training block and the labels are not used to train anything. The exported JSON lines hold each rater's rubric answer, turn tags with source links, category, and rating, which lets you compare raters with each other. The benchmark's pass criteria apply to real model replies and not to these illustrative ones, and the illustrative replies are written so that some may pass the rubric and some may fail it, so raters' answers will not all be yes. The paper's two reviewer layers are approximated with two annotators per item, not a phase chain."
+  ],
+  "datasetStats": [
+    {
+      "label": "Test conversations (Hugging Face release)",
+      "value": "266"
+    },
+    {
+      "label": "Test conversations (paper, Table 1)",
+      "value": "273"
+    },
+    {
+      "label": "Challenge categories",
+      "value": "4"
+    },
+    {
+      "label": "Inference Memory / Instruction Retention / Reliable Version Editing / Self-Coherence (paper)",
+      "value": "113 / 69 / 41 / 50"
+    },
+    {
+      "label": "Average turns per conversation (paper)",
+      "value": "5"
+    },
+    {
+      "label": "Reviewer layers after editing (paper)",
+      "value": "2"
+    },
+    {
+      "label": "Judge alignment with human raters, rubric vs raw context (paper)",
+      "value": "93% vs 36%"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY 4.0"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "context_attribution",
+    "radio",
+    "likert"
+  ],
+  "domain": [
+    "NLP",
+    "AI Evaluation"
+  ],
+  "useCase": [
+    "Multi-Turn Dialogue",
+    "LLM Evaluation",
+    "Context Use"
+  ],
+  "tags": [
+    "multichallenge",
+    "multi-turn",
+    "instruction-retention",
+    "self-coherence",
+    "context-attribution",
+    "rubric"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Deshpande et al., Findings of ACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.findings-acl.958/",
+  "datasetUrl": "https://huggingface.co/datasets/ScaleAI/MultiChallenge",
+  "doi": "10.18653/v1/2025.findings-acl.958",
+  "citation": "@inproceedings{deshpande-etal-2025-multichallenge,\n    title = \"{M}ulti{C}hallenge: A Realistic Multi-Turn Conversation Evaluation Benchmark Challenging to Frontier {LLM}s\",\n    author = \"Deshpande, Kaustubh  and\n      Sirdeshmukh, Ved  and\n      Mols, Johannes Baptist  and\n      Jin, Lifeng  and\n      Hernandez-Cardona, Ed-Yeremai  and\n      Lee, Dean  and\n      Kritz, Jeremy  and\n      Primack, Willow E.  and\n      Yue, Summer  and\n      Xing, Chen\",\n    editor = \"Che, Wanxiang  and\n      Nabende, Joyce  and\n      Shutova, Ekaterina  and\n      Pilehvar, Mohammad Taher\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2025\",\n    month = jul,\n    year = \"2025\",\n    address = \"Vienna, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.findings-acl.958/\",\n    doi = \"10.18653/v1/2025.findings-acl.958\",\n    pages = \"18632--18702\",\n    ISBN = \"979-8-89176-256-5\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
