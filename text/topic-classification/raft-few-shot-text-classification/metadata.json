@@ -1,0 +1,72 @@
+{
+  "title": "RAFT Few-Shot Harm Classification of NeurIPS Impact Statements",
+  "description": "Label whether a NeurIPS 2020 impact statement mentions a harmful application, using ten real RAFT items and a SetFit trainer for prelabels.",
+  "overview": [
+    "RAFT (Real-world Annotated Few-shot Tasks) is a benchmark from Ought and collaborators that bundles 11 naturally occurring text classification tasks. Each task provides 50 labeled examples, plus task instructions and textual label names, and the test labels are held out for a leaderboard. The paper presents the 50-example budget as roughly the number of examples the authors saw people willing to label for a task with a few thousand unlabeled examples.",
+    "This design uses one task, NeurIPS impact statement risks. Annotators read the paper title and the broader impact statement from a NeurIPS 2020 paper and choose \"doesn't mention a harmful application\" or \"mentions a harmful application\". The instructions are the paper's own wording from appendix A.3. Contractors paid by Ought produced the original labels, with a majority vote of three annotators. The paper's appendix A.1 licenses the task's labels under CC BY 4.0 and the underlying impact statement dataset under MIT. The ten sample items are therefore real training examples with attribution. Other RAFT tasks are unlicensed, share-alike, or non-commercial and are not used. The design shows 10 of the 50 training items. The released labels stay in the data for reference and are withheld from annotators.",
+    "The model_training block turns training on, and the setfit trainer is chosen on /admin/training. Setfit fits text classification from a handful of labeled items per class. The trainer fine-tunes a sentence-transformer on pairs of labeled statements, fits a logistic head, and writes predictions onto statements nobody has labeled. The next annotator sees the predictions as prelabels to confirm or change. Training needs at least 8 labeled items by default. The trainer does not reproduce the GPT-3 baseline from the paper and does not deploy or serve a model."
+  ],
+  "datasetStats": [
+    {
+      "label": "Tasks in RAFT",
+      "value": "11"
+    },
+    {
+      "label": "Labeled examples per task",
+      "value": "50 (per task, not per class)"
+    },
+    {
+      "label": "NIS test items (unlabeled)",
+      "value": "150"
+    },
+    {
+      "label": "NIS classes",
+      "value": "2"
+    },
+    {
+      "label": "NIS training labels",
+      "value": "27 \"doesn't mention a harmful application\", 23 \"mentions a harmful application\""
+    },
+    {
+      "label": "Original annotators",
+      "value": "Three contractors per statement, majority vote"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "NLP",
+    "Few-Shot Learning",
+    "Research Ethics"
+  ],
+  "useCase": [
+    "Text Classification",
+    "Few-Shot Classification",
+    "Impact Statement Analysis"
+  ],
+  "tags": [
+    "raft",
+    "few-shot",
+    "neurips",
+    "impact-statements",
+    "setfit",
+    "text-classification",
+    "benchmark"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Alex et al., NeurIPS Datasets and Benchmarks 2021",
+  "paperUrl": "https://arxiv.org/abs/2109.14076",
+  "datasetUrl": "https://huggingface.co/datasets/ought/raft",
+  "doi": "10.48550/arXiv.2109.14076",
+  "citation": "@misc{alex2021raft,\n  doi = {10.48550/ARXIV.2109.14076},\n  url = {https://arxiv.org/abs/2109.14076},\n  author = {Alex, Neel and Lifland, Eli and Tunstall, Lewis and Thakur, Abhishek and Maham, Pegah and Riedel, C. Jess and Hine, Emmie and Ashurst, Carolyn and Sedille, Paul and Carlier, Alexis and Noetel, Michael and Stuhlmüller, Andreas},\n  keywords = {Computation and Language (cs.CL), Artificial Intelligence (cs.AI), Machine Learning (cs.LG)},\n  title = {RAFT: A Real-World Few-Shot Text Classification Benchmark},\n  publisher = {arXiv},\n  year = {2021}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

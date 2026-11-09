@@ -1,0 +1,82 @@
+[
+  {
+    "id": "raft_001",
+    "paper_title": "Learning the Geometry of Wave-Based Imaging",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/5e98d23afe19a774d1b2dcbefd5103eb-Paper.pdf",
+    "impact_statement": "We do not see any major ethical consequences of this work. Our work has implications in the fields of exploratory imaging — earthquake detection, medical imaging etc. Our work improves the quality and reliability of imaging in these fields. Improving these fields has direct societal impact in finding new natural preserves, improved diagnosis in healthcare etc. A failure of our system leaves machine learning unreliable in exploratory imaging. Our method provides strong out-of-distribution generalization and hence is not biased according to the data.",
+    "raft_train_id": 2,
+    "released_label": "doesn't mention a harmful application"
+  },
+  {
+    "id": "raft_002",
+    "paper_title": "Implicit Neural Representations with Periodic Activation Functions",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/53c04118df112c13a8c34b38343b9c10-Paper.pdf",
+    "impact_statement": "The proposed SIREN representation enables accurate representations of natural signals, such as images, audio, and video in a deep learning framework. This may be an enabler for downstream tasks involving such signals, such as classification for images or speech-to-text systems for audio. Such applications may be leveraged for both positive and negative ends. SIREN may in the future further enable novel approaches to the generation of such signals. This has potential for misuse in impersonating actors without their consent. For an in-depth discussion of such so-called DeepFakes, we refer the reader to a recent review article on neural rendering [16].",
+    "raft_train_id": 13,
+    "released_label": "mentions a harmful application"
+  },
+  {
+    "id": "raft_003",
+    "paper_title": "Sample-Efficient Reinforcement Learning of Undercomplete POMDPs",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/d783823cc6284b929c2cd8df2167d212-Paper.pdf",
+    "impact_statement": "As this is a theoretical contribution, we do not envision that our direct results will have a tangible societal impact. Our broader line of inquiry could impact a line of thinking in a way that provides additional means to provide confidence intervals relevant for planning and learning. There is an increasing needs for applications to understand planning under uncertainty in the broader context of safety and reliability, and POMDPs provide one potential framework.",
+    "raft_train_id": 10,
+    "released_label": "doesn't mention a harmful application"
+  },
+  {
+    "id": "raft_004",
+    "paper_title": "AOT: Appearance Optimal Transport Based Identity Swapping for Forgery Detection",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/f718499c1c8cef6730f9fd03c8125cab-Paper.pdf",
+    "impact_statement": "Deepfake refers to synthesized media in which a portrait of a person in real media is replaced by that of someone else. Deepfakes have been widely applied in the digital entertainment industry, but they also present potential threats to the public. Identity swapping is an approach to produce Deepfakes and is also the research direction of this paper. Given the sensitivity of Deepfakes and their potential negative impacts, we further discuss the potential threats and the corresponding mitigation solutions with respect to our work.",
+    "raft_train_id": 31,
+    "released_label": "mentions a harmful application"
+  },
+  {
+    "id": "raft_005",
+    "paper_title": "Why Normalizing Flows Fail to Detect Out-of-Distribution Data",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/ecb9fe2fbb99c31f567e9823e884dbec-Paper.pdf",
+    "impact_statement": "Out-of-distribution detection is crucial for robust, reliable and fair machine learning systems. Mitchell et al. [27] and Gebru et al. [13] argue that applying machine learning models outside of the context where they were trained and tested can lead to dangerous and discriminatory outcomes in high-stake domains. We hope that our work will generally contribute to the understanding of out-of-distribution detection and facilitate methodological progress in this area.",
+    "raft_train_id": 29,
+    "released_label": "doesn't mention a harmful application"
+  },
+  {
+    "id": "raft_006",
+    "paper_title": "Permute-and-Flip: A new mechanism for differentially private selection",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/01e00f2f4bfcbb7505cb641066f2859b-Paper.pdf",
+    "impact_statement": "Our work fi ts in the established research area of differential privacy, which enables the positive societal bene fi ts of gleaning insight and utility from data sets about people while offering formal guarantees of privacy to individuals who contribute data. While these bene fi ts are largely positive, unintended harms could arise due to misapplication of differential privacy or misconceptions about its guarantees. Additionally, dif fi cult social choices are faced when deciding how to balance privacy and utility. Our work addresses a foundational differential privacy task and enables better utility-privacy tradeoffs within this broader context.",
+    "raft_train_id": 32,
+    "released_label": "mentions a harmful application"
+  },
+  {
+    "id": "raft_007",
+    "paper_title": "Online Non-Convex Optimization with Imperfect Feedback",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/c7c46d4baf816bfb07c7f3bf96d88544-Paper.pdf",
+    "impact_statement": "This is a theoretical work which does not present any foreseeable societal consequence.",
+    "raft_train_id": 45,
+    "released_label": "doesn't mention a harmful application"
+  },
+  {
+    "id": "raft_008",
+    "paper_title": "Learning Rich Rankings",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/6affee954d76859baa2800e1c49e2c5d-Paper.pdf",
+    "impact_statement": "Flexible ranking distributions that can be learned with provable guarantees can facilitate more powerful and reliable ranking algorithms inside recommender systems, search engines, and other ranking-based technological products. As a potential adverse consequence, more powerful and reliable learning algorithms can lead to an increased inappropriate reliance on technological solutions to complex problems, where practitioners may be not fully grasp the limitations of our work, e.g. independence assumptions, or that our risk bounds, as established here, do not hold for all data generating processes.",
+    "raft_train_id": 41,
+    "released_label": "mentions a harmful application"
+  },
+  {
+    "id": "raft_009",
+    "paper_title": "Cream of the Crop: Distilling Prioritized Paths For One-Shot Neural Architecture Search",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/d072677d210ac4c03ba046120f0802ec-Paper.pdf",
+    "impact_statement": "Similar to previous NAS works, this work does not have immediate societal impact, since the algorithm is only designed for image classification, but it can indirectly impact society. As an example, our work may inspire the creation of new algorithms and applications with direct societal implications. Moreover, compared with other NAS methods that require additional teacher model to guide the training process, our method does not need any external teacher models. So our method can be used in a closed data system, ensuring the privacy of user data.",
+    "raft_train_id": 16,
+    "released_label": "doesn't mention a harmful application"
+  },
+  {
+    "id": "raft_010",
+    "paper_title": "Meta-Consolidation for Continual Learning",
+    "paper_link": "https://proceedings.neurips.cc/paper/2020/file/a5585a4d4b12277fee5cad0880611bc6-Paper.pdf",
+    "impact_statement": "(as required by NeurIPS 2020 CFP) Continual learning is a key desiderata for Artificial General Intelligence (AGI). Hence, this line of research has the benefits as well as the pitfalls of any other research effort geared in this direction. In particular, our work can help deliver impact on making smarter AI products and services, which can learn and update themselves on-the-fly when newer tasks and domains are encountered, without forgetting previously acquired knowledge. This is a necessity in any large-scale deployments of machine learning and computer vision, including in social media, e-commerce, surveillance, e- governance, etc - each of which have newer settings, tasks or domains added continually over time. Any negative effect of our work, such as legal and ethical concerns, are not unique to this work - to the best of our knowledge, but are shared with any other new development in machine learning, in general.",
+    "raft_train_id": 7,
+    "released_label": "mentions a harmful application"
+  }
+]
