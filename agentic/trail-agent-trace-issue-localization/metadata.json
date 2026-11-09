@@ -1,0 +1,34 @@
+{
+  "title": "TRAIL: Agent Trace Issue Localization",
+  "description": "Mark each span of an agent trace as correct or incorrect, then assign TRAIL's error category and an impact level to the faulty spans. The ten sample traces are illustrative, written for this showcase, because the TRAIL dataset is gated.",
+  "overview": [
+    "TRAIL (Trace Reasoning and Agentic Issue Localization) is a benchmark from Patronus AI for finding errors in long agent execution traces. The paper by Deshpande et al. describes 148 annotated traces with 1,987 OpenTelemetry spans, drawn from GAIA and SWE Bench runs, and 575 of the spans exhibit at least one error. It also proposes a taxonomy with three top-level groups, Reasoning Errors, System Execution Errors, and Planning and Coordination Errors, plus a Domain Specific Errors entry. The best model the authors tested reached 11% joint accuracy on category and location.",
+    "In the paper's protocol, four annotators with software engineering and log debugging expertise read each trace span by span. For every error they recorded the span ID, the taxonomy category, the evidence, a description, and an impact of Low, Medium, or High. The full taxonomy with the paper's own glosses is quoted in the config header. This design follows the taxonomy and the three impact levels, and it uses Potato's trajectory_eval scheme, which shows one card per span with correct and incorrect buttons, an error-type menu grouped by the taxonomy's middle level, an impact choice, and a rationale box. The impact choices show the scheme's required weights (-1, -3, and -5), which are not from TRAIL and are not used to compute a score.",
+    "TRAIL is distributed through a gated Hugging Face repository, so every trace in this design is illustrative. The ten traces were written for the showcase in a span-and-step shape, and none of TRAIL's traces or error annotations are copied. The scheme stores one error type per span, while TRAIL allows several errors on one span and records evidence as its own field, so annotators name a second error and quote evidence in the rationale. Trace-level reliability, security, instruction adherence, and plan optimality ratings are left out. No model_training block is included, because no Potato trainer reads trajectory_eval labels. The prm-reward trainer consumes process_reward, a different scheme."
+  ],
+  "datasetStats": [
+    {"label": "Annotated traces", "value": "148"},
+    {"label": "OpenTelemetry spans", "value": "1,987, of which 575 exhibit at least one error"},
+    {"label": "Total errors", "value": "841"},
+    {"label": "Trace sources", "value": "GAIA and SWE Bench"},
+    {"label": "Annotators", "value": "4"},
+    {"label": "Agreement set", "value": "63 traces"},
+    {"label": "Sample items here", "value": "10 illustrative traces written for this design"}
+  ],
+  "category": "evaluation",
+  "annotationTypes": ["trajectory_eval"],
+  "domain": ["Agentic AI", "Software Engineering", "LLM Evaluation"],
+  "useCase": ["Agent Trace Debugging", "Error Taxonomy Annotation", "Agent Evaluation"],
+  "tags": ["trail", "agent-traces", "error-taxonomy", "opentelemetry", "span-annotation", "illustrative"],
+  "complexity": "intermediate",
+  "paperReference": "Deshpande et al., arXiv 2025",
+  "paperUrl": "https://arxiv.org/abs/2505.08638",
+  "datasetUrl": "https://huggingface.co/datasets/PatronusAI/TRAIL",
+  "doi": "10.48550/arXiv.2505.08638",
+  "citation": "@misc{deshpande2025trail,\n  title = {TRAIL: Trace Reasoning and Agentic Issue Localization},\n  author = {Deshpande, Darshan and Gangal, Varun and Mehta, Hersh and Krishnan, Jitin and Kannappan, Anand and Qian, Rebecca},\n  year = {2025},\n  publisher = {arXiv},\n  doi = {10.48550/ARXIV.2505.08638},\n  url = {https://arxiv.org/abs/2505.08638}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
