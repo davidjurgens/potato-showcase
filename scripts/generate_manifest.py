@@ -34,7 +34,7 @@ SKIP_DIRS = {"node_modules", ".git", ".claude", "scripts"}
 
 #: Repo-root directories that hold designs.
 CATEGORIES = ("text", "semeval", "video", "image", "audio", "evaluation",
-              "preference-learning", "agentic", "multimodal", "templates")
+              "preference-learning", "agentic", "multimodal", "science", "templates")
 
 
 def _load_yaml(path: str):
