@@ -1,0 +1,74 @@
+{
+  "title": "NuInsSeg: Outline Nuclei and Ambiguous Areas in H&E Histology",
+  "description": "Annotators outline nuclei and mark ambiguous areas with polygons on ten real H&E patches from the CC BY NuInsSeg dataset. The design shows a two-label polygon scheme with zoom and pan, and Cellpose fine-tuning that writes outlines back as prelabels.",
+  "overview": [
+    "NuInsSeg was made at the Medical University of Vienna and released by Mahbod and colleagues in Scientific Data in 2024. It holds 665 image patches of 512 by 512 pixels with 30,698 segmented nuclei from 31 human and mouse organs, scanned at 40x. The dataset and the paper are CC BY 4.0. It also provides ambiguous area masks for the entire dataset, which mark parts of an image where precise manual annotation is impossible even for experts.",
+    "This design differs from the sibling DSB2018 nucleus design in two ways. The images are H&E-stained histology across many human and mouse organs instead of the mixed fluorescence and histology images of DSB2018, and the scheme carries a second label, ambiguous area, beside nucleus. In the original protocol, three students with a background in cell biology outlined nuclei and ambiguous areas as ImageJ freehand ROIs, and a senior cell biologist controlled and corrected the result. Here annotators draw polygons (or freeform outlines) in the browser. The review step is not modeled, although two annotators' polygons can be compared at /admin/iaa. The ten sample patches are real, unmodified NuInsSeg images and no masks are included.",
+    "The model_training block turns on training and write-back, and you choose the cellpose trainer on the admin training page. That trainer fine-tunes Cellpose on the outlines annotators drew and predicts polygons for patches nobody has outlined, written back as prelabels to correct. Cellpose has no notion of class, so it trains on every outline in the scheme, ambiguous areas included, and labels each prediction nucleus. Train it once nuclei dominate what was drawn. The sam-finetune trainer fine-tunes only SAM's mask decoder, to turn boxes from an earlier detection run into outlines, and does not find nuclei itself."
+  ],
+  "datasetStats": [
+    {
+      "label": "Image patches",
+      "value": "665, each 512 by 512 pixels"
+    },
+    {
+      "label": "Segmented nuclei",
+      "value": "30,698"
+    },
+    {
+      "label": "Organs",
+      "value": "31 human and mouse organs"
+    },
+    {
+      "label": "Human and mouse patches",
+      "value": "472 human (23,247 nuclei) and 193 mouse (7,451 nuclei)"
+    },
+    {
+      "label": "Sample images",
+      "value": "10 real patches from 6 human and 4 mouse organs"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY 4.0"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "image_annotation"
+  ],
+  "domain": [
+    "histopathology",
+    "microscopy"
+  ],
+  "useCase": [
+    "nucleus segmentation",
+    "instance segmentation",
+    "ambiguous region marking",
+    "model-assisted annotation"
+  ],
+  "tags": [
+    "nuinsseg",
+    "h&e",
+    "histology",
+    "nucleus segmentation",
+    "ambiguous area",
+    "cellpose",
+    "sam-finetune",
+    "polygon annotation"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Mahbod et al., Scientific Data 2024",
+  "paperUrl": "https://doi.org/10.1038/s41597-024-03117-2",
+  "datasetUrl": "https://zenodo.org/records/10518968",
+  "doi": "10.1038/s41597-024-03117-2",
+  "datasetDoi": "10.5281/zenodo.10518968",
+  "citation": "@article{Mahbod_2024,\n  title = {NuInsSeg: A fully annotated dataset for nuclei instance segmentation in H\\&E-stained histological images},\n  author = {Mahbod, Amirreza and Polak, Christine and Feldmann, Katharina and Khan, Rumsha and Gelles, Katharina and Dorffner, Georg and Woitek, Ramona and Hatamikia, Sepideh and Ellinger, Isabella},\n  journal = {Scientific Data},\n  volume = {11},\n  number = {1},\n  year = {2024},\n  month = mar,\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1038/s41597-024-03117-2}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
