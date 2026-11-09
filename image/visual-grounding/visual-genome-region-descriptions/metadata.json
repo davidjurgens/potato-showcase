@@ -1,0 +1,74 @@
+{
+  "title": "Visual Genome: Region Descriptions for Images",
+  "description": "Annotators draw bounding boxes on photographs and write a short description of each boxed region. The task is the Visual Genome region description task. Ten openly licensed Commons photographs stand in for the dataset's own images, and the design shows region_caption with the vlm-sft trainer.",
+  "overview": [
+    "Visual Genome is a dataset of images densely annotated with region descriptions, objects, attributes, relationships, and question-answer pairs. Ranjay Krishna, Yuke Zhu, Oliver Groth, and nine coauthors introduced it in the International Journal of Computer Vision in 2017. The dataset uses 108,249 images from the intersection of MS-COCO and YFCC100M, with an average of 42 region descriptions per image.",
+    "The region description task asks a worker to draw bounding boxes and write a description for the region each box encloses. In the arXiv preprint's words, a worker \"is asked to draw three bounding boxes and write three descriptions for the region enclosed by each box.\" Each description is \"a phrase ranging from 1 to 16 words in length,\" the box must cover every object the description mentions, and regions may overlap heavily when the descriptions differ. The original collection ran on Amazon Mechanical Turk. It showed workers earlier descriptions of the same image so that new ones differed.",
+    "This design reproduces that task with an image_annotation canvas for the boxes and a region_caption scheme that attaches one description to each box. Annotators describe regions independently, and two annotators see each image, so the admin IAA report can compare their captions with a token-overlap distance. Visual Genome's own images carry Flickr and COCO licences that vary by photo, so the ten sample images are different, openly licensed photographs from Wikimedia Commons, each credited under CC0 or CC BY. They are not Visual Genome images, and the paper's annotations are not reproduced.",
+    "In the model_training block, the vlm-sft trainer fine-tunes a vision-language model on the regions annotators have drawn. Each captioned region becomes one training example, with the region drawn on the image as a red box and named by its coordinates, and the caption as the answer. The trainer needs the train-vision extra and a GPU for real models. Its caption predictions are scored on held-out items and are not written back as prelabels, because the drawn regions are the annotator's own answer."
+  ],
+  "datasetStats": [
+    {
+      "label": "Images",
+      "value": "108,249 (Section 5.1)"
+    },
+    {
+      "label": "Region descriptions per image",
+      "value": "50 collected, 42 on average"
+    },
+    {
+      "label": "Description length",
+      "value": "1 to 16 words"
+    },
+    {
+      "label": "Crowd workers",
+      "value": "Over 33,000 unique workers on Amazon Mechanical Turk"
+    },
+    {
+      "label": "Annotation licence",
+      "value": "CC BY 4.0"
+    },
+    {
+      "label": "Sample images here",
+      "value": "10 CC0 or CC BY photographs from Wikimedia Commons"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "image_annotation",
+    "region_caption"
+  ],
+  "domain": [
+    "Computer Vision",
+    "NLP"
+  ],
+  "useCase": [
+    "Dense Captioning",
+    "Region Description",
+    "Vision-Language Training",
+    "Image Captioning"
+  ],
+  "tags": [
+    "visual genome",
+    "region description",
+    "dense captioning",
+    "region caption",
+    "bounding box",
+    "vlm-sft",
+    "ijcv"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Krishna et al., IJCV 2017",
+  "paperUrl": "https://doi.org/10.1007/s11263-016-0981-7",
+  "datasetUrl": "https://homes.cs.washington.edu/~ranjay/visualgenome/index.html",
+  "doi": "10.1007/s11263-016-0981-7",
+  "citation": "@article{Krishna_2017,\n  title = {Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations},\n  volume = {123},\n  ISSN = {1573-1405},\n  url = {http://dx.doi.org/10.1007/s11263-016-0981-7},\n  DOI = {10.1007/s11263-016-0981-7},\n  number = {1},\n  journal = {International Journal of Computer Vision},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Krishna, Ranjay and Zhu, Yuke and Groth, Oliver and Johnson, Justin and Hata, Kenji and Kravitz, Joshua and Chen, Stephanie and Kalantidis, Yannis and Li, Li-Jia and Shamma, David A. and Bernstein, Michael S. and Fei-Fei, Li},\n  year = {2017},\n  month = feb,\n  pages = {32--73}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
