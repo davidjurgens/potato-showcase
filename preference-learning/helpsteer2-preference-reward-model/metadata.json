@@ -1,0 +1,69 @@
+{
+  "title": "HelpSteer2-Preference: Seven-Point Preference Strength for Reward Models",
+  "description": "Judge which of two real HelpSteer2 responses is better on the paper's -3 to 3 preference scale, flag pairs where neither response is valid, and write a justification. Shows a pairwise scale scheme feeding the reward-model trainer.",
+  "overview": [
+    "HelpSteer2-Preference is the preference subset of NVIDIA's HelpSteer2, a CC BY 4.0 dataset of prompts with pairs of model responses, annotated through Scale AI. Wang et al. released it to compare Bradley-Terry reward models, trained on which response was preferred, with regression reward models, trained on rating scores. The paper reports 7,118 preference pairs after filtering, with 6,766 in the training split and 352 in the validation split.",
+    "Each annotator saw a prompt and two responses and chose among seven options. The options run from -3 (Response 1 is much better) to 3 (Response 2 is much better), with no 0 and a separate -100 for pairs where neither response is valid. The paper forced a choice on purpose, to discourage sitting on the fence and to make annotators look closer at small differences. The vendor was asked to give each task to 3 to 5 annotators, and each also wrote a justification. This design reproduces the scale with a pairwise scheme in scale mode from -3 to 3, a radio for the invalid flag, and a multiline justification box. It omits the five Likert ratings per response that annotators gave first. Potato's slider rests on 0 and cannot exclude it, so the no-tie rule appears in the instructions and is not enforced. The ten items are real rows from the released preference file, with the paper's aggregate strength stored beside each item for comparison. The pairwise-preference-rationale design on this site uses a five-option radio with confidence and factor checkboxes. This one follows the paper's seven-point wording and its training loop.",
+    "Training uses the reward-model trainer, which fits a scalar reward model with the Bradley-Terry loss, the objective used to train reward models for RLHF. For a scale answer, the response on the side the slider leans toward wins, weighted by how far it leans, so -3 and 3 count fully and answers of 0 are skipped. Each reward is computed for a response given the item's prompt. After a run on /admin/training, predictions on unlabeled items are written back as prelabels on the scale. The trainer learns from the labels collected in the study and does not reproduce the paper's reward model."
+  ],
+  "datasetStats": [
+    {
+      "label": "Preference pairs after filtering",
+      "value": "7,118 (6,766 train, 352 validation)"
+    },
+    {
+      "label": "Preference options",
+      "value": "7 (-3 to -1, 1 to 3, and -100 for neither valid)"
+    },
+    {
+      "label": "Annotators per task",
+      "value": "3 to 5"
+    },
+    {
+      "label": "Agreement on raw preferences (quadratic-weighted kappa)",
+      "value": "0.489, rising to 0.843 after filtering"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY 4.0"
+    }
+  ],
+  "category": "preference",
+  "annotationTypes": [
+    "pairwise",
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "NLP",
+    "AI Alignment"
+  ],
+  "useCase": [
+    "Reward Modeling",
+    "RLHF",
+    "Preference Learning"
+  ],
+  "tags": [
+    "helpsteer2",
+    "helpsteer2-preference",
+    "reward model",
+    "bradley-terry",
+    "preference strength",
+    "rlhf",
+    "pairwise"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Wang et al., arXiv 2024",
+  "paperUrl": "https://arxiv.org/abs/2410.01257",
+  "datasetUrl": "https://huggingface.co/datasets/nvidia/HelpSteer2",
+  "doi": "10.48550/arXiv.2410.01257",
+  "citation": "@misc{wang2024helpsteer2preference,\n  author = {Wang, Zhilin and Bukharin, Alexander and Delalleau, Olivier and Egert, Daniel and Shen, Gerald and Zeng, Jiaqi and Kuchaiev, Oleksii and Dong, Yi},\n  title = {HelpSteer2-Preference: Complementing Ratings with Preferences},\n  publisher = {arXiv},\n  year = {2024},\n  doi = {10.48550/ARXIV.2410.01257},\n  url = {https://arxiv.org/abs/2410.01257}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
