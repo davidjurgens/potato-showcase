@@ -1,0 +1,66 @@
+{
+  "title": "BBBC038 (2018 Data Science Bowl): Outline Every Nucleus",
+  "description": "Annotators draw one polygon per nucleus on ten real images from the CC0 2018 Data Science Bowl set (BBBC038). The design shows the polygon tool with zoom and pan, and Cellpose fine-tuning that writes nucleus outlines back as prelabels.",
+  "overview": [
+    "The 2018 Data Science Bowl dataset (BBBC038) was assembled by the Broad Institute Imaging Platform from images contributed by many laboratories. It holds 841 2D light microscopy images with 37,333 manually annotated nuclei from more than 30 experiments, 22 cell types, and fluorescent and histology stains. The images and annotations are released under CC0.",
+    "The original annotations are one mask per nucleus, with no pixel in two masks. Expert biologists made them with an assisted superpixel tool or by outlining nuclei in GIMP, and each annotation was made by one expert biologist and reviewed by the others. This design adapts that protocol to the browser. Annotators draw one polygon per nucleus with the polygon tool, with zoom and pan for crowded fields. The ten sample images are real stage 1 training images, and no masks are included.",
+    "The model_training block uses the cellpose trainer, which fine-tunes Cellpose on the polygons annotators drew and predicts nucleus polygons for images nobody has outlined, written back as prelabels to correct. It reads local image files, so the images ship in media/. The sam-finetune trainer is also available. It fine-tunes only SAM's mask decoder, to turn boxes from an earlier detection run into outlines, and does not detect nuclei itself."
+  ],
+  "datasetStats": [
+    {
+      "label": "Images",
+      "value": "841 in total (670 training, 65 first-stage test, 106 second-stage test)"
+    },
+    {
+      "label": "Annotated nuclei",
+      "value": "37,333 (29,464 in the training set)"
+    },
+    {
+      "label": "Experiments",
+      "value": "31, covering 22 cell types and 15 image resolutions"
+    },
+    {
+      "label": "Sample images",
+      "value": "10 real stage 1 training images"
+    },
+    {
+      "label": "Licence",
+      "value": "CC0"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "image_annotation"
+  ],
+  "domain": [
+    "microscopy",
+    "cell biology"
+  ],
+  "useCase": [
+    "nucleus segmentation",
+    "instance segmentation",
+    "model-assisted annotation"
+  ],
+  "tags": [
+    "bbbc038",
+    "data science bowl 2018",
+    "nucleus segmentation",
+    "cellpose",
+    "sam-finetune",
+    "polygon annotation"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Caicedo et al., Nature Methods 2019",
+  "paperUrl": "https://doi.org/10.1038/s41592-019-0612-7",
+  "datasetUrl": "https://bbbc.broadinstitute.org/BBBC038",
+  "doi": "10.1038/s41592-019-0612-7",
+  "citation": "@article{Caicedo_2019,\n  title = {Nucleus segmentation across imaging experiments: the 2018 Data Science Bowl},\n  author = {Caicedo, Juan C. and Goodman, Allen and Karhohs, Kyle W. and Cimini, Beth A. and Ackerman, Jeanelle and Haghighi, Marzieh and Heng, CherKeng and Becker, Tim and Doan, Minh and McQuin, Claire and Rohban, Mohammad and Singh, Shantanu and Carpenter, Anne E.},\n  journal = {Nature Methods},\n  volume = {16},\n  number = {12},\n  pages = {1247--1253},\n  year = {2019},\n  month = oct,\n  publisher = {Springer Science and Business Media LLC},\n  doi = {10.1038/s41592-019-0612-7}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
