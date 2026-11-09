@@ -1,0 +1,80 @@
+{
+  "title": "VideoPhy-2: Generated Video Physics Evaluation",
+  "description": "Rate generated videos for semantic adherence and physical commonsense, label candidate physical rules, and mark the frame where the physics breaks, using the VideoPhy-2 scales and rule labels. The clips and rules are illustrative and generated for this design.",
+  "overview": [
+    "VideoPhy-2 is a benchmark for physical commonsense in text-to-video generation by Bansal, Peng, Bitton, Goldenberg, Grover, and Chang. The paper describes 197 unique actions, 3,940 captions, and 6,800 generated videos from seven text-to-video models, with about 102K human annotations. The paper reports 590 test prompts built from 197 actions with three captions each. The dataset card lists the data as MIT and links the generated videos by URL without stating redistribution terms, so this design contains no VideoPhy-2 videos.",
+    "Annotators rate each video twice on a five-point scale labeled Very Unlikely, Unlikely, Neutral, Likely, and Very Likely. Semantic adherence asks whether the prompt is grounded in the video, and physical commonsense asks whether the video follows the physical laws of the real world intuitively. For each of three LLM-generated candidate rules they also choose violated, followed, or cannot be determined. This design quotes those scales and labels, and it adds a rollout_evaluation scheme with the violations layer for marking the frame at which the physics first breaks, a Potato addition that VideoPhy-2 does not collect. The ten clips are synthetic, each coherent or built with one defect, and the prompts and candidate rules are written for this design.",
+    "There is no model_training block, because Potato has no trainer that consumes rollout_evaluation. The paper trains its own auto-rater, which is outside Potato. The paper recruited 12 annotators on Amazon Mechanical Turk, which has since closed, and this config asks for three annotators per item so that agreement on the break frame can be computed."
+  ],
+  "datasetStats": [
+    {
+      "label": "Unique actions (paper)",
+      "value": "197"
+    },
+    {
+      "label": "Captions (paper)",
+      "value": "3,940"
+    },
+    {
+      "label": "Generated videos (paper)",
+      "value": "6,800"
+    },
+    {
+      "label": "Text-to-video models (paper)",
+      "value": "7"
+    },
+    {
+      "label": "Human annotations (paper)",
+      "value": "102K"
+    },
+    {
+      "label": "Annotators per video (paper)",
+      "value": "3"
+    },
+    {
+      "label": "Sample clips in this design",
+      "value": "10 (synthetic)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "likert",
+    "radio",
+    "rollout_evaluation",
+    "text"
+  ],
+  "domain": [
+    "Video Generation",
+    "Robotics",
+    "Multimodal"
+  ],
+  "useCase": [
+    "Physical Commonsense Evaluation",
+    "Generated Video Quality",
+    "Break-Point Localization"
+  ],
+  "tags": [
+    "videophy-2",
+    "videophy2",
+    "video-generation",
+    "physical-commonsense",
+    "world-model",
+    "rollout-evaluation",
+    "text-to-video",
+    "illustrative"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Bansal et al., arXiv 2025",
+  "paperUrl": "https://arxiv.org/abs/2503.06800",
+  "datasetUrl": "https://huggingface.co/datasets/videophysics/videophy2_test",
+  "doi": "10.48550/arXiv.2503.06800",
+  "citation": "@misc{bansal2025videophy2,\n    title = {VideoPhy-2: A Challenging Action-Centric Physical Commonsense Evaluation in Video Generation},\n    author = {Bansal, Hritik and Peng, Clark and Bitton, Yonatan and Goldenberg, Roman and Grover, Aditya and Chang, Kai-Wei},\n    publisher = {arXiv},\n    year = {2025},\n    doi = {10.48550/ARXIV.2503.06800},\n    url = {https://arxiv.org/abs/2503.06800}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

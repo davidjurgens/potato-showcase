@@ -1,0 +1,18 @@
+Media in this folder
+====================
+
+All files under clips/ are synthetic. They were generated for this design by a
+numpy script that renders ten five-second, 25 fps, 320x240 clips (a disc or a
+block on a flat ground line) and encodes them as VP9 WebM with ffmpeg. Each
+clip is either coherent or contains one deliberate physical defect (a ball that
+stops in mid air, a block that passes through a wall, colors that swap, an
+object that vanishes, a ball that grows, falls upward, or changes color).
+No frame is taken from VideoPhy-2 or from any video generation model.
+
+Source:       none (generated; not derived from VideoPhy-2 data)
+Dataset:      VideoPhy-2 is cited for its rating scales and rule labels only
+              (https://huggingface.co/datasets/videophysics/videophy2_test,
+              MIT on the dataset card; the card gives no redistribution terms
+              for the generated videos it links)
+Licence:      CC0 1.0 for the generated files in this folder
+Attribution:  none required
