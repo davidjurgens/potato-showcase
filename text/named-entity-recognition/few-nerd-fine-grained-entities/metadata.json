@@ -1,0 +1,71 @@
+{
+  "title": "Few-NERD: Fine-Grained Named Entity Recognition",
+  "description": "Few-NERD is a Wikipedia-based named entity dataset with 8 coarse and 66 fine-grained entity types. This Potato design shows span labeling with all 66 types and a token-classification training loop, on illustrative sample sentences.",
+  "overview": [
+    "Few-NERD was introduced by Ning Ding, Guangwei Xu, Yulin Chen, and colleagues at ACL-IJCNLP 2021. It consists of 188,238 sentences from Wikipedia, annotated with a hierarchy of 8 coarse-grained and 66 fine-grained entity types. The authors built it as a benchmark for few-shot named entity recognition, and the dataset is released under CC BY-SA 4.0.",
+    "In the annotation protocol, each paragraph is independently annotated by two annotators, and an experienced expert then reviews the paragraph and makes the final decision. For each batch, 10% of sentences are double-checked, and a batch with sentence-level accuracy below 95% is re-annotated. The paper's example shows why fine types matter. In a sentence about the album London by the band Jesus Jones, London is an art-music entity and not a location-GPE entity.",
+    "Potato span labels are flat, so this design encodes the hierarchy in the label names. Each of the 66 labels reads coarse-fine, such as art-music or location-GPE, and carries the color of its coarse type. The sample sentences are illustrative. They were written for this design because the dataset's share-alike licence applies to its text. Two annotators per item echo the paper's double annotation, and the expert adjudication pass is not modeled.",
+    "The model_training block uses the hf-token-classification trainer, which fine-tunes a Hugging Face transformer to tag spans from the labeled sentences. A finished run writes predicted spans onto unlabeled sentences as prelabels for the next annotator to confirm or correct. The design does not serve or deploy the trained model."
+  ],
+  "datasetStats": [
+    {
+      "label": "Coarse entity types",
+      "value": "8"
+    },
+    {
+      "label": "Fine-grained entity types",
+      "value": "66"
+    },
+    {
+      "label": "Sentences",
+      "value": "188,238"
+    },
+    {
+      "label": "Entities",
+      "value": "491.7k"
+    },
+    {
+      "label": "Annotators",
+      "value": "70 annotators and 10 experienced experts"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY-SA 4.0"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "NLP",
+    "Encyclopedic Text"
+  ],
+  "useCase": [
+    "Named Entity Recognition",
+    "Fine-Grained Entity Typing",
+    "Few-Shot Learning"
+  ],
+  "tags": [
+    "few-nerd",
+    "ner",
+    "fine-grained",
+    "wikipedia",
+    "token-classification",
+    "few-shot"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Ding et al., ACL 2021",
+  "paperUrl": "https://aclanthology.org/2021.acl-long.248/",
+  "datasetUrl": "https://github.com/thunlp/Few-NERD",
+  "doi": "10.18653/v1/2021.acl-long.248",
+  "citation": "@inproceedings{ding-etal-2021-nerd,\n    title = \"Few-{NERD}: A Few-shot Named Entity Recognition Dataset\",\n    author = \"Ding, Ning  and\n      Xu, Guangwei  and\n      Chen, Yulin  and\n      Wang, Xiaobin  and\n      Han, Xu  and\n      Xie, Pengjun  and\n      Zheng, Haitao  and\n      Liu, Zhiyuan\",\n    editor = \"Zong, Chengqing  and\n      Xia, Fei  and\n      Li, Wenjie  and\n      Navigli, Roberto\",\n    booktitle = \"Proceedings of the 59th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)\",\n    month = aug,\n    year = \"2021\",\n    address = \"Online\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2021.acl-long.248/\",\n    doi = \"10.18653/v1/2021.acl-long.248\",\n    pages = \"3198--3213\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
