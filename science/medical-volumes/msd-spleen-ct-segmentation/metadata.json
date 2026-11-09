@@ -1,0 +1,74 @@
+{
+  "title": "MSD Spleen: Spleen Segmentation on Portal-Venous CT",
+  "description": "Paint the spleen on CT volumes in three linked views with window presets, then train a 3D U-Net that prelabels the remaining volumes. The sample volumes are synthetic phantoms made for this design, so the items are illustrative and not Medical Segmentation Decathlon images.",
+  "overview": [
+    "The Medical Segmentation Decathlon (MSD) is a collection of ten segmentation data sets from Antonelli et al. (2022), built for a challenge that tested whether one algorithm generalizes across tasks. The Spleen task holds 61 portal-venous phase CT scans from patients undergoing chemotherapy treatment for liver metastases, acquired at Memorial Sloan Kettering Cancer Center. The target region is the spleen, and the paper says the task was selected for its large variation in field of view. The data are released as NIfTI under CC BY-SA 4.0.",
+    "For each task the paper states that a pixel-level label annotation was provided according to that task's definition. Its Discussion notes that annotations came from a single human rater, and its Methods note that inter-rater reliability estimates are not available. This design reproduces the one-label voxel mask in Potato's volume_annotation scheme, with axial, coronal, and sagittal views, a brush, an eraser, a polygon tool, interpolation between painted slices, and soft tissue window presets. It adds a radio question named spleen_in_view on whether the whole spleen is inside the scan. That question is an addition and is not part of the MSD protocol. CC BY-SA 4.0 is a share-alike licence, so no MSD image is bundled. The ten volumes are small synthetic abdominal phantoms generated with numpy, and the items are illustrative.",
+    "The model_training block uses the volume-unet trainer. On the admin training page it fits a 3D U-Net on the painted masks, one volume per example, and paints masks on the volumes nobody has labeled. Those masks arrive as editable prelabels. The trainer needs at least three annotated volumes and a GPU in practice. It does not serve or deploy a model, and a model trained on these phantoms says nothing about real CT."
+  ],
+  "datasetStats": [
+    {
+      "label": "CT scans in the Spleen task",
+      "value": "61"
+    },
+    {
+      "label": "Training and test split",
+      "value": "41 and 20"
+    },
+    {
+      "label": "Target region",
+      "value": "Spleen"
+    },
+    {
+      "label": "Contrast phase",
+      "value": "Portal-venous"
+    },
+    {
+      "label": "Data sets in the Decathlon",
+      "value": "10"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY-SA 4.0"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "volume_annotation",
+    "radio"
+  ],
+  "domain": [
+    "Medical Imaging",
+    "Radiology",
+    "Abdominal CT"
+  ],
+  "useCase": [
+    "3D Volume Segmentation",
+    "Organ Segmentation",
+    "CT Annotation"
+  ],
+  "tags": [
+    "medical segmentation decathlon",
+    "msd",
+    "spleen",
+    "ct",
+    "nifti",
+    "volume segmentation",
+    "3d u-net",
+    "synthetic data"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Antonelli et al., Nature Communications 2022",
+  "paperUrl": "https://doi.org/10.1038/s41467-022-30695-9",
+  "datasetUrl": "http://medicaldecathlon.com/",
+  "doi": "10.1038/s41467-022-30695-9",
+  "citation": "@article{Antonelli_2022,\n  title = {The Medical Segmentation Decathlon},\n  volume = {13},\n  ISSN = {2041-1723},\n  url = {http://dx.doi.org/10.1038/s41467-022-30695-9},\n  DOI = {10.1038/s41467-022-30695-9},\n  number = {1},\n  journal = {Nature Communications},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Antonelli, Michela and Reinke, Annika and Bakas, Spyridon and Farahani, Keyvan and Kopp-Schneider, Annette and Landman, Bennett A. and Litjens, Geert and Menze, Bjoern and Ronneberger, Olaf and Summers, Ronald M. and van Ginneken, Bram and Bilello, Michel and Bilic, Patrick and Christ, Patrick F. and Do, Richard K. G. and Gollub, Marc J. and Heckers, Stephan H. and Huisman, Henkjan and Jarnagin, William R. and McHugo, Maureen K. and Napel, Sandy and Pernicka, Jennifer S. Golia and Rhode, Kawal and Tobon-Gomez, Catalina and Vorontsov, Eugene and Meakin, James A. and Ourselin, Sebastien and Wiesenfarth, Manuel and Arbeláez, Pablo and Bae, Byeonguk and Chen, Sihong and Daza, Laura and Feng, Jianjiang and He, Baochun and Isensee, Fabian and Ji, Yuanfeng and Jia, Fucang and Kim, Ildoo and Maier-Hein, Klaus and Merhof, Dorit and Pai, Akshay and Park, Beomhee and Perslev, Mathias and Rezaiifar, Ramin and Rippel, Oliver and Sarasua, Ignacio and Shen, Wei and Son, Jaemin and Wachinger, Christian and Wang, Liansheng and Wang, Yan and Xia, Yingda and Xu, Daguang and Xu, Zhanwei and Zheng, Yefeng and Simpson, Amber L. and Maier-Hein, Lena and Cardoso, M. Jorge},\n  year = {2022},\n  month = July\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
