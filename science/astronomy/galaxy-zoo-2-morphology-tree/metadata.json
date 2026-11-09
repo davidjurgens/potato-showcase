@@ -1,0 +1,77 @@
+{
+  "title": "Galaxy Zoo 2: Galaxy Morphology Decision Tree",
+  "description": "Classify SDSS galaxy images with the Galaxy Zoo 2 decision tree, 11 questions and 37 responses chained with display_logic. The ten galaxies are real Galaxy Zoo 2 subject images (CC BY 4.0), and a trainer prelabels the first question.",
+  "overview": [
+    "Galaxy Zoo 2 is a citizen-science project in which volunteers classified the morphology of galaxies imaged by the Sloan Digital Sky Survey. Willett et al. (2013) released the classifications for 304,122 galaxies, collected from 83,943 volunteers who made 16,340,298 classifications between February 2009 and April 2010. The subject images are published separately on Zenodo under a CC BY 4.0 licence.",
+    "Volunteers walked a decision tree of 11 tasks with 37 possible responses in total. The first task asks whether the galaxy is smooth, shows features or a disk, or is a star or artifact, and the answer decides which task follows. This design reproduces Table 2 of the paper. Every question and response is quoted from the table, each task is a radio scheme, and a display_logic block repeats the full path to the task so that changing an early answer hides the whole branch below it. A test script that walked all 1,265 paths through the tree confirmed that each path shows exactly the tasks answered so far plus the next one. The paper's text says tasks 01 and 06 are always answered, while Table 2 routes star or artifact to the end, and this design follows the table.",
+    "Because Galaxy Zoo 2 aggregated many volunteers per galaxy, the config sets consensus_aggregation and three annotators per item, so the consensus export reports each question's top answer and its share of votes. That export counts plain votes and does not reproduce the paper's volunteer weighting. The model_training block names hf-image-classification, which fine-tunes a vision transformer on the radio answers to task 01 only and writes predictions back as prelabels. It reads images from disk, so the ten galaxies ship in media/, and it needs at least 20 labelled images in its training split by default, which means adding more images from the Zenodo zip. The ten sample galaxies carry no classifications."
+  ],
+  "datasetStats": [
+    {
+      "label": "Galaxies classified",
+      "value": "304,122"
+    },
+    {
+      "label": "Tasks in the decision tree",
+      "value": "11"
+    },
+    {
+      "label": "Possible responses",
+      "value": "37"
+    },
+    {
+      "label": "Classifications",
+      "value": "16,340,298"
+    },
+    {
+      "label": "Volunteers",
+      "value": "83,943"
+    },
+    {
+      "label": "Images in the Zenodo release",
+      "value": "243,434"
+    },
+    {
+      "label": "Median classifications per galaxy (main sample)",
+      "value": "44"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "astronomy",
+    "citizen science"
+  ],
+  "useCase": [
+    "galaxy morphology classification",
+    "decision tree annotation",
+    "crowd consensus"
+  ],
+  "tags": [
+    "galaxy zoo 2",
+    "galaxy zoo",
+    "sdss",
+    "galaxy morphology",
+    "decision tree",
+    "citizen science",
+    "display_logic",
+    "consensus"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Willett et al., MNRAS 2013",
+  "paperUrl": "https://doi.org/10.1093/mnras/stt1458",
+  "datasetUrl": "https://data.galaxyzoo.org",
+  "doi": "10.1093/mnras/stt1458",
+  "datasetDoi": "10.5281/zenodo.3565489",
+  "citation": "@article{Willett2013GalaxyZoo2,\n  title = {Galaxy Zoo 2: detailed morphological classifications for 304 122 galaxies from the Sloan Digital Sky Survey},\n  volume = {435},\n  ISSN = {0035-8711},\n  url = {http://dx.doi.org/10.1093/mnras/stt1458},\n  DOI = {10.1093/mnras/stt1458},\n  number = {4},\n  journal = {Monthly Notices of the Royal Astronomical Society},\n  publisher = {Oxford University Press (OUP)},\n  author = {Willett, Kyle W. and Lintott, Chris J. and Bamford, Steven P. and Masters, Karen L. and Simmons, Brooke D. and Casteels, Kevin R. V. and Edmondson, Edward M. and Fortson, Lucy F. and Kaviraj, Sugata and Keel, William C. and Melvin, Thomas and Nichol, Robert C. and Raddick, M. Jordan and Schawinski, Kevin and Simpson, Robert J. and Skibba, Ramin A. and Smith, Arfon M. and Thomas, Daniel},\n  year = {2013},\n  month = sep,\n  pages = {2835--2860}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
