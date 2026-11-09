@@ -1,0 +1,77 @@
+{
+  "title": "AnuraSet Frog Calls: segments and calling intensity on passive recordings",
+  "description": "Check species-labeled call segments and rate each species' calling activity from 0 to 3 on ten real one-minute frog recordings from the AnuraSet dataset. Shows the audio_annotation scheme with pre-loaded segments, one radio per species, and hf-audio-tagger training on the segments.",
+  "overview": [
+    "AnuraSet is a set of passive acoustic recordings of Neotropical frogs and toads collected at four monitoring sites in Brazil between 2019 and 2021. Juan Sebastián Cañas and colleagues released 1,612 one-minute recordings (26.87 hours) with expert annotations for 42 species from two Brazilian biomes. The data is deposited on Zenodo. The article states a CC0 dedication, while the Zenodo records list a Creative Commons Attribution license, so this design treats the data as CC BY and credits the authors.",
+    "The original protocol has two passes. In the weak-labeling pass, local experts rated each species' calling activity in each one-minute file on a four-level scale based on the Amphibian Calling Index, from Absence (0) to High (3). In the strong-labeling pass, a herpetologist marked the beginning and end of species-specific bouts of calls, with a species code for each. This design puts both on one page. The dataset's strong labels load as editable segments on the waveform, and one radio per species carries the 0 to 3 scale with the article's wording. The label set is cut to the eight species with the most boxes, the ten recordings are real one-minute files cut from the dataset's raw audio, and the strong labels' signal-quality letter is left out because the older Zenodo record uses different letters (F, M, C) from the article's L, M, H.",
+    "The model_training block turns on training and writeback. The hf-audio-tagger trainer is chosen on the /admin/training page and fine-tunes a speech encoder on the confirmed segments, learning which species label is active in each short frame of audio. Its predictions are written only onto recordings outside its training split. Because the dataset's segments sit in the same predictions field, a prediction at or above the confidence floor replaces the loaded segments on such a recording. The trainer uses the segments only, not the intensity radios, and ten recordings are enough to show the loop and not enough to train a useful tagger."
+  ],
+  "datasetStats": [
+    {
+      "label": "Recordings",
+      "value": "1,612 one-minute files (26.87 hours)"
+    },
+    {
+      "label": "Species",
+      "value": "42, from 12 genera and 5 families"
+    },
+    {
+      "label": "Time boxes",
+      "value": "about 16,000"
+    },
+    {
+      "label": "Monitoring sites",
+      "value": "4, in 2 Brazilian biomes"
+    },
+    {
+      "label": "Sampling",
+      "value": "22.05 kHz, 16-bit (raw recordings, stereo WAV, checked in the file header)"
+    },
+    {
+      "label": "License",
+      "value": "CC BY (article states CC0)"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "audio_annotation",
+    "radio"
+  ],
+  "domain": [
+    "bioacoustics",
+    "ecology"
+  ],
+  "useCase": [
+    "frog call detection",
+    "passive acoustic monitoring",
+    "species identification",
+    "calling activity rating"
+  ],
+  "tags": [
+    "anuraset",
+    "anuran",
+    "frog calls",
+    "amphibians",
+    "neotropical",
+    "passive acoustic monitoring",
+    "bioacoustics",
+    "weak labels",
+    "strong labels",
+    "audio segments"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Cañas et al., Scientific Data 2023",
+  "paperUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10628131",
+  "datasetUrl": "https://zenodo.org/records/8342596",
+  "doi": "10.1038/s41597-023-02666-2",
+  "datasetDoi": "10.5281/zenodo.8342596",
+  "citation": "@article{Canas_2023,\n  title = {A dataset for benchmarking Neotropical anuran calls identification in passive acoustic monitoring},\n  volume = {10},\n  ISSN = {2052-4463},\n  url = {http://dx.doi.org/10.1038/s41597-023-02666-2},\n  DOI = {10.1038/s41597-023-02666-2},\n  number = {1},\n  journal = {Scientific Data},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Cañas, Juan Sebastián and Toro-Gómez, María Paula and Sugai, Larissa Sayuri Moreira and Benítez Restrepo, Hernán Darío and Rudas, Jorge and Posso Bautista, Breyner and Toledo, Luís Felipe and Dena, Simone and Domingos, Adão Henrique Rosa and de Souza, Franco Leandro and Neckel-Oliveira, Selvino and da Rosa, Anderson and Carvalho-Rocha, Vítor and Bernardy, José Vinícius and Sugai, José Luiz Massao Moreira and dos Santos, Carolina Emília and Bastos, Rogério Pereira and Llusia, Diego and Ulloa, Juan Sebastián},\n  year = {2023},\n  month = nov\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

@@ -1,0 +1,17 @@
+Media in this folder: ten one-minute recordings cut from raw_data.zip of
+"AnuraSet: A dataset for benchmarking neotropical anuran calls identification in
+passive acoustic monitoring" (Canas, Toro-Gomez, Sugai, and colleagues, 2023).
+
+Source: https://zenodo.org/records/8043210 (raw_data.zip), DOI 10.5281/zenodo.8043210
+Licence: treated as Creative Commons Attribution (CC BY). The Zenodo record lists CC BY
+(DataCite: Creative Commons Attribution 1.0 Generic), while the article's Data Records
+section says the dataset is under the CC0 public domain dedication. The records disagree,
+so the stricter attribution terms are followed here.
+Attribution: Canas et al., Scientific Data 10, 771 (2023), DOI 10.1038/s41597-023-02666-2.
+Recorded with passive acoustic monitoring units (SM4, Wildlife Acoustics) at the AnuraSet sites in Brazil,
+2019 to 2021.
+
+Each file is named <site>_<date>_<time>.mp3, matching the dataset's
+{site}_{date}_{time}.wav file in raw_data. It is the complete 1-minute recording,
+mixed to mono and re-encoded with ffmpeg as 48 kbps MP3 (the original is 22.05 kHz,
+16-bit WAV). Changes were made.
