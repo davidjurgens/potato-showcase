@@ -1,0 +1,73 @@
+{
+  "title": "DCASE Few-Shot Bioacoustic Event Detection: mark every call after five examples",
+  "description": "Mark every meerkat call of one class in ten real 30 to 42 second windows from the CC BY 4.0 DCASE 2022 Task 5 development set, after listening to the five shot events. Shows audio_annotation segments with POS and UNK labels, a spectrogram, released segments as pre-annotations, and hf-audio-tagger training.",
+  "overview": [
+    "DCASE 2022 Task 5 asks for few-shot bioacoustic event detection. A system receives one long field recording and the onset and offset times of the first five events of one class of interest, and has to find every other event of that class. Inês Nolasco, Dan Stowell, and colleagues released the development set on Zenodo under CC BY 4.0 with 192 audio files from several taxa. The training set has 174 recordings (21 hours, 47 classes, 14,229 events) and the validation set has 18 recordings (5 hours and 57 minutes, 5 classes, 1,077 events). The paper in Ecological Informatics (2023) describes the task and the 14 datasets across the challenge.",
+    "In the released annotation files, each row gives a start time, an end time, and a label. Validation files carry one class of interest per recording with POS or UNK, and training files carry POS, NEG, or UNK for each class. UNK marks events the annotators were unsure about, and the evaluation excludes those regions. The protocol fixes the five shots as the first five POS events, and the metric ignores everything before the end of the fifth. This design uses two meerkat recordings from the validation set (ME1, move calls, and ME2, alarm calls). Each item plays a clip with the five shots, then a window of the same recording that starts after the fifth shot. The released POS and UNK segments for that window are loaded as pre-annotations, so annotators check them, fix their edges, and add missed calls. One window contains no event. The segments have times only, because the dataset marks no frequency bounds, and the design has no NEG label because the validation files do not use one.",
+    "The model_training block turns on training and writeback. The hf-audio-tagger trainer is chosen on the /admin/training page and fine-tunes a wav2vec 2.0-style speech encoder on the confirmed segments. It labels each 20 millisecond frame as POS, UNK, or neither. Its predictions are written only onto windows outside its training split, where they replace the dataset segments loaded into the same predictions field. It is a conventional supervised tagger, not the prototypical-network few-shot method of the paper, and it does not use the five shots as a support set. Ten windows from two recordings show the loop and are not enough to train a useful detector."
+  ],
+  "datasetStats": [
+    {
+      "label": "Audio files (development set)",
+      "value": "192"
+    },
+    {
+      "label": "Training set",
+      "value": "174 recordings, 21 hours, 47 classes, 14,229 events"
+    },
+    {
+      "label": "Validation set",
+      "value": "18 recordings, 5 hours 57 minutes, 5 classes, 1,077 events"
+    },
+    {
+      "label": "ME subset used here",
+      "value": "2 recordings, 20 minutes, 73 annotated events (62 POS, 11 UNK)"
+    },
+    {
+      "label": "Shots per recording",
+      "value": "first 5 POS events"
+    },
+    {
+      "label": "License",
+      "value": "CC BY 4.0"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "audio_annotation"
+  ],
+  "domain": [
+    "bioacoustics",
+    "ecology"
+  ],
+  "useCase": [
+    "few-shot sound event detection",
+    "animal call detection",
+    "bioacoustic event annotation"
+  ],
+  "tags": [
+    "dcase few-shot bioacoustic event detection",
+    "dcase 2022",
+    "few-shot",
+    "bioacoustics",
+    "meerkat",
+    "sound event detection",
+    "audio annotation",
+    "passive acoustic monitoring"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Nolasco et al., Ecological Informatics 2023",
+  "paperUrl": "https://doi.org/10.1016/j.ecoinf.2023.102258",
+  "datasetUrl": "https://zenodo.org/records/6482837",
+  "doi": "10.1016/j.ecoinf.2023.102258",
+  "datasetDoi": "10.5281/zenodo.6482837",
+  "citation": "@article{Nolasco_2023,\n  title = {Learning to detect an animal sound from five examples},\n  volume = {77},\n  ISSN = {1574-9541},\n  url = {http://dx.doi.org/10.1016/j.ecoinf.2023.102258},\n  DOI = {10.1016/j.ecoinf.2023.102258},\n  journal = {Ecological Informatics},\n  publisher = {Elsevier BV},\n  author = {Nolasco, Ines and Singh, Shubhr and Morfi, Veronica and Lostanlen, Vincent and Strandburg-Peshkin, Ariana and Vidaña-Vila, Ester and Gill, Lisa and Pamuła, Hanna and Whitehead, Helen and Kiskin, Ivan and Jensen, Frants H. and Morford, Joe and Emmerson, Michael G. and Versace, Elisabetta and Grout, Emily and Liu, Haohe and Ghani, Burooj and Stowell, Dan},\n  year = {2023},\n  month = nov,\n  pages = {102258}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

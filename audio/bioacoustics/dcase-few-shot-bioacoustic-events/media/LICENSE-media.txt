@@ -1,0 +1,25 @@
+Media in this folder: twelve excerpts cut from two validation recordings of
+"DCASE 2022 Task 5: Few-shot Bioacoustic Event Detection Development Set"
+(Nolasco, Singh, Strandburg-Peshkin, Gill, Pamula, Morford, Emmerson, Jensen,
+Whitehead, Kiskin, Vidana-Vila, Lostanlen, Morfi, Stowell; Zenodo version 3).
+
+Source:  https://zenodo.org/records/6482837 (Development_Set.zip,
+         Development_Set/Validation_Set/ME/ME1.wav and ME2.wav), DOI 10.5281/zenodo.6482837
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0),
+         https://creativecommons.org/licenses/by/4.0/
+Paper:   Nolasco et al., "Learning to detect an animal sound from five examples",
+         Ecological Informatics 77, 102258, 2023, DOI 10.1016/j.ecoinf.2023.102258
+Recordings: meerkats, Kalahari Meerkat Project (Kuruman River Reserve, South Africa).
+
+Changes: each excerpt was cut from the original 48 kHz WAV and re-encoded with
+ffmpeg as 64 kbps mono MP3. No other processing. Annotation times in
+sample-data.json come from the dataset's ME1.csv and ME2.csv and are shifted to
+the start of each excerpt.
+
+Files (<recording>_<start>s.mp3 begins <start> seconds into that recording):
+  ME1_shots_000s.mp3  ME1, 0 to 14 s, the first five POS events (move calls)
+  ME2_shots_000s.mp3  ME2, 0 to 8 s, the first five POS events (alarm calls)
+  ME1_014s.mp3 (32 s), ME1_100s.mp3 (30 s), ME1_455s.mp3 (30 s), ME1_498s.mp3 (42 s)
+  ME2_008s.mp3 (37 s), ME2_045s.mp3 (35 s), ME2_095s.mp3 (40 s),
+  ME2_225s.mp3 (40 s), ME2_265s.mp3 (30 s), ME2_315s.mp3 (30 s)
+Note:    the files are 48 kHz mono (WAV headers and the DCASE task page); the paper's text gives 44.1 kHz for the ME66 microphone.
