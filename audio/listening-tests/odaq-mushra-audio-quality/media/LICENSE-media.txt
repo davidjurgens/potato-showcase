@@ -1,0 +1,54 @@
+Media in this folder: excerpts from ODAQ: Open Dataset of Audio Quality
+(Torcoli et al., ICASSP 2024; Zenodo, DOI 10.5281/zenodo.10405774,
+https://zenodo.org/records/10405774).
+
+Licence rule. The ODAQ package mixes CC BY, CC BY-NC and CC0 audio. Per
+ODAQ's _license_disclaimer.txt, each processed file carries the licence of the
+unprocessed file it derives from, and _detailed_license.csv lists that licence
+per original. Only the five originals below, all CC BY 4.0 or CC0 1.0 in that
+CSV, are used. No CC BY-NC item and no CC BY 3.0 or 2.5 item is included.
+
+What was changed. Each trial's reference and five processed files were taken
+from ODAQ/ODAQ_listening_test/<trial folder>/ and cut to the same 2 s window
+(5 ms fade in and out), converted from 48 kHz 24-bit stereo PCM to 16-bit,
+and saved as PCM WAV (the reference, which Potato needs as WAV to make its
+low-pass anchors) or FLAC (the processed files). Nothing else was altered.
+ODAQ's own anchor files (LP35.wav, LP70.wav) are not included, because Potato
+generates its low-pass anchors from the reference.
+
+Files, original source, author and licence (from ODAQ's _detailed_license.csv):
+
+trumpet_*       ODAQ trial TM_01b_trumpet (tonality mismatch), window 7.5-9.5 s
+                Original: 59820__musicmangoldy__trumpet-09.aiff
+                Source: https://freesound.org/people/musicmangoldy/sounds/59820/
+                Author: musicmangoldy
+                Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+glockenspiel_*  ODAQ trial SH_13_glockenspiel (spectral holes), window 2.75-4.75 s
+                Original: 502882__anasas6__glockenspiel-melody-140bpm.m4a
+                Source: https://freesound.org/people/Anasas6/sounds/502882/
+                Author: Anasas6
+                Licence: CC0 1.0 http://creativecommons.org/publicdomain/zero/1.0/
+
+clapping_*      ODAQ trial PE_39_clapping (pre-echoes), window 0.25-2.25 s
+                Original: 485937__guyburns__one-person-clapping.m4a
+                Source: https://freesound.org/people/guyburns/sounds/485937/
+                Author: guyburns
+                Licence: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+guitar_*        ODAQ trial LP_11_guitar (low-pass), window 6.75-8.75 s
+                Original: 447527__graham-makes__acoustic-guitar-interlude.wav
+                Source: https://freesound.org/people/graham_makes/sounds/447527/
+                Author: graham_makes
+                Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+violin_*        ODAQ trial UN_21_violin (unmasked noise), window 0.5-2.5 s
+                Original: 25481__freqman__violin-minuet_boccherini-edit.wav
+                Source: https://freesound.org/people/FreqMan/sounds/25481/
+                Author: FreqMan
+                Licence: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Attribution for the CC BY files: the originals are by musicmangoldy,
+graham_makes and FreqMan on Freesound. The excerpts are cut, scaled and
+degraded by the ODAQ authors (Fraunhofer IIS and Netflix) and then trimmed and
+re-encoded for this design. The ODAQ processing is described in the paper.

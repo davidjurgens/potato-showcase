@@ -1,0 +1,87 @@
+{
+  "title": "ODAQ: MUSHRA Listening Test for Audio Quality",
+  "description": "Score the basic audio quality of processed music excerpts against a reference on the 0 to 100 MUSHRA scale, as in the Open Dataset of Audio Quality (ODAQ). The design shows a listening_test scheme with a hidden reference, two low-pass anchors, and five CC BY or CC0 trials shipped as short excerpts.",
+  "overview": [
+    "ODAQ is an open dataset of audio quality scores released by Fraunhofer IIS and Netflix. It holds 240 stereo audio samples, 44.1 or 48 kHz, processed by six method classes at several quality levels. Five classes imitate audio coding artifacts (low-pass, tonality mismatch, unmasked noise, spectral holes, and pre-echoes), and the sixth is dialogue enhancement by source separation. Torcoli, Wu, Dick, Williams, Halimeh, Wolcott, and Habets presented it at ICASSP 2024. The package also carries the raw scores and the listening test software.",
+    "The scores come from a MUSHRA test run in two laboratories, in Germany and the United States. Each of the 30 trials has one reference, two low-pass anchors at 3.5 and 7 kHz, and five processed samples, and listeners rated Basic Audio Quality from 0 to 100. Results from 26 expert listeners remain after post-screening, which dropped one listener per laboratory for scoring the hidden reference below 90 for more than 15% of trials. This design uses Potato's listening_test scheme with method mushra, which adds the hidden reference and the two anchors, shuffles the samples per listener, switches between them at the same playback position, and labels the slider Excellent, Good, Fair, Poor, and Bad. It ships five trials cut to 2 seconds, one each from the trumpet, glockenspiel, clapping, guitar, and violin recordings, and leaves out the dialogue enhancement class, the training session, and the three-session split. Potato builds its own anchors, so they are similar to ODAQ's and not identical.",
+    "ODAQ's audio carries a licence per file, mixing CC BY, CC BY-NC, and CC0. Only the five CC BY 4.0 and CC0 originals are used here, and media/LICENSE-media.txt names each source, author, and licence. No model_training block is included, because no registered Potato trainer consumes a listening_test scheme. The ratings are exported for analysis with python -m potato.export --format listening_test, which reports means and 95% intervals per condition and applies the BS.1534-3 post-screening."
+  ],
+  "datasetStats": [
+    {
+      "label": "Audio samples",
+      "value": "240"
+    },
+    {
+      "label": "Trials",
+      "value": "30 (5 in this design)"
+    },
+    {
+      "label": "Processed samples per trial",
+      "value": "5, plus the reference and 2 low-pass anchors"
+    },
+    {
+      "label": "Processing method classes",
+      "value": "6"
+    },
+    {
+      "label": "Listeners after post-screening",
+      "value": "26 (15 recruited in Germany, 13 in the US, 1 excluded in each)"
+    },
+    {
+      "label": "Subjective scores",
+      "value": "6,240"
+    },
+    {
+      "label": "Average sample duration",
+      "value": "12.5 s"
+    },
+    {
+      "label": "Anchors",
+      "value": "Low-pass at 3.5 and 7 kHz"
+    },
+    {
+      "label": "Excerpts in this design",
+      "value": "5 trials, 2 s each"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "listening_test"
+  ],
+  "domain": [
+    "Audio Quality",
+    "Psychoacoustics",
+    "Audio Coding"
+  ],
+  "useCase": [
+    "MUSHRA Listening Test",
+    "Subjective Quality Assessment",
+    "Perceptual Evaluation"
+  ],
+  "tags": [
+    "odaq",
+    "mushra",
+    "itu-r bs.1534",
+    "listening test",
+    "audio quality",
+    "audio coding",
+    "dialogue enhancement",
+    "hidden reference",
+    "anchors"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Torcoli et al., ICASSP 2024",
+  "paperUrl": "https://arxiv.org/abs/2401.00197",
+  "datasetUrl": "https://zenodo.org/records/10405774",
+  "doi": "10.1109/icassp48485.2024.10447634",
+  "datasetDoi": "10.5281/zenodo.10405774",
+  "citation": "@inproceedings{Torcoli_2024,\n  title = {Odaq: Open Dataset of Audio Quality},\n  doi = {10.1109/icassp48485.2024.10447634},\n  url = {http://dx.doi.org/10.1109/icassp48485.2024.10447634},\n  booktitle = {ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  publisher = {IEEE},\n  author = {Torcoli, Matteo and Wu, Chih-Wei and Dick, Sascha and Williams, Phillip A. and Modar Halimeh, Mhd and Wolcott, William and Habets, Emanuël A. P.},\n  year = {2024},\n  month = apr,\n  pages = {836--840}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
