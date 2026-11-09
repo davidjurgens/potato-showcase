@@ -85,10 +85,11 @@
 # a rhythm code, and Potato does not allow one label name twice in a scheme.
 #
 # Adaptations:
-#   - The items are excerpts, not whole half-hour records. Each excerpt's
-#     rhythm annotation file starts with a rhythm label at 0 s that carries
-#     the rhythm in force when the excerpt begins; the original records have
-#     no such label at that time. Beat and rhythm labels inside the excerpt
+#   - The items are excerpts, not whole half-hour records. Nine of the ten
+#     excerpt annotation files start with an added rhythm label at 0 s that
+#     carries the rhythm in force when the excerpt begins; the original
+#     records have no such label at that time. mitdb_001 starts at the
+#     beginning of record 100, whose own rhythm label falls 0.05 s in. Beat and rhythm labels inside the excerpt
 #     keep their original positions, shifted by the excerpt's start time.
 #   - The reference labels are shown as pre-annotations. The original
 #     protocol started from a detector's beat marks, and the cardiologists
