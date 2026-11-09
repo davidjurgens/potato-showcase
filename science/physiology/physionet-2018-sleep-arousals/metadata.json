@@ -1,23 +1,50 @@
 {
-  "title": "PhysioNet 2018: Scoring AASM Sleep Stages and Typed Arousals",
-  "description": "Score two-minute polysomnogram excerpts from the PhysioNet/CinC Challenge 2018 training set with AASM sleep stages in 30-second epochs, then mark typed arousal and respiratory events as intervals. The ten excerpts are real, and the design shows the time_series display, epoch-mode and free-mode interval labels, and signal-cnn.",
+  "title": "PhysioNet 2018 AASM Sleep Stage and Typed Arousal Scoring",
+  "description": "Score two-minute polysomnogram excerpts with AASM sleep stages in 30-second epochs, then mark typed arousal and respiratory events, using ten real excerpts.",
   "overview": [
     "The PhysioNet/Computing in Cardiology Challenge 2018 released 1,983 polysomnographic recordings from the Massachusetts General Hospital sleep laboratory, split into a public training set of 994 and a test set of 989 whose labels stay private. Ghassemi and colleagues describe thirteen signals per night, including six EEG channels, EOG, chin EMG, airflow, chest and abdominal respiration, SaO2, and ECG, all at 200 Hz (SaO2 was resampled to 200 Hz). The task was to detect non-apnea arousals, and the data are on PhysioNet under the Open Data Commons Attribution License.",
-    "Seven scorers annotated the dataset, one scorer per recording. They staged the EEG in 30-second epochs under the AASM standards as W, N1, N2, N3, or REM, and marked arousals and respiratory events as intervals. This design offers the five stage names the annotation files use (W, N1, N2, N3, R) in an epoch-mode interval_label scheme, and thirteen event names exactly as the files spell them (arousal_rera, resp_hypopnea, resp_obstructiveapnea, and so on) in a second, free-mode scheme where each event is dragged out on the signal. It is the AASM counterpart of the Sleep-EDF design in this gallery, which uses the Rechtschaffen and Kales stages 1 to 4 instead of the AASM N3, and it adds the typed events that Sleep-EDF does not label. The ten 2-minute excerpts come from ten training records and keep six of the thirteen channels, so scorers see far less context than a full night gives. Annotators score them from scratch, and media/reference-annotations.csv holds the stages and events for checking afterward.",
-    "The model_training block turns training on, and you choose the signal-cnn trainer on the admin training page. In epoch mode it learns to classify each annotated epoch from the channels, and in free mode it learns to label the recording frame by frame and merges runs into intervals. Predictions come back as pre-annotations to accept or correct on recordings nobody has finished. It needs at least three annotated recordings in its training split, and ten short excerpts exercise the loop without teaching a model that generalizes across patients."
+    "Seven scorers annotated the dataset, one scorer per recording. The scorers staged the EEG in 30-second epochs under the AASM standards as W, N1, N2, N3, or REM, and marked arousals and respiratory events as intervals. The design offers the five stage names the annotation files use (W, N1, N2, N3, R) in an epoch-mode interval_label scheme, and thirteen event names exactly as the files spell the names (arousal_rera, resp_hypopnea, resp_obstructiveapnea, and so on) in a second, free-mode scheme where each event is dragged out on the signal. The Sleep-EDF design in the gallery uses the Rechtschaffen and Kales stages 1 to 4 instead of the AASM N3, and the design here is the AASM counterpart that adds the typed events Sleep-EDF does not label. The ten 2-minute excerpts come from ten training records and keep six of the thirteen channels, so scorers see far less context than a full night gives. Annotators score the excerpts from scratch, and media/reference-annotations.csv holds the stages and events for checking afterward.",
+    "The model_training block turns training on, and you choose the signal-cnn trainer on the admin training page. In epoch mode the trainer learns to classify each annotated epoch from the channels, and in free mode the trainer learns to label the recording frame by frame and merges runs into intervals. Predictions come back as pre-annotations to accept or correct on recordings nobody has finished. The trainer needs at least three annotated recordings in the training split, and ten short excerpts exercise the loop without teaching a model that generalizes across patients."
   ],
   "datasetStats": [
-    { "label": "Recordings (training and test)", "value": "1,983" },
-    { "label": "Training recordings with public labels", "value": "994" },
-    { "label": "Signals per recording", "value": "13, sampled at 200 Hz" },
-    { "label": "Scorers", "value": "7, one per recording" },
-    { "label": "Stage names in the files", "value": "W, N1, N2, N3, R" },
-    { "label": "Epoch length", "value": "30 seconds" },
-    { "label": "Excerpts in this design", "value": "10 (2 minutes each)" }
+    {
+      "label": "Recordings (training and test)",
+      "value": "1,983"
+    },
+    {
+      "label": "Training recordings with public labels",
+      "value": "994"
+    },
+    {
+      "label": "Signals per recording",
+      "value": "13, sampled at 200 Hz"
+    },
+    {
+      "label": "Scorers",
+      "value": "7, one per recording"
+    },
+    {
+      "label": "Stage names in the files",
+      "value": "W, N1, N2, N3, R"
+    },
+    {
+      "label": "Epoch length",
+      "value": "30 seconds"
+    },
+    {
+      "label": "Excerpts in this design",
+      "value": "10 (2 minutes each)"
+    }
   ],
   "category": "science",
-  "annotationTypes": ["interval_label"],
-  "domain": ["Sleep medicine", "Neuroscience", "Physiology"],
+  "annotationTypes": [
+    "interval_label"
+  ],
+  "domain": [
+    "Sleep medicine",
+    "Neuroscience",
+    "Physiology"
+  ],
   "useCase": [
     "Sleep staging",
     "Arousal and respiratory event marking",

@@ -1,31 +1,72 @@
 {
-  "title": "CHB-MIT: Marking Seizure Onset and End in Scalp EEG",
-  "description": "Mark the onset and end of seizures in short multichannel scalp EEG excerpts from the CHB-MIT Scalp EEG Database. The ten real excerpts come from one pediatric case; the design shows the time_series display with EDF files, free-mode interval labels, and signal-cnn.",
+  "title": "CHB-MIT Seizure Onset and End Marking in Scalp EEG",
+  "description": "Mark the onset and end of seizures in ten real multichannel scalp EEG excerpts from one pediatric case, using the time_series display and signal-cnn.",
   "overview": [
-    "The CHB-MIT Scalp EEG Database holds recordings from 22 pediatric subjects with intractable seizures, collected at Children's Hospital Boston and grouped into 23 cases. The subjects were monitored for up to several days after anti-seizure medication was withdrawn, to characterize their seizures and assess their candidacy for surgical intervention. Signals are sampled at 256 Hz with 16-bit resolution, mostly as 23 EEG channels in the International 10-20 system, in files of one hour. PhysioNet distributes the database under the Open Data Commons Attribution License.",
-    "The paper (Shoeb and Guttag, ICML 2010) reports that the patients experienced 173 events judged to be clinical seizures by experts, and that for each one an expert indicated the earliest EEG change associated with the seizure. PhysioNet states that the onsets and ends of 182 seizures are annotated in the original 23 cases, and that the collection holds 198 seizures once case chb24 is included. The paper's 173 covers its 916 hours from 23 pediatric patients and one adult patient at another hospital, so the counts differ in scope. The beginning and end of each seizure are stored in annotation files and in the per-case summary files, which give them as elapsed seconds from the start of the recording. This design has one label, seizure, marked as an interval from onset to end. Ten excerpts of 60 to 141 seconds come from case chb01, five channels each. Seven span one annotated seizure with 20 seconds of EEG on each side, and three come from files the summary lists with no seizure. Annotators mark from scratch, and the reference times are in media/reference-seizures.csv for checking afterward. The ten excerpts come from one subject and show the interface rather than sampling the dataset.",
-    "The model_training block turns training on, and you choose the signal-cnn trainer on the admin training page. In free mode it labels each annotated recording sample by sample, trained on random 30-second crops, and merges runs of the seizure label into intervals that appear as dashed pre-annotations on excerpts nobody has finished. It needs at least three annotated recordings in its training split. It does not serve a model or detect seizures clinically, and ten excerpts from one patient exercise the loop without teaching a detector that generalizes across patients."
+    "The CHB-MIT Scalp EEG Database holds recordings from 22 pediatric subjects with intractable seizures, collected at Children's Hospital Boston and grouped into 23 cases. The subjects were monitored for up to several days after anti-seizure medication was withdrawn, to characterize the subjects' seizures and assess the subjects' candidacy for surgical intervention. Signals are sampled at 256 Hz with 16-bit resolution, mostly as 23 EEG channels in the International 10-20 system, in files of one hour. PhysioNet distributes the database under the Open Data Commons Attribution License.",
+    "The paper (Shoeb and Guttag, ICML 2010) reports that the patients experienced 173 events judged to be clinical seizures by experts, and that for each one an expert indicated the earliest EEG change associated with the seizure. PhysioNet states that the onsets and ends of 182 seizures are annotated in the original 23 cases, and that the collection holds 198 seizures once case chb24 is included. The paper's 173 covers 916 hours from 23 pediatric patients and one adult patient at another hospital, so the counts differ in scope. The beginning and end of each seizure are stored in annotation files and in the per-case summary files, which give the times as elapsed seconds from the start of the recording. The design has one label, seizure, marked as an interval from onset to end. Ten excerpts of 60 to 141 seconds come from case chb01, five channels each. Seven span one annotated seizure with 20 seconds of EEG on each side, and three come from files the summary lists with no seizure. Annotators mark from scratch, and the reference times are in media/reference-seizures.csv for checking afterward. The ten excerpts come from one subject and show the interface rather than sampling the dataset.",
+    "The model_training block turns training on, and you choose the signal-cnn trainer on the admin training page. In free mode the trainer labels each annotated recording sample by sample after training on random 30-second crops, and merges runs of the seizure label into intervals that appear as dashed pre-annotations on excerpts nobody has finished. The trainer needs at least three annotated recordings in the training split and does not serve a model or detect seizures clinically. Ten excerpts from one patient exercise the loop without teaching a detector that generalizes across patients."
   ],
   "datasetStats": [
-    {"label": "Subjects", "value": "22 (23 cases)"},
-    {"label": "Seizures annotated, original 23 cases (PhysioNet)", "value": "182"},
-    {"label": "Seizures in the ICML 2010 evaluation (paper)", "value": "173"},
-    {"label": "Sampling rate", "value": "256 Hz"},
-    {"label": "Label", "value": "seizure (onset to end)"},
-    {"label": "Excerpts in this design", "value": "10 (60 to 141 seconds, 5 channels)"}
+    {
+      "label": "Subjects",
+      "value": "22 (23 cases)"
+    },
+    {
+      "label": "Seizures annotated, original 23 cases (PhysioNet)",
+      "value": "182"
+    },
+    {
+      "label": "Seizures in the ICML 2010 evaluation (paper)",
+      "value": "173"
+    },
+    {
+      "label": "Sampling rate",
+      "value": "256 Hz"
+    },
+    {
+      "label": "Label",
+      "value": "seizure (onset to end)"
+    },
+    {
+      "label": "Excerpts in this design",
+      "value": "10 (60 to 141 seconds, 5 channels)"
+    }
   ],
   "category": "science",
-  "annotationTypes": ["interval_label"],
-  "domain": ["Neurology", "Epilepsy", "Neuroscience"],
-  "useCase": ["Seizure onset annotation", "EEG interval labeling", "Physiological signal annotation"],
-  "tags": ["chb-mit", "chb-mit scalp eeg database", "eeg", "seizure", "epilepsy", "seizure detection", "time series", "edf", "physionet"],
+  "annotationTypes": [
+    "interval_label"
+  ],
+  "domain": [
+    "Neurology",
+    "Epilepsy",
+    "Neuroscience"
+  ],
+  "useCase": [
+    "Seizure onset annotation",
+    "EEG interval labeling",
+    "Physiological signal annotation"
+  ],
+  "tags": [
+    "chb-mit",
+    "chb-mit scalp eeg database",
+    "eeg",
+    "seizure",
+    "epilepsy",
+    "seizure detection",
+    "time series",
+    "edf",
+    "physionet"
+  ],
   "complexity": "intermediate",
   "paperReference": "Shoeb and Guttag, ICML 2010",
   "paperUrl": "https://icml.cc/Conferences/2010/papers/493.pdf",
   "datasetUrl": "https://physionet.org/content/chbmit/1.0.0/",
   "datasetDoi": "10.13026/C2K01R",
   "citation": "@misc{shoeb_2010_chbmit,\n  doi = {10.13026/C2K01R},\n  url = {https://physionet.org/content/chbmit/},\n  author = {Shoeb, Ali},\n  title = {CHB-MIT Scalp EEG Database},\n  publisher = {physionet.org},\n  year = {2010}\n}",
-  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
   "version": "1.0.0",
   "createdAt": "2026-11-09",
   "updatedAt": "2026-11-09",
