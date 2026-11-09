@@ -1,0 +1,70 @@
+{
+  "title": "Cavity-Nesting Bird Freelists: Rural Children's Knowledge of Native Birds",
+  "description": "Free-listing of native cavity-nesting birds, after a study of rural children in the Atlantic Forest of Argentina, using Potato's free_list scheme with ordered entry for salience analysis. The respondent slots are illustrative, and no real responses are shown.",
+  "overview": [
+    "Bonaparte, Ibarra, Liefländer, Sosa, and Cockle (2024) studied rural children's knowledge of native cavity-nesting birds in the Atlantic Forest of Misiones, Argentina. Their abstract reports freelists and draw-and-explain activities with 235 children from 19 rural schools, a list of 93 taxa of native cavity-nesting birds, and a comparison with a four-year field dataset of trees and tree-cavity nests. The data are deposited on Dryad under CC0.",
+    "The Methods details below are quoted from the Dryad dataset page. In the freelist activity each child received a sheet with ten numbered rows and was asked to write down the ten species of native birds they knew that lived in the wild on farms that first came to mind. A child who knew fewer could write as many as they could, and a child who knew more could keep writing on the back. The paper then computes the salience of each item from its rank within the list. This design reproduces the list-writing step with Potato's free_list scheme, which stores the items in the order they were typed. The prompt is the paper's reported instruction in second person, the list has no maximum, and typing replaces pencil and paper.",
+    "The highlighting step, in which children marked the listed birds they thought nest in tree cavities, is left out because Potato has no scheme that shows a participant their own list for a second pass. The drawing activity and the tree comparison are not reproduced either. The dataset's dissimilarity file compares tree groups, so the design has no triad test. The sample items are ten respondent slots rather than real respondents, because the raw free lists could not be downloaded without Dryad API credentials. Potato's cultural_domain export computes item salience from the stored lists. No trainer in Potato consumes free_list answers, so the design has no model_training block."
+  ],
+  "datasetStats": [
+    {
+      "label": "Children (abstract)",
+      "value": "235 from 19 rural schools"
+    },
+    {
+      "label": "Ages (Methods, Dryad page)",
+      "value": "10 to 13 years"
+    },
+    {
+      "label": "Native cavity-nesting bird taxa listed (abstract)",
+      "value": "93"
+    },
+    {
+      "label": "Field dataset (abstract)",
+      "value": "328 trees and 164 tree-cavity nests"
+    },
+    {
+      "label": "Licence (DataCite rights)",
+      "value": "CC0 1.0"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "free_list"
+  ],
+  "domain": [
+    "Ethnobiology",
+    "Conservation Social Science",
+    "Survey Research"
+  ],
+  "useCase": [
+    "Free Listing",
+    "Cultural Domain Analysis",
+    "Salience Analysis"
+  ],
+  "tags": [
+    "cavity-nesting birds",
+    "freelist",
+    "free-listing",
+    "ethnobiology",
+    "atlantic forest",
+    "cultural domain",
+    "salience",
+    "survey"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Bonaparte et al., Ornithological Applications 2024",
+  "paperUrl": "https://doi.org/10.1093/ornithapp/duae052",
+  "datasetUrl": "https://datadryad.org/dataset/doi:10.5061/dryad.kkwh70sd8",
+  "doi": "10.1093/ornithapp/duae052",
+  "datasetDoi": "10.5061/dryad.kkwh70sd8",
+  "citation": "@article{Bonaparte_2024,\n  title = {Rural children know cavity-nesting birds of the Atlantic Forest but may underappreciate their critical habitat},\n  volume = {127},\n  ISSN = {2732-4621},\n  url = {http://dx.doi.org/10.1093/ornithapp/duae052},\n  DOI = {10.1093/ornithapp/duae052},\n  number = {1},\n  journal = {Ornithological Applications},\n  publisher = {Oxford University Press (OUP)},\n  author = {Bonaparte, Eugenia Bianca and Ibarra, José Tomás and Liefländer, Anne K and Sosa, Marcos Hugo and Cockle, Kristina L},\n  year = {2024},\n  month = oct\n}\n\n@misc{Bonaparte_2024_dryad,\n  doi = {10.5061/DRYAD.KKWH70SD8},\n  url = {https://datadryad.org/dataset/doi:10.5061/dryad.kkwh70sd8},\n  author = {Bonaparte, Eugenia Bianca and Ibarra, José Tomás and Liefländer, Anne K. and Sosa, Marcos Hugo and Cockle, Kristina L.},\n  title = {Rural children know cavity-nesting birds of the Atlantic Forest but may underappreciate their critical habitat},\n  publisher = {Dryad},\n  year = {2024},\n  copyright = {Creative Commons Zero v1.0 Universal}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
