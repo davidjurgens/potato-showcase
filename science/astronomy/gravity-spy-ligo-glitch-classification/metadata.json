@@ -1,0 +1,74 @@
+{
+  "title": "Gravity Spy: LIGO Glitch Classification",
+  "description": "Classify Omega-scan spectrograms of LIGO detector glitches into the 22 Gravity Spy classes with a radio scheme and an image display. The eight spectrograms are real Gravity Spy training images (CC BY 4.0), and a trainer prelabels new glitches.",
+  "overview": [
+    "Gravity Spy is a citizen-science project that asks volunteers to sort transient noise in the Advanced LIGO detectors into morphological classes. The noise events, called glitches, limit the detectors' sensitivity to gravitational waves. Zevin et al. (2017) describe how volunteers on the Zooniverse platform, a machine-learning classifier, and LIGO detector experts work together to label glitches shown as Omega-scan spectrograms. The paper reports a labeled training set of 7,718 glitches in 20 classes. The Zenodo training set v1.1 used here carries 7,966 glitches in 22 classes.",
+    "Volunteers are shown an Omega scan and pick one class, or None of the Above when the glitch fits none of them. The project also let volunteers cycle through four time durations of each glitch and moved them through workflows that introduced classes gradually. This design offers all 22 class names exactly as the dataset spells them in one radio scheme, shows the 1.0 second view of each glitch, and leaves out the workflows, the field guide, and the follow-up questions for None of the Above. The eight spectrograms are real training-set images from eight different classes and are redistributed under CC BY 4.0. The dataset's own label for each image is stored in the sample data and is not shown to annotators.",
+    "The model_training block turns on training and write-back, and you choose the hf-image-classification trainer on the admin training page. That trainer fine-tunes a vision transformer on the spectrograms and the class labels and writes predictions back as prelabels for glitches nobody has labelled. It is not the convolutional network of the paper. It reads images from disk, so the spectrograms ship in media/, and it needs at least 20 labelled images in its training split by default, which means adding more images from the Zenodo archive."
+  ],
+  "datasetStats": [
+    {
+      "label": "Glitches in the Zenodo v1.1 training set",
+      "value": "7,966"
+    },
+    {
+      "label": "Classes in the Zenodo v1.1 metadata",
+      "value": "22"
+    },
+    {
+      "label": "Glitches in the 2017 paper's training set",
+      "value": "7,718"
+    },
+    {
+      "label": "Classes in the 2017 paper",
+      "value": "20"
+    },
+    {
+      "label": "Durations imaged per glitch",
+      "value": "4 (0.5, 1, 2 and 4 seconds)"
+    },
+    {
+      "label": "Largest class (Blip)",
+      "value": "1,821"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "astronomy",
+    "physics",
+    "citizen science"
+  ],
+  "useCase": [
+    "glitch classification",
+    "spectrogram classification",
+    "machine-learning prelabeling"
+  ],
+  "tags": [
+    "gravity spy",
+    "ligo",
+    "gravitational waves",
+    "glitch classification",
+    "omega scan",
+    "spectrogram",
+    "citizen science",
+    "hf-image-classification"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Zevin et al., Classical and Quantum Gravity 2017",
+  "paperUrl": "https://arxiv.org/abs/1611.04596",
+  "datasetUrl": "https://zenodo.org/records/1476551",
+  "doi": "10.1088/1361-6382/aa5cea",
+  "datasetDoi": "10.5281/zenodo.1476551",
+  "citation": "@article{Zevin2017GravitySpy,\n  title = {Gravity Spy: integrating advanced LIGO detector characterization, machine learning, and citizen science},\n  volume = {34},\n  ISSN = {1361-6382},\n  url = {http://dx.doi.org/10.1088/1361-6382/aa5cea},\n  DOI = {10.1088/1361-6382/aa5cea},\n  number = {6},\n  journal = {Classical and Quantum Gravity},\n  publisher = {IOP Publishing},\n  author = {Zevin, M and Coughlin, S and Bahaadini, S and Besler, E and Rohani, N and Allen, S and Cabero, M and Crowston, K and Katsaggelos, A K and Larson, S L and Lee, T K and Lintott, C and Littenberg, T B and Lundgren, A and {\\O}sterlund, C and Smith, J R and Trouille, L and Kalogera, V},\n  year = {2017},\n  month = feb,\n  pages = {064003}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
