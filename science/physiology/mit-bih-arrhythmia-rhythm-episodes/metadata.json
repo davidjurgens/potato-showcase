@@ -1,0 +1,80 @@
+{
+  "title": "MIT-BIH Arrhythmia Database: Reviewing Rhythm Episodes and Beats on ECG",
+  "description": "Review the reference rhythm episodes and beat labels on ten real two-channel ECG excerpts from the MIT-BIH Arrhythmia Database. The design shows the time_series display with WFDB files, interval and event labels, and signal-cnn rhythm labeling.",
+  "overview": [
+    "The MIT-BIH Arrhythmia Database holds 48 approximately half-hour, two-channel ambulatory ECG recordings from 47 subjects, collected at Boston's Beth Israel Hospital between 1975 and 1979 and digitized at 360 samples per second. Records 100 to 124 were chosen at random from over 4000 Holter recordings, and records 200 to 234 were chosen to include rare but clinically important arrhythmias. George Moody and Roger Mark's group at MIT and Beth Israel distributes the database on PhysioNet under the Open Data Commons Attribution License.",
+    "An automatic QRS detector produced the first beat marks. Two cardiologists then worked independently on paper charts, adding missed beats, deleting false detections, changing the labels of abnormal beats, and adding rhythm labels, signal quality labels, and comments. Each discrepancy between the two sets was resolved by consensus. This design loads the released reference labels for ten excerpts of 90 to 120 seconds as pre-annotations, so annotators review and correct them rather than label from scratch. Rhythm episodes (15 codes such as N, AFIB, VT, and VFL) are intervals in one scheme, and beats (20 symbols such as N, V, A, and the paced beat) are point events in a second scheme, because N is both a beat symbol and a rhythm code. The excerpts come from nine records, and each excerpt starts with a rhythm label at 0 seconds that the original records do not carry. Signal quality changes and comments are not offered.",
+    "The model_training block enables the signal-cnn trainer for the rhythm scheme. In free mode the trainer labels each recording sample by sample from both channels, trains on random 30-second crops, merges runs of one label into intervals, and writes proposed rhythm episodes back as dashed pre-annotations on recordings nobody has finished. The trainer ignores the beat events, so beat labels stay a review task, and the trainer needs at least three annotated recordings in its training split. Ten short excerpts exercise the loop and do not support a model that generalizes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Recordings",
+      "value": "48 (about half an hour each)"
+    },
+    {
+      "label": "Subjects",
+      "value": "47"
+    },
+    {
+      "label": "Beat annotations",
+      "value": "approximately 110,000"
+    },
+    {
+      "label": "Sampling rate",
+      "value": "360 Hz, two channels"
+    },
+    {
+      "label": "Rhythm codes offered",
+      "value": "15"
+    },
+    {
+      "label": "Beat symbols offered",
+      "value": "20"
+    },
+    {
+      "label": "Excerpts in this design",
+      "value": "10 (90 to 120 seconds each)"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "interval_label"
+  ],
+  "domain": [
+    "Cardiology",
+    "Physiology",
+    "Biomedical signal processing"
+  ],
+  "useCase": [
+    "Arrhythmia annotation",
+    "ECG rhythm review",
+    "Physiological signal annotation"
+  ],
+  "tags": [
+    "mit-bih arrhythmia database",
+    "mit-bih",
+    "mitdb",
+    "ecg",
+    "arrhythmia",
+    "rhythm episodes",
+    "beat annotation",
+    "wfdb",
+    "time series",
+    "physionet"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Moody and Mark, IEEE Engineering in Medicine and Biology Magazine 2001",
+  "paperUrl": "https://pubmed.ncbi.nlm.nih.gov/11446209/",
+  "datasetUrl": "https://physionet.org/content/mitdb/1.0.0/",
+  "doi": "10.1109/51.932724",
+  "datasetDoi": "10.13026/C2F305",
+  "citation": "@article{Moody_2001,\n  title={The impact of the MIT-BIH Arrhythmia Database},\n  volume={20},\n  ISSN={0739-5175},\n  url={http://dx.doi.org/10.1109/51.932724},\n  DOI={10.1109/51.932724},\n  number={3},\n  journal={IEEE Engineering in Medicine and Biology Magazine},\n  publisher={Institute of Electrical and Electronics Engineers (IEEE)},\n  author={Moody, G.B. and Mark, R.G.},\n  year={2001},\n  pages={45--50}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}

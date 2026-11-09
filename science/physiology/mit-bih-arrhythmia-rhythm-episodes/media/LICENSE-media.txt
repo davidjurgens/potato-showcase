@@ -1,0 +1,57 @@
+Media in this folder
+====================
+
+Files: mitdb_001 ... mitdb_010, each as .hea (header), .dat (signal) and
+.atr (reference annotations). Thirty files in all, about 1 MB.
+
+Source: MIT-BIH Arrhythmia Database, version 1.0.0.
+  https://physionet.org/files/mitdb/1.0.0/<record>.hea, .dat and .atr
+Dataset page: https://physionet.org/content/mitdb/1.0.0/
+Dataset DOI: 10.13026/C2F305
+Licence: Open Data Commons Attribution License v1.0
+  https://opendatacommons.org/licenses/by/1-0/
+
+What was changed (adaptation, ODC-By 1.0)
+-----------------------------------------
+Each mitdb_NNN is an excerpt of one record, cut at the sample level:
+
+  mitdb_001  record 100,    0 to   90 s
+  mitdb_002  record 106,  150 to  240 s
+  mitdb_003  record 119,  150 to  240 s
+  mitdb_004  record 201,  360 to  450 s
+  mitdb_005  record 202, 1500 to 1590 s
+  mitdb_006  record 203,  740 to  830 s
+  mitdb_007  record 207,   20 to  110 s
+  mitdb_008  record 207, 1530 to 1650 s
+  mitdb_009  record 222,  640 to  730 s
+  mitdb_010  record 217,   80 to  170 s
+
+Both signals were kept, with their format 212 samples unchanged (the
+excerpt's samples match the source samples exactly). The header was
+rewritten for the excerpt (length, initial values, checksums), and the
+original header comments were kept, with one line added naming the source
+record and the excerpt's time range. Times in the excerpt start at 0.
+
+The .atr files were modified. They hold the reference annotations that fall
+inside each excerpt, with sample positions shifted by the excerpt's start sample. Each .atr also
+starts with a rhythm annotation at sample 0 (added; not in the source file) that repeats the rhythm in force
+at the start of the excerpt, taken from the preceding rhythm annotation of
+the source record. Only mitdb_001 (record 100, from 0 s) gets none, because the
+source record carries its own rhythm annotation 0.05 s in.
+
+The excerpts are modified from the original files, and the authors and
+PhysioNet do not endorse this use.
+
+Attribution
+-----------
+Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE
+Engineering in Medicine and Biology Magazine 20(3):45-50 (2001).
+https://doi.org/10.1109/51.932724
+
+Moody G, Mark R. MIT-BIH Arrhythmia Database (version 1.0.0). PhysioNet
+(2005). https://doi.org/10.13026/C2F305
+
+The standard PhysioNet citation requested on the dataset page:
+Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, Johnson A, Mark RG,
+Heldt T. PhysioNet as a global platform for biomedical research. Nature
+Health 1:792-795 (2026). https://doi.org/10.1038/s44360-026-00096-z
