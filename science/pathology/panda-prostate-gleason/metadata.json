@@ -1,0 +1,78 @@
+{
+  "title": "PANDA: Gleason Pattern Regions and Grade Group on a Prostate Biopsy",
+  "description": "Outline benign tissue and Gleason pattern 3, 4 and 5 regions on a prostate biopsy in the deep-zoom viewer, choose the ISUP grade group, then train a tiled Mask R-CNN on the outlines. The sample slide is an openly licensed OpenSlide test slide that is not from PANDA, so the items are illustrative.",
+  "overview": [
+    "PANDA (Prostate cANcer graDe Assessment) is a challenge and dataset from Bulten et al. (2022). Its development set holds 10,616 digitized hematoxylin and eosin stained prostate biopsies from 2,113 patients at Radboud University Medical Center and Karolinska Institutet. The challenge drew 1,290 developers. Each biopsy carries an ISUP grade group, which pathologists derive from the distribution of Gleason growth patterns. The data are released under Creative Commons BY-SA-NC 4.0.",
+    "The paper reports that many of the submitted solutions trained end to end on the grade group of the whole slide alone, without detailed pixel-level annotations. This design adds the pixel level. Annotators outline regions with the polygon tool in Potato's deep-zoom viewer and label each as benign or Gleason pattern 3, 4, or 5, the classes used for the region labels in the earlier Radboud study (Bulten et al. 2020), where they were made semi-automatically. That study also used a hard-negative class, which is left out here. A radio scheme records the grade group, with a non-tumor option. The mask encoding of the PANDA release was not verifiable from a readable source and is not reproduced. All ten sample items use CMU-1-Small-Region.svs, a CC0 slide region from the OpenSlide test data. It is not from PANDA, it is not stated to be prostate tissue, and it is a 2220 by 2967 pixel single-level file, much smaller than a real scan, so the items are illustrative.",
+    "The model_training block shows the training loop. On the admin training page, the torchvision-segment trainer fine-tunes a Mask R-CNN on the annotators' outlines and labels. The tiling settings cut each slide into 1024-pixel tiles with 128 pixels of overlap, so the model sees tissue detail instead of a thumbnail. Predictions come back as editable polygon prelabels in whole-slide coordinates. The loop does not learn the grade group, does not serve or deploy a model, and makes no diagnosis."
+  ],
+  "datasetStats": [
+    {
+      "label": "Development-set biopsies",
+      "value": "10,616"
+    },
+    {
+      "label": "Patients (development set)",
+      "value": "2,113"
+    },
+    {
+      "label": "Developers in the challenge",
+      "value": "1,290"
+    },
+    {
+      "label": "Biopsies collected from 6 sites",
+      "value": "12,625"
+    },
+    {
+      "label": "Grade groups",
+      "value": "5 (plus non-tumor)"
+    },
+    {
+      "label": "Scanner vendors",
+      "value": "3"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "image_annotation",
+    "radio"
+  ],
+  "domain": [
+    "Pathology",
+    "Medical Imaging",
+    "Oncology"
+  ],
+  "useCase": [
+    "Gigapixel Image Annotation",
+    "Whole-Slide Region Labeling",
+    "Histopathology Annotation"
+  ],
+  "tags": [
+    "panda",
+    "prostate cancer",
+    "gleason grading",
+    "isup grade group",
+    "histopathology",
+    "whole-slide image",
+    "gigapixel",
+    "deepzoom",
+    "openslide",
+    "tiling",
+    "mask r-cnn",
+    "pathology"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Bulten et al., Nature Medicine 2022",
+  "paperUrl": "https://doi.org/10.1038/s41591-021-01620-2",
+  "datasetUrl": "https://www.kaggle.com/c/prostate-cancer-grade-assessment/data",
+  "doi": "10.1038/s41591-021-01620-2",
+  "citation": "@article{Bulten_2022,\n \n  title = {Artificial intelligence for diagnosis and Gleason grading of prostate cancer: the PANDA challenge},\n  volume = {28},\n  ISSN = {1546-170X},\n  url = {http://dx.doi.org/10.1038/s41591-021-01620-2},\n  DOI = {10.1038/s41591-021-01620-2},\n  number = {1},\n  journal = {Nature Medicine},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Bulten, Wouter and Kartasalo, Kimmo and Chen, Po-Hsuan Cameron and Ström, Peter and Pinckaers, Hans and Nagpal, Kunal and Cai, Yuannan and Steiner, David F. and van Boven, Hester and Vink, Robert and Hulsbergen-van de Kaa, Christina and van der Laak, Jeroen and Amin, Mahul B. and Evans, Andrew J. and van der Kwast, Theodorus and Allan, Robert and Humphrey, Peter A. and Grönberg, Henrik and Samaratunga, Hemamali and Delahunt, Brett and Tsuzuki, Toyonori and Häkkinen, Tomi and Egevad, Lars and Demkin, Maggie and Dane, Sohier and Tan, Fraser and Valkonen, Masi and Corrado, Greg S. and Peng, Lily and Mermel, Craig H. and Ruusuvuori, Pekka and Litjens, Geert and Eklund, Martin and Brilhante, Américo and Çakır, Aslı and Farré, Xavier and Geronatsiou, Katerina and Molinié, Vincent and Pereira, Guilherme and Roy, Paromita and Saile, Günter and Salles, Paulo G. O. and Schaafsma, Ewout and Tschui, Joëlle and Billoch-Lima, Jorge and Pereira, Emíio M. and Zhou, Ming and He, Shujun and Song, Sejun and Sun, Qing and Yoshihara, Hiroshi and Yamaguchi, Taiki and Ono, Kosaku and Shen, Tao and Ji, Jianyi and Roussel, Arnaud and Zhou, Kairong and Chai, Tianrui and Weng, Nina and Grechka, Dmitry and Shugaev, Maxim V. and Kiminya, Raphael and Kovalev, Vassili and Voynov, Dmitry and Malyshev, Valery and Lapo, Elizabeth and Campos, Manuel and Ota, Noriaki and Yamaoka, Shinsuke and Fujimoto, Yusuke and Yoshioka, Kentaro and Juvonen, Joni and Tukiainen, Mikko and Karlsson, Antti and Guo, Rui and Hsieh, Chia-Lun and Zubarev, Igor and Bukhar, Habib S. T. and Li, Wenyuan and Li, Jiayun and Speier, William and Arnold, Corey and Kim, Kyungdoc and Bae, Byeonguk and Kim, Yeong Won and Lee, Hong-Seok and Park, Jeonghyuk},\n  year = {2022}, month=jan,\n  pages = {154--163} }",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
