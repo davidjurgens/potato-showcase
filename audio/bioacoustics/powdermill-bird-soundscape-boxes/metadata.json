@@ -1,0 +1,69 @@
+{
+  "title": "Powdermill Bird Soundscapes: Species Boxes on Dawn-Chorus Spectrograms",
+  "description": "Check and correct time-frequency boxes with species codes on ten real 10-second dawn-chorus excerpts from the CC0 Powdermill soundscape dataset. Shows the spectrogram_annotation scheme, Raven selection tables loaded as pre-annotations, and torchvision-detect training on spectrogram boxes.",
+  "overview": [
+    "The dataset holds 385 minutes of dawn-chorus recordings made with AudioMoth recorders at Powdermill Nature Reserve in Pennsylvania from April through July 2018, split into five-minute segments. Lauren Chronister, Tessa Rhinehart, Aidan Place, and Justin Kitzes released 16,052 boxes covering 48 bird species under a CC0 license, with a time span, a frequency span, and a species code for each sound.",
+    "In the original protocol, one annotator drew boxes on spectrograms in Raven Pro and identified the species. A second annotator then identified species from the boxed spectrograms without seeing the first labels and flagged problem boxes, and a third annotator settled discrepancies. This design starts from the finished boxes. It loads ten real 10-second excerpts with their boxes as pre-annotations, so annotators move, resize, relabel, delete, or add boxes on the spectrogram. The label set is reduced to the eight species with the most boxes (EATO, WOTH, BCCH, BTNW, TUTI, NOCA, REVI, AMCR), and boxes of the other 40 species and boxes that cross an excerpt edge are left out.",
+    "The model_training block lets the torchvision-detect trainer fine-tune a Faster R-CNN on the confirmed spectrogram boxes. It learns box positions and species labels, and its predictions are written back onto unlabeled excerpts as pre-labels for the next annotator to review. Ten excerpts are enough to show the loop and not enough to train a useful detector."
+  ],
+  "datasetStats": [
+    {
+      "label": "Boxes",
+      "value": "16,052"
+    },
+    {
+      "label": "Species",
+      "value": "48"
+    },
+    {
+      "label": "Audio",
+      "value": "385 minutes"
+    },
+    {
+      "label": "Segment length",
+      "value": "5 minutes, 32 kHz"
+    },
+    {
+      "label": "License",
+      "value": "CC0 1.0"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "spectrogram_annotation"
+  ],
+  "domain": [
+    "bioacoustics",
+    "ecology"
+  ],
+  "useCase": [
+    "bird sound detection",
+    "soundscape annotation",
+    "species identification"
+  ],
+  "tags": [
+    "powdermill",
+    "chronister",
+    "bird sound",
+    "soundscape",
+    "spectrogram",
+    "bioacoustics",
+    "raven",
+    "passive acoustic monitoring"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Chronister et al., Ecology 2021",
+  "paperUrl": "https://par.nsf.gov/servlets/purl/10295221",
+  "datasetUrl": "https://zenodo.org/records/4656848",
+  "doi": "10.1002/ecy.3329",
+  "datasetDoi": "10.5061/dryad.d2547d81z",
+  "citation": "@article{Chronister_2021,\n  title = {An annotated set of audio recordings of Eastern North American birds containing frequency, time, and species information},\n  volume = {102},\n  ISSN = {1939-9170},\n  url = {http://dx.doi.org/10.1002/ecy.3329},\n  DOI = {10.1002/ecy.3329},\n  number = {6},\n  journal = {Ecology},\n  publisher = {Wiley},\n  author = {Chronister, Lauren M. and Rhinehart, Tessa A. and Place, Aidan and Kitzes, Justin},\n  year = {2021},\n  month = may\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
