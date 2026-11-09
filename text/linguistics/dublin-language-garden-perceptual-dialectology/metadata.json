@@ -1,0 +1,70 @@
+{
+  "title": "Dublin Language Garden: Draw a Map of Irish English Dialects",
+  "description": "A digital version of the five tasks of the draw-a-map exercise from the Dublin Language Garden perceptual dialectology collection, built with Potato's geo_annotation pin and draw tasks. The sample items are blank map sheets with no participant data, and the design has no trainer.",
+  "overview": [
+    "The Dublin Language Garden Perceptual Dialectology of Irish English Collection was made by Vicky Garnett and Stephen Lucek and published on Zenodo in 2020 under CC BY 4.0. Participants at a public outreach event held at Trinity College Dublin on 2015-09-25 were given a blank A3 map of Ireland. The collection provides the maps as KML polygons and a spreadsheet of tabulated responses. Only responses from adults were kept. The README says the method follows Preston (1982).",
+    "Each participant completed five tasks. They indicated where they come from, drew where they think the Dublin dialect occurs, drew the boundaries of any other dialects they believe occur in Ireland, described the features of those dialects, and described the characteristics of the people who speak them. This design reproduces the tasks in the browser. A pin scheme collects the home location, a draw scheme collects the Dublin area with a text box for its features, a second draw scheme collects any number of other areas with a name and features for each, and a text scheme collects the characteristics of speakers. The wording of task d is adapted, and the request to name each other dialect is an addition that the source does not contain. The map uses an outline of the island of Ireland from Natural Earth. The original collection used paper maps and a red dot sticker, and the original tables list speaker characteristics per location, which this design asks for once per sheet.",
+    "The ten items are blank map sheets, so the design contains no participant maps or responses even though the data licence would allow them. The design has no model_training block. It is a survey-style collection task, and the geo trainers (torchvision and ultralytics detect and segment) train on a raster basemap with an extent or a GeoTIFF, while this design has only a GeoJSON outline. Overlap between participants' drawn areas can be aggregated with the geo_overlap or geojson export."
+  ],
+  "datasetStats": [
+    {
+      "label": "Collection date",
+      "value": "2015-09-25 (dataset README)"
+    },
+    {
+      "label": "Location",
+      "value": "Trinity College Dublin (dataset README)"
+    },
+    {
+      "label": "Tasks per participant",
+      "value": "5 (dataset README)"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY 4.0"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 blank map sheets, no participant data"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "geo_annotation",
+    "text"
+  ],
+  "domain": [
+    "Sociolinguistics",
+    "Perceptual Dialectology",
+    "Irish English",
+    "Spatial Humanities"
+  ],
+  "useCase": [
+    "Draw-a-Map Task",
+    "Perceptual Dialectology Survey",
+    "Folk Linguistic Mapping"
+  ],
+  "tags": [
+    "dublin language garden",
+    "perceptual dialectology",
+    "irish english",
+    "draw a map",
+    "hand-drawn maps",
+    "dialect map"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Garnett and Lucek, Zenodo 2020",
+  "paperUrl": "https://zenodo.org/records/4247829",
+  "datasetUrl": "https://zenodo.org/records/4247829",
+  "doi": "10.5281/zenodo.4247829",
+  "datasetDoi": "10.5281/zenodo.4247829",
+  "citation": "@misc{garnett_lucek_2020_dlg,\n  doi = {10.5281/ZENODO.4247829},\n  url = {https://zenodo.org/record/4247829},\n  author = {Garnett, Vicky and Lucek, Stephen},\n  keywords = {Linguistics, FOS: Languages and literature, Sociolinguistics, Perceptual Dialectology, Spatial Humanities},\n  language = {en},\n  title = {The Dublin Language Garden Perceptual Dialectology of Irish English Collection},\n  publisher = {Zenodo},\n  year = {2020},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
