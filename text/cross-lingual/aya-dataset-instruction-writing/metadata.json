@@ -1,0 +1,68 @@
+{
+  "title": "Aya Dataset: Writing and Editing Instruction-Completion Pairs",
+  "description": "Rate and edit multilingual prompt-completion pairs from the Aya Dataset, as contributors did on the Aya Annotation Platform. The ten sample items are real Apache-2.0 Aya pairs in ten languages, and annotators edit the prefilled prompt and completion with text_edit schemes.",
+  "overview": [
+    "The Aya Dataset is an open-access collection of human-written instruction-completion pairs for multilingual instruction tuning. Singh et al. (ACL 2024) collected it through the Aya Annotation Platform from fluent speakers, and the released dataset has 204,114 instances in 65 languages (22 high-resource, 12 mid-resource, and 31 low-resource). It is released under Apache 2.0.",
+    "On the platform, contributors could write new pairs from scratch, edit existing pairs, or give feedback on contributions. The paper describes this as a find-fix-verify paradigm. This design reproduces the editing task. An annotator rates a pair with a thumbs up or thumbs down against the paper's guidelines, edits the prompt if it needs clearer instructions, and edits the completion in the pair's language. Both edits use text_edit schemes that open prefilled with the released text, and Potato shows a diff and the edit distance. The ten sample items are real released pairs in French, Standard Arabic, Portuguese, Spanish, Tamil, Standard Malay, Igbo, English, Swahili, and Polish, shown as the starting text because the release keeps only the final text of each pair. The feedback task, points, and leaderboard are not reproduced.",
+    "The design has no model_training block. A text_edit answer is stored as an object that holds the edited text, the original text, and the edit distances, and nothing in Potato's training code unwraps the edited text, so this design does not claim that the llm-sft trainer learns from it. A plain text scheme would train but opens empty."
+  ],
+  "datasetStats": [
+    {
+      "label": "Instances in the released dataset",
+      "value": "204,114"
+    },
+    {
+      "label": "Languages",
+      "value": "65"
+    },
+    {
+      "label": "Original annotations",
+      "value": "138,844"
+    },
+    {
+      "label": "Edit acceptance threshold",
+      "value": "Levenshtein distance of 5 or more"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache 2.0"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "text_edit"
+  ],
+  "domain": [
+    "NLP",
+    "Multilingual",
+    "Instruction Tuning"
+  ],
+  "useCase": [
+    "Instruction Data Collection",
+    "Multilingual Data Curation",
+    "Post-Training Data"
+  ],
+  "tags": [
+    "aya dataset",
+    "aya",
+    "instruction tuning",
+    "multilingual",
+    "low-resource languages",
+    "acl2024"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Singh et al., ACL 2024",
+  "paperUrl": "https://aclanthology.org/2024.acl-long.620/",
+  "datasetUrl": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+  "doi": "10.18653/v1/2024.acl-long.620",
+  "citation": "@inproceedings{singh-etal-2024-aya,\n    title = \"{A}ya Dataset: An Open-Access Collection for Multilingual Instruction Tuning\",\n    author = {Singh, Shivalika  and\n      Vargus, Freddie  and\n      D{'}souza, Daniel  and\n      Karlsson, B{\\\"o}rje F.  and\n      Mahendiran, Abinaya  and\n      Ko, Wei-Yin  and\n      Shandilya, Herumb  and\n      Patel, Jay  and\n      Mataciunas, Deividas  and\n      O{'}Mahony, Laura  and\n      Zhang, Mike  and\n      Hettiarachchi, Ramith  and\n      Wilson, Joseph  and\n      Machado, Marina  and\n      Moura, Luisa  and\n      Krzemi{\\'n}ski, Dominik  and\n      Fadaei, Hakimeh  and\n      Ergun, Irem  and\n      Okoh, Ifeoma  and\n      Alaagib, Aisha  and\n      Mudannayake, Oshan  and\n      Alyafeai, Zaid  and\n      Chien, Vu  and\n      Ruder, Sebastian  and\n      Guthikonda, Surya  and\n      Alghamdi, Emad  and\n      Gehrmann, Sebastian  and\n      Muennighoff, Niklas  and\n      Bartolo, Max  and\n      Kreutzer, Julia  and\n      {\\\"U}st{\\\"u}n, Ahmet  and\n      Fadaee, Marzieh  and\n      Hooker, Sara},\n    editor = \"Ku, Lun-Wei  and\n      Martins, Andre  and\n      Srikumar, Vivek\",\n    booktitle = \"Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = aug,\n    year = \"2024\",\n    address = \"Bangkok, Thailand\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.acl-long.620/\",\n    doi = \"10.18653/v1/2024.acl-long.620\",\n    pages = \"11521--11567\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
