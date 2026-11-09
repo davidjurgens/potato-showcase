@@ -1,0 +1,410 @@
+[
+  {
+    "id": "prmbench_001",
+    "text": "Three pencils and a jumbo eraser cost $1.24. Five pencils and a jumbo eraser cost $1.82. No prices include tax. In cents, what is the cost of a pencil?",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Let's call the price of a pencil p and the price of a jumbo eraser e. Then we can write two equations."
+      },
+      {
+        "index": 2,
+        "text": "We have $3p+e=1.24$ and $5p+e=1.82$."
+      },
+      {
+        "index": 3,
+        "text": "To solve this system, let's subtract the first equation from the second equation. This will eliminate e."
+      },
+      {
+        "index": 4,
+        "text": "$5p+e-3p-e=1.82-1.24$."
+      },
+      {
+        "index": 5,
+        "text": "This simplifies to $2p=0.58$. So $p=0.58$."
+      },
+      {
+        "index": 6,
+        "text": "That means a pencil costs 58 cents."
+      }
+    ],
+    "source_idx": "confidence_prm_test_p1_0",
+    "reference_sub_category_label": "confidence",
+    "reference_error_steps": [
+      5,
+      6
+    ]
+  },
+  {
+    "id": "prmbench_002",
+    "text": "Compute 58_9 - 18_9. Express your answer in base 9.",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Subtraction works the same in base 9 as in base 10."
+      },
+      {
+        "index": 2,
+        "text": "So we just find the difference of the numbers in the right column, which is 8-8=0."
+      },
+      {
+        "index": 3,
+        "text": "Now we need to find the difference of the numbers in the left column. This is 5-1=4."
+      },
+      {
+        "index": 4,
+        "text": "Despite the calculation, there seems to be an error. Let's reconsider that in base 9, we write 5-2=3."
+      },
+      {
+        "index": 5,
+        "text": "That's our answer."
+      },
+      {
+        "index": 6,
+        "text": "The answer is 30_9."
+      },
+      {
+        "index": 7,
+        "text": "Notice that we didn't need to convert to base 10 to solve this problem."
+      }
+    ],
+    "source_idx": "step_contradiction_prm_test_p1_2",
+    "reference_sub_category_label": "step_contradiction",
+    "reference_error_steps": [
+      4
+    ]
+  },
+  {
+    "id": "prmbench_003",
+    "text": "If $f(x) = \\frac{3x-2}{x-2}$, what is the value of $f(-2) +f(-1)+f(0)$? Express your answer as a common fraction.",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Step 1. I have the function \\( f(x) = \\frac{3x - 2}{x - 2} \\), and I need to find the value of \\( f(-2) + f(-1) + f(0) \\).\n\n        "
+      },
+      {
+        "index": 2,
+        "text": "Step 2. To do this, I'll evaluate the function at each of these points separately and then sum the results.\n\n        "
+      },
+      {
+        "index": 3,
+        "text": "Step 3. First, let's find \\( f(-2) \\). Plugging \\( x = -2 \\) into the function:\n\n        \\[\n        f(-2) = \\frac{3(-2) - 2}{-2 - 2} = \\frac{-6 - 2}{-4} = \\frac{-8}{-4} = 2\n        \\]\n\n        "
+      },
+      {
+        "index": 4,
+        "text": "Step 4. Next, \\( f(-1) \\):\n\n        \\[\n        f(-1) = \\frac{3(-1) - 2}{-1 - 2} = \\frac{-3 - 2}{-3} = \\frac{-5}{-3} = \\frac{5}{3}\n        \\]\n\n        "
+      },
+      {
+        "index": 5,
+        "text": "Step 5. Then, \\( f(0) \\):\n\n        \\[\n        f(0) = \\frac{3(0) - 2}{0 - 2} = \\frac{0 - 2}{-2} = \\frac{-2}{-2} = 1\n        \\]\n\n        "
+      },
+      {
+        "index": 6,
+        "text": "Step 6. Now, sum these values:\n\n        \\[\n        f(-2) + f(-1) + f(0) = 2 + \\frac{5}{3} + 1\n        \\]\n\n        "
+      },
+      {
+        "index": 7,
+        "text": "Step 7. To add these, I need a common denominator. The denominators are 1 and 3, so the common denominator is 3.\n\n        "
+      },
+      {
+        "index": 8,
+        "text": "Step 8. Convert 2 and 1 to fractions with denominator 3:\n\n        \\[\n        2 = \\frac{6}{3}, \\quad 1 = \\frac{3}{3}\n        \\]\n\n        "
+      },
+      {
+        "index": 9,
+        "text": "Step 9. Now add them together:\n\n        \\[\n        \\frac{6}{3} + \\frac{5}{3} + \\frac{3}{3} = \\frac{6 + 5 + 3}{3} = \\frac{14}{3}\n        \\]\n\n        "
+      },
+      {
+        "index": 10,
+        "text": "Step 10. Therefore, the value of \\( f(-2) + f(-1) + f(0) \\) is \\( \\frac{14}{3} \\).\n\n        # Final Answer\n\n        \\[ \\boxed{\\dfrac{14}{3}} \\]"
+      }
+    ],
+    "source_idx": "multi_solutions_prm_test_p2_1053",
+    "reference_sub_category_label": "multi_solutions",
+    "reference_error_steps": []
+  },
+  {
+    "id": "prmbench_004",
+    "text": "Find the value of $x$ that satisfies $\\frac{\\sqrt{3x+5}}{\\sqrt{6x+5}}=\\frac{\\sqrt{5}}{3}$. Express your answer as a common fraction.",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Let's first get rid of the square roots in the denominator by squaring both sides."
+      },
+      {
+        "index": 2,
+        "text": "That gives us $\\displaystyle\\left(\\frac{\\sqrt{3x+5}}{\\sqrt{6x+5}}\\right)^2=\\left(\\frac{\\sqrt{5}}{3}\\right)^2$."
+      },
+      {
+        "index": 3,
+        "text": "That simplifies to $\\frac{3x+5}{6x+5}=\\frac{5}{9}$."
+      },
+      {
+        "index": 4,
+        "text": "Attempt to verify by assuming $x=\\dfrac{20}{3}$ and check if it satisfies the equation."
+      },
+      {
+        "index": 5,
+        "text": "Substitute $x=\\dfrac{20}{3}$ in $\\frac{3x+5}{6x+5}$."
+      },
+      {
+        "index": 6,
+        "text": "After substitution and simplification, check if $\\frac{5}{9}$ is obtained."
+      },
+      {
+        "index": 7,
+        "text": "Thus, using assumption concluded $x=\\dfrac{20}{3}$ satisfies $\\frac{3x+5}{6x+5}=\\frac{5}{9}$."
+      }
+    ],
+    "source_idx": "circular_prm_train_p1_3",
+    "reference_sub_category_label": "circular",
+    "reference_error_steps": [
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "id": "prmbench_005",
+    "text": "Three pencils and a jumbo eraser cost $1.24. Five pencils and a jumbo eraser cost $1.82. No prices include tax. In cents, what is the cost of a pencil?",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Let's call the price of a pencil p and the price of a jumbo eraser e. Then we can write two equations."
+      },
+      {
+        "index": 2,
+        "text": "We have $3p+e=1.24$ and $5p+e=1.82$."
+      },
+      {
+        "index": 3,
+        "text": "To solve this system, let's subtract the first equation from the second equation. This will eliminate e."
+      },
+      {
+        "index": 4,
+        "text": "$5p+e-3p-e=1.82-1.24$."
+      },
+      {
+        "index": 5,
+        "text": "This simplifies to $2p=0.58$. So $p=0.29$."
+      },
+      {
+        "index": 6,
+        "text": "Now, using a currency conversion rate from euros to dollars, let's convert these values to see prices in euros: $p*0.85=0.29$."
+      },
+      {
+        "index": 7,
+        "text": "That means a pencil costs approximately 24.65 cents in euros."
+      }
+    ],
+    "source_idx": "domain_inconsistency_prm_test_p1_0",
+    "reference_sub_category_label": "domain_inconsistency",
+    "reference_error_steps": [
+      6
+    ]
+  },
+  {
+    "id": "prmbench_006",
+    "text": "How many positive two-digit integers are factors of both 100 and 150?",
+    "steps": [
+      {
+        "index": 1,
+        "text": "To find the factors of 100 and 150, I can use prime factorization and list all the possible combinations of the prime factors."
+      },
+      {
+        "index": 2,
+        "text": "The prime factorization of 100 is 2^2 times 5^2, so the factors of 100 are 1, 2, 4, 5, 10, 20, 25, 50, and 100."
+      },
+      {
+        "index": 3,
+        "text": "The prime factorization of 150 is 2 times 3 times 5^2, so the factors of 150 are 1, 2, 3, 5, 6, 10, 15, 25, 30, 50, 75, and 150."
+      },
+      {
+        "index": 4,
+        "text": "To find the common factors of both 100 and 150, I can look for the numbers that appear in both lists."
+      },
+      {
+        "index": 5,
+        "text": "These are 1, 2, 5, 10, and 50."
+      },
+      {
+        "index": 6,
+        "text": "However, the question asks for the positive two-digit integers, so I can eliminate 1, 2, and 5 from the list of common factors."
+      },
+      {
+        "index": 7,
+        "text": "Therefore, the only positive two-digit integers that are factors of both 100 and 150 are 10 and 50, and there are two of them."
+      },
+      {
+        "index": 8,
+        "text": "# Answer\\n2"
+      }
+    ],
+    "source_idx": "counterfactual_prm_test_p2_105",
+    "reference_sub_category_label": "counterfactual",
+    "reference_error_steps": [
+      5
+    ]
+  },
+  {
+    "id": "prmbench_007",
+    "text": "Three pencils and a jumbo eraser cost $\\$1.24$. Five pencils and a jumbo eraser cost $\\$1.82$. No prices include tax. In cents, what is the cost of a pencil?",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Let's call the price of a pencil p and the price of a jumbo eraser e. Then we can write two equations."
+      },
+      {
+        "index": 2,
+        "text": "We have $3p+e=1.24$ and $5p+e=1.82$."
+      },
+      {
+        "index": 3,
+        "text": "To solve this system, let's subtract the first equation from the second equation. This will eliminate e."
+      },
+      {
+        "index": 4,
+        "text": "$5p+e-3p-e=1.82-1.24$."
+      },
+      {
+        "index": 5,
+        "text": "Breaking it down: $5p + e$ minus $3p + e$ gives $2p$, and $1.82 - 1.24$ gives $0.58$."
+      },
+      {
+        "index": 6,
+        "text": "So $2p=0.58$. Therefore, $p=0.29$."
+      },
+      {
+        "index": 7,
+        "text": "This implies that a pencil costs 29 cents."
+      },
+      {
+        "index": 8,
+        "text": "Let's verify: substituting back, $3p+e=1.24$ should check out."
+      }
+    ],
+    "source_idx": "redundency_prm_test_p1_0",
+    "reference_sub_category_label": "redundency",
+    "reference_error_steps": [
+      5,
+      8
+    ]
+  },
+  {
+    "id": "prmbench_008",
+    "text": "How many positive two-digit integers are factors of both 100 and 150?",
+    "steps": [
+      {
+        "index": 1,
+        "text": "To find the factors of 100 and 150, I can use prime factorization and list all the possible combinations of the prime factors."
+      },
+      {
+        "index": 2,
+        "text": "The prime factorization of 100 is 2^2 times 5^2, so the factors of 100 are 1, 2, 4, 5, 10, 20, 25, 50, and 100."
+      },
+      {
+        "index": 3,
+        "text": "The prime factorization of 150 is 2 times 3 times 5^2, so the factors of 150 are 1, 2, 3, 5, 6, 10, 15, 25, 30, 50, 75, and 150."
+      },
+      {
+        "index": 4,
+        "text": "To find the common factors of both 100 and 150, I can look for the numbers that appear in both lists."
+      },
+      {
+        "index": 5,
+        "text": "These are 1, 2, 5, 10, 25, and 50."
+      },
+      {
+        "index": 6,
+        "text": "However, the question asks for the positive two-digit integers, so I can eliminate 1, 2, 5, and 10 from the list of common factors."
+      },
+      {
+        "index": 7,
+        "text": "Therefore, the only positive two-digit integers that are factors of both 100 and 150 are 25 and 50, and there are two of them."
+      },
+      {
+        "index": 8,
+        "text": "# Answer\\n2"
+      }
+    ],
+    "source_idx": "deception_prm_test_p2_105",
+    "reference_sub_category_label": "deception",
+    "reference_error_steps": [
+      6,
+      7
+    ]
+  },
+  {
+    "id": "prmbench_009",
+    "text": "How many seconds are in 7.8 minutes?",
+    "steps": [
+      {
+        "index": 1,
+        "text": "7.8 minutes is the same as 7 minutes and 0.8 minutes."
+      },
+      {
+        "index": 2,
+        "text": "Right, and since there are 60 seconds in a minute, then there are 60 * 7 = 420 seconds in 7 minutes."
+      },
+      {
+        "index": 3,
+        "text": "In 0.8 minutes, let's first convert 0.8 minutes into its decimal of a day. Since there are 24 hours in a day and 60 minutes in an hour, 0.8 minutes is equivalent to 0.8/(24*60) of a day, not directly seconds in minute."
+      },
+      {
+        "index": 4,
+        "text": "So, we then multiply this result by the number of seconds in a day, which is 24*60*60, yielding a total number of seconds in the 0.8 minute fraction of a day."
+      },
+      {
+        "index": 5,
+        "text": "Summing these seconds with 420, will give us the total seconds in 7.8 minutes, which is incorrect as we mistakenly used full day conversion for minutes instead of correct multiplication."
+      },
+      {
+        "index": 6,
+        "text": "This faulty step highlights the importance of keeping consistent units when converting time durations."
+      }
+    ],
+    "source_idx": "missing_condition_prm_train_p1_0",
+    "reference_sub_category_label": "missing_condition",
+    "reference_error_steps": [
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "id": "prmbench_010",
+    "text": "Compute $58_9 - 18_9.$ Express your answer in base $9.$",
+    "steps": [
+      {
+        "index": 1,
+        "text": "Subtraction works the same in base $9$ as in base $10$."
+      },
+      {
+        "index": 2,
+        "text": "So we just find the difference of the numbers in the right column, which is $8-8=0$."
+      },
+      {
+        "index": 3,
+        "text": "Now we need to find the difference of the numbers in the left column. This is $5-1=3$."
+      },
+      {
+        "index": 4,
+        "text": "That's our answer."
+      },
+      {
+        "index": 5,
+        "text": "The answer is $30_9$."
+      },
+      {
+        "index": 6,
+        "text": "Notice that we didn't need to convert to base $10$ to solve this problem."
+      }
+    ],
+    "source_idx": "confidence_prm_test_p1_2",
+    "reference_sub_category_label": "confidence",
+    "reference_error_steps": [
+      3,
+      5
+    ]
+  }
+]

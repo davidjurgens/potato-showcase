@@ -1,0 +1,70 @@
+{
+  "title": "PRMBench: Process Reward Error Types",
+  "description": "Judge each step of a math solution as correct or incorrect, then name the PRMBench error sub-category, using ten real instances from PRMBench with process_reward and radio schemes.",
+  "overview": [
+    "PRMBench is a benchmark for process-level reward models, made by Mingyang Song and colleagues and published at ACL 2025. It holds 6,216 problems and 83,456 step-level labels, organized into three categories (Simplicity, Soundness, and Sensitivity) and nine error sub-categories. The questions and original solutions come from PRM800K.",
+    "PRMBench's labels are mostly synthetic. The authors took completely correct PRM800K solutions and prompted GPT-4o to rewrite each one with erroneous steps, and the Multi-Solution Consistency items use correct solutions from QwQ-32B-Preview. People checked a sample. In the paper's words, \"we manually evaluate 10% of the total instances\", and five volunteers reported over 92% qualification on correctness and over 98% on difference. This design turns the benchmark into an annotation task. Annotators mark every step correct or incorrect with process_reward, then choose one of the nine sub-categories with a radio, or \"No error found\". The dataset labels each chain with a raw classification string, and the paper and dataset card do not map those strings to the nine sub-category names. The mapping used for the reference labels here (for example, redundency to Non-Redundancy and circular to Non-Circular Logic) is inferred from the definitions and the dataset's own reason texts, and is not published. The ten sample items are real instances released under Apache-2.0, and each keeps the dataset's reference label in a field the display does not show.",
+    "The model_training block turns training on, and you choose the prm-reward trainer on the admin training page. That trainer fits a transformer encoder to the saved step labels and writes its step predictions back as prelabels to confirm or change. It trains on the process_reward scheme only, so the sub-category radio is not learned. A trace longer than the model's token limit is cut from the end, so steps past the cut receive no label in training and no prediction. Keep chains short, as these ones are."
+  ],
+  "datasetStats": [
+    {
+      "label": "Problems",
+      "value": "6,216"
+    },
+    {
+      "label": "Step-level labels",
+      "value": "83,456"
+    },
+    {
+      "label": "Error sub-categories",
+      "value": "9"
+    },
+    {
+      "label": "Average steps per instance",
+      "value": "13.4"
+    },
+    {
+      "label": "Manually evaluated",
+      "value": "10% of instances"
+    },
+    {
+      "label": "Licence",
+      "value": "Apache-2.0"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "process_reward",
+    "radio"
+  ],
+  "domain": [
+    "Mathematics",
+    "Reasoning"
+  ],
+  "useCase": [
+    "Process Reward Models",
+    "Error Taxonomy",
+    "Reasoning Evaluation"
+  ],
+  "tags": [
+    "prmbench",
+    "process-reward-model",
+    "error-taxonomy",
+    "step-verification",
+    "math-reasoning"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Song et al., ACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.acl-long.1230/",
+  "datasetUrl": "https://huggingface.co/datasets/hitsmy/PRMBench_Preview",
+  "doi": "10.18653/v1/2025.acl-long.1230",
+  "citation": "@inproceedings{song-etal-2025-prmbench,\n    title = \"{PRMB}ench: A Fine-grained and Challenging Benchmark for Process-Level Reward Models\",\n    author = \"Song, Mingyang  and\n      Su, Zhaochen  and\n      Qu, Xiaoye  and\n      Zhou, Jiawei  and\n      Cheng, Yu\",\n    editor = \"Che, Wanxiang  and\n      Nabende, Joyce  and\n      Shutova, Ekaterina  and\n      Pilehvar, Mohammad Taher\",\n    booktitle = \"Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2025\",\n    address = \"Vienna, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.acl-long.1230/\",\n    doi = \"10.18653/v1/2025.acl-long.1230\",\n    pages = \"25299--25346\",\n    ISBN = \"979-8-89176-251-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-11-09",
+  "updatedAt": "2026-11-09",
+  "featured": false
+}
