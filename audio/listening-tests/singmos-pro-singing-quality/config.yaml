@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# SingMOS-Pro: mean-opinion-score ratings of singing clips
+# Paper: Tang, Liu, Feng, Zhao, Han, Yu, Shi and Jin, "SingMOS-Pro: An
+#   Comprehensive Benchmark for Singing Quality Assessment", ICASSP 2026, pp. 15027-15031, DOI 10.1109/icassp55912.2026.11460899 (open
+#   copy arXiv:2510.01812, https://arxiv.org/abs/2510.01812, DOI 10.48550/arXiv.2510.01812).
+# DOI: 10.1109/icassp55912.2026.11460899 The IEEE title reads
+#   "An Comprehensive Benchmark For Singing Quality Assessment", as on arXiv.
+# Dataset: https://huggingface.co/datasets/TangRain/SingMOS-Pro (cc-by-4.0 on the
+#   card; per-clip source licenses not stated). Not hotlinked here.
+# Protocol (arXiv HTML): "All scores are collected on a 5-point Likert scale."
+#   "Lyrics MOS specifically measures pronunciation clarity and intelligibility";
+#   "Melody MOS evaluates melodic naturalness and pitch accuracy"; "Overall MOS
+#   provides a holistic assessment". 78 annotators, at least five per clip, a
+#   "pre-annotation training lecture", and noise or silence "trap" clips plus
+#   "golden" clips in each batch (a failed batch is re-annotated).
+# Adaptations: the overall score uses Potato's ACR listening test (which labels
+#   the five points with its own category names, not the paper's wording),
+#   lyrics and melody are 5-point likert items. Training lecture, trap and
+#   golden clips are not modeled. Sample items are illustrative. Audio is synthetic (generated sung-note
+#   sequences, some with added noise; CC0), not SingMOS-Pro clips.
+
+# No model_training block: no registered Potato trainer consumes listening_test or
+# likert ratings of audio.
+#
+# Run: potato start config.yaml -p 8000
+
+port: 8000
+annotation_task_name: "SingMOS-Pro: Singing Quality Rating"
+task_dir: "."
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+media_directory: media
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+require_password: false
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  ## Rate the singing
+
+  Listen to the whole clip in a quiet place. Give an overall quality score, then
+  score the lyrics (pronunciation clarity and intelligibility) and the melody
+  (melodic naturalness and pitch accuracy).
+
+annotation_schemes:
+  - annotation_type: listening_test
+    name: overall_mos
+    method: acr
+    description: "Overall quality of this singing clip."
+    stimuli_field: audio
+    condition_field: condition
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: lyrics_mos
+    description: "Lyrics: how clear and intelligible is the pronunciation?"
+    size: 5
+    min_label: "Bad"
+    max_label: "Excellent"
+
+  - annotation_type: likert
+    name: melody_mos
+    description: "Melody: how natural is the melody and how accurate is the pitch?"
+    size: 5
+    min_label: "Bad"
+    max_label: "Excellent"

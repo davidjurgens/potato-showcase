@@ -1,0 +1,73 @@
+{
+  "title": "SingMOS-Pro Singing Quality Rating",
+  "description": "Rate the overall quality, lyrics, and melody of singing clips with listening_test and likert schemes. Items are illustrative, with synthetic audio.",
+  "overview": [
+    "SingMOS-Pro is a benchmark for singing quality assessment from Tang, Liu, Feng, Zhao, Han, Yu, Shi, and Jin, presented at ICASSP 2026. The dataset holds 7,981 mono singing clips, 11.15 hours of audio, and 44,247 ratings from 78 experienced annotators, with at least five annotators per clip. Of the clips, 4,155 carry lyrics and melody scores in addition to the overall score. The dataset card on Hugging Face lists a CC BY 4.0 license without stating the licenses of the individual clips.",
+    "All scores use a 5-point Likert scale. Lyrics MOS measures pronunciation clarity and intelligibility, melody MOS evaluates melodic naturalness and pitch accuracy, and overall MOS gives a holistic assessment. Annotators receive a training lecture before annotating, and each batch carries trap clips and golden clips, with failed batches annotated again. The design uses a listening_test scheme with the acr method for the overall score, whose category names come from Potato and differ from the paper's wording, plus two five-point likert schemes for lyrics and melody. The training lecture and the trap and golden clips are not modeled. All ten items are illustrative. The audio is synthetic sung-note sequences under CC0, some with added noise or pitch error, and stand in for SingMOS-Pro clips.",
+    "The config has no model_training block, because no registered Potato trainer consumes listening_test or likert ratings of audio."
+  ],
+  "datasetStats": [
+    {
+      "label": "Clips",
+      "value": "7,981 mono singing clips"
+    },
+    {
+      "label": "Audio",
+      "value": "11.15 hours"
+    },
+    {
+      "label": "Ratings",
+      "value": "44,247 from 78 annotators"
+    },
+    {
+      "label": "Clips with lyrics and melody scores",
+      "value": "4,155"
+    },
+    {
+      "label": "Scale",
+      "value": "5-point Likert"
+    },
+    {
+      "label": "Items in the design",
+      "value": "10 illustrative items"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "listening_test",
+    "likert"
+  ],
+  "domain": [
+    "Speech and Audio Quality",
+    "Singing Voice Synthesis",
+    "Perceptual Evaluation"
+  ],
+  "useCase": [
+    "Mean Opinion Score Rating",
+    "Singing Quality Assessment",
+    "Generated Audio Evaluation"
+  ],
+  "tags": [
+    "singmos-pro",
+    "mos",
+    "singing voice",
+    "lyrics",
+    "melody",
+    "icassp 2026",
+    "quality assessment"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Tang et al., ICASSP 2026",
+  "paperUrl": "https://arxiv.org/abs/2510.01812",
+  "datasetUrl": "https://huggingface.co/datasets/TangRain/SingMOS-Pro",
+  "doi": "10.1109/icassp55912.2026.11460899",
+  "citation": "@inproceedings{Tang_2026,\n  title = {SingMOS-Pro: An Comprehensive Benchmark For Singing Quality Assessment},\n  url = {http://dx.doi.org/10.1109/icassp55912.2026.11460899},\n  doi = {10.1109/icassp55912.2026.11460899},\n  booktitle = {ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  publisher = {IEEE},\n  author = {Tang, Yuxun and Liu, Lan and Feng, Wenhao and Zhao, Yiwen and Han, Jionghao and Yu, Yifeng and Shi, Jiatong and Jin, Qin},\n  year = {2026},\n  month = may,\n  pages = {15027--15031}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
