@@ -1,0 +1,59 @@
+{
+  "title": "SwissGov-RSD Semantic Differences Between Parallel Texts",
+  "description": "Highlight spans that differ in meaning between English and German texts and rate each difference from 1 to 5, using the span scheme. Items are illustrative.",
+  "overview": [
+    "SwissGov-RSD is a benchmark for token-level recognition of semantic differences between related documents, built by Michelle Wastl, Jannis Vamvas, and Rico Sennrich and published at ACL 2026. The texts come from Swiss federal authorities in several languages, and annotators mark which parts of a text differ in meaning from the other-language version. The labels are released on Hugging Face under CC BY 4.0, while the paper states that the copyright of the text remains with the Swiss federal authorities.",
+    "The paper's guideline asks annotators to identify differences and assign a label on a scale from 1 to 5, from mostly equivalent with unimportant details differing to completely dissimilar. The design reproduces the five levels as span labels with short names added, so annotators highlight a span in the English or German text and choose the level. The released data hold per-word labels for each text with no stored alignment, and the design matches that format. The paper allows an optional alignment to a span in the other language, which the design does not store. The ten English-German pairs are illustrative because the texts are not under the labels' license.",
+    "The config header describes a multi-stage protocol in which several annotators label each pair and a merge or review step follows, using num_annotators_per_item with the adjudication block, or data_files[].filter_by_prior_annotation and assignment_strategy: model_review. The model_training block lets the hf-token-classification trainer fine-tune a Hugging Face transformer to tag differing spans and write predictions back as pre-labels. The trainer needs the train-text extra, tags each text separately, and does not compare the two texts."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative English-German pairs, not dataset texts"
+    },
+    {
+      "label": "Difference levels",
+      "value": "5 (paper, Appendix A.2)"
+    },
+    {
+      "label": "Labels license",
+      "value": "CC BY 4.0 (dataset card tag)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "Computational Linguistics",
+    "Cross-lingual NLP",
+    "Machine Translation"
+  ],
+  "useCase": [
+    "Semantic Difference Detection",
+    "Span Annotation",
+    "Cross-lingual Comparison"
+  ],
+  "tags": [
+    "swissgov-rsd",
+    "semantic differences",
+    "english",
+    "german",
+    "cross-lingual",
+    "token-level"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Wastl et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.1437/",
+  "datasetUrl": "https://huggingface.co/datasets/ZurichNLP/SwissGov-RSD",
+  "doi": "10.18653/v1/2026.acl-long.1437",
+  "citation": "@inproceedings{wastl-etal-2026-swissgov,\n    title = \"{S}wiss{G}ov-{RSD}: A Human-annotated, Cross-lingual Benchmark for Token-level Recognition of Semantic Differences Between Related Documents\",\n    author = \"Wastl, Michelle  and\n      Vamvas, Jannis  and\n      Sennrich, Rico\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.1437/\",\n    doi = \"10.18653/v1/2026.acl-long.1437\",\n    pages = \"31134--31163\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
