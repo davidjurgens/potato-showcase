@@ -1,0 +1,66 @@
+{
+  "title": "Beyond the Explicit Dehumanization Spans",
+  "description": "Judge whether a post is offensive, then highlight dehumanizing comparisons, traits, and targets using radio and span schemes. The ten posts are illustrative.",
+  "overview": [
+    "Beyond the Explicit is a bilingual dataset for dehumanization detection in social media, built by Assenmacher, Piot, Laken, Jurgens, and Wagner and published in Findings of EMNLP 2026. The dataset holds almost 16,000 English and German instances, 44 percent of them dehumanizing, and covers explicit and implicit forms of animalistic and mechanistic dehumanization. The authors compare 15 detection methods, and traditional hate speech approaches perform poorly on implicit dehumanization.",
+    "In the paper's protocol, crowd workers on Prolific give a document-level offensiveness judgment, highlight the dehumanizing portion of the text, and highlight the target, with at least three workers per instance and majority voting. The explicit task asks for comparisons to animals, inferior creatures, diseases, or inanimate objects. The implicit animalistic task asks for five traits, and the implicit mechanistic task asks for five more. The paper ran the eight studies separately, so the design is an adaptation that offers all twelve labels and a Target label in one span scheme.",
+    "Real posts are available only after registering with the GESIS Data Archive, so the ten posts are illustrative, mild, and written for the showcase. Several posts show cases the guideline asks annotators to skip, such as a statement that argues against a comparison and a post with no dehumanization. The German half, the attention checks, and the target typology are left out. No model_training block is included. The task asks annotators to read dehumanizing language, so a real study needs the content warning and opt-out the paper describes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Instances",
+      "value": "Almost 16,000 in English and German, 44% dehumanizing"
+    },
+    {
+      "label": "Annotation",
+      "value": "At least three Prolific crowd workers per instance, aggregated by majority vote"
+    },
+    {
+      "label": "Dimensions",
+      "value": "Explicit and implicit, animalistic and mechanistic"
+    },
+    {
+      "label": "Annotation studies",
+      "value": "8, one for each dimension and language"
+    },
+    {
+      "label": "Methods compared",
+      "value": "15"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "span"
+  ],
+  "domain": [
+    "Hate Speech",
+    "Dehumanization"
+  ],
+  "useCase": [
+    "Dehumanization Detection",
+    "Span Annotation",
+    "Content Moderation Research"
+  ],
+  "tags": [
+    "beyond the explicit",
+    "dehumanization",
+    "hate speech",
+    "implicit language",
+    "span annotation"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Assenmacher et al., Findings of EMNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.findings-emnlp.1958/",
+  "datasetUrl": "https://github.com/Dennis1989/Beyond-the-Explicit-Dataset",
+  "doi": "10.18653/2026.findings-emnlp.1958",
+  "citation": "@inproceedings{assenmacher-etal-2026-beyond,\n    title = \"Beyond the Explicit: A Bilingual Dataset for Dehumanization Detection in Social Media\",\n    author = \"Assenmacher, Dennis  and\n      Piot, Paloma  and\n      Laken, Katarina  and\n      Jurgens, David  and\n      Wagner, Claudia\",\n    editor = \"Lee, Hung-Yi  and\n      Dev, Sunipa  and\n      Li, Jessy  and\n      Elliott, Desmond\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.findings-emnlp.1958/\",\n    doi = \"10.18653/2026.findings-emnlp.1958\",\n    pages = \"41753--41776\",\n    ISBN = \"979-8-89176-462-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

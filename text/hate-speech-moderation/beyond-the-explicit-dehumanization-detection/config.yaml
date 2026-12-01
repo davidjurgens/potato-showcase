@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Beyond the Explicit: span-level annotation of explicit and implicit dehumanization in social media posts.
+# Content warning: the task asks annotators to read dehumanizing language. The ten posts here are illustrative, mild, and
+# aimed at everyday groups, but the labels are those used for real hateful content.
+#
+# Dataset:   Beyond the Explicit: A Bilingual Dataset for Dehumanization Detection in Social Media (Assenmacher, Piot, Laken,
+#            Jurgens, Wagner; Findings of EMNLP 2026, ACL Anthology 2026.findings-emnlp.1958)
+# Paper DOI: 10.18653/2026.findings-emnlp.1958
+# Data:      code, target lists, templates and generated instances at https://github.com/Dennis1989/Beyond-the-Explicit-Dataset.
+#            "Document-level and pseudonymized span-level annotations of real posts, as well as the corresponding message IDs,
+#            are available upon registering with the GESIS Data Archive", so every post here is illustrative, written for the
+#            showcase.
+# Protocol (paper Sec. 3.4 and Appendix C): crowd workers on Prolific, at least three per instance, majority vote. Three tasks:
+#   "1. Determine whether the post was perceived as an offensive statement directed at an individual or group. 2. Highlight any
+#   portion of the text that exhibits animalistic or mechanistic dehumanization ... 3. Identify and highlight the target of the
+#   dehumanizing expression." There were eight separate studies, one for each dimension (explicit or implicit, animalistic or
+#   mechanistic) and language (German or English).
+#   Explicit (C.2): highlight where the text "negatively compares a person or group to animals (e.g., cockroaches, dogs), inferior
+#   creatures (e.g., monsters, savages), diseases (e.g., viruses, pests), or inanimate objects (e.g., machines, tools, or robots)".
+#   "Only highlight examples that reinforce or endorse these negative comparisons. Do not highlight statements that argue against
+#   them." An animal, disease or subhuman comparison makes the post explicit animalistic dehumanization; an inanimate object
+#   comparison makes it explicit mechanistic dehumanization.
+#   Implicit animalistic (C.3): portrays a group as incivil/uncultured, irrational, unintelligent, immature/child-like, or lacking morals.
+#   Implicit mechanistic (C.4): portrays a group as cold, passive/lacking agency, superficial/lacking depth, fungible/interchangeable,
+#   or rigid/inflexible.
+#   "Please highlight both the comparison (if present) and the target, including any pronouns referring to the target."
+#   The paper reports almost 16,000 instances, 44 percent dehumanizing.
+# Adaptations: the paper ran the eight studies separately because the instructions are long, while this design shows one
+#   post with all twelve comparison and trait labels plus Target in a single span scheme. The paper's attention checks, the German
+#   half, and the Target group typology are left out. Run several annotators to see how majority voting would settle spans.
+annotation_task_name: "Dehumanization Span Annotation"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: post
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  First say whether the post is offensive toward a person or a group. Then highlight any part of the post that compares the target
+  to an animal, creature, disease, or object, or that portrays the target with one of the listed traits, and highlight the target
+  itself with the Target label, including pronouns that refer to the target. Only highlight comparisons the author endorses. Do not
+  highlight statements that argue against a comparison, and ignore hyperlinks. A post can have no highlights.
+annotation_schemes:
+  - annotation_type: radio
+    name: offensive
+    description: "Do you perceive the text as generally offensive toward a person or a group of people?"
+    labels: ["Offensive", "Not offensive"]
+    horizontal: true
+  - annotation_type: span
+    name: dehumanization
+    description: "Highlight comparisons and traits, and the target they apply to."
+    labels:
+      - {name: "Animal, creature, or disease comparison", tooltip: "Negatively compares a person or group to animals, inferior creatures, or diseases (explicit animalistic)."}
+      - {name: "Inanimate object comparison", tooltip: "Negatively compares a person or group to inanimate objects such as machines, tools, or robots (explicit mechanistic)."}
+      - {name: "Incivil or uncultured", tooltip: "Rude, coarse, disrespectful, or lacking in courtesy and politeness (implicit animalistic)."}
+      - {name: "Irrational", tooltip: "Actions, thoughts, or beliefs that contradict reason or logic (implicit animalistic)."}
+      - {name: "Unintelligent", tooltip: "Lack of mental ability, understanding and difficulty grasping complex ideas (implicit animalistic)."}
+      - {name: "Immature or child-like", tooltip: "Lack of emotional development, responsibility, or maturity (implicit animalistic)."}
+      - {name: "Lacking morals", tooltip: "Dishonest, unethical, or unscrupulous, prone to violate the moral code (implicit animalistic)."}
+      - {name: "Cold", tooltip: "Emotionally distant, unfeeling, or lacking warmth and compassion (implicit mechanistic)."}
+      - {name: "Passive or lacking agency", tooltip: "Accepting or allowing things to happen without active response or resistance, often showing a lack of initiative or assertiveness (implicit mechanistic)."}
+      - {name: "Superficial or lacking depth", tooltip: "Concerned only with surface appearances or shallow aspects, lacking depth, substance, or thoroughness (implicit mechanistic)."}
+      - {name: "Fungible or interchangeable", tooltip: "Someone who is interchangeable or replaceable, typically without any loss of value (implicit mechanistic)."}
+      - {name: "Rigid or inflexible", tooltip: "Someone who is inflexible, unwilling to change, or firmly fixed in position, behavior, or beliefs, often lacking adaptability (implicit mechanistic)."}
+      - {name: "Target", tooltip: "The person or group being dehumanized, including pronouns that refer to it."}
