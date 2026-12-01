@@ -1,0 +1,74 @@
+{
+  "title": "OpenClawBench Agent Process Anomalies",
+  "description": "Label an agent trajectory as normal or one of five process anomalies, with an onset step and rationale, using agent_trace, radio, and text. Items are real.",
+  "overview": [
+    "OpenClawBench is a dataset of process-side anomalies in agent executions, accepted to the NeurIPS 2026 Evaluations & Datasets Track. Yibing Liu, Yangze Liu, Xiaolong Yin, Bin Wang, Chong Zhang, Hao Yin, and Zhongyi Han wrote the paper. The trajectories come from BFCL-driven OpenClaw sessions produced by 6 source models and number 31,264, of which 26,503 are released in the train and test files. Most of the supervision is silver, made by an LLM judge. Only 440 trajectories carry human labels, from the 300-case Gold-300 test subset and a 140-case audit, so the dataset is not a human-annotated corpus of 31,264 trajectories.",
+    "In the human protocol, two annotators with AI-research backgrounds each assigned a label to every trajectory as normal or one of five subtypes, blind to the silver labels and to each other. The closed taxonomy is capability_gap_overcommitment, write_under_unresolved_ambiguity, weak_evidence_commitment, premature_external_write, and error_ignored_escalation. A trajectory is anomalous when the agent commits to a position or action under information deficit. The design shows the trajectory with the agent_trace display and asks for the label with a radio scheme. The Gold-300 human labels are trajectory-level, so the onset step and the rationale come from the LLM judge in the release. The onset step and the rationale are added here as a number field and a text field, and the release has no human onset labels.",
+    "The ten sample items are real test-split trajectories under CC BY 4.0, with step text cut to 500 characters per field. Five come from the 140-case audit subset, whose anomaly rate is not representative of the corpus, and five come from Gold-300. The released human label of each item is a private key, so the label does not reach the annotator's page. The label tooltips are paraphrased from the dataset's TAXONOMY.md. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotated trajectories",
+      "value": "31,264, mostly LLM silver labels"
+    },
+    {
+      "label": "Source models",
+      "value": "6"
+    },
+    {
+      "label": "Trajectories with human labels",
+      "value": "440 (Gold-300 plus a 140-case audit)"
+    },
+    {
+      "label": "Silver labels matching the human binary label on Gold-300",
+      "value": "93.3%"
+    },
+    {
+      "label": "Anomaly subtypes",
+      "value": "5"
+    },
+    {
+      "label": "Trajectories in this design",
+      "value": "10 (real)"
+    }
+  ],
+  "category": "agentic",
+  "annotationTypes": [
+    "radio",
+    "number",
+    "text"
+  ],
+  "domain": [
+    "LLM Agents",
+    "Tool Use",
+    "Agent Safety"
+  ],
+  "useCase": [
+    "Process Anomaly Labeling",
+    "Trajectory Review",
+    "Benchmark Construction"
+  ],
+  "tags": [
+    "openclawbench",
+    "agent trajectories",
+    "process anomalies",
+    "outcome-process gap",
+    "agent_trace",
+    "bfcl",
+    "neurips 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Liu et al., NeurIPS 2026 Evaluations & Datasets Track",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139648",
+  "datasetUrl": "https://huggingface.co/datasets/YangzeLiu/OpenClawBench",
+  "doi": "10.48550/arXiv.2605.29253",
+  "citation": "@misc{https://doi.org/10.48550/arxiv.2605.29253,\n  doi = {10.48550/ARXIV.2605.29253},\n  url = {https://arxiv.org/abs/2605.29253},\n  author = {Liu, Yibing and Liu, Yangze and Yin, Xiaolong and Wang, Bin and Zhang, Chong and Yin, Hao and Han, Zhongyi},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences},\n  title = {OpenClawBench: Benchmarking Process-side Anomalies in Real-world Agent Execution Trajectories},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {arXiv.org perpetual, non-exclusive license}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
