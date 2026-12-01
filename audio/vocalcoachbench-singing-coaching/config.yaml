@@ -16,8 +16,13 @@
 #   technique), Musical Accuracy (pitch, rhythm), Delivery (diction, expression).
 #   Diverse-song subset: "annotators selected main problem regions on a waveform display and wrote
 #   segment-grounded comments."
-# Adaptations: (1) the original ranked Top-3 issue selection is a plain multiselect here, because
-#   multiselect has no selection cap and records no order; (2) feedback blocks are one free-text review,
+# Requires Potato 2.15.0 or later (ranking with top_k).
+# Top-3 selection (section 3.3): "after the overall review and ranked Top-3 issue selection", so the
+#   annotator ranks three of the seven issue labels. The paper does not say whether ties are allowed,
+#   so allow_ties is off.
+# Adaptations: (1) the ranked Top-3 selection is a ranking scheme with top_k: 3, which stores the
+#   three labels in order; the paper does not state the ordering criterion, so the question wording
+#   says only "most important first"; (2) feedback blocks are one free-text review,
 #   not blocks tagged one by one; (3) the same-song triplet ranking is left out; (4) sample audio is three
 #   public-domain or CC0 recordings from Wikimedia Commons, so the items are illustrative; (5) the region
 #   tags use the seven issue labels, whereas the paper's diverse-song protocol has annotators select
@@ -73,9 +78,10 @@ annotation_schemes:
     zoom_enabled: true
     playback_rate_control: true
 
-  - annotation_type: multiselect
+  - annotation_type: ranking
     name: main_issues
-    description: "Which issues matter most for this singer? Choose the issues that a coach would raise first."
+    description: "Which three issues matter most for this singer? Rank your top 3, most important first."
+    top_k: 3
     labels:
       - name: breath_support
         tooltip: "Use and control of breath"

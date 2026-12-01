@@ -1,10 +1,10 @@
 {
   "title": "VocalCoachBench Singing Coaching Feedback",
-  "description": "Tag problem regions on a singing waveform, pick the main issues, and write a coaching review with audio_annotation and text. Sample audio is illustrative.",
+  "description": "Tag problem regions on a singing waveform, rank the top three issues, and write a coaching review (audio_annotation, ranking, text). Audio is illustrative.",
   "overview": [
     "VocalCoachBench is a benchmark of expert vocal coaching feedback for singing, accepted to the NeurIPS 2026 Evaluations & Datasets Track. Hayeon Bang, Hounsu Kim, Wonil Kim, and Juhan Nam wrote the paper. The dataset holds 515 recordings annotated by 18 professional vocal trainers, which yields 1,064 expert audio-level reviews and 12,216 atomic coaching claims. A same-song subset supports controlled comparison, and a diverse-song subset supports segment-grounded feedback across varied songs and recording conditions.",
-    "In the protocol, annotators listened to the full recording and wrote a natural-language coaching review addressed to the student. The taxonomy has seven issue categories under three parents, which are Technical Production (breath support, vocalization, technique), Musical Accuracy (pitch, rhythm), and Delivery (diction, expression). On the diverse-song subset, annotators also selected main problem regions on a waveform display and wrote segment-grounded comments. The design shows an audio_annotation scheme for tagged waveform regions, a multiselect for the main issues, and a multiline text field for the review.",
-    "The design adapts the protocol in several declared ways. The original ranked Top-3 selection becomes a plain multiselect, because multiselect has no selection cap and records no order. The same-song triplet ranking is left out. Region tags use the seven issue labels, while the paper sets issue tags on feedback blocks of the review and pairs each region with a free-text comment. The three sample recordings are public-domain or CC0 singing from Wikimedia Commons and not from the dataset, whose audio follows each source corpus license and cannot be redistributed. No model_training block is included, because no registered Potato trainer consumes these schemes."
+    "In the protocol, annotators listened to the full recording and wrote a natural-language coaching review addressed to the student. The taxonomy has seven issue categories under three parents, which are Technical Production (breath support, vocalization, technique), Musical Accuracy (pitch, rhythm), and Delivery (diction, expression). On the diverse-song subset, annotators also selected main problem regions on a waveform display and wrote segment-grounded comments. The design shows an audio_annotation scheme for tagged waveform regions, a ranking of the top three issues, and a multiline text field for the review.",
+    "The design adapts the protocol in several declared ways. The ranked Top-3 issue selection becomes a ranking scheme with top_k set to 3, and the paper does not say whether ties were allowed, so ties are off. The design needs Potato 2.15.0 or later. The same-song triplet ranking is left out. Region tags use the seven issue labels, while the paper sets issue tags on feedback blocks of the review and pairs each region with a free-text comment. The three sample recordings are public-domain or CC0 singing from Wikimedia Commons and not from the dataset, whose audio follows each source corpus license and cannot be redistributed. No model_training block is included, because no registered Potato trainer consumes these schemes."
   ],
   "datasetStats": [
     {
@@ -35,7 +35,7 @@
   "category": "audio",
   "annotationTypes": [
     "audio_annotation",
-    "multiselect",
+    "ranking",
     "text"
   ],
   "domain": [
