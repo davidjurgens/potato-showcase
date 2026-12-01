@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# DocRED: A Large-Scale Document-Level Relation Extraction Dataset
+# Yao, Ye, Li, Han, Lin, Liu, Liu, Huang, Zhou, and Sun. ACL 2019, Florence, pp. 764-777.
+# DOI: 10.18653/v1/P19-1074    Anthology: https://aclanthology.org/P19-1074/
+# Data: https://huggingface.co/datasets/thunlp/docred (the dataset card header reads license: mit)
+# Code: https://github.com/thunlp/DocRED (MIT)
+# The source documents are Wikipedia introductions, which are CC BY-SA, so no DocRED text is shipped. The ten documents below are
+# original sentences written for this design and illustrative. The places and people in them are invented.
+#
+# Protocol (paper sec. 2.1): four stages, which are distant labels, entity mentions and coreference, Wikidata linking, and relations
+# with supporting evidence. In the last stage annotators "review the recommendations, remove the incorrect relation instances and
+# supplement omitted ones". Entity types (Stage 2): "person, location, organization, time, number and names of miscellaneous
+# entities". There are 96 relation types, and the six used here (country, part of, creator, educated at, spouse, publication date)
+# appear in the paper's own example figure.
+#
+# Multi-stage protocol: the recommend-then-review stage maps to model_training.writeback below. A trainer fitted on earlier labels
+# writes its predicted spans and links onto documents without annotations, and the next annotator edits or deletes them. The entity,
+# coreference, and Wikidata stages are not separate here. Chaining stages across different annotators would use
+# data_files[].filter_by_prior_annotation, which this design does not set.
+#
+# Adaptations:
+#   1. Six of the 96 relation types are used.
+#   2. Supporting-evidence sentences and Wikidata links are not collected, and coreference is not merged.
+#   3. The abbreviations PER, LOC, ORG, TIME, NUM, and MISC are this config's. The paper uses the type words only.
+#
+# model_training uses the hf-relation trainer (potato/training/registry.py, kind relation, reached through span_link). It fits a
+# tagger for mentions and a classifier for pairs of spans on the annotators' own spans and links. It needs
+# pip install 'potato-annotation[train-text]'. Open /admin/training with the key below, pick hf-relation and the relations scheme,
+# and click Train now. It does not use any DocRED data, and the labels come from the annotators of this study.
+annotation_task_name: "Document-level relations between entities (DocRED labels)"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+# Replace the admin key with your own value before a real study.
+admin_api_key: "demo-admin-key"
+
+annotation_schemes:
+  - annotation_type: span
+    name: entities
+    description: "Highlight every entity mention."
+    labels:
+      - {name: PER, tooltip: "person", color: "#3b82f6"}
+      - {name: LOC, tooltip: "location", color: "#f59e0b"}
+      - {name: ORG, tooltip: "organization", color: "#22c55e"}
+      - {name: TIME, tooltip: "time", color: "#8b5cf6"}
+      - {name: NUM, tooltip: "number", color: "#06b6d4"}
+      - {name: MISC, tooltip: "names of miscellaneous entities", color: "#ec4899"}
+  - annotation_type: span_link
+    name: relations
+    description: "Link the spans whose relation the document states."
+    span_schema: entities
+    link_types:
+      - {name: country, directed: true, allowed_source_labels: [LOC, ORG, MISC], allowed_target_labels: [LOC], color: "#dc2626"}
+      - {name: part_of, directed: true, allowed_source_labels: [LOC, ORG, MISC], allowed_target_labels: [LOC, ORG, MISC], color: "#8b5cf6"}
+      - {name: creator, directed: true, allowed_source_labels: [MISC], allowed_target_labels: [PER, ORG], color: "#14b8a6"}
+      - {name: educated_at, directed: true, allowed_source_labels: [PER], allowed_target_labels: [ORG], color: "#f97316"}
+      - {name: spouse, directed: false, allowed_source_labels: [PER], allowed_target_labels: [PER], color: "#ec4899"}
+      - {name: publication_date, directed: true, allowed_source_labels: [MISC], allowed_target_labels: [TIME], color: "#06b6d4"}
+    visual_display: {enabled: true, arc_position: above, show_labels: true}
+
+model_training:
+  enabled: true
+  writeback:
+    schemas: [relations]
+    include_unlabeled: true
+    min_confidence: 0.6
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Mark each entity mention, then link two mentions when the document itself states the relation. Do not use outside knowledge.

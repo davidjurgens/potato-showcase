@@ -1,0 +1,63 @@
+{
+  "title": "DocRED Document-Level Relation Extraction",
+  "description": "Mark entities and link them with relations using span and span_link, plus an hf-relation model_training block. Sample documents are original and illustrative.",
+  "overview": [
+    "DocRED is a large-scale dataset for relation extraction across a whole document, built by Yao and nine co-authors and published at ACL 2019. The documents are Wikipedia introductions, and the labels name entities, the relations between entities, and the sentences that support each relation. The paper defines 96 relation types.",
+    "In the protocol, annotators work in four stages that cover distant labels, entity mentions and coreference, Wikidata linking, and relations with supporting evidence. In the last stage annotators review the recommended relations, remove the incorrect ones, and supplement omitted ones. The design shows a span scheme for the six entity types in the paper and a span_link scheme with six of the relation types, country, part of, creator, educated at, spouse, and publication date. In the multi-stage protocol, the recommend-then-review stage maps to the model_training writeback block, and chaining stages across different annotators would use data_files filter_by_prior_annotation.",
+    "The design leaves out supporting-evidence sentences, Wikidata links, and coreference merging, and uses 6 of the 96 relation types. Wikipedia text is CC BY-SA, so the ten sample documents are original sentences with invented places and people. The model_training block uses the hf-relation trainer, which learns to tag mentions and to classify pairs of spans from the annotators' own spans and links, then writes predicted spans and links onto documents without annotations for annotators to edit or delete. The trainer needs the train-text extra and does not use DocRED data."
+  ],
+  "datasetStats": [
+    {
+      "label": "Relation types in the paper",
+      "value": "96"
+    },
+    {
+      "label": "Annotation stages",
+      "value": "4"
+    },
+    {
+      "label": "Relation types in this design",
+      "value": "6"
+    },
+    {
+      "label": "Sample documents in this design",
+      "value": "10 (original, illustrative)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "span_link"
+  ],
+  "domain": [
+    "Information Extraction",
+    "Knowledge Bases"
+  ],
+  "useCase": [
+    "Relation Extraction",
+    "Entity Annotation",
+    "Model-Assisted Labeling"
+  ],
+  "tags": [
+    "docred",
+    "relation extraction",
+    "document-level",
+    "span link",
+    "wikipedia",
+    "acl 2019"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Yao et al., ACL 2019",
+  "paperUrl": "https://aclanthology.org/P19-1074/",
+  "datasetUrl": "https://huggingface.co/datasets/thunlp/docred",
+  "doi": "10.18653/v1/P19-1074",
+  "citation": "@inproceedings{yao-etal-2019-docred,\n  title = \"{D}oc{RED}: A Large-Scale Document-Level Relation Extraction Dataset\",\n  author = \"Yao, Yuan and Ye, Deming and Li, Peng and Han, Xu and Lin, Yankai and Liu, Zhenghao and Liu, Zhiyuan and Huang, Lixin and Zhou, Jie and Sun, Maosong\",\n  editor = \"Korhonen, Anna and Traum, David and M{\\`a}rquez, Llu{\\'i}s\",\n  booktitle = \"Proceedings of the 57th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics\",\n  month = jul,\n  year = \"2019\",\n  address = \"Florence, Italy\",\n  publisher = \"Association for Computational Linguistics\",\n  url = \"https://aclanthology.org/P19-1074/\",\n  doi = \"10.18653/v1/P19-1074\",\n  pages = \"764--777\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
