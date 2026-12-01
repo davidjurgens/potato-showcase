@@ -1,0 +1,64 @@
+{
+  "title": "THINGS Odd-One-Out Triplets with the Triad Test",
+  "description": "Pick the odd one out in balanced triads of object concepts with the triad_test scheme. Concept words, all illustrative, stand in for the original images.",
+  "overview": [
+    "THINGS-data is a collection of datasets on object representations in human brain and behavior, made by Martin Hebart and eight co-authors and published in eLife in 2023. The behavioral part is an odd-one-out task. Participants were asked to \"indicate which object is the most dissimilar\", and they \"were told to focus on the object but no additional instructions were provided as to what constitutes the odd-one out.\" Triplets were drawn from 1,854 object concepts, and the final dataset holds 4,699,160 triplets from 12,340 workers. The article is released under CC0, and the OSF project that holds the behavioral data states no license, so no triplet from the dataset appears here.",
+    "The original task shows pictures of the objects. Potato's triad_test takes text items, so this design shows concept words instead, and a word is a different stimulus from a picture. The design also uses the steiner design, which builds balanced triads over a small set of nine or seven concepts, where the paper sampled triplets randomly across 1,854 concepts so that each cell of the similarity matrix was sampled roughly equally often. The question wording follows the paper's phrase.",
+    "The four items are illustrative sets of concept words written for the showcase. The design has no model_training block, because no registered trainer predicts odd-one-out choices. The cultural_domain export turns the choices into a triad similarity matrix."
+  ],
+  "datasetStats": [
+    {
+      "label": "Object concepts in THINGS",
+      "value": "1,854 (paper, Methods)"
+    },
+    {
+      "label": "Triplet choices after exclusion",
+      "value": "4,699,160 from 12,340 workers (paper, Methods)"
+    },
+    {
+      "label": "Stimulus in the original",
+      "value": "Pictures of objects"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "4 illustrative sets of 9 or 7 concept words, not THINGS images"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "triad_test"
+  ],
+  "domain": [
+    "Cognitive Science",
+    "Psycholinguistics",
+    "Object Recognition"
+  ],
+  "useCase": [
+    "Odd-One-Out Judgments",
+    "Similarity Elicitation",
+    "Triad Test"
+  ],
+  "tags": [
+    "things",
+    "things-data",
+    "odd-one-out",
+    "triplets",
+    "similarity judgments",
+    "triad test",
+    "object concepts"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Hebart et al., eLife 2023",
+  "paperUrl": "https://elifesciences.org/articles/82580",
+  "datasetUrl": "https://osf.io/f5rn6/",
+  "doi": "10.7554/eLife.82580",
+  "citation": "@article{Hebart_2023,\n  title = {THINGS-data, a multimodal collection of large-scale datasets for investigating object representations in human brain and behavior},\n  volume = {12},\n  DOI = {10.7554/elife.82580},\n  url = {http://dx.doi.org/10.7554/eLife.82580},\n  journal = {eLife},\n  publisher = {eLife Sciences Publications, Ltd},\n  author = {Hebart, Martin N and Contier, Oliver and Teichmann, Lina and Rockter, Adam H and Zheng, Charles Y and Kidder, Alexis and Corriveau, Anna and Vaziri-Pashkam, Maryam and Baker, Chris I},\n  year = {2023},\n  month = {Feb}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
