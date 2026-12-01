@@ -19,9 +19,8 @@
 #   labels_b) with no stored alignment, so this per-text design matches the released format. Tooltips drop the leading
 #   "The two spans are" of the guideline wording; label names (e.g. "1 Minor detail") are short names added here.
 # Alignment: a span_link scheme over the same span scheme can link a span in one text to a span in the other
-#   (span_link works across two span_target fields). Known bug: span ids are schema_label_start_end with no field
-#   name, so two spans with the same label and the same character offsets in the two texts collide and cannot be
-#   linked. No link scheme is added here, to match the released per-word labels.
+#   (span_link works across two span_target fields). No link scheme is added here, to match the released per-word
+#   labels.
 # Multi-stage protocol: the design shows the span-labeling stage only, for one annotator. Several annotators per
 #   pair, followed by a merge, could use num_annotators_per_item with the adjudication block, or chain a review
 #   task with data_files[].filter_by_prior_annotation or assignment_strategy: model_review.
@@ -29,6 +28,8 @@
 #   /admin/training), which fine-tunes a Hugging Face transformer to tag spans and writes predictions back as
 #   pre-labels. It needs the train-text extra and a model download. The trainer tags spans in each text separately
 #   and does not align the two texts or compare them.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file.
 annotation_task_name: "Semantic Differences Between Parallel Documents (SwissGov-RSD)"
 task_dir: .
 output_annotation_dir: annotation_output/
