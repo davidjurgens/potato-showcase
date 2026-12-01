@@ -1,0 +1,62 @@
+[
+ {
+  "id": "intent_001",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "(first turn)",
+  "prompt": "Write the code that drops duplicate rows from my dataframe df and prints how many were removed."
+ },
+ {
+  "id": "intent_002",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "Assistant: Here is a function that splits the data into train and test sets with a fixed random seed.",
+  "prompt": "the split gives me a KeyError on 'label' when I run it, can you fix it"
+ },
+ {
+  "id": "intent_003",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "(first turn)",
+  "prompt": "what is the difference between an activation function and a loss function"
+ },
+ {
+  "id": "intent_004",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "Assistant: Use cross_val_score(model, X, y, cv=5) to get five accuracy scores.",
+  "prompt": "So the five scores are one for each fold, and the mean is the expected accuracy on new data, right?"
+ },
+ {
+  "id": "intent_005",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "Assistant: ReLU outputs zero for negative inputs and the input itself otherwise.",
+  "prompt": "why does zero for negative inputs help the network train"
+ },
+ {
+  "id": "intent_006",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "(first turn)",
+  "prompt": "hi"
+ },
+ {
+  "id": "intent_007",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "(first turn)",
+  "prompt": "ModuleNotFoundError: No module named 'sklearn' how do I install it in my notebook"
+ },
+ {
+  "id": "intent_008",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "Assistant: The scaler subtracts the mean and divides by the standard deviation for each column.",
+  "prompt": "can you also add a version that uses min-max scaling instead, with the same function name"
+ },
+ {
+  "id": "intent_009",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "Assistant: A learning rate that is too large can make the loss jump around.",
+  "prompt": "I think my loss goes up because the learning rate is too high, since it jumped after epoch 3. Is that the reason?"
+ },
+ {
+  "id": "intent_010",
+  "assignment_summary": "Illustrative course context: an undergraduate machine learning course. Assignment 3 asks students to clean a dataframe, train a neural network classifier, and tune it with cross validation.",
+  "history": "(first turn)",
+  "prompt": "can you remember what we talked about in the previous chat"
+ }
+]

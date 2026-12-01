@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Learner intent in educational chatbot dialogues: a hierarchical decision process for one learner prompt.
+#
+# Paper:     "When Humans and LLMs Disagree: Understanding Human-LLM Disagreement in Learner Intent Annotation for
+#            Educational Chatbot Dialogues" (Schorr, Bardach, Gao, Kasneci; EMNLP 2026 main, ACL Anthology
+#            2026.emnlp-main.499), DOI 10.18653/2026.emnlp-main.499
+# Data:      the paper annotates the Spring 2025 subset of StudyChat (McNichols et al.), CC BY 4.0,
+#            https://huggingface.co/datasets/wmcnicho/StudyChat. The paper's annotated corpus is "available from the authors
+#            upon reasonable request", so every dialogue in this design is illustrative, written for the showcase.
+# Protocol (paper Sec. 5, Figure 1, Appendix B Table 7): a decision tree whose leaves are seven main labels.
+#   Solution Seeking: "Learner requests the chatbot to directly produce, verify, fix, adapt, or otherwise assist with obtaining
+#   a solution to an assignment (sub)task." Solution Type (if yes): Create, "Learner requests a new working solution for an
+#   assignment (sub)task, even if a code frame is already provided." or Verify/Fix/Adapt, "Learner asks to verify, fix, or
+#   adapt an existing solution (own or bot-provided), incl. via an error message or a follow-up modification request."
+#   Knowledge Seeking (if Solution Seeking is no): "Learner does not seek a solution but seeks information, explanation, or
+#   understanding." Cognitive Engagement (if knowledge seeking): "Clear evidence the learner engaged with the content of the
+#   preceding bot message." Mental Model (if knowledge seeking): "Learner proposes, tests, or refines their own assumptions,
+#   hypotheses, or interpretation." Tie rule: "an utterance is labeled solution seeking whenever the requested response would
+#   directly produce or complete an assignment task or subtask, or would require only minor adaptation to do so."
+#   Auxiliary annotation: relation to the assignment (related, unrelated, or setting up the learning environment).
+#   Main labels in the paper's Table 8: Solution seeking create; Solution seeking verify/fix/adapt; Knowledge seeking with
+#   cognitive engagement or mental model combinations (four labels); Other / non-knowledge seeking.
+#   Reported results: 2,393 learner-chatbot interactions (408 double-coded), human kappa 0.73, LLM kappa 0.67 on the final label.
+# Adaptations: each branch is a radio scheme shown by display_logic once the earlier answer is given. The paper's assignment
+#   mapping (a1 to a7) is left out. In the paper two LLMs labeled the same prompts as zero-shot annotators; run several
+#   human annotators and compare them in /admin/iaa to see where decisions diverge.
+annotation_task_name: "Learner Intent Decision Process"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: prompt
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  Read the course context and the earlier turns, then label the learner's latest prompt. Answer the questions in order. Later
+  questions appear only when the earlier answers call for them.
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: assignment_summary
+      type: text
+      label: "Course context (illustrative)"
+    - key: history
+      type: text
+      label: "Earlier turns"
+    - key: prompt
+      type: text
+      label: "Learner prompt to label"
+annotation_schemes:
+  - annotation_type: radio
+    name: assignment_relation
+    description: "Relation to the assignment: how does the prompt relate to the assignment?"
+    labels: ["Related", "Unrelated", "Setting up the learning environment"]
+  - annotation_type: radio
+    name: solution_seeking
+    description: "Solution Seeking: does the learner request the chatbot to directly produce, verify, fix, adapt, or otherwise assist with obtaining a solution to an assignment (sub)task?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: solution_type
+    description: "Solution Type: does the learner request a new solution, or want to verify, fix, or adapt an existing one?"
+    labels:
+      - {name: "Create", tooltip: "Learner requests a new working solution for an assignment (sub)task, even if a code frame is already provided."}
+      - {name: "Verify/Fix/Adapt", tooltip: "Learner asks to verify, fix, or adapt an existing solution (own or bot-provided), incl. via an error message or a follow-up modification request."}
+    display_logic:
+      show_when:
+        - schema: solution_seeking
+          operator: equals
+          value: "Yes"
+  - annotation_type: radio
+    name: knowledge_seeking
+    description: "Knowledge Seeking: does the learner seek information, explanation, or understanding?"
+    labels: ["Yes", "No"]
+    horizontal: true
+    display_logic:
+      show_when:
+        - schema: solution_seeking
+          operator: equals
+          value: "No"
+  - annotation_type: radio
+    name: cognitive_engagement
+    description: "Cognitive Engagement: is there clear evidence that the learner engaged with the content of the preceding bot message?"
+    labels: ["Yes", "No"]
+    horizontal: true
+    display_logic:
+      show_when:
+        - schema: knowledge_seeking
+          operator: equals
+          value: "Yes"
+  - annotation_type: radio
+    name: mental_model
+    description: "Mental Model: does the learner propose, test, or refine their own assumptions, hypotheses, or interpretation?"
+    labels: ["Yes", "No"]
+    horizontal: true
+    display_logic:
+      show_when:
+        - schema: knowledge_seeking
+          operator: equals
+          value: "Yes"
