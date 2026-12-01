@@ -1,0 +1,63 @@
+{
+  "title": "MLQE-PE Direct Assessment of Translation Quality",
+  "description": "Rate English to German translations from 0 to 100 on a continuous vas scale with the paper's score bands. All ten sentence pairs are illustrative.",
+  "overview": [
+    "MLQE-PE is a multilingual dataset for quality estimation and post-editing of machine translation, made by Marina Fomicheva and nine co-authors and published at LREC 2022. The repository is released under CC0 1.0. Source sentences were extracted from Wikipedia articles, whose text is under a share-alike license, so the design ships no dataset sentence.",
+    "The paper describes direct assessment this way. Annotators \"were asked to rate translation quality for each sentence on a 0-100 scale\", with six bands from an incorrect translation (0-10) to a perfect translation (91-100), and \"each segment was evaluated independently by three professional translators from a single language service provider.\" The design reproduces that rating with Potato's vas scheme, a continuous line with no tick marks that returns a precise value, shown from 0 to 100. A vas scheme has no band captions, so the six bands, quoted from the paper, sit in the description. Setting num_annotators_per_item to 3 gives the three independent ratings.",
+    "The ten English and German pairs were written for the showcase and are illustrative. The German sides carry some errors on purpose so that ratings spread across the bands. The design has no model_training block, because no registered trainer predicts quality scores for translations."
+  ],
+  "datasetStats": [
+    {
+      "label": "Rating scale",
+      "value": "0-100, with six described bands (paper, section 2, Direct assessments paragraph)"
+    },
+    {
+      "label": "Raters per segment",
+      "value": "Three professional translators from a single language service provider (paper, section 2, Direct assessments paragraph)"
+    },
+    {
+      "label": "Repository licence",
+      "value": "CC0 1.0"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative English-German pairs, not dataset sentences"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "vas"
+  ],
+  "domain": [
+    "Machine Translation",
+    "Quality Estimation",
+    "Cross-lingual NLP"
+  ],
+  "useCase": [
+    "Direct Assessment",
+    "Translation Quality Rating",
+    "Continuous Rating"
+  ],
+  "tags": [
+    "mlqe-pe",
+    "direct assessment",
+    "translation quality",
+    "visual analog scale",
+    "quality estimation",
+    "english-german"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Fomicheva et al., LREC 2022",
+  "paperUrl": "https://lrec.elra.info/lrec2022-main-530",
+  "datasetUrl": "https://github.com/sheffieldnlp/mlqe-pe",
+  "doi": "10.63317/2av2mm9gpjb9",
+  "citation": "@inproceedings{Fomicheva_2022,\n  title = {MLQE-PE: A Multilingual Quality Estimation and Post-Editing Dataset},\n  DOI = {10.63317/2av2mm9gpjb9},\n  url = {http://dx.doi.org/10.63317/2av2mm9gpjb9},\n  booktitle = {Proceedings of the Thirteenth International Conference on Language Resources and Evaluation (LREC 2022)},\n  publisher = {European Language Resources Association (ELRA)},\n  author = {Fomicheva, Marina and Sun, Shuo and Fonseca, Erick and Zerva, Chrysoula and Blain, Fr{\\'e}d{\\'e}ric and Chaudhary, Vishrav and Guzm{\\'a}n, Francisco and Lopatina, Nina and Specia, Lucia and Martins, Andr{\\'e} F. T.},\n  year = {2022},\n  month = {June},\n  pages = {4963--4974}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
