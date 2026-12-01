@@ -1,0 +1,62 @@
+{
+  "title": "TurnBench Interruption and Backchannel Labels",
+  "description": "Label overlaps between two speakers as interruptions or backchannels with voice_interaction. Timelines are illustrative and the audio is synthetic.",
+  "overview": [
+    "TurnBench is a benchmark for turn-taking in spoken dialogue, built by Jiang, Sanabria, Deshmukh, and sixteen co-authors. The paper is an arXiv preprint. The dataset holds two-speaker conversations whose voice-activity segments carry turn-taking labels.",
+    "In the protocol, three annotators tagged each voice-activity segment with one fine label from 17, and the labels were mapped to 7 canonical categories. The labels that describe overlapping speech are turn, interruption, non-floor-taking interruption, and backchannel, defined in Table II of the paper. Frame-level agreement was a Fleiss' kappa of 0.78. The design shows a voice_interaction scheme, where Potato finds each overlap between the two speaker lanes and the annotator picks one of the four labels, then rates the turn-taking. In the multi-stage protocol, the three annotators map to num_annotators_per_item, and the mapping from 17 to 7 labels is a post-processing step outside Potato.",
+    "The design adapts the protocol in four declared ways. Potato labels overlaps instead of segments, the rating from 1 to 5 is an addition, the lanes are captioned user and agent although TurnBench dyads are two human voice actors, and laughter, silence, and non-content labels are not offered. The dataset license is non-commercial and prohibits voice cloning, so no dataset audio is used. The ten timelines are illustrative, and the ten WAV files are synthetic two-channel signals that contain no speech. No model_training block is included, because no registered Potato trainer consumes voice interaction labels."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotators per segment",
+      "value": "3"
+    },
+    {
+      "label": "Fine labels, mapped to canonical categories",
+      "value": "17, mapped to 7"
+    },
+    {
+      "label": "Frame-level Fleiss' kappa (100 ms)",
+      "value": "0.78"
+    },
+    {
+      "label": "Sample conversations in this design",
+      "value": "10 (illustrative timelines, synthetic audio)"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "voice_interaction"
+  ],
+  "domain": [
+    "Spoken Dialogue",
+    "Conversational Agents"
+  ],
+  "useCase": [
+    "Turn-Taking Annotation",
+    "Interruption Detection",
+    "Benchmark Construction"
+  ],
+  "tags": [
+    "turnbench",
+    "turn-taking",
+    "interruption",
+    "backchannel",
+    "spoken dialogue",
+    "arxiv preprint"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Jiang et al., arXiv preprint 2026",
+  "paperUrl": "https://arxiv.org/abs/2608.25218",
+  "datasetUrl": "https://turnbench.sesame.com",
+  "doi": "10.48550/arXiv.2608.25218",
+  "citation": "@misc{jiang2026turnbench,\n  doi = {10.48550/ARXIV.2608.25218},\n  url = {https://arxiv.org/abs/2608.25218},\n  author = {Jiang, Freeman and Sanabria, Ramon and Deshmukh, Soham and Veluri, Bandhav and Williams, Simon Michael Vuch and Suen, Elliott K. and Lee, Garreth and Choi, Kevin Yoonho and Umeki, Takuya and Kubo, Riku and Udupa, Sathvik and Huang, Chien-yu and Kuan, Shih-Yun Shan and Tao, Zhuoyan and Krishna, Satyapriya and Eskimez, Sefik Emre and Tsao, Yu and Lee, Hung-yi and Watanabe, Shinji},\n  keywords = {Audio and Speech Processing (eess.AS), Computation and Language (cs.CL)},\n  title = {TurnBench: A Multi-Domain Benchmark for Turn-Taking Dynamics in Spoken Dialogue},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {arXiv.org perpetual, non-exclusive license}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

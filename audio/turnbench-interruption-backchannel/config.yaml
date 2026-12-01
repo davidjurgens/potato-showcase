@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# TurnBench: A Multi-Domain Benchmark for Turn-Taking Dynamics in Spoken Dialogue
+# Jiang, Sanabria, Deshmukh, Veluri, Williams, Suen, Lee, Choi, Umeki, Kubo, Udupa, Huang, Kuan, Tao, Krishna, Eskimez, Tsao, Lee,
+# and Watanabe. arXiv preprint 2608.25218 (2026).
+# DOI: 10.48550/arXiv.2608.25218    arXiv: https://arxiv.org/abs/2608.25218
+# Site: https://turnbench.sesame.com    Dev split: https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev
+# Venue: the arXiv comment says the paper was accepted to IEEE SLT 2026. No venue page confirms that, so this design calls the paper
+# an arXiv preprint.
+# Licence: the dataset carries a custom non-commercial licence that prohibits voice cloning (paper sec. IV-C and IX). No dataset audio
+# is used. The ten timelines are illustrative, and the ten WAV files in media/ are synthetic two-channel signals with no speech.
+#
+# Label definitions (paper sec. III-B, Table II):
+#   Interruption: "Listener vocalization that takes the floor from the current speaker mid-turn."
+#   Backchannel: "Listener vocalization that does not claim the floor, regardless of duration."
+#   Turn: "Takes or holds the floor, including overlapping floor-holding speech."
+#   Non-floor-taking interruption: "Interruption attempt that does not take the floor, indistinguishable from INTERRUPTION at onset."
+# Paper sec. III-E: each voice-activity segment is tagged with "a single fine label" (17 fine labels, mapped to 7 canonical
+# categories) by three annotators. Fleiss' kappa is 0.78 at the frame level (100 ms) after canonical mapping (sec. IV-A).
+#
+# Multi-stage protocol: three annotators label each item independently, which maps to num_annotators_per_item below. The paper
+# collapses the 17 fine labels to 7 canonical categories after annotation, which is a post-processing step outside Potato.
+#
+# Adaptations:
+#   1. TurnBench labels segments. Potato computes the overlaps between the two lanes and labels each overlap, so the four overlap
+#      labels are the Table II categories that can describe an overlapping vocalization.
+#   2. Laughter, awkward silence, and non-content labels are not offered.
+#   3. The 1-5 turn-taking rating is an addition that the paper does not collect.
+#   4. The schema captions its two lanes user and agent, while TurnBench dyads are two human voice actors. speaker_a is the user lane.
+#   5. Audio is synthetic, with speaker_a in the left channel and speaker_b in the right channel.
+annotation_task_name: "Interruption or backchannel? Overlaps in dyadic conversation (TurnBench labels)"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: task
+
+task_dir: .
+media_directory: media
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+num_annotators_per_item: 3
+
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: task
+      type: text
+      label: "Conversation"
+
+annotation_schemes:
+  - annotation_type: voice_interaction
+    name: overlaps
+    description: "Label each overlap between the two speakers, then rate how natural the turn-taking was."
+    turns_key: turns
+    audio_key: audio
+    speaker_key: speaker
+    user_speakers: [speaker_a]
+    overlap_labels: [turn, interruption, non_floor_taking_interruption, backchannel]
+    rating_scale: 5
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Interruption: listener vocalization that takes the floor from the current speaker mid-turn. Non-floor-taking interruption: an
+  interruption attempt that does not take the floor. Backchannel: listener vocalization that does not claim the floor, regardless of
+  duration. Turn: takes or holds the floor, including overlapping floor-holding speech. (Definitions from paper Table II.)
+  The audio is synthetic and carries no speech, so judge each overlap from the timeline and the transcript text.
