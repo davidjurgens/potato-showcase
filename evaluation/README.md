@@ -19,6 +19,7 @@ This category contains annotation task designs for evaluating AI-generated conte
 | [gpqa-expert-qa](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/gpqa-expert-qa) | Expert-level question answering evaluation on graduate-level science questions from the GPQA benchmark | Rein et al., COLM 2024 |
 | [helm-model-card-display](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/helm-model-card-display) | Model performance summary display and evaluation based on the HELM benchmark | Liang et al., TMLR 2023 |
 | [humaneval-code-correctness](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/humaneval-code-correctness) | Evaluation of code generation correctness based on the HumanEval benchmark | Chen et al., arXiv 2021 |
+| [ideation-arena-research-idea-battles](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/ideation-arena-research-idea-battles) | Compare two anonymous LLM-written research proposals on five criteria with four verdicts, using… | Chen et al., EMNLP 2026 |
 | [ifeval-instruction-following](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/ifeval-instruction-following) | IFEval is the instruction-following benchmark from Google Research with 541 prompts built around 25… | Zhou et al., arXiv 2023 |
 | [image-captioning-eval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/image-captioning-eval) | Rate AI-generated image captions for accuracy, level of detail, and hallucination | Template |
 | [longeval-faithfulness](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/longeval-faithfulness) | LongEval is the EACL 2023 protocol for human evaluation of faithfulness in long-form summaries | Krishna et al., EACL 2023 |
@@ -28,6 +29,7 @@ This category contains annotation task designs for evaluating AI-generated conte
 | [mt-bench-judge-consistency](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mt-bench-judge-consistency) | Multi-turn conversation evaluation for LLM judge consistency, based on MT-Bench | Zheng et al., NeurIPS 2023 |
 | [mtbench-llm-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mtbench-llm-evaluation) | MT-Bench is an 80-question multi-turn benchmark for rating LLM chat assistants with an LLM judge, from… | Zheng et al., NeurIPS 2023 |
 | [multichallenge-multi-turn-context-use](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/multichallenge-multi-turn-context-use) | Answer a yes/no question and tag which earlier turns a response uses, ignores, or invents. The… | Deshpande et al., Findings of ACL 2025 |
+| [pareto-ai-response-approval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/pareto-ai-response-approval) | Rate an AI response to a contested question on seven agreement statements after stating a position… | Stray et al., NeurIPS 2026 Evaluations & Datasets Track |
 | [prometheus-rubric-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/prometheus-rubric-evaluation) | Prometheus is an open-source evaluator LM that scores a response against a user-defined rubric on a 1-5… | Kim et al., ICLR 2024 |
 | [question-answering](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/question-answering) | Annotate answer spans in text passages for reading comprehension tasks | Template |
 | [rewardbench-reward-eval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/rewardbench-reward-eval) | Evaluation of reward model preferences via pairwise comparison of chosen and rejected responses | Lambert et al., Findings of NAACL 2025 |
@@ -69,4 +71,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 28 evaluation tasks**
+**Total: 30 evaluation tasks**

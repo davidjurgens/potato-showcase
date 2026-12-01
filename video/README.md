@@ -65,6 +65,12 @@ This category contains annotation task designs for video understanding research,
 |--------|-------------|-----------|
 | [finesports-action-recognition](https://github.com/davidjurgens/potato-showcase/tree/main/video/finesports-action-recognition) | Fine-grained NBA basketball action recognition | Xu et al., CVPR 2024 |
 
+### [GeneVA Artifact Tracks in AI-Generated Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/geneva-ai-video-artifacts)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [geneva-ai-video-artifacts](https://github.com/davidjurgens/potato-showcase/tree/main/video/geneva-ai-video-artifacts) | Video tracking and Likert ratings for artifacts in AI-generated video from the GeneVA protocol.… | Kang et al., WACV 2026 |
+
 ### [Harmony4D Human Interaction Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/harmony4d-interaction-tracking)
 
 | Design | Description | Reference |
@@ -90,11 +96,23 @@ This category contains annotation task designs for video understanding research,
 | [howto100m-instructional](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/howto100m-instructional) | Annotate instructional video clips with step descriptions and visual grounding | Miech et al., ICCV 2019 |
 | [youcook2-instructional](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/youcook2-instructional) | YouCook2 contains 2,000 cooking videos across 89 recipes (176 hours), each segmented into recipe steps… | Zhou et al., AAAI 2018 |
 
+### [InteractTrack Interactive Single-Object Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [interacttrack-interactive-tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking) | Box tracks with absent flags and timed instructions for single-object tracking, with a video-track… | Huang et al., CVPR 2026 |
+
 ### [MSAD Multi-Scenario Anomaly Detection](https://github.com/davidjurgens/potato-showcase/tree/main/video/msad-anomaly-detection)
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
 | [msad-anomaly-detection](https://github.com/davidjurgens/potato-showcase/tree/main/video/msad-anomaly-detection) | Video anomaly detection across multiple scenarios | Zhu et al., NeurIPS 2024 |
+
+### [MTG-AD Inline Audio Description Rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [mtg-ad-inline-audio-description-rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating) | Rate a timestamped audio description script against a video on 11 agreement statements with… | Venugopalan et al., NeurIPS 2026 Evaluations & Datasets Track |
 
 ### [SaGA Gesture-Speech Alignment Multi-Tier Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/video/saga-gesture-speech)
 
@@ -107,6 +125,13 @@ This category contains annotation task designs for video understanding research,
 | Design | Description | Reference |
 |--------|-------------|-----------|
 | [movienet-scene-classification](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding/movienet-scene-classification) | Scene classification labeling on MovieNet, a 1,100-movie dataset with scene, place, action, and cinematic-style annotations | Huang et al., ECCV 2020 |
+
+### [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [davis-video-object-segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/davis-video-object-segmentation) | Semi-supervised video object segmentation on DAVIS (Pont-Tuset et al., 2017): mask each object on… | Pont-Tuset et al., 2017 |
+| [long-rvos-referring-descriptions](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/long-rvos-referring-descriptions) | Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the… | Liang et al., CVPR 2026 |
 
 ### [Summarization](https://github.com/davidjurgens/potato-showcase/tree/main/video/summarization)
 
@@ -167,4 +192,4 @@ The `video_annotation` scheme takes a `mode` setting. In `segment` mode annotato
 
 ## Task Count
 
-**Total: 40 video annotation tasks** across 21 subcategories
+**Total: 45 video annotation tasks** across 25 subcategories

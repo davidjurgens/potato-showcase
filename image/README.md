@@ -49,6 +49,7 @@ This category contains annotation task designs for computer vision research, inc
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [sr-prominence-artifact-noticeability](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval/sr-prominence-artifact-noticeability) | Judge whether a highlighted region of an upscaled image shows a distorted texture with… | Molodetskikh et al., NeurIPS 2026 Evaluations & Datasets Track |
 | [t2i-compbench](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval/t2i-compbench) | T2I-CompBench is a 6,000-prompt benchmark for compositional text-to-image generation | Huang et al., NeurIPS 2023 |
 
 ### [Human Pose](https://github.com/davidjurgens/potato-showcase/tree/main/image/human-pose)
@@ -97,8 +98,10 @@ This category contains annotation task designs for computer vision research, inc
 |--------|-------------|-----------|
 | [celeba](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/celeba) | CelebA is a face dataset of 202,599 celebrity images, each labeled with 40 binary attributes, identity,… | Liu et al., ICCV 2015 |
 | [deepfashion](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/deepfashion) | DeepFashion is a clothes recognition and retrieval dataset of 800,000+ images labeled with 50 categories,… | Liu et al., CVPR 2016 |
+| [detection-reannotation-soft-labels](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/detection-reannotation-soft-labels) | Vote on the class of a boxed object, with a can't-solve option, using image_region and radio. Stage… | Penquitt et al., NeurIPS 2026 Evaluations & Datasets Track |
 | [docbank](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/docbank) | Document layout analysis benchmark | Li et al., COLING 2020 |
 | [iwildcam](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/iwildcam) | Camera trap image classification for wildlife monitoring | Beery et al., CVPR 2019 |
+| [mist-multilingual-scene-text](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/mist-multilingual-scene-text) | Image polygon annotation with script, legibility, and transcription attributes for scene text in 11… | Mundra et al., WACV 2026 |
 | [mvtec-ad](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/mvtec-ad) | Anomaly detection and localization in industrial images | Bergmann, Fauser, Sattlegger & Steger, CVPR 2019 |
 | [wikiart](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/wikiart) | Art classification by style, genre, and artist (Saleh & Elgammal, 2015) | Saleh & Elgammal, 2015 |
 
@@ -141,4 +144,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 38 image annotation tasks** across 17 subcategories
+**Total: 41 image annotation tasks** across 17 subcategories

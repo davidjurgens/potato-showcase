@@ -1,6 +1,6 @@
 # Annotation Type Reference
 
-A guide to the 59 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
+A guide to the 66 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
 
 ---
 
@@ -58,6 +58,8 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [HelpSteer Multi-Attribute Rating](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/helpsteer-multiattribute-rating) -- Multi-dimensional quality rating on 0-4 scales
 - [Stance Detection (VAST)](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/stance-detection) -- Confidence rating for stance judgments
 - [VoiceMOS Quality Assessment](https://github.com/davidjurgens/potato-showcase/tree/main/audio/voicemos-quality-assessment) -- Speech synthesis quality ratings
+- See also [SingMOS-Pro Singing Quality Rating](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/singmos-pro-singing-quality) -- Rate the overall quality, lyrics, and melody of singing clips with listening_test and likert schemes. Items are illustrative, with synthetic audio.
+- See also [GeneVA Artifact Tracks in AI-Generated Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/geneva-ai-video-artifacts) -- Video tracking and Likert ratings for artifacts in AI-generated video from the GeneVA protocol. Sample clips and prompts are illustrative.
 
 ---
 
@@ -73,6 +75,7 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [STS Benchmark](https://github.com/davidjurgens/potato-showcase/tree/main/text/semantic-similarity/stsb-sentence-similarity) -- Continuous 0-5 semantic similarity scoring
 - [Automated Essay Scoring](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/automated-essay-scoring) -- Holistic essay quality rating
 - [Semantic Similarity Template](https://github.com/davidjurgens/potato-showcase/tree/main/templates/text/semantic-similarity) -- Reusable slider-based similarity template
+- See also [Memo2496 Music Valence and Arousal Rating](https://github.com/davidjurgens/potato-showcase/tree/main/audio/memo2496-music-emotion-valence-arousal) -- Rate the valence and arousal of instrumental music while the track plays, using two slider schemes. Items are illustrative, with synthetic audio.
 
 ---
 
@@ -101,6 +104,8 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [MultiTACRED](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/multitacred-multilingual-relations) -- Multilingual relation extraction with 41 relation types
 - [CrossRE](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/crossre-cross-domain-relations) -- Cross-domain relation extraction across 6 domains
 - [RadGraph-XL](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/radgraph-radiology-relations) -- Radiology entity and relation extraction
+- See also [CEDAR Argument Mining in Chinese Debates](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) -- Mark claims, evidence, and rhetorical figures in Chinese debate speeches and link evidence to claims, using span and span_link schemes. Items are illustrative.
+- See also [DocRED Document-Level Relation Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-extraction/docred-document-relation-extraction) -- Mark entities and link them with relations using span and span_link, plus an hf-relation model_training block. Sample documents are original and illustrative.
 
 ---
 
@@ -129,6 +134,8 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [SemEval-2018 Event Counting](https://github.com/davidjurgens/potato-showcase/tree/main/semeval/2018/task05-event-counting) -- Counting events and participants in news
 - [GPQA Expert QA](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/gpqa-expert-qa) -- Graduate-level science question evaluation
 - [BIG-Bench Task Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/big-bench-task-eval) -- Confidence scoring for model outputs
+- See also [OpenClawBench Agent Process Anomalies](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/openclawbench-agent-anomaly-onset) -- Label an agent trajectory as normal or one of five process anomalies, with an onset step and rationale, using agent_trace, radio, and text. Items are real.
+- See also [TraceElephant Failure Attribution on an Agent Graph](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/traceelephant-failure-graph) -- Mark the responsible agent and the decisive step in a failed multi-agent run with agent_interaction_graph and number. Sample traces are illustrative.
 
 ---
 
@@ -144,6 +151,8 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [UltraFeedback Multi-Aspect](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/ultrafeedback-multiaspect) -- Rate AI responses on helpfulness, honesty, instruction-following, and truthfulness
 - [SemEval Sentiment Multi-Rating](https://github.com/davidjurgens/potato-showcase/tree/main/text/emotion-sentiment/semeval-sentiment-multirate) -- Multi-dimensional sentiment rating of tweets
 - [RewardBench Reward Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/rewardbench-reward-eval) -- Multi-aspect reward model evaluation
+- See also [PARETO Approval of AI Responses to Contested Issues](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/pareto-ai-response-approval) -- Rate an AI response to a contested question on seven agreement statements after stating a position, using radio, multirate, and text. Items are illustrative.
+- See also [MTG-AD Inline Audio Description Rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating) -- Rate a timestamped audio description script against a video on 11 agreement statements with multirate. Scripts are illustrative, and the video is CC0.
 
 ---
 
@@ -199,6 +208,7 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [RefCOCO Expression Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/refcoco-expression) -- Bounding box grounding of referring expressions
 - [ViTPose Keypoint Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/image/human-pose/vitpose-keypoint-annotation) -- Human body keypoint and pose annotation
 - [CHART-Infographics Analysis](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/chartinfo-chart-analysis) -- Chart element detection with bounding boxes
+- See also [MIST Multilingual Scene Text Regions](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/mist-multilingual-scene-text) -- Image polygon annotation with script, legibility, and transcription attributes for scene text in 11 scripts. Sample photos are CC BY street scenes.
 
 ---
 
@@ -217,6 +227,9 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [Speech Commands Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speech-commands-recognition) -- Keyword boundary annotation in audio clips
 - [AnuraSet Frog Calls](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/anuraset-frog-calls) -- Species-labeled call segments in tropical soundscapes
 - [DCASE Few-Shot Bioacoustic Events](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/dcase-few-shot-bioacoustic-events) -- Event boundaries for one target call class
+- See also [BeatlesFC Harmonic Function Labeling](https://github.com/davidjurgens/potato-showcase/tree/main/audio/beatlesfc-harmonic-function) -- Label chord segments of a song as tonic, predominant, or dominant with an audio_annotation scheme. Items are illustrative, with synthetic audio.
+- See also [CASTELLA Audio Moment Captioning](https://github.com/davidjurgens/potato-showcase/tree/main/audio/castella-audio-moment-retrieval) -- Mark up to five moments in a long recording and caption each one, with audio_annotation and text schemes. Items are illustrative, with synthetic audio.
+- See also [VocalCoachBench Singing Coaching Feedback](https://github.com/davidjurgens/potato-showcase/tree/main/audio/vocalcoachbench-singing-coaching) -- Tag problem regions on a singing waveform, pick the main issues, and write a coaching review with audio_annotation and text. Sample audio is illustrative.
 
 ---
 
@@ -232,6 +245,9 @@ A guide to the 59 annotation types used in this showcase, with example configura
 - [Charades-STA Temporal Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/video/temporal-grounding/charades-sta-grounding) -- Ground language descriptions to video segments
 - [AVA Atomic Visual Actions](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/ava-atomic-actions) -- Spatio-temporal action annotation in movie clips
 - [Ego4D Episodic Memory](https://github.com/davidjurgens/potato-showcase/tree/main/video/ego4d-episodic-memory) -- Egocentric video activity segmentation and narration
+- See also [GeneVA Artifact Tracks in AI-Generated Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/geneva-ai-video-artifacts) -- Video tracking and Likert ratings for artifacts in AI-generated video from the GeneVA protocol. Sample clips and prompts are illustrative.
+- See also [InteractTrack Interactive Single-Object Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking) -- Box tracks with absent flags and timed instructions for single-object tracking, with a video-track model_training loop. Sample clips are illustrative.
+- See also [Long-RVOS Referring Descriptions for Video Objects](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/long-rvos-referring-descriptions) -- Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the Long-RVOS protocol. Sample clips are illustrative.
 
 ---
 
@@ -309,6 +325,7 @@ A guide to the 59 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [MMLU-Pro Tiered Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/mmlu-pro-tiered-eval) -- Tiered topic and subtopic categorization for multi-subject QA
+- See also [Indic DiarBench Joint Diarization and Transcript Correction](https://github.com/davidjurgens/potato-showcase/tree/main/audio/indic-diarbench-joint-diarization-asr) -- Correct speaker turns and draft transcripts with tiered_annotation and speech_transcript. Items are illustrative, with synthetic audio and invented text.
 
 ---
 
@@ -447,6 +464,7 @@ A guide to the 59 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [PodcastFillers Disfluency Tagging](https://github.com/davidjurgens/potato-showcase/tree/main/audio/podcastfillers-disfluency-tagging) -- Filler-word and disfluency tagging over aligned podcast transcripts
+- See also [Indic DiarBench Joint Diarization and Transcript Correction](https://github.com/davidjurgens/potato-showcase/tree/main/audio/indic-diarbench-joint-diarization-asr) -- Correct speaker turns and draft transcripts with tiered_annotation and speech_transcript. Items are illustrative, with synthetic audio and invented text.
 
 ---
 
@@ -618,6 +636,7 @@ A guide to the 59 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [TRAIL Agent Trace Issue Localization](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/trail-agent-trace-issue-localization) -- Span-level error taxonomy with severity weights
+- See also [AgentHallu Agent Hallucination Attribution](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/agenthallu-agent-hallucination-attribution) -- Judge whether a tool-using agent hallucinated, mark the responsible step, and pick a sub-category with radio, trajectory_eval, and text. Items are illustrative.
 
 ---
 
@@ -683,6 +702,7 @@ A guide to the 59 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [ODAQ MUSHRA Audio Quality](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/odaq-mushra-audio-quality) -- MUSHRA rating of processed music against a reference
+- See also [SingMOS-Pro Singing Quality Rating](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/singmos-pro-singing-quality) -- Rate the overall quality, lyrics, and melody of singing clips with listening_test and likert schemes. Items are illustrative, with synthetic audio.
 
 ---
 
@@ -819,3 +839,94 @@ A guide to the 59 annotation types used in this showcase, with example configura
 **Example tasks:**
 - [LeRobot Episode Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/lerobot-episode-annotation) -- Phases, outcome, and progress curve for teleoperated demonstrations
 - [RoboMIND Episode Failure Review](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/robotics/robomind-episode-failure-review) -- Phases, success or failure, and failure cause
+
+---
+
+## handoff_review
+
+**Description:** Per-handoff review of a multi-agent trace. A handoff is recorded wherever the acting agent changes between consecutive steps, and the annotator flags the error types it shows and rates how well the message carried the task forward.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `steps_key`, `agent_key`, `flags`, `quality_scale`
+
+**Example tasks:**
+- [AgentAsk Handoff Error Types in Multi-Agent Runs](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/agentask-handoff-error-types) -- Flag error types on agent-to-agent handoffs and rate message quality with handoff_review. Based on the AgentAsk preprint, with illustrative traces.
+
+---
+
+## agent_interaction_graph
+
+**Description:** Clickable graph of the agents in a multi-agent run, built from the trace turns. Annotators mark the responsible agents and flag problematic edges between them.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `steps_key`, `agent_key`
+
+**Example tasks:**
+- [TraceElephant Failure Attribution on an Agent Graph](https://github.com/davidjurgens/potato-showcase/tree/main/agentic/traceelephant-failure-graph) -- Mark the responsible agent and the decisive step in a failed multi-agent run with agent_interaction_graph and number. Sample traces are illustrative.
+
+---
+
+## voice_interaction
+
+**Description:** Dual-track timeline of a spoken two-party conversation. Overlaps between speakers are found from the turn times, and the annotator labels each overlap and rates the turn-taking.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `turns_key`, `audio_key`, `speaker_key`, `user_speakers`, `overlap_labels`, `rating_scale`
+
+**Example tasks:**
+- [TurnBench Interruption and Backchannel Labels](https://github.com/davidjurgens/potato-showcase/tree/main/audio/turnbench-interruption-backchannel) -- Label overlaps between two speakers as interruptions or backchannels with voice_interaction. Timelines are illustrative and the audio is synthetic.
+
+---
+
+## ego_network
+
+**Description:** Personal-network data collection in ordered stages. A respondent names people, answers questions about each one, says which of them know each other, and arranges them on a canvas.
+
+**Required fields:**
+- `stages`: Ordered list of stages, each of type `name_generator`, `name_interpreter`, `dyad_census`, or `sociogram`
+- Optional `stage_layout`, and per-stage `min_alters`, `max_alters`, `roster`, `roster_field`, `questions`, `strength_labels`
+
+**Example tasks:**
+- [GSS Core Discussion Network with Ego Network Stages](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/gss-core-discussion-network) -- Collect a respondent's discussion partners, closeness, and who knows whom with the ego_network scheme and the GSS 1985 wording. No GSS data is shipped.
+
+---
+
+## vas
+
+**Description:** Visual analog scale. A continuous line with no tick marks, where the annotator clicks or drags to a position and the answer is a precise number.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `left_label`, `right_label`, `min_value`, `max_value`, `show_value`, `precision`
+
+**Example tasks:**
+- [MLQE-PE Direct Assessment of Translation Quality](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/mlqe-pe-direct-assessment-vas) -- Rate English to German translations from 0 to 100 on a continuous vas scale with the paper's score bands. All ten sentence pairs are illustrative.
+
+---
+
+## cloze
+
+**Description:** Fill-in-the-blank passage. Each blank is a text input, and the answer key is kept out of the page and used only to score the export.
+
+**Required fields:**
+- `source_field` (with `answer_field` for scoring) or inline `text` with `[[...]]` blanks
+- Optional `scoring`, `tolerance`, `input_width`
+
+**Example tasks:**
+- [Peelle Sentence Completion Norms with Cloze Blanks](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics/peelle-sentence-completion-norms) -- Collect cloze completions for sentences with the last word blanked, using the cloze scheme without an answer key. All ten sentences are illustrative.
+
+---
+
+## triad_test
+
+**Description:** Triad test for cultural domains. The items of a domain are shown three at a time, and the annotator picks the one most different. The answers feed a similarity matrix.
+
+**Required fields:**
+- `items_field` or `labels`: The domain items
+- Optional `design`, `max_triads`, `question`, `instructions`
+
+**Example tasks:**
+- [THINGS Odd-One-Out Triplets with the Triad Test](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics/things-odd-one-out-triplets) -- Pick the odd one out in balanced triads of object concepts with the triad_test scheme. Concept words, all illustrative, stand in for the original images.
