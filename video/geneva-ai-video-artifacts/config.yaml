@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Dataset: GeneVA, Kang et al., WACV 2026, pp. 6174-6183.
+# DOI 10.1109/wacv61042.2026.00597 (Crossref OK); open copy
+#   https://openaccess.thecvf.com/content/WACV2026/html/Kang_GeneVA_A_Dataset_of_Human_Annotations_for_Generative_Text_to_WACV_2026_paper.html
+# Dataset page: https://www.immersivecomputinglab.org/publication/geneva/ (no licence stated; nothing from GeneVA is shipped)
+# Licence of the sample items: the clips are CC0 videos from Wikimedia Commons (Jeromi Mikhael, Yourusernamewillbepublic2,
+# Samson Ssemakadde; licence read from the Commons API), not GeneVA videos. The prompts shown are illustrative.
+# Venue: WACV 2026 proceedings (openaccess.thecvf.com page above, pp. 6174-6183).
+#
+# Protocol (paper section 3.2): annotators watch a text-to-video clip next to its
+# prompt, label up to five artifacts, then rate the clip. Artifact categories
+# (section 3.2, "Defining Artifact Categories"): "1) Shape, Form, Geometry,
+# 2) Motion, 3) Physics, 4) Visual Artifacts, and 5) Other", plus "Semantic
+# Mismatch with Text" ("to capture prompt misalignment", section 3.2). Each artifact has a free-text description and a bounding box
+# that is "interpolated across multiple frames" between a first and a last keyframe.
+# Two 7-point Likert ratings follow: "the video's visual quality and its alignment with the text prompt",
+# "from 1 (lowest) to 7 (highest)". The question wording and the end captions below are Potato's own
+# paraphrase; the paper prints neither.
+#
+# Adaptations: the paper's five-artifact limit is not enforced (Potato has no cap
+# on tracks). Semantic Mismatch is listed as its own category, as in the paper's text and Table 2. Sample clips are real-world CC0 footage, so they show the mechanics only.
+
+annotation_task_name: "Artifacts in AI-generated video"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+port: 8000
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+instance_display:
+  fields:
+    - key: prompt
+      type: text
+      label: Text prompt given to the video generator
+
+annotation_instructions: |
+  Watch the whole clip before you start. Then mark each artifact you notice.
+  Draw a box on the first frame where the artifact appears, step to the last frame
+  where it is visible and draw a second box, then pick a category and describe it.
+  Rate the clip at the end.
+
+annotation_schemes:
+  - annotation_type: video_annotation
+    name: artifacts
+    description: "Mark each visible artifact with a bounding box at its first and last frame, choose its category and describe it."
+    source_field: video_url
+    mode: tracking
+    labels:
+      - name: shape_form_geometry
+        color: "#FF6B6B"
+      - name: motion
+        color: "#4ECDC4"
+      - name: physics
+        color: "#45B7D1"
+      - name: visual_artifacts
+        color: "#F39C12"
+      - name: semantic_mismatch_with_text
+        color: "#9B59B6"
+      - name: other
+        color: "#95A5A6"
+    tracking_options:
+      interpolation: linear
+      auto_advance_frames: 5
+    attributes:
+      - name: description
+        type: text
+        required: true
+        description: Describe the artifact in your own words
+    video_fps: 30
+    show_timecode: true
+    frame_stepping: true
+
+  - annotation_type: likert
+    name: video_quality
+    description: "How would you rate the visual quality of this video?"
+    size: 7
+    min_label: "Lowest quality"
+    max_label: "Highest quality"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: prompt_alignment
+    description: "How well does the video match the text prompt?"
+    size: 7
+    min_label: "Does not match"
+    max_label: "Matches fully"
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+  users: []

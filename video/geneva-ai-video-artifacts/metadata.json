@@ -1,0 +1,69 @@
+{
+  "title": "GeneVA Artifact Tracks in AI-Generated Video",
+  "description": "Video tracking and Likert ratings for artifacts in AI-generated video from the GeneVA protocol. Sample clips and prompts are illustrative.",
+  "overview": [
+    "GeneVA is a dataset of human annotations for artifacts in AI-generated video, built by Jenna Kang, Maria Beatriz Silva, Patsorn Sangkloy, Kenneth Chen, Niall L. Williams, and Qi Sun and published at WACV 2026. The authors report 16,356 AI-generated videos, each labeled by a human annotator with artifact bounding boxes, labels, descriptions, and video quality ratings. Prompts come from the VidProM collection, and participants were recruited on Prolific.",
+    "In the original protocol, annotators watch a video next to the text prompt, pick a category for each artifact (Shape, Form, Geometry, Motion, Physics, Visual Artifacts, Semantic Mismatch with Text, or Other), describe the artifact in free text, and draw a bounding box at a first and a last keyframe that the tool interpolates across frames. A limit of five artifacts per video keeps annotators on the salient problems. Annotators then rate visual quality and prompt alignment on two 7-point Likert scales. The design uses a video_annotation scheme in tracking mode with linear interpolation, one text attribute per track, and two likert schemes. The five-artifact limit is not enforced, and the question wording and scale captions are Potato's own paraphrase.",
+    "The sample clips are real CC0 footage from Wikimedia Commons rather than GeneVA videos, and the prompts are written for the demo. The clips therefore show the interface mechanics and contain no generator artifacts. Nothing from the GeneVA release is shipped, because the project page states no license."
+  ],
+  "datasetStats": [
+    {
+      "label": "AI-generated videos",
+      "value": "16,356"
+    },
+    {
+      "label": "Artifact categories",
+      "value": "6, including Other"
+    },
+    {
+      "label": "Rating scales",
+      "value": "2 (7-point Likert)"
+    },
+    {
+      "label": "Artifact limit per video",
+      "value": "5"
+    },
+    {
+      "label": "Prompt source",
+      "value": "VidProM"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "video_annotation",
+    "likert"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Video Generation",
+    "Evaluation"
+  ],
+  "useCase": [
+    "Artifact Annotation",
+    "Video Quality Assessment",
+    "Generative Model Evaluation"
+  ],
+  "tags": [
+    "geneva",
+    "video",
+    "ai-generated",
+    "artifacts",
+    "bounding-box",
+    "tracking",
+    "wacv"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Kang et al., WACV 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Kang_GeneVA_A_Dataset_of_Human_Annotations_for_Generative_Text_to_WACV_2026_paper.html",
+  "datasetUrl": "https://www.immersivecomputinglab.org/publication/geneva/",
+  "doi": "10.1109/wacv61042.2026.00597",
+  "citation": "@inproceedings{Kang_2026,\n  title = {GeneVA: A Dataset of Human Annotations for Generative Text to Video Artifacts},\n  url = {http://dx.doi.org/10.1109/wacv61042.2026.00597},\n  doi = {10.1109/wacv61042.2026.00597},\n  booktitle = {2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  publisher = {IEEE},\n  author = {Kang, Jenna and Silva, Maria Beatriz and Sangkloy, Patsorn and Chen, Kenneth and Williams, Niall L. and Sun, Qi},\n  year = {2026},\n  month = mar,\n  pages = {6174--6183}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
