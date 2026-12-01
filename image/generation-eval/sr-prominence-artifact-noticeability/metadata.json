@@ -1,0 +1,68 @@
+{
+  "title": "SR-Prominence Super-Resolution Artifact Noticeability",
+  "description": "Judge whether a highlighted region of an upscaled image shows a distorted texture with image_region, radio, and attention checks. Image pairs are illustrative.",
+  "overview": [
+    "SR-Prominence is a dataset suite from Molodetskikh, Malyshev, Mirgaleev, Zagainov, Bogatyrev, and Vatolin, accepted to the NeurIPS 2026 Evaluations & Datasets Track. The suite holds 3,935 artifact masks from DeSRA, Open Images, Urban100, and a no-ground-truth Urban100-HR setting. Each mask is annotated with prominence, defined as the fraction of viewers who judge a highlighted region to contain a noticeable artifact. Re-annotating DeSRA showed that 48.2% of the in-lab binary artifacts are not noticed by a majority of viewers.",
+    "In the crowdsourced protocol, participants view a pair of images marked Original and Upscaled with the artifact region highlighted, and answer whether the highlighted region contains a distorted object or texture. Every image is assessed by 30 participants, and prominence is the proportion of votes that indicate an artifact. Training questions, test questions, and control questions screen out careless workers. The design shows the pair with the image_region display, which crops and outlines the highlighted region of the upscaled image, a two-option radio scheme with the worker-instruction wording, and an attention_checks block as a stand-in for the control questions.",
+    "The design adapts the protocol. One item holds one yes or no answer, and the prominence score is the share of yes answers across annotators, computed after export. The Image loading error option and the training and test questions of the paper are left out. The image pairs are illustrative, since the dataset has mixed per-subset licenses. Each Upscaled image is a bicubic resize of a low-resolution version of a CC0 Wikimedia Commons photograph, not the output of a super-resolution model, and the outlined regions are hand-placed. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Artifact masks",
+      "value": "3,935"
+    },
+    {
+      "label": "Viewers per image",
+      "value": "30"
+    },
+    {
+      "label": "Control questions",
+      "value": "4 in every group of 20 questions"
+    },
+    {
+      "label": "DeSRA in-lab binary artifacts not noticed by a majority",
+      "value": "48.2%"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 (illustrative)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Image Super-Resolution",
+    "Perceptual Quality",
+    "Image Restoration"
+  ],
+  "useCase": [
+    "Crowdsourced Perceptual Judgments",
+    "Artifact Prominence",
+    "Quality Control"
+  ],
+  "tags": [
+    "sr-prominence",
+    "super-resolution",
+    "artifact prominence",
+    "image_region",
+    "attention checks",
+    "crowdsourcing",
+    "neurips 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Molodetskikh et al., NeurIPS 2026 Evaluations & Datasets Track",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139596",
+  "datasetUrl": "https://huggingface.co/datasets/imolodetskikh/sr-artifact-prominence",
+  "doi": "10.48550/arXiv.2605.14847",
+  "citation": "@misc{https://doi.org/10.48550/arxiv.2605.14847,\n  doi = {10.48550/ARXIV.2605.14847},\n  url = {https://arxiv.org/abs/2605.14847},\n  author = {Molodetskikh, Ivan and Malyshev, Kirill and Mirgaleev, Mark and Zagainov, Nikita and Bogatyrev, Evgeney and Vatolin, Dmitriy},\n  keywords = {Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences},\n  title = {SR-Prominence: A Crowdsourced Protocol and Dataset Suite for Perceptually-Weighted Super-Resolution Artifact Evaluation},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

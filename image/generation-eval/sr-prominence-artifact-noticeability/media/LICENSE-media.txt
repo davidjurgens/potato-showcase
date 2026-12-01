@@ -1,0 +1,19 @@
+Media for the SR-Prominence design. These files are NOT from the SR-Prominence dataset.
+They are derived from two Wikimedia Commons photographs released under CC0 1.0
+(license read from the Commons API, 2026-12-01). Each photograph was reduced and enlarged
+by the design author to make an illustrative "Original / Upscaled" pair. The "Upscaled"
+image is a bicubic resize, not the output of a super-resolution model, so it carries no
+real super-resolution artifacts.
+
+item1_original_lr_nearest.jpg, item1_upscaled_bicubic.jpg
+  Source: "Commuters and vehicles at the second bus stop, Obafemi Awolowo University.jpg"
+  https://commons.wikimedia.org/wiki/File:Commuters_and_vehicles_at_the_second_bus_stop,_Obafemi_Awolowo_University.jpg
+  Author: Eminence190 (own work). License: CC0 1.0.
+
+item2_original_lr_nearest.jpg, item2_upscaled_bicubic.jpg
+  Source: "Traffic and pedestrians on Calle Velásquez near Catedral San Nicolás de Bari in Porlamar, Venezuela.jpg"
+  https://commons.wikimedia.org/wiki/File:Traffic_and_pedestrians_on_Calle_Vel%C3%A1squez_near_Catedral_San_Nicol%C3%A1s_de_Bari_in_Porlamar,_Venezuela.jpg
+  Author: Wilfredor (own work). License: CC0 1.0.
+
+*_original_lr_nearest.jpg : low-resolution version enlarged with nearest-neighbor interpolation.
+*_upscaled_bicubic.jpg    : the same low-resolution version enlarged with bicubic interpolation.

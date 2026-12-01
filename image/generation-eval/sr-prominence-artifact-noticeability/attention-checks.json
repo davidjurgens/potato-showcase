@@ -1,0 +1,39 @@
+[
+ {
+  "id": "srp_attn_001",
+  "caption": "Control question: choose the distorted-objects option.",
+  "original_image": "item1_original_lr_nearest.jpg",
+  "upscaled_region": {
+   "image": "/media/item1_upscaled_bicubic.jpg",
+   "width": 640,
+   "height": 360,
+   "region": [
+    200,
+    120,
+    160,
+    110
+   ],
+   "polygon": [
+    [
+     200,
+     120
+    ],
+    [
+     360,
+     120
+    ],
+    [
+     360,
+     230
+    ],
+    [
+     200,
+     230
+    ]
+   ]
+  },
+  "expected_answer": {
+   "artifact_noticeable": "Upscaling result has distorted objects or textures"
+  }
+ }
+]

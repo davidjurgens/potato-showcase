@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# SR-Prominence: is the highlighted super-resolution artifact noticeable?
+#
+# Dataset: Molodetskikh, Malyshev, Mirgaleev, Zagainov, Bogatyrev and Vatolin, "SR-Prominence: A
+#   Crowdsourced Protocol and Dataset Suite for Perceptually-Weighted Super-Resolution Artifact
+#   Evaluation", NeurIPS 2026 Evaluations & Datasets Track (accepted, proceedings not yet published).
+#   Poster: https://neurips.cc/virtual/2026/poster/139596
+#   Preprint: https://arxiv.org/abs/2605.14847 (DOI 10.48550/arXiv.2605.14847). Data: https://huggingface.co/datasets/imolodetskikh/sr-artifact-prominence
+# Licence: Hugging Face card says "license: other / mixed-per-subset" (per source dataset). Not
+#   redistributed here; sample images are derived from Wikimedia Commons CC0 photographs.
+# Protocol (paper section 3.1): "Participants view pairs of images labeled 'Original' and 'Upscaled,'
+#   with the artifact region visually highlighted. We ask them whether the highlighted region contains
+#   a distorted object or texture." "Every image is assessed by 30 different participants. We compute
+#   prominence as the proportion of votes indicating the artifact is present." Training questions,
+#   test questions and control questions screen out careless workers. The two answer options are the
+#   worker instructions' wording (paper appendix D): "Upscaling result has distorted objects or
+#   textures" and "The highlighted region does not have distorted objects or textures".
+# Adaptations: (1) one yes/no per item; the 30-vote prominence score is the share of yes answers across
+#   annotators and is computed after export, not in the form; (2) "Original" is a low-resolution image
+#   enlarged with nearest-neighbour interpolation, as in paper section 3.2; (3) sample pairs are
+#   illustrative: "Upscaled" is a bicubic resize of a 4x downscale, not the output of a super-resolution
+#   model, and the outlined region is hand-placed; (4) the paper's training and test questions are not
+#   reproduced, the attention_checks block below stands in for control questions; (5) the paper's third
+#   option "Image loading error" is left out, and the form question is the section 3.1 sentence with
+#   "Does" for "whether"; (6) the paper outlines the region with a red box, here it is a polygon outline;
+#   (7) the ten items reuse two photographs with different hand-placed regions; (8) the control item in
+#   attention-checks.json is a stand-in, and its expected answer is not a measurement.
+# Media: the four JPEGs in media/ are derived from two CC0 Wikimedia Commons photographs (see
+#   media/LICENSE-media.txt). The plain image field names its file relative to media_directory. The
+#   image_region display does not resolve media_directory itself, so its image is the served path
+#   /media/<file>, which Potato maps to the same media/ folder wherever the project runs.
+
+port: 8000
+annotation_task_name: "Super-resolution artifact noticeability"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: caption
+user_config:
+  allow_all_users: true
+  users: []
+site_dir: default
+media_directory: media
+
+instance_display:
+  layout:
+    direction: horizontal
+    gap: 16px
+  fields:
+    - key: original_image
+      type: image
+      label: "Original"
+    - key: upscaled_region
+      type: image_region
+      label: "Upscaled (highlighted region)"
+      display_options:
+        padding: 60
+        show_page: true
+
+annotation_schemes:
+  - annotation_type: radio
+    name: artifact_noticeable
+    description: "Does the highlighted region contain a distorted object or texture?"
+    labels:
+      - name: "Upscaling result has distorted objects or textures"
+        key_value: "y"
+      - name: "The highlighted region does not have distorted objects or textures"
+        key_value: "n"
+
+attention_checks:
+  enabled: true
+  items_file: attention-checks.json
+  frequency: 3
