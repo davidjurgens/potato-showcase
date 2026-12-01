@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# BeatlesFC: harmonic function labels for chord segments
+# Paper: Sim, Moranis and Devaney, "BeatlesFC: Harmonic function annotations of
+#   Isophonics' The Beatles dataset", arXiv:2601.02099,
+#   https://arxiv.org/abs/2601.02099 (arXiv preprint), DOI 10.48550/arXiv.2601.02099.
+#   Neither a LICENSE file nor a license statement was found in the dataset repository,
+#   so no labels are copied into this design.
+# Dataset: https://github.com/jcdevaney/beatlesFC (no license file or statement in the
+#   repository; the CC BY 4.0 on the arXiv page covers the paper). The recordings are commercial and are
+#   never redistributed; Isophonics supplies the chord, key and section labels.
+# Protocol (arXiv HTML): two PhD-level music theory students assigned a harmonic
+#   function label, T (tonic), PD (predominant) or D (dominant), to each original
+#   Isophonics chord label "in order to maintain the same onset and offset as the
+#   chord labels", using Sonic Visualizer with the Isophonics key and structural
+#   segment labels. "Occasionally, the annotators disagreed on the functions" and
+#   "we have preserved the separate annotations".
+# Adaptations: the annotator marks segments on a waveform and labels each with
+#   a function, instead of labeling existing chord boundaries one by one. The
+#   Isophonics chord labels are shown as text above the player. Sample items are
+#   illustrative. The audio is synthetic (generated chord sequences, CC0, see
+#   media/LICENSE-media.txt) and plays the chords shown. Only T, PD and D are
+#   offered, and the paper's own label definitions are not quoted.
+# DOI: 10.48550/arXiv.2601.02099
+
+# Multi-stage protocol: two annotators labeled the songs and "the separate annotations"
+# were preserved. In Potato, two
+# independent passes are num_annotators_per_item: 2, and a reconciliation pass is the
+# adjudication block (adjudicator_users).
+#
+# No model_training block: no registered Potato trainer consumes audio_annotation
+# segments labeled with harmonic functions.
+#
+# Run: potato start config.yaml -p 8000
+
+port: 8000
+annotation_task_name: "BeatlesFC: Harmonic Function Labels"
+task_dir: "."
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: title
+
+media_directory: media
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+require_password: false
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  ## Label each chord with its harmonic function
+
+  The chord labels and the key are shown above the player. Mark each chord
+  segment on the waveform and give it one function. Use T for tonic, PD for
+  predominant and D for dominant. Judge the function from the key of the song,
+  not from the chord name alone.
+
+instance_display:
+  fields:
+    - key: chords
+      type: text
+      label: "Chord labels and key"
+  layout:
+    direction: vertical
+    gap: 12px
+
+annotation_schemes:
+  - annotation_type: audio_annotation
+    name: harmonic_function
+    description: "Mark each chord segment and label its harmonic function."
+    source_field: audio_url
+    mode: label
+    labels:
+      - name: T
+        color: "#4ECDC4"
+        key_value: "1"
+      - name: PD
+        color: "#F39C12"
+        key_value: "2"
+      - name: D
+        color: "#FF6B6B"
+        key_value: "3"
+    min_segments: 1
+    zoom_enabled: true
+    playback_rate_control: true
