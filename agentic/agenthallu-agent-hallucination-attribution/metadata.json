@@ -1,0 +1,71 @@
+{
+  "title": "AgentHallu Agent Hallucination Attribution",
+  "description": "Judge whether a tool-using agent hallucinated, mark the responsible step, and pick a sub-category with radio, trajectory_eval, and text. Items are illustrative.",
+  "overview": [
+    "AgentHallu is a benchmark for automated hallucination attribution, built by Liu, Yang, Li, Li, and He and published at EMNLP 2026. The benchmark holds 693 trajectories from 7 agent frameworks across 5 domains, and a taxonomy of 5 categories and 14 sub-categories. The categories are Planning, Retrieval, Reasoning, Human-Interaction, and Tool-Use. The best of 13 evaluated models reaches only 41.1% step localization accuracy.",
+    "In the paper's protocol, annotators first judge whether a trajectory is hallucinated by comparing the trajectory with the ground truth. For hallucinated cases, annotators then give the category, the hallucination-responsible step, and a causal explanation. The design reproduces the three levels. A radio scheme records the binary judgment, a trajectory_eval scheme marks the responsible step and groups the 14 sub-categories under the 5 categories, and a text scheme collects the explanation. The Table 2 descriptions of the sub-categories appear in the annotation instructions, because trajectory_eval error types take no tooltips.",
+    "The dataset is released under CC BY-NC-SA 4.0, so none of the trajectories are copied. The ten trajectories were written for the showcase, with six hallucinated and four clean, and a reference answer sits beside each query as in the paper. Human-Interaction Hallucination is both a category and a sub-category in the taxonomy, so the design lists it once in each role. No model_training block is included, because no Potato trainer reads trajectory_eval labels."
+  ],
+  "datasetStats": [
+    {
+      "label": "Trajectories",
+      "value": "693 from 7 agent frameworks across 5 domains"
+    },
+    {
+      "label": "Taxonomy",
+      "value": "5 categories and 14 sub-categories"
+    },
+    {
+      "label": "Annotation levels",
+      "value": "Binary label, hallucination-responsible step, causal explanation"
+    },
+    {
+      "label": "Models evaluated",
+      "value": "13"
+    },
+    {
+      "label": "Best step localization accuracy",
+      "value": "41.1%"
+    },
+    {
+      "label": "Hardest category",
+      "value": "Tool-Use hallucinations at 11.6% localization accuracy"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "radio",
+    "trajectory_eval",
+    "text"
+  ],
+  "domain": [
+    "LLM Agents",
+    "Hallucination"
+  ],
+  "useCase": [
+    "Failure Attribution",
+    "Agent Trace Analysis",
+    "Hallucination Taxonomy"
+  ],
+  "tags": [
+    "agenthallu",
+    "hallucination attribution",
+    "agent trajectories",
+    "tool use",
+    "step localization"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Liu et al., EMNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.emnlp-main.925/",
+  "datasetUrl": "https://liuxuannan.github.io/AgentHallu.github.io/",
+  "doi": "10.18653/2026.emnlp-main.925",
+  "citation": "@inproceedings{liu-etal-2026-agenthallu,\n    title = \"{A}gent{H}allu: Benchmarking Automated Hallucination Attribution of {LLM}-based Agents\",\n    author = \"Liu, Xuannan  and\n      Yang, Xiao  and\n      Li, Zekun  and\n      Li, Pei Pei  and\n      He, Ran\",\n    editor = \"Lee, Hung-Yi  and\n      Dev, Sunipa  and\n      Li, Junyi Jessy  and\n      Elliott, Desmond\",\n    booktitle = \"Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.emnlp-main.925/\",\n    doi = \"10.18653/2026.emnlp-main.925\",\n    pages = \"21290--21315\",\n    ISBN = \"979-8-89176-459-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

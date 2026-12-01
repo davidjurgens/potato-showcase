@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# AgentHallu: judge a tool-using agent trajectory for hallucination, then attribute it to a step.
+#
+# Dataset:   AgentHallu (Liu, Yang, Li, Li, He; EMNLP 2026 main, ACL Anthology 2026.emnlp-main.925)
+# Paper DOI: 10.18653/2026.emnlp-main.925 (Crossref 200). Project page: https://liuxuannan.github.io/AgentHallu.github.io/
+# License:   dataset and code CC BY-NC-SA 4.0 (paper Appendix A.1), so sample items are illustrative.
+# Protocol (paper Sec. 3.3, Table 2): "Annotators first make a binary judgment of whether the agent trajectory is
+#   hallucinated by comparing it with the ground truth. For hallucinated cases, they further annotate the category,
+#   hallucination-responsible step, and causal explanation." Taxonomy: 5 categories, 14 sub-categories (Table 2).
+# Table 2 (taxonomy descriptions, quoted): Fact Derive "Introduce nonexistent or misleading facts."; Task Decompose "Produce
+#   task-misaligned subgoals."; Query Misalign "Formulate inaccurate retrieval queries."; Context Misalign "Retrieve factually
+#   incorrect context."; Summarize Misalign "Misrepresent context via summarization."; Factual Reasoning "Incorrect factual
+#   inference over context."; Math Reasoning "Incorrect math inference or computation."; Science Reasoning "Incorrect science
+#   inference or computation."; General Reasoning "Incorrect reasoning over general tasks."; Human-Interaction Hallucination
+#   "Incorrect messages propagated by the user."; Missing Tool "Miss required tool invocation."; Incorrect Argument "Mis-specify
+#   arguments of invoked tools."; Parallel Conflict "Trigger execution conflicts via parallel tools."; Unnecessary Tool "Invoke
+#   irrelevant or incorrect tools." trajectory_eval error types take no per-label tooltip, so these descriptions are in the
+#   annotation instructions.
+# Adaptations: the paper draws the taxonomy as 5 categories; here each category is a group of the 14 sub-categories
+#   on the responsible step. Annotators work from the trajectory shown; the paper also shows ground truth.
+annotation_task_name: "AgentHallu Hallucination Attribution"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: query
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  Decide whether the agent hallucinated. If it did, mark the step that first caused the divergence (trace the error
+  chain back to its root cause), choose its category, and write a short causal explanation.
+  Categories (paper Table 2). Planning: Fact Derive introduces nonexistent or misleading facts; Task Decompose produces
+  task-misaligned subgoals. Retrieval: Query Misalign formulates inaccurate retrieval queries; Context Misalign retrieves
+  factually incorrect context; Summarize Misalign misrepresents context via summarization. Reasoning: Factual Reasoning is
+  incorrect factual inference over context; Math Reasoning and Science Reasoning are incorrect math or science inference or
+  computation; General Reasoning is incorrect reasoning over general tasks. Human-Interaction Hallucination is incorrect
+  messages propagated by the user. Tool-Use: Missing Tool misses a required tool invocation; Incorrect Argument mis-specifies
+  arguments of invoked tools; Parallel Conflict triggers execution conflicts via parallel tools; Unnecessary Tool invokes
+  irrelevant or incorrect tools.
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: query
+      type: text
+      label: "User query"
+    - key: ground_truth
+      type: text
+      label: "Reference answer"
+    - key: steps
+      type: agent_trace
+      label: "Agent trajectory"
+      display_options: {show_step_numbers: true, speaker_key: agent, text_key: content}
+annotation_schemes:
+  - annotation_type: radio
+    name: judgment
+    description: "Is this trajectory hallucinated?"
+    labels: ["Hallucination", "Non-Hallucination"]
+  - annotation_type: trajectory_eval
+    name: attribution
+    description: "Mark the hallucination-responsible step and its category (leave all steps correct for a non-hallucinated trajectory)."
+    steps_key: steps
+    step_text_key: content
+    correctness_options: [correct, hallucination-responsible]
+    show_score: false
+    error_types:
+      - name: "Planning Hallucination"
+        subtypes: ["Fact Derive", "Task Decompose"]
+      - name: "Retrieval Hallucination"
+        subtypes: ["Query Misalign", "Context Misalign", "Summarize Misalign"]
+      - name: "Reasoning Hallucination"
+        subtypes: ["Factual Reasoning", "Math Reasoning", "Science Reasoning", "General Reasoning"]
+      - name: "Human-Interaction Hallucination"
+        subtypes: ["Human-Interaction Hallucination"]
+      - name: "Tool-Use Hallucination"
+        subtypes: ["Missing Tool", "Incorrect Argument", "Parallel Conflict", "Unnecessary Tool"]
+  - annotation_type: text
+    name: causal_explanation
+    description: "Causal explanation: why does this step cause the divergence?"
+    multiline: true
+    rows: 3
