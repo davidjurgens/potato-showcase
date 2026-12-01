@@ -1,0 +1,32 @@
+{
+  "title": "Long-RVOS Referring Descriptions for Video Objects",
+  "description": "Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the Long-RVOS protocol. Sample clips are illustrative.",
+  "overview": [
+    "Long-RVOS is a benchmark for referring video object segmentation in long videos, built by Tianming Liang, Haichao Jiang, Yuting Yang, Chaolei Tan, Shuai Li, Wei-Shi Zheng, and Jian-Fang Hu and published at CVPR 2026. The authors report 2,193 videos with 6,703 objects and 24,689 descriptions, drawn from existing long-video datasets that supply sparse bounding boxes.",
+    "The text stage has annotators watch a video with the target objects highlighted by boxes and write three descriptions per object. A static description covers appearance, relative position, and environmental context, a dynamic description covers motion and interactions, and a hybrid description combines both. Every description must single out the target from other objects, and a description type can be skipped when no wording of that type singles out the target. The mask stage tracks each object with SAM 2 from a first-frame box, then runs a check-correct loop in which annotators refine masks and remove masks from frames where the object is absent.",
+    "The design combines both stages for one annotator. A video_annotation scheme in tracking mode holds box, polygon, and mask tracks, with three text attributes per track for the descriptions. The propagation block asks SAM 2 on the server to carry a drawn object forward, and frames where the model reports the object hidden stay empty for the annotator to review. Propagation runs on the server and needs potato download-models sam2_video_tiny, so the in-browser demo cannot run propagation. The three description prompts are Potato's own wording, and the expert validation stage is not reproduced. The three sample clips are CC0 footage from Wikimedia Commons, cut to at most 12 seconds, and none is a Long-RVOS video."
+  ],
+  "datasetStats": [
+    { "label": "Videos", "value": "2,193" },
+    { "label": "Objects", "value": "6,703" },
+    { "label": "Descriptions", "value": "24,689" },
+    { "label": "Description types", "value": "3 (static, dynamic, hybrid)" },
+    { "label": "Text annotators", "value": "20 college students" }
+  ],
+  "category": "video",
+  "annotationTypes": ["video_annotation"],
+  "domain": ["Computer Vision", "Video Understanding", "Segmentation"],
+  "useCase": ["Referring Expression Annotation", "Object Tracking", "Mask Propagation"],
+  "tags": ["long-rvos", "video", "referring-video-object-segmentation", "sam2", "mask-propagation", "tracking", "cvpr"],
+  "complexity": "advanced",
+  "paperReference": "Liang et al., CVPR 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Liang_Long-RVOS_A_Comprehensive_Benchmark_for_Long-term_Referring_Video_Object_Segmentation_CVPR_2026_paper.html",
+  "datasetUrl": "https://huggingface.co/datasets/iSEE-Laboratory/Long-RVOS",
+  "doi": "10.48550/arXiv.2505.12702",
+  "citation": "@InProceedings{Liang_2026_CVPR,\n  author = {Liang, Tianming and Jiang, Haichao and Yang, Yuting and Tan, Chaolei and Li, Shuai and Zheng, Wei-Shi and Hu, Jian-Fang},\n  title = {Long-RVOS: A Comprehensive Benchmark for Long-term Referring Video Object Segmentation},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2026},\n  pages = {39497--39507}\n}",
+  "author": { "name": "Potato Team", "github": "davidjurgens" },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
