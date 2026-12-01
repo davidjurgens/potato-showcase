@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# ReFACT: scientific confabulation detection and localization on r/AskScience answers
+# Paper: Wang, Preiß, Bugueño, Hoffbauer, Ghajar, Buz and de Melo (2026), "ReFACT: A Benchmark for Scientific
+#   Confabulation Detection with Positional Error Annotations", EACL 2026 (long, pages 8174-8187),
+#   DOI 10.18653/v1/2026.eacl-long.381, https://aclanthology.org/2026.eacl-long.381/
+#   (arXiv preprint: https://arxiv.org/abs/2509.25868)
+# Dataset: https://github.com/ddz5431/ReFACT (data license CC BY 4.0, LICENSE-DATA);
+#   also https://huggingface.co/datasets/ddz5431/refact
+# Sample data: 8 real items from refact_single_error.jsonl. Half the answers are the confabulated
+#   version, the rest the original Reddit answer. The underlying answers are Reddit posts, and the
+#   repository states no Reddit terms. The source_id and note_shown_version fields reveal which version is shown, so
+#   they are listed in item_properties.private_keys.
+# Glossary (README "Dataset Format"):
+#   error_spans are marked with <neg>...</neg> (logical negation) or <swap>...</swap> (entity
+#   replacement); "Two transformation types: Logical Negation and Entity Replacement".
+# Adaptations: the released guideline (human_annotation_guideline.md) checks that generated errors
+#   are tagged, factually wrong, contradicting, coherent and an answer to the question. This design
+#   instead mirrors the benchmark tasks, "Detection, Localization, Correction": judge one answer for
+#   a factual error, then mark the erroneous span and its type. The comparative two-answer judgment
+#   and the correction step are not included. The errors are synthetic edits of real Reddit answers (generated, then
+#   validated by annotators in doccano, Section 3.3), not errors found by annotators. The paper tags edits <neg> and
+#   <replace>; the released data use <neg> and <swap>. Localization is "entity-level for replacement, sentence-level for
+#   negation" (Section 4, Task 2). Tooltips paraphrase the README examples.
+# Multi-stage protocol: the paper's tasks are detection, localization and correction. This design runs detection and
+#   localization for the same annotator. A correction stage by different annotators could chain a task with
+#   data_files[].filter_by_prior_annotation (for example on has_error), or use assignment_strategy: model_review or
+#   adjudication.
+# model_training: the radio scheme has_error is consumed by the sklearn-text trainer (pick it on /admin/training),
+#   which fits a classifier on the labeled answers and writes predictions back as pre-labels. The span scheme
+#   error_span could instead use hf-token-classification, which needs the train-text extra. Neither trainer checks
+#   facts or corrects the error.
+annotation_task_name: "Scientific Confabulation Detection (ReFACT)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: answer
+  private_keys: [source_id, note_shown_version]
+
+instance_display:
+  fields:
+    - key: question
+      type: text
+      label: "Question (r/AskScience)"
+    - key: answer
+      type: text
+      label: "Answer"
+      span_target: true
+
+user_config:
+  allow_all_users: true
+  users: []
+
+# Demo settings. Replace the key with your own value before a real study.
+require_password: false
+admin_api_key: "demo-admin-key"
+
+model_training:
+  enabled: true
+  writeback:
+    schemas: ["has_error"]
+    include_unlabeled: true
+    min_confidence: 0.6
+
+annotation_instructions: |
+  Read the question and the answer. Decide whether the answer contains a factual error. If it does,
+  highlight the wrong span and say whether the error is a logical negation of a true statement (mark
+  the whole sentence) or a replacement of a term with a different, incorrect one (mark the term).
+
+annotation_schemes:
+  - annotation_type: radio
+    name: has_error
+    description: "Does this answer contain a scientific factual error?"
+    labels:
+      - "Yes, the answer contains a factual error"
+      - "No, the answer is factually sound"
+
+  - annotation_type: span
+    name: error_span
+    description: "Highlight the erroneous span and choose the kind of error"
+    labels:
+      - name: "Negation"
+        tooltip: "A true statement was negated, such as 'lose' became 'gain'"
+        color: "#ef4444"
+      - name: "Entity replacement"
+        tooltip: "A scientific term was swapped for a different, incorrect term, such as DNA for RNA"
+        color: "#f59e0b"
+    sequential_key_binding: true
+
+site_dir: default
