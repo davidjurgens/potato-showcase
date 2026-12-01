@@ -1,0 +1,62 @@
+[
+ {
+  "id": "idea_001",
+  "seed_context": "Illustrative context. [1] Sparse attention for long documents: reduces cost but loses cross-segment links. [2] Retrieval-augmented decoding: improves recall, adds latency. [3] Memory tokens for transformers: compress history, hard to update.",
+  "proposal_a": "Illustrative proposal A. Train a small router that decides, per layer, whether a segment is written into a persistent memory bank, using a contrastive loss between retrieved and gold segments. Evaluate on three long-document QA sets with latency reported.",
+  "proposal_b": "Illustrative proposal B. Combine memory tokens and retrieval into a unified framework that leverages synergy to enhance long-context understanding across tasks."
+ },
+ {
+  "id": "idea_002",
+  "seed_context": "Illustrative context. [1] Vision-language pretraining with noisy alt text. [2] Caption filtering with CLIP scores. [3] Synthetic captions from a captioner model.",
+  "proposal_a": "Illustrative proposal A. Mix filtered alt text with synthetic captions at a ratio chosen by a held-out probe of caption specificity, and report zero-shot retrieval on two public benchmarks.",
+  "proposal_b": "Illustrative proposal B. Pretrain a 10-trillion-image model with human-written captions for every image."
+ },
+ {
+  "id": "idea_003",
+  "seed_context": "Illustrative context. [1] Offline RL from human demonstrations. [2] Reward models from preference pairs. [3] Distribution shift in learned rewards.",
+  "proposal_a": "Illustrative proposal A. Add an ensemble disagreement penalty to the learned reward and ablate ensemble size on two robotic manipulation suites.",
+  "proposal_b": "Illustrative proposal B. Add a disagreement penalty from a reward ensemble and regularize the policy toward the demonstration distribution, with an ablation of both terms."
+ },
+ {
+  "id": "idea_004",
+  "seed_context": "Illustrative context. [1] Multi-agent debate for factuality. [2] Self-consistency decoding. [3] Verifier models for math.",
+  "proposal_a": "Illustrative proposal A. Use debate to improve reasoning.",
+  "proposal_b": "Illustrative proposal B. Let two agents debate only the steps a verifier flags as low confidence, then re-verify. Measure accuracy per token spent against self-consistency at matched budget."
+ },
+ {
+  "id": "idea_005",
+  "seed_context": "Illustrative context. [1] Graph neural networks for molecule property prediction. [2] Pretraining on unlabeled molecular graphs. [3] Scarce labels for rare targets.",
+  "proposal_a": "Illustrative proposal A. Pretrain on unlabeled graphs with masked bond prediction, then fine-tune with 50 labels per target. Compare against a random-initialization baseline on four public property sets.",
+  "proposal_b": "Illustrative proposal B. Use a new foundation model for chemistry that solves property prediction for every molecule."
+ },
+ {
+  "id": "idea_006",
+  "seed_context": "Illustrative context. [1] Speech recognition for low-resource languages. [2] Self-supervised speech encoders. [3] Pronunciation lexicons are costly to build.",
+  "proposal_a": "Illustrative proposal A. Replace the pronunciation lexicon with a grapheme-to-phoneme model trained on 500 word pairs, then measure word error rate against a lexicon-based system on two languages.",
+  "proposal_b": "Illustrative proposal B. Collect a full pronunciation lexicon for each target language by hiring linguists, and train a standard recognizer on top of it."
+ },
+ {
+  "id": "idea_007",
+  "seed_context": "Illustrative context. [1] Test-time compute scaling for math problems. [2] Process reward models. [3] Overthinking on easy questions.",
+  "proposal_a": "Illustrative proposal A. Train a lightweight difficulty predictor that sets the number of sampled solutions per question. Report accuracy against total tokens on two math benchmarks.",
+  "proposal_b": "Illustrative proposal B. Train a lightweight difficulty predictor that sets the number of samples, and add a second predictor that stops sampling early. Ablate both predictors and report accuracy against total tokens."
+ },
+ {
+  "id": "idea_008",
+  "seed_context": "Illustrative context. [1] Federated learning with heterogeneous clients. [2] Personalization layers. [3] Communication cost of model updates.",
+  "proposal_a": "Illustrative proposal A. Quantum entanglement between clients removes the communication cost entirely.",
+  "proposal_b": "Illustrative proposal B. Share only low-rank adapter updates and let each client keep a private head. Measure accuracy and bytes sent per round on a standard federated image benchmark."
+ },
+ {
+  "id": "idea_009",
+  "seed_context": "Illustrative context. [1] Retrieval benchmarks built from web pages. [2] Contamination of benchmarks in pretraining data. [3] Dynamic benchmarks refreshed from news.",
+  "proposal_a": "Illustrative proposal A. Build a monthly refreshed retrieval benchmark from news published after each model's cutoff, and compare scores on old and new questions to estimate contamination.",
+  "proposal_b": "Illustrative proposal B. Build a bigger static benchmark by combining all existing retrieval datasets."
+ },
+ {
+  "id": "idea_010",
+  "seed_context": "Illustrative context. [1] Human motion generation from text. [2] Diffusion models for animation. [3] Physical plausibility of generated motion.",
+  "proposal_a": "Illustrative proposal A. Add a foot-contact penalty and a physics-based simulator check as a post-filter. Measure foot sliding and user preference on a standard text-to-motion test set.",
+  "proposal_b": "Illustrative proposal B. Improve motion quality with better prompts and larger models."
+ }
+]

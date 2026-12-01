@@ -1,0 +1,69 @@
+{
+  "title": "Ideation Arena Research Idea Battles",
+  "description": "Compare two anonymous LLM-written research proposals on five criteria with four verdicts, using radio schemes. The ten pairs are illustrative.",
+  "overview": [
+    "Ideation Arena is a battle-style platform for judging research ideas written by LLMs, built by Chen et al. and presented at EMNLP 2026. The paper evaluates ideas from 14 frontier LLMs and 5 research agent architectures built on 2 base models, gives every system the same literature context, and collects over 6,000 double blind pairwise comparisons from 105 computer science researchers to build an Elo leaderboard.",
+    "In the paper's protocol, experts rate each pair on Novelty, Feasibility, Significance, Specificity, and Overall Quality, and give one of four verdicts: A Wins, B Wins, Tie, or Both Bad. The config quotes the Appendix A.2 wording of the five questions. Potato's pairwise scheme offers a tie option but no Both Bad verdict, so the design uses five radio schemes that share the four verdicts. System identities stay hidden, as in the paper, and the literature context sits above the two proposals.",
+    "The data and code of the original are released under noncommercial terms, so no proposal is copied. The ten pairs were written for the showcase, and several contain deliberate flaws such as a vague idea, an impossible mechanism, and a near-duplicate pair, so the Both Bad and Tie verdicts have something to decide. No model_training block is included. Run the design with several expert users and open the agreement dashboard to compare verdicts."
+  ],
+  "datasetStats": [
+    {
+      "label": "Systems compared",
+      "value": "14 frontier LLMs and 5 research agent architectures on 2 base models"
+    },
+    {
+      "label": "Pairwise comparisons",
+      "value": "Over 6,000 double blind comparisons"
+    },
+    {
+      "label": "Annotators",
+      "value": "105 active computer science researchers"
+    },
+    {
+      "label": "Criteria",
+      "value": "5 (Novelty, Feasibility, Significance, Specificity, Overall Quality)"
+    },
+    {
+      "label": "Verdicts",
+      "value": "A Wins, B Wins, Tie, Both Bad"
+    },
+    {
+      "label": "Best LLM judge agreement",
+      "value": "72.56% on overall quality"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Research Ideation",
+    "LLM Evaluation"
+  ],
+  "useCase": [
+    "Pairwise Comparison",
+    "Expert Evaluation",
+    "Leaderboard Construction"
+  ],
+  "tags": [
+    "ideation arena",
+    "research ideation",
+    "pairwise comparison",
+    "llm evaluation",
+    "elo"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Chen et al., EMNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.emnlp-main.688/",
+  "datasetUrl": "https://github.com/foss12138/Research-Ideation-Arena",
+  "doi": "10.18653/2026.emnlp-main.688",
+  "citation": "@inproceedings{chen-etal-2026-ideation,\n    title = \"Ideation Arena: Evaluating {LLM}-driven Research Ideation with Battle-style Human Expert Annotation\",\n    author = \"Chen, Zhiyu  and\n      Zhao, Keyu  and\n      Fu, Jigao  and\n      Liang, Dong  and\n      Wu, Yanbiao  and\n      Li, Jiaoyang  and\n      Xue, Haidong  and\n      Zeng, Xinhua  and\n      Zhen, Yuanyi  and\n      Xu, Fengli  and\n      Li, Yong\",\n    editor = \"Lee, Hung-Yi  and\n      Dev, Sunipa  and\n      Li, Junyi Jessy  and\n      Elliott, Desmond\",\n    booktitle = \"Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.emnlp-main.688/\",\n    doi = \"10.18653/2026.emnlp-main.688\",\n    pages = \"15825--15849\",\n    ISBN = \"979-8-89176-459-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

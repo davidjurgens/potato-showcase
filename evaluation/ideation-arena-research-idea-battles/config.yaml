@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Ideation Arena: battle-style expert comparison of two LLM-generated research proposals.
+#
+# Dataset:   Ideation Arena (Chen et al., EMNLP 2026 main, ACL Anthology 2026.emnlp-main.688)
+# Paper DOI: 10.18653/2026.emnlp-main.688 (Crossref 200)
+# Data:      https://github.com/foss12138/Research-Ideation-Arena (data CC BY-NC 4.0, code PolyForm Noncommercial 1.0.0)
+# Protocol (paper Sec. 4.1 and Appendix A.2): "Experts rate each pair on Novelty, Feasibility,
+#   Significance, Specificity, and Overall Quality, assigning one of four verdicts: 'A Wins,'
+#   'B Wins,' 'Tie,' or 'Both Bad.'" Question wording below is the Appendix A.2 criteria.
+# Adaptations: sample proposals are illustrative (data is non-commercial, so no items are copied);
+#   system identities are hidden as in the paper (double blind); the five verdicts are five radio
+#   schemes because pairwise 'multi_dimension' has no 'Both Bad' option.
+annotation_task_name: "Ideation Arena Battle"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: seed_context
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  Two anonymous proposals answer the same literature context. Read both, then pick a verdict on each of
+  the five questions. Judge Novelty from the context and your own expertise, without searching the web.
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: seed_context
+      type: text
+      label: "Literature context (titles and abstracts of the cited works)"
+    - key: proposal_a
+      type: text
+      label: "Proposal A"
+    - key: proposal_b
+      type: text
+      label: "Proposal B"
+annotation_schemes:
+  - annotation_type: radio
+    name: overall_quality
+    description: "Overall Quality: which research idea would you be more willing to invest time and resources in, with the goal of developing it into a potential paper or project?"
+    labels: ["A Wins", "B Wins", "Tie", "Both Bad"]
+  - annotation_type: radio
+    name: novelty
+    description: "Novelty: which response proposes a method with greater uniqueness and substantive depth, rather than relying on superficial combinations of buzzwords?"
+    labels: ["A Wins", "B Wins", "Tie", "Both Bad"]
+  - annotation_type: radio
+    name: feasibility
+    description: "Feasibility: which response presents a more realistic experimental design that respects current hardware constraints and data availability, without assuming non-existent datasets or physically impossible mechanisms?"
+    labels: ["A Wins", "B Wins", "Tie", "Both Bad"]
+  - annotation_type: radio
+    name: significance
+    description: "Significance: which response addresses a problem of greater importance or potential impact, rather than a trivial or marginal improvement?"
+    labels: ["A Wins", "B Wins", "Tie", "Both Bad"]
+  - annotation_type: radio
+    name: specificity
+    description: "Specificity: which response provides more concrete technical detail, such as specific loss functions, architectural modifications, or evaluation metrics, instead of remaining at a high level of abstraction?"
+    labels: ["A Wins", "B Wins", "Tie", "Both Bad"]
