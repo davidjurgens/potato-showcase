@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# CASTELLA: moments with captions and temporal boundaries in long audio
+#
+# Paper: Munakata, Imamura, Nishimura and Komatsu, "CASTELLA: Long Audio Dataset
+#   with Captions and Temporal Boundaries", ICASSP 2026, pp. 15352-15356,
+#   DOI 10.1109/icassp55912.2026.11464074 (open copy: arXiv:2511.15131,
+#   https://arxiv.org/abs/2511.15131, DOI 10.48550/arXiv.2511.15131).
+# DOI: 10.1109/icassp55912.2026.11464074
+# Dataset: https://github.com/line/castella (CC BY 4.0). One of two development datasets of DCASE
+#   2026 Task 6, Audio Moment Retrieval from Long Audio
+#   (https://dcase.community/challenge2026/task-audio-moment-retrieval-from-long-audio).
+#   The audio is not redistributed (recordings come from YouTube videos used for
+#   AudioCaps), so nothing from the dataset is shipped here.
+#
+# Protocol (paper, Section 4.2): annotators were told to "identify up to five
+#   moments that stand out" after watching the full video, and to "describe these
+#   moments in as much detail as possible without using visual information".
+#   Boundaries were collected "with a one-second resolution". "A second annotator
+#   reviewed the results."
+#
+# Adaptations:
+#   - Every item is illustrative. The audio is synthetic (tone, beep, sweep and
+#     noise events in silence, CC0, see media/LICENSE-media.txt) and far shorter
+#     than the one to five minute CASTELLA recordings.
+#   - The original workflow was video-first. Here the annotator hears the audio only.
+#   - Local captions are free text per moment, plus one global caption per recording.
+#   - Boundaries are not forced to one-second resolution.
+#
+# Multi-stage protocol: the original has an annotation stage and a review stage by a
+#   second annotator, and a failed review sends the recording back for a retry. This
+#   design reproduces the first stage. In Potato the review stage is a second
+#   pass over the same items, set up with the adjudication block (adjudicator_users)
+#   or a pre_annotation file that carries the first annotator's moments.
+#
+# No model_training block: no registered Potato trainer consumes an audio_annotation
+#   scheme with free-text segment captions.
+#
+# Run: potato start config.yaml -p 8000
+
+port: 8000
+annotation_task_name: "CASTELLA: Audio Moment Captioning"
+task_dir: "."
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: audio_url
+
+media_directory: media
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+require_password: false
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  ## Mark the moments that stand out
+
+  Listen to the whole recording. Mark up to five moments that stand out, with a
+  start and an end time. For each moment, describe it in as much detail as you
+  can. Then write one caption that summarizes the whole recording.
+
+annotation_schemes:
+  - annotation_type: audio_annotation
+    name: moments
+    description: "Mark up to five moments that stand out, then caption each one."
+    mode: both
+    labels:
+      - name: moment
+        color: "#4ECDC4"
+        key_value: "1"
+    segment_schemes:
+      - annotation_type: text
+        name: local_caption
+        description: "Describe this moment in as much detail as possible."
+    min_segments: 1
+    max_segments: 5
+    zoom_enabled: true
+    playback_rate_control: true
+
+  - annotation_type: text
+    name: global_caption
+    description: "Summarize the whole recording in one caption."
+    multiline: true
+    rows: 3

@@ -1,0 +1,73 @@
+{
+  "title": "CASTELLA Audio Moment Captioning",
+  "description": "Mark up to five moments in a long recording and caption each one, with audio_annotation and text schemes. Items are illustrative, with synthetic audio.",
+  "overview": [
+    "CASTELLA is a human-annotated benchmark for audio moment retrieval, the task of finding the stretches of a long recording that match a text query. Munakata, Imamura, Nishimura, and Komatsu presented the dataset at ICASSP 2026, and the DCASE 2026 challenge lists the dataset as a development dataset for Task 6. The 1,862 recordings run from one to five minutes, total over 120 hours, and split into 1,009 training, 213 validation, and 640 test recordings. Annotators wrote 3,881 local captions with 11,308 timestamps.",
+    "Annotators watched the full video, identified up to five moments that stand out, and described each moment in as much detail as possible without using visual information. Boundaries have a one-second resolution, and a second annotator reviewed the results. The design reproduces the first stage with an audio_annotation scheme in both modes, a free-text local caption per segment, a limit of five segments, and one global caption per recording. The annotator hears the audio only, which differs from the video-first original. The review stage is not built. In Potato the stage would be a second pass set up with the adjudication block or a pre_annotation file that carries the first annotator's moments. All eight items are illustrative. The audio is synthetic tone, beep, sweep, and noise events in silence under CC0, and the recordings are far shorter than the real ones.",
+    "The config has no model_training block, because no registered Potato trainer consumes an audio_annotation scheme with free-text segment captions."
+  ],
+  "datasetStats": [
+    {
+      "label": "Recordings",
+      "value": "1,862 (1,009 train, 213 validation, 640 test)"
+    },
+    {
+      "label": "Total audio",
+      "value": "Over 120 hours"
+    },
+    {
+      "label": "Recording length",
+      "value": "One to five minutes"
+    },
+    {
+      "label": "Local captions",
+      "value": "3,881"
+    },
+    {
+      "label": "Timestamps",
+      "value": "11,308"
+    },
+    {
+      "label": "Items in the design",
+      "value": "8 illustrative items"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "audio_annotation",
+    "text"
+  ],
+  "domain": [
+    "Audio Understanding",
+    "Audio Captioning",
+    "Moment Retrieval"
+  ],
+  "useCase": [
+    "Audio Moment Retrieval",
+    "Temporal Grounding",
+    "Audio Captioning"
+  ],
+  "tags": [
+    "castella",
+    "audio moment retrieval",
+    "dcase 2026",
+    "long audio",
+    "temporal boundaries",
+    "captions",
+    "icassp 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Munakata et al., ICASSP 2026",
+  "paperUrl": "https://arxiv.org/abs/2511.15131",
+  "datasetUrl": "https://github.com/line/castella",
+  "doi": "10.1109/icassp55912.2026.11464074",
+  "citation": "@inproceedings{Munakata_2026,\n  title = {CASTELLA: Long Audio Dataset with Captions and Temporal Boundaries},\n  url = {http://dx.doi.org/10.1109/icassp55912.2026.11464074},\n  doi = {10.1109/icassp55912.2026.11464074},\n  booktitle = {ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},\n  publisher = {IEEE},\n  author = {Munakata, Hokuto and Imamura, Takehiro and Nishimura, Taichi and Komatsu, Tatsuya},\n  year = {2026},\n  month = may,\n  pages = {15352--15356}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
