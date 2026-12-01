@@ -1,0 +1,75 @@
+{
+  "title": "ExDDV Deepfake Artifact Clicks and Explanations",
+  "description": "Points on video frames, text explanations, and difficulty ratings for deepfake artifacts, after ExDDV. Sample clips are synthetic and illustrative.",
+  "overview": [
+    "ExDDV is a dataset for explainable deepfake detection in video, built by Vlad Hondru, Eduard Hogea, Darian Onchis, and Radu Tudor Ionescu and published at WACV 2026. The authors report 5,369 videos (1,000 real and 4,369 fake) drawn from DeeperForensics, FaceForensics++, DFDC, and BioDeepAV, with 21,282 clicks in total and about 4.9 clicks per video.",
+    "In the original protocol, two paid annotators watch a fake video, click anywhere on the frame to mark an artifact, write one text description of the visual issues, and choose an easy, medium, or hard difficulty. The application records each click as a relative pixel location and a frame index. Real videos receive no clicks. The design uses a video_annotation scheme in frame mode with point_marks, so each click stores its frame, time, x, and y, plus a text scheme and a radio scheme. The paper prints no question wording or click label set, so the wording and the single \"artifact\" label are Potato's own. The paper's side-by-side real video and its click agreement windows are not reproduced.",
+    "The design needs Potato 2.15.0 or later. The eight sample clips are synthetic test patterns with colored patches standing in for artifacts, so no ExDDV video and no deepfake content is shipped. The dataset license was not read, and the videos come from four source datasets with their own terms. A multi-stage protocol (a second annotator, or the pre_annotation export format writing one stage's answers as the next stage's predictions_file) is described in the config header."
+  ],
+  "datasetStats": [
+    {
+      "label": "Videos",
+      "value": "5,369"
+    },
+    {
+      "label": "Fake videos",
+      "value": "4,369"
+    },
+    {
+      "label": "Real videos",
+      "value": "1,000"
+    },
+    {
+      "label": "Clicks",
+      "value": "21,282"
+    },
+    {
+      "label": "Average clicks per video",
+      "value": "4.9"
+    },
+    {
+      "label": "Difficulty levels",
+      "value": "3"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "video_annotation",
+    "text",
+    "radio"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Media Forensics",
+    "Video"
+  ],
+  "useCase": [
+    "Deepfake Detection",
+    "Explainable AI",
+    "Spatial Annotation"
+  ],
+  "tags": [
+    "exddv",
+    "deepfake",
+    "video",
+    "points",
+    "clicks",
+    "explainability",
+    "wacv",
+    "potato-2.15"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Hondru et al., WACV 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Hondru_ExDDV_A_New_Dataset_for_Explainable_Deepfake_Detection_in_Video_WACV_2026_paper.html",
+  "datasetUrl": "https://github.com/vladhondru25/ExDDV",
+  "doi": "10.1109/wacv61042.2026.00416",
+  "citation": "@inproceedings{Hondru_2026,\n  title = {ExDDV: A New Dataset for Explainable Deepfake Detection in Video},\n  url = {http://dx.doi.org/10.1109/wacv61042.2026.00416},\n  doi = {10.1109/wacv61042.2026.00416},\n  booktitle = {2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  publisher = {IEEE},\n  author = {Hondru, Vlad and Hogea, Eduard and Onchiş, Darian and Ionescu, Radu Tudor},\n  year = {2026},\n  month = mar,\n  pages = {4273--4284}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

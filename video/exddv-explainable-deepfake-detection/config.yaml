@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (points on video frames).
+# Dataset: ExDDV, Hondru, Hogea, Onchis, and Ionescu, WACV 2026, pp. 4273-4284.
+#   @inproceedings{Hondru_2026,
+#     title = {ExDDV: A New Dataset for Explainable Deepfake Detection in Video},
+#     url = {http://dx.doi.org/10.1109/wacv61042.2026.00416},
+#     doi = {10.1109/wacv61042.2026.00416},
+#     booktitle = {2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+#     publisher = {IEEE},
+#     author = {Hondru, Vlad and Hogea, Eduard and Onchi{\c{s}}, Darian and Ionescu, Radu Tudor},
+#     year = {2026}, month = mar, pages = {4273--4284}}
+# DOI: 10.1109/wacv61042.2026.00416 (Crossref OK)
+# Paper: https://openaccess.thecvf.com/content/WACV2026/html/Hondru_ExDDV_A_New_Dataset_for_Explainable_Deepfake_Detection_in_Video_WACV_2026_paper.html
+# arXiv: https://arxiv.org/abs/2503.14421
+# Dataset and code: https://github.com/vladhondru25/ExDDV
+# Sample clips: eight synthetic test-pattern videos generated for this design (CC0), with colored patches
+# standing in for artifacts. They are not ExDDV videos and show no face. See media/LICENSE-media.txt.
+#
+# Protocol (paper section 7, supplementary "Annotation Process"): "When the fake video is playing, the user can
+# click anywhere on the frame to indicate the location of artifacts. Behind the scene, the application records the
+# relative pixel location and the timestamp (i.e. frame index) of the click. Under the fake video player, there is a
+# text box in which the details describing the visual issues can be written by the user. In the bottom right, there
+# are three radio buttons, which allow the user to indicate the difficulty level of identifying deepfake evidence."
+# "We ask users to label deepfake videos as hard, when they need to play the deepfake video at least two times, or
+# when they need to activate the real video to observe artifacts. In a similar manner, we instruct them to label
+# videos as easy, if they are able to identify more than one artifact with a single play of the deepfake video."
+# "For real videos, we do not collect clicks." The paper prints no question wording and no label set for the clicks.
+# Each video has one text description (section 3, "Statistics"), 1 to 35 clicks, 4.9 on average.
+#
+# Adaptations: the paper's GUI shows the matching real video in a second player. This design shows one clip. The
+# paper names "medium" in Figure 1 and has no stated rule for it, so the difficulty wording below reuses the paper's
+# easy and hard rules and leaves medium as the middle option. Clicks carry one label, "artifact", because the paper
+# defines none. The instruction wording is Potato's own. Click agreement within a window (paper Table 3) is not
+# computed by Potato; the stored x and y are fractions of the picture, and the `video_points` export writes one row per click.
+#
+# Multi-stage protocol. The paper splits each source dataset between two annotators, and 100 videos go to both for
+# agreement. Potato can chain such stages across annotators with `data_files[].filter_by_prior_annotation`,
+# `pre_annotation`, `assignment_strategy: model_review` and `adjudication`. The `pre_annotation` export format writes
+# one stage's answers as the next stage's `predictions_file`. This design reproduces one annotator's pass.
+#
+# Export. Points are in user_state.json under frame_annotations, one entry per click. To write them as a table, run
+#   python -m potato.export --config config.yaml --format video_points --output ./points
+
+annotation_task_name: "Deepfake artifact clicks and explanations"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+port: 8000
+
+# Local clips are served from media/ and named by bare file name in sample-data.json.
+media_directory: media
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+instance_display:
+  fields:
+    - key: note
+      type: text
+      label: About this clip
+
+annotation_instructions: |
+  Play the video. Click each place where something looks wrong, on the frame where you see it.
+  Then describe the visual problems in the text box and choose how hard the problems were to find.
+
+annotation_schemes:
+  - annotation_type: video_annotation
+    name: artifact_clicks
+    description: "Click the place on the frame where each visible artifact appears. Each click records the frame and the position."
+    source_field: video_url
+    mode: frame
+    point_marks: true
+    point_fade_frames: 5
+    labels:
+      - name: artifact
+        color: "#FF6B6B"
+    video_fps: 30
+    show_timecode: true
+    frame_stepping: true
+
+  - annotation_type: text
+    name: explanation
+    description: "Describe the visual issues in this video."
+    multiline: true
+    rows: 4
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: difficulty
+    description: "How hard was it to find the evidence? Choose easy if you found more than one artifact in a single play. Choose hard if you had to play the video at least twice or needed the real video."
+    labels:
+      - easy
+      - medium
+      - hard
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+  users: []
