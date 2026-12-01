@@ -29,6 +29,9 @@
 # annotator. Potato can chain such stages across annotators with `data_files[].filter_by_prior_annotation`,
 # `pre_annotation`, `assignment_strategy: model_review` and `adjudication`. This design reproduces
 # the first stage, one annotator tracking one target.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+# writes stage 1's answers as the next stage's predictions_file. Answers of the video_annotation schemes are
+# left out with a warning.
 #
 # Model training. The `model_training` block lets the `video-track` trainer (pick it on
 # /admin/training, with the admin key below) learn from the finished tracks. It fine-tunes a

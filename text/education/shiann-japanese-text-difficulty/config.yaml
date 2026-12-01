@@ -18,6 +18,8 @@
 # Multi-stage protocol: Stage 1 would be its own task with a radio scheme (easy or difficult) on each sentence. Stage 2 would
 #   be this config, with its data_files entry given a filter_by_prior_annotation block (keys annotation_dir, schema, value,
 #   invert) so that only sentences marked difficult in Stage 1 reach the Stage 2 annotators. This design ships Stage 2 only.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file.
 # Adaptations: one annotator view for Stage 2 only. Words are marked as spans (L2 or L3; unmarked words are L0/L1).
 #   The sentence and document radios use the paper's four levels. Every item is annotated by many readers in the
 #   paper, so run it with several users and use /admin/iaa to see the disagreement the paper reports.

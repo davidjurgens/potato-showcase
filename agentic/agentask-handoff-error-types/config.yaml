@@ -17,6 +17,9 @@
 #
 # Multi-stage protocol: the audit used several annotators and then adjudication. In Potato the annotator count is
 # num_annotators_per_item and the adjudication queue is the adjudication block, both set below.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+# writes stage 1's answers as the next stage's predictions_file. Answers of the handoff_review schemes are
+# left out with a warning.
 #
 # Adaptations:
 #   1. The handoff_review scheme also asks for a 1-5 handoff quality rating. The paper does not collect a rating.

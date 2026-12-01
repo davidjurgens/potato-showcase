@@ -17,6 +17,9 @@
 # writes its predicted spans and links onto documents without annotations, and the next annotator edits or deletes them. The entity,
 # coreference, and Wikidata stages are not separate here. Chaining stages across different annotators would use
 # data_files[].filter_by_prior_annotation, which this design does not set.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+# writes stage 1's answers as the next stage's predictions_file. Answers of the span_link schemes are left out
+# with a warning.
 #
 # Adaptations:
 #   1. Six of the 96 relation types are used.

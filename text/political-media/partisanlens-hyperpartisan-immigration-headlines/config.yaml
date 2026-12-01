@@ -28,6 +28,8 @@
 # model_training: the radio scheme hyperpartisan is consumed by the sklearn-text trainer (pick it on /admin/training),
 #   which fits a classifier on the labeled headlines and writes predictions back as pre-labels. The span schemes
 #   could use hf-token-classification, which needs the train-text extra. Neither trainer judges whether a claim is true.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file.
 annotation_task_name: "Hyperpartisan and Conspiratorial Immigration Headlines (PartisanLens)"
 task_dir: .
 output_annotation_dir: annotation_output/

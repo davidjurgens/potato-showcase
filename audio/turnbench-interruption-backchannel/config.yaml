@@ -19,6 +19,9 @@
 #
 # Multi-stage protocol: three annotators label each item independently, which maps to num_annotators_per_item below. The paper
 # collapses the 17 fine labels to 7 canonical categories after annotation, which is a post-processing step outside Potato.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+# writes stage 1's answers as the next stage's predictions_file. Answers of the voice_interaction schemes are
+# left out with a warning.
 #
 # Adaptations:
 #   1. TurnBench labels segments. Potato computes the overlaps between the two lanes and labels each overlap, so the four overlap

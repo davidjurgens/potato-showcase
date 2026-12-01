@@ -37,6 +37,8 @@
 #   sklearn-text trainer consumes (pick it on /admin/training). It fits a bag-of-words or
 #   sentence-embedding classifier on the labeled reviews and writes its predictions back as pre-labels
 #   on unlabeled reviews. It does not learn the span categories and does not decode any text.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file.
 annotation_task_name: "Coded Language in Chinese Reviews (CodedLang)"
 task_dir: .
 output_annotation_dir: annotation_output/

@@ -29,6 +29,8 @@
 #   which fits a classifier on the labeled answers and writes predictions back as pre-labels. The span scheme
 #   error_span could instead use hf-token-classification, which needs the train-text extra. Neither trainer checks
 #   facts or corrects the error.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file.
 annotation_task_name: "Scientific Confabulation Detection (ReFACT)"
 task_dir: .
 output_annotation_dir: annotation_output/

@@ -32,6 +32,9 @@
 #   design reproduces the first stage. In Potato the review stage is a second
 #   pass over the same items, set up with the adjudication block (adjudicator_users)
 #   or a pre_annotation file that carries the first annotator's moments.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file. Answers of the audio_annotation schemes are
+#   left out with a warning.
 #
 # No model_training block: no registered Potato trainer consumes an audio_annotation
 #   scheme with free-text segment captions.

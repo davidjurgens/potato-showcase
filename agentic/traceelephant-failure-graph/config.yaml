@@ -19,6 +19,9 @@
 # Multi-stage protocol: the first round has three independent annotators and the second round resolves disagreements. In Potato the
 # first round is num_annotators_per_item and the second round is the adjudication block, both set below. The consensus discussion
 # itself happens outside Potato, and the adjudication queue records the resolved answer.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+# writes stage 1's answers as the next stage's predictions_file. Answers of the agent_interaction_graph
+# schemes are left out with a warning.
 #
 # Adaptations:
 #   1. The responsible agent is marked as a critical node in the interaction graph, and the message that carried the failure onward

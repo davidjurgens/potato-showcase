@@ -25,6 +25,8 @@
 #   items whose first-pass class vote came back as "can't solve" would be selected. num_annotators_per_item
 #   sets how many annotators vote on each box. Both keys were read in potato/server_utils/config_module.py
 #   and potato/flask_server.py (v2.14.2). The drawing stages and the expert duplicate removal are not built.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file.
 # Adaptations: (1) only stage 3 is built; stages 1 (keypoints) and 2 (tight boxes) are drawing tasks
 #   that a separate image_annotation task would cover; (2) five of the 20 Pascal VOC classes stand in for the
 #   full class list; (3) the soft label is the share of annotators choosing each class and is computed

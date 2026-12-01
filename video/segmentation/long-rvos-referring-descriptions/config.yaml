@@ -45,6 +45,9 @@
 # tracking, expert validation). Potato can chain stages across annotators with
 # `data_files[].filter_by_prior_annotation`, `pre_annotation`, `assignment_strategy: model_review`
 # and `adjudication`. This design reproduces the description-and-track stage for one annotator only.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+# writes stage 1's answers as the next stage's predictions_file. Answers of the video_annotation schemes are
+# left out with a warning.
 
 annotation_task_name: "Referring descriptions for objects in long videos"
 task_dir: .

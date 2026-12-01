@@ -40,6 +40,9 @@
 #   annotator edit stage. In Potato the checker stage would be a second task that
 #   reads the first task's output through pre_annotation, or assignment_strategy
 #   model_review, with a different annotator group.
+#   From Potato 2.15.0, the pre_annotation export format (python -m potato.export --format pre_annotation)
+#   writes stage 1's answers as the next stage's predictions_file. Answers of the tiered_annotation,
+#   speech_transcript schemes are left out with a warning.
 #
 # Model-assisted loop. Open /admin/training with the admin key below and pick a
 #   trainer per scheme:
