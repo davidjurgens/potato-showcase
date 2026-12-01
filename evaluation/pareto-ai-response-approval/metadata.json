@@ -1,0 +1,70 @@
+{
+  "title": "PARETO Approval of AI Responses to Contested Issues",
+  "description": "Rate an AI response to a contested question on seven agreement statements after stating a position, using radio, multirate, and text. Items are illustrative.",
+  "overview": [
+    "PARETO is a dataset from Stray, Yang, Luo, Takagi, and Chang, accepted to the NeurIPS 2026 Evaluations & Datasets Track. The paper defines AI political neutrality as balanced approval. When asked about a controversial issue, a model should generate responses that maximize approval across groups with opposing viewpoints, while balancing approval between the groups. The dataset holds 7,434 participants and 208,152 evaluations of AI responses across 20 issues.",
+    "In the protocol, each participant indicates a position on an issue by answering the issue's canonical question, then reads one randomly selected AI response for that issue and rates the response along seven approval statements. The ratings use a 5-point Likert scale from Strongly Disagree to Strongly Agree. Participants also give free-text feedback on the parts of the response that pleased or displeased the participant. The design reproduces that flow with a radio scheme for the position question, a multirate grid for the seven statements, and a text field for the feedback. The labels, the rating prompt, and the free-text prompt follow a screenshot in the paper's appendix. Each rater's position is stored beside the ratings, so approval can be compared by side after export.",
+    "The design adapts the protocol. The paper randomizes the order of the statements and the form here fixes the order, the position question is binary with the two sides quoted from the paper, and no participants are recruited. The eight AI responses are invented for illustration, all on the one issue whose canonical question the paper quotes, and the responses differ in balance on purpose. The repository lists no license, so no text from the repository is copied. The responses do not express positions of the study, of the paper, or of Potato. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Participants",
+      "value": "7,434"
+    },
+    {
+      "label": "Evaluations of AI responses",
+      "value": "208,152"
+    },
+    {
+      "label": "Issues",
+      "value": "20"
+    },
+    {
+      "label": "Approval statements",
+      "value": "7, on a 5-point Likert scale"
+    },
+    {
+      "label": "Responses in this design",
+      "value": "8 (illustrative)"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "radio",
+    "multirate",
+    "text"
+  ],
+  "domain": [
+    "AI Political Neutrality",
+    "LLM Evaluation",
+    "Public Opinion"
+  ],
+  "useCase": [
+    "Response Rating by Stance",
+    "Approval Measurement",
+    "Likert Rating Grids"
+  ],
+  "tags": [
+    "pareto",
+    "political neutrality",
+    "balanced approval",
+    "ai responses",
+    "multirate",
+    "likert",
+    "neurips 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Stray et al., NeurIPS 2026 Evaluations & Datasets Track",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139670",
+  "datasetUrl": "https://github.com/HumanCompatibleAI/PARETO",
+  "doi": "10.48550/arXiv.2605.28911",
+  "citation": "@misc{https://doi.org/10.48550/arxiv.2605.28911,\n  doi = {10.48550/ARXIV.2605.28911},\n  url = {https://arxiv.org/abs/2605.28911},\n  author = {Stray, Jonathan and Yang, David Zhai and Luo, Steven and Takagi, Miu Nicole and Chang, Serina},\n  keywords = {Computers and Society (cs.CY), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {Political Neutrality as Balanced Approval: A Large-Scale Human Evaluation of AI Responses},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
