@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Mind The Gap (MTG-AD): rating inline audio description for a video
+#
+# Dataset: Venugopalan, Tan, Roper, Tobin, Kast, Martin, Sepah and Pavel, "Mind The Gap (MTG-AD): Dataset
+#   and Fine-grained Evaluation for End-to-End Inline Audio Descriptions", NeurIPS 2026 Evaluations &
+#   Datasets Track (accepted, proceedings not yet published). Poster: https://neurips.cc/virtual/2026/poster/139386
+#   Preprint: https://arxiv.org/abs/2610.39955 (DOI 10.48550/arXiv.2610.39955). The poster page spells the second
+#   author "Yingwen Tan"; the arXiv record and the paper's own title page (PDF v1) read "Jenny Tan", so
+#   the paper's spelling is followed.
+#   Data: https://huggingface.co/datasets/google/mind-the-gap-inline-ad (CC BY 4.0); the source videos are
+#   YouTube videos and are not redistributed, so the sample video here is not from the dataset.
+# Protocol (paper section 5.3 and appendix F): "A pool of 8 sighted raters evaluated 42 videos ... across
+#   11 dimensions including Coverage, Accuracy, Relevance, Clarity, Timeliness, and Audio Issues on a
+#   likert scale". The questions below are appendix F's wording, shortened to the statement; the five
+#   response levels are the appendix's Strongly disagree ... Strongly agree.
+# Adaptations: (1) the rated audio description is shown as a timestamped script next to the video, not
+#   as synthesized speech in a custom playback interface; (2) the per-level explanations in appendix F
+#   (for example "All important information was not covered") are left out; (3) the sample video is
+#   Wikimedia Commons "Peacock walking and eating.webm" (CC0) and its script is illustrative, written
+#   for this sample and describes the 15-second clip as seen in frames at 2 s and 9 s; (4) the blind and
+#   low-vision listener study (no video shown) is not reproduced; (5) the statements of Descriptive
+#   and Objective are shortened (the "in that" clauses and the example parenthesis are dropped), and
+#   the item names are the appendix's headings; (6) the authoring task of the dataset (paired sighted
+#   and blind professionals drafting timestamped descriptions in an audio-editing environment, paper
+#   section 3.2) is not part of this form; (7) the eight sample items pair one clip with eight invented
+#   scripts of different quality (sparse, subjective, late, inaccurate, redundant), so a rater sees the
+#   range the statements are meant to separate. All eight scripts are illustrative.
+
+port: 8000
+annotation_task_name: "Inline audio description quality"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: ad_script
+user_config:
+  allow_all_users: true
+  users: []
+site_dir: default
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 16px
+  fields:
+    - key: video_url
+      type: video
+      label: "Video"
+    - key: ad_script
+      type: text
+      label: "Audio description script (start time, then text)"
+
+annotation_schemes:
+  - annotation_type: multirate
+    name: ad_quality
+    description: "Rate your agreement with each statement about the audio descriptions."
+    options:
+      - "Coverage: The descriptions covered the important visual information necessary for a blind user to understand the video."
+      - "Accuracy: The descriptions were accurate."
+      - "Relevance: The descriptions included relevant information."
+      - "Consistency/Redundancy: The descriptions account for information user already has from the video's audio and prior descriptions."
+      - "Overall Quality: Overall, the content of the descriptions was high quality and engaging to listen to without the visuals."
+      - "Clarity: The descriptions were clear and easy to follow considering the audio alone."
+      - "Descriptive: The descriptions provided vivid details about objects, people, and settings while maintaining a concise narrative flow."
+      - "Objective: The descriptions report what is visible without adding personal opinions or assumptions."
+      - "Timeliness: The descriptions appeared close to the time the event occurred in the video (usually within 3-5s)."
+      - "Audio Issues: All descriptions were clear to listen to and did not have audio issues such as overlapping speech."
+      - "Gaps of Silence: There were not large gaps of silence in the descriptions (6-10s quiet gaps)."
+    labels:
+      - Strongly disagree
+      - Slightly disagree
+      - Neither agree or disagree
+      - Slightly agree
+      - Strongly agree
+    arrangement: vertical

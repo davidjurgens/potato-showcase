@@ -1,0 +1,72 @@
+{
+  "title": "MTG-AD Inline Audio Description Rating",
+  "description": "Rate a timestamped audio description script against a video on 11 agreement statements with multirate. Scripts are illustrative, and the video is CC0.",
+  "overview": [
+    "Mind The Gap (MTG-AD) is a dataset and evaluation framework for inline audio descriptions, which are descriptions for blind and low-vision users that must fit inside the silences of a video. Venugopalan, Tan, Roper, Tobin, Kast, Martin, Sepah, and Pavel introduced MTG-AD at the NeurIPS 2026 Evaluations & Datasets Track. The dataset holds 36 hours of videos and more than 8,000 descriptions, co-created by paired blind and sighted audio description professionals.",
+    "For evaluation, a pool of 8 sighted raters evaluated 42 videos across 11 dimensions including Coverage, Accuracy, Relevance, Clarity, Timeliness, and Audio Issues on a Likert scale. The design reproduces that rating form with a multirate scheme, using the statement wording from appendix F, shortened for Descriptive and Objective, and the five agreement levels from Strongly disagree to Strongly agree. The rated script appears as text with start times next to the video, and the per-level explanations of the appendix are left out.",
+    "The authoring task is not reproduced. In the paper, annotators drafted timestamped descriptions in an audio-editing environment. Potato can collect timestamped free text per region of a video, but no scheme reads a silence map or checks that a description fits the gap before the next speech, which is the constraint that defines the task. The clip is a 15-second CC0 video from Wikimedia Commons, and the eight scripts are invented to span a range of quality, so every item is illustrative. No model_training block is included, because no registered Potato trainer consumes a multirate scheme."
+  ],
+  "datasetStats": [
+    {
+      "label": "Video in the dataset",
+      "value": "36 hours"
+    },
+    {
+      "label": "Descriptions",
+      "value": "More than 8,000"
+    },
+    {
+      "label": "Sighted raters in the evaluation",
+      "value": "8 raters, 42 videos, 11 dimensions"
+    },
+    {
+      "label": "Blind and low-vision participants in the validation",
+      "value": "7"
+    },
+    {
+      "label": "Rating levels",
+      "value": "5, from Strongly disagree to Strongly agree"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 scripts for one 15-second clip (illustrative)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "multirate"
+  ],
+  "domain": [
+    "Audio Description",
+    "Accessibility",
+    "Video Understanding"
+  ],
+  "useCase": [
+    "Quality Rating",
+    "Likert Rating Grids",
+    "Accessibility Evaluation"
+  ],
+  "tags": [
+    "mtg-ad",
+    "mind the gap",
+    "audio description",
+    "inline audio description",
+    "multirate",
+    "blind and low vision",
+    "neurips 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Venugopalan et al., NeurIPS 2026 Evaluations & Datasets Track",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139386",
+  "datasetUrl": "https://huggingface.co/datasets/google/mind-the-gap-inline-ad",
+  "doi": "10.48550/arXiv.2610.39955",
+  "citation": "@misc{https://doi.org/10.48550/arxiv.2610.39955,\n  doi = {10.48550/ARXIV.2610.39955},\n  url = {https://arxiv.org/abs/2610.39955},\n  author = {Venugopalan, Subhashini and Tan, Jenny and Roper, Taylor and Tobin, Jimmy and Kast, Anton and Martin, Alicia and Sepah, Sam and Pavel, Amy},\n  keywords = {Computer Vision and Pattern Recognition (cs.CV), Artificial Intelligence (cs.AI), Human-Computer Interaction (cs.HC), FOS: Computer and information sciences},\n  title = {Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
