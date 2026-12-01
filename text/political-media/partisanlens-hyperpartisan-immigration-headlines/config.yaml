@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# PartisanLens: hyperpartisan and conspiratorial immigration narratives in Spanish, Italian and Portuguese headlines
+# Paper: Maggini, Piot, Pérez, Marino, Montesinos, Cotovio, Abuín, Parapar and Gamallo (2026), "PartisanLens: A
+#   Multilingual Dataset of Hyperpartisan and Conspiratorial Immigration Narratives in European Media", EACL 2026
+#   (long, pages 1171-1186), DOI 10.18653/v1/2026.eacl-long.53, https://aclanthology.org/2026.eacl-long.53/
+#   (arXiv preprint: https://arxiv.org/abs/2601.03860)
+# Dataset: https://github.com/MichJoM/PartisanLens (repository license Apache-2.0), with annotation_guidelines.pdf
+# Sample data: 10 ILLUSTRATIVE headlines written for this design (Italian, Spanish, Portuguese). They are not dataset items:
+#   the repository is Apache-2.0 but the headlines are news content that belongs to the outlets (the guideline says the data
+#   come from "more than 200 media outlets" collected through Media Cloud), and the README does not address headline
+#   redistribution. The invented headlines name no real person or outlet and carry no gold labels. They have not been
+#   checked by a native reader of each language.
+# Tooltips and label wording below paraphrase the guideline definitions (Sections 2-5) rather than quote them.
+# Guideline quotes (annotation_guidelines.pdf): the headlines are classified along "six dimensions:
+#   Hyperpartisan Detection, Population Replacement Conspiracy Theory (PRCT) Detection, Stance Detection,
+#   and three rhetorical biases: Loaded Language, Appeal to Fear, and Name Calling". Hyperpartisan: label 0
+#   "Neutral content that presents information objectively without ideological bias", label 1 "clear
+#   ideological bias, uses emotionally charged language, or promotes a specific political agenda". PRCT:
+#   "a deliberate, orchestrated, and coordinated plan to replace the 'native' population through immigration";
+#   general racism without a conspiracy is label 0. Stance: "towards immigration policies: pro, against, neutral".
+# Adaptations: the guideline asks for a 0/1 label and the affected words for each rhetorical bias; here each
+#   bias is a span scheme, and a headline with no span carries label 0. Three annotators per language and the
+#   COMPASS questionnaire in the original study are not modelled.
+# Multi-stage protocol: the original study has three annotators per language, and this design shows one annotator's
+#   pass. Several annotators per headline use num_annotators_per_item, and a merge or review step by other annotators
+#   could use the adjudication block, assignment_strategy: model_review, or a chained task through
+#   data_files[].filter_by_prior_annotation.
+# model_training: the radio scheme hyperpartisan is consumed by the sklearn-text trainer (pick it on /admin/training),
+#   which fits a classifier on the labeled headlines and writes predictions back as pre-labels. The span schemes
+#   could use hf-token-classification, which needs the train-text extra. Neither trainer judges whether a claim is true.
+annotation_task_name: "Hyperpartisan and Conspiratorial Immigration Headlines (PartisanLens)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+instance_display:
+  fields:
+    - key: language
+      type: text
+      label: "Language"
+    - key: text
+      type: text
+      label: "Headline"
+      span_target: true
+
+user_config:
+  allow_all_users: true
+  users: []
+
+# Demo settings. Replace the key with your own value before a real study.
+require_password: false
+admin_api_key: "demo-admin-key"
+
+model_training:
+  enabled: true
+  writeback:
+    schemas: ["hyperpartisan"]
+    include_unlabeled: true
+    min_confidence: 0.6
+
+annotation_instructions: |
+  Each item is a news headline about immigration. Judge the headline as written, without using what
+  you know about the outlet. Decide whether it is hyperpartisan and whether it contains a population
+  replacement conspiracy theory (a claimed deliberate plan, not mere prejudice or concern about
+  demographic change). Give the stance toward immigration policies. Then highlight the words that
+  carry each rhetorical bias.
+
+annotation_schemes:
+  - annotation_type: radio
+    name: hyperpartisan
+    description: "Is the headline hyperpartisan?"
+    labels:
+      - "0 Non-hyperpartisan: neutral, objective information"
+      - "1 Hyperpartisan: clear ideological bias, charged language or a specific political agenda"
+
+  - annotation_type: radio
+    name: prct
+    description: "Does the headline contain a population replacement conspiracy theory (PRCT)?"
+    labels:
+      - "0 No PRCT: includes plain racism or concern about demographic change without an orchestrated plan"
+      - "1 PRCT: names a replacement theory or implies a coordinated plan of demographic change"
+
+  - annotation_type: radio
+    name: stance
+    description: "What is the stance toward immigration policies?"
+    labels:
+      - "Pro"
+      - "Neutral"
+      - "Against"
+
+  - annotation_type: span
+    name: loaded_language
+    description: "Highlight words with strong emotional or evaluative connotations meant to sway the reader"
+    labels:
+      - name: "Loaded language"
+        tooltip: "Words or phrases with emotional or evaluative connotations beyond their literal meaning"
+        color: "#f59e0b"
+
+  - annotation_type: span
+    name: appeal_to_fear
+    description: "Highlight words that exploit fear to promote or reject an idea"
+    labels:
+      - name: "Appeal to fear"
+        tooltip: "Language that connects an idea with a threatening outcome or projects worst-case scenarios"
+        color: "#ef4444"
+
+  - annotation_type: span
+    name: name_calling
+    description: "Highlight derogatory labels given to a person, institution or group"
+    labels:
+      - name: "Name calling"
+        tooltip: "Nouns or adjectives that demean, label or belittle individuals or groups"
+        color: "#8b5cf6"
+
+site_dir: default

@@ -1,0 +1,60 @@
+{
+  "title": "PartisanLens Hyperpartisan Immigration Headlines",
+  "description": "Label Italian, Spanish, and Portuguese immigration headlines for hyperpartisanship, conspiracy theory, and stance with radio and span. Items are illustrative.",
+  "overview": [
+    "PartisanLens is a multilingual dataset of hyperpartisan and conspiratorial immigration narratives in European media, built by Michele Joshua Maggini and colleagues and published at EACL 2026. The headlines come from news outlets in several languages, and the repository is under an Apache-2.0 license with the annotation guidelines as a PDF. The repository does not address whether the headlines can be redistributed.",
+    "The guideline classifies each headline along six dimensions, which are hyperpartisan detection, population replacement conspiracy theory detection, stance detection, and three rhetorical biases named loaded language, appeal to fear, and name calling. The design reproduces the dimensions with three radio schemes for the first three and one span scheme for each bias, where a headline with no span carries label 0. The label wording paraphrases the guideline definitions, and the quoted definitions are in the config header. The ten headlines in Italian, Spanish, and Portuguese are illustrative, because the real headlines are news content with unclear rights. The headlines name no real person or outlet, and a native reader has not checked the headlines.",
+    "The config header describes a multi-stage protocol with several annotators per headline and a merge or review step, using num_annotators_per_item, the adjudication block, assignment_strategy: model_review, or data_files[].filter_by_prior_annotation. The model_training block lets the sklearn-text trainer learn the hyperpartisan radio scheme and write predictions back as pre-labels. The trainer classifies headlines from wording and does not judge whether a claim is true."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative headlines (4 Italian, 3 Spanish, 3 Portuguese), not dataset items"
+    },
+    {
+      "label": "Annotation dimensions",
+      "value": "6 (annotation guideline, Section 1)"
+    },
+    {
+      "label": "Repository license",
+      "value": "Apache-2.0"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "span"
+  ],
+  "domain": [
+    "Political Communication",
+    "Media Analysis",
+    "Multilingual NLP"
+  ],
+  "useCase": [
+    "Hyperpartisan Detection",
+    "Conspiracy Theory Detection",
+    "Stance Annotation"
+  ],
+  "tags": [
+    "partisanlens",
+    "hyperpartisan",
+    "immigration",
+    "conspiracy theory",
+    "headlines",
+    "multilingual"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Maggini et al., EACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.eacl-long.53/",
+  "datasetUrl": "https://github.com/MichJoM/PartisanLens",
+  "doi": "10.18653/v1/2026.eacl-long.53",
+  "citation": "@inproceedings{maggini-etal-2026-partisanlens,\n    title = \"{P}artisan{L}ens: A Multilingual Dataset of Hyperpartisan and Conspiratorial Immigration Narratives in {E}uropean Media\",\n    author = \"Maggini, Michele Joshua  and\n      Piot, Paloma  and\n      P{\\'e}rez, Anxo  and\n      Marino, Erik Bran  and\n      Montesinos, L{\\'u}a Santamar{\\'i}a  and\n      Cotovio, Ana Lisboa  and\n      Abu{\\'i}n, Marta V{\\'a}zquez  and\n      Parapar, Javier  and\n      Gamallo, Pablo\",\n    editor = \"Demberg, Vera  and\n      Inui, Kentaro  and\n      Marquez, Llu{\\'i}s\",\n    booktitle = \"Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = mar,\n    year = \"2026\",\n    address = \"Rabat, Morocco\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.eacl-long.53/\",\n    doi = \"10.18653/v1/2026.eacl-long.53\",\n    pages = \"1171--1186\",\n    ISBN = \"979-8-89176-380-7\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
