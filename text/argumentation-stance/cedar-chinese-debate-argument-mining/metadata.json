@@ -1,0 +1,68 @@
+{
+  "title": "CEDAR Argument Mining in Chinese Debates",
+  "description": "Mark claims, evidence, and rhetorical figures in Chinese debate speeches and link evidence to claims, using span and span_link schemes. Items are illustrative.",
+  "overview": [
+    "CEDAR is a Chinese evaluation dataset for computational argumentation, built by Tian Lan, Jiang Li, Rong Yan, Feilong Bao, Weihua Wang, Guanglai Gao, and Xiangdong Su and published at ACL 2026. The dataset collects transcribed speeches from Chinese competitive debates and annotates claims, evidence, rhetorical figures, and the support or attack relations between claims and evidence. The data are on GitHub under an Apache-2.0 repository license.",
+    "The design asks annotators to mark each claim with a stance toward the debate topic, mark each piece of evidence with one of five types (Case, Expert, Research, Explanation, Other), mark rhetorical figures from the paper's list of nine, and link evidence to the claim that the evidence supports or argues against. Claims and evidence share one span scheme because span_link links spans within a single scheme, and stance is folded into the claim label. The released file has an empty stance value on every claim, so the stance set comes from the paper's task definition. The ten sample speeches are illustrative. The released transcripts come from public debate videos with no stated rights holder, so the excerpts were written for the showcase in the style of a debate turn, and a native reader has not checked the excerpts.",
+    "The config header describes a multi-stage protocol that could chain tasks with data_files[].filter_by_prior_annotation, assignment_strategy: model_review, or adjudication. The model_training block lets the hf-token-classification trainer fine-tune a Hugging Face transformer on the claim and evidence spans and write predictions back as pre-labels. The trainer needs the train-text extra, and the design never trains on relations or rhetorical figures."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative speech excerpts, not CEDAR transcripts"
+    },
+    {
+      "label": "Claims in the release",
+      "value": "13,777 (counted from CEDAR.json by the verifier)"
+    },
+    {
+      "label": "Evidence types",
+      "value": "5 (paper, Appendix C)"
+    },
+    {
+      "label": "Rhetorical figures",
+      "value": "9 (paper, Appendix C)"
+    },
+    {
+      "label": "Repository license",
+      "value": "Apache-2.0"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "span_link"
+  ],
+  "domain": [
+    "Computational Argumentation",
+    "Debate",
+    "Chinese NLP"
+  ],
+  "useCase": [
+    "Argument Mining",
+    "Claim and Evidence Annotation",
+    "Rhetoric Annotation"
+  ],
+  "tags": [
+    "cedar",
+    "argument mining",
+    "chinese",
+    "debate",
+    "rhetoric",
+    "span link"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Lan et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.238/",
+  "datasetUrl": "https://github.com/VelikayaScarlet/CEDAR",
+  "doi": "10.18653/v1/2026.acl-long.238",
+  "citation": "@inproceedings{lan-etal-2026-cedar,\n    title = \"{CEDAR}: A {C}hinese Evaluation Dataset for Computational Argumentation\",\n    author = \"Lan, Tian  and\n      Li, Jiang  and\n      Yan, Rong  and\n      Bao, Feilong  and\n      Wang, Weihua  and\n      Gao, Guanglai  and\n      Su, Xiangdong\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.238/\",\n    doi = \"10.18653/v1/2026.acl-long.238\",\n    pages = \"5247--5269\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

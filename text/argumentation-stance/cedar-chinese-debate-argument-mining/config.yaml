@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# CEDAR: claims, stance, evidence types and rhetorical figures in Chinese competitive debates
+# Paper: Lan, Li, Yan, Bao, Wang, Gao and Su (2026), "CEDAR: A Chinese Evaluation Dataset for
+#   Computational Argumentation", ACL 2026 (long, pages 5247-5269),
+#   DOI 10.18653/v1/2026.acl-long.238, https://aclanthology.org/2026.acl-long.238/
+#   (no arXiv preprint was found)
+# Dataset: https://github.com/VelikayaScarlet/CEDAR (repository license Apache-2.0; CEDAR.zip holds CEDAR.json)
+# Sample data: ten ILLUSTRATIVE speech excerpts written for this design in the style of a debate turn, with a topic and a
+#   speaker role. None is a CEDAR item. The released transcripts come from public debate-competition videos, and the
+#   repository does not say who holds the rights to them, so no transcript is copied. The excerpts are short and plain,
+#   carry no gold annotations, and have not been checked by a native reader.
+# Glossary (Section 3 and Appendix B/C of the paper):
+#   Evidence types: "Case, Expert, Research, Explanation, and Others".
+#   Stance: "{support, oppose, neutral}" toward the topic, assigned per claim.
+#   Rhetorical figures: "nine Chinese rhetorical figures": Metaphor, Hyperbole, Contrast, Hypophora,
+#     Rhetorical Question, Quotation, Antithesis, Parallelism, Others.
+#   Relations between claims and evidence in CEDAR.json take the values "support" and "against".
+# Adaptations: modal words, topic typing, debater roles and timestamps are not annotated here, and the
+#   per-debate result (Pro, Con or Draw) cannot be judged from an excerpt, so it is left out. Stance is
+#   folded into the claim label (one label per claim span) rather than stored as a second attribute, because Potato
+#   spans carry a label and no extra attributes. Claims and evidence share one span scheme because span_link links
+#   spans within a single span scheme. Annotator instructions are a paraphrase, because the full manual is not
+#   released in the paper. Label tooltips for evidence types and rhetorical figures paraphrase Appendix C. The paper
+#   annotates at sentence level in Chinese, and this design marks free spans. The released CEDAR.json has an empty
+#   stance string on every claim (13,777 of 13,777) and carries a rhetoric type 通感 (synaesthesia, 21 instances)
+#   that is not among the nine figures listed in Appendix C, and the file holds no Metaphor instances. The support/oppose/neutral stance set comes from the
+#   paper's task definition (claim extraction).
+# Multi-stage protocol: the design asks one annotator for claims, evidence types, rhetorical figures and
+#   relations at once. A split into stages by different annotators, such as checking claim spans before
+#   linking evidence, could chain a second task with data_files[].filter_by_prior_annotation, or use
+#   assignment_strategy: model_review or adjudication.
+# model_training: the span scheme argument_units is consumed by the hf-token-classification trainer (pick it on
+#   /admin/training), which fine-tunes a Hugging Face transformer to tag spans and writes predictions back as
+#   pre-labels. It needs the train-text extra and a model download, and it learns claim and evidence spans only.
+#   It does not learn the relations between them or the rhetorical figures.
+annotation_task_name: "Chinese Debate Argument Mining (CEDAR)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: transcript
+
+instance_display:
+  fields:
+    - key: topic
+      type: text
+      label: "Debate topic"
+    - key: speaker
+      type: text
+      label: "Speaker"
+    - key: transcript
+      type: text
+      label: "Speech"
+      span_target: true
+
+user_config:
+  allow_all_users: true
+  users: []
+
+# Demo settings. Replace the key with your own value before a real study.
+require_password: false
+admin_api_key: "demo-admin-key"
+
+model_training:
+  enabled: true
+  writeback:
+    schemas: ["argument_units"]
+    include_unlabeled: true
+    min_confidence: 0.6
+
+annotation_instructions: |
+  The speech comes from a Chinese competitive debate on the topic above. Mark each claim and say
+  whether it supports, opposes or is neutral toward the topic. Mark the evidence the speaker offers and
+  give its type. Mark any rhetorical figure. Then link evidence to the claim it supports or argues against.
+
+annotation_schemes:
+  - annotation_type: span
+    name: argument_units
+    description: "Mark each claim (with its stance toward the topic) and each piece of evidence (with its type)"
+    labels:
+      - name: "Claim: supports topic"
+        tooltip: "A claim that supports the debate topic"
+        color: "#22c55e"
+      - name: "Claim: opposes topic"
+        tooltip: "A claim that opposes the debate topic"
+        color: "#ef4444"
+      - name: "Claim: neutral"
+        tooltip: "A claim that takes no position on the debate topic"
+        color: "#94a3b8"
+      - name: "Evidence: Case"
+        tooltip: "Instances drawn from real-life events, examples or occurrences"
+        color: "#3b82f6"
+      - name: "Evidence: Expert"
+        tooltip: "Opinions or statements from authoritative professionals, scholars or official organizations"
+        color: "#6366f1"
+      - name: "Evidence: Research"
+        tooltip: "Findings or conclusions from scientific studies, statistical reports or surveys"
+        color: "#14b8a6"
+      - name: "Evidence: Explanation"
+        tooltip: "Comprehensive elaboration of a claim"
+        color: "#f59e0b"
+      - name: "Evidence: Other"
+        tooltip: "Evidence that does not fit the types above"
+        color: "#a3a3a3"
+
+  - annotation_type: span
+    name: rhetoric
+    description: "Mark rhetorical figures"
+    labels:
+      - name: "Metaphor"
+        tooltip: "Identifies something as being the same as an unrelated thing for rhetorical effect"
+        color: "#ec4899"
+      - name: "Hyperbole"
+        tooltip: "An exaggerated statement not meant literally"
+        color: "#f97316"
+      - name: "Contrast"
+        tooltip: "Juxtaposes two or more elements to highlight their differing characteristics"
+        color: "#8b5cf6"
+      - name: "Hypophora"
+        tooltip: "The speaker raises a question and answers it"
+        color: "#0ea5e9"
+      - name: "Rhetorical Question"
+        tooltip: "A question asked for effect, with no explicit response expected"
+        color: "#d946ef"
+      - name: "Quotation"
+        tooltip: "Directly cites words from another source, such as quotes, idioms or proverbs"
+        color: "#84cc16"
+      - name: "Antithesis"
+        tooltip: "Paired symmetrical structures expressing opposed ideas"
+        color: "#06b6d4"
+      - name: "Parallelism"
+        tooltip: "Grammatically similar components used for rhythm and emphasis"
+        color: "#eab308"
+      - name: "Other figure"
+        tooltip: "Another rhetorical device not listed above"
+        color: "#78716c"
+
+  - annotation_type: span_link
+    name: argument_relations
+    description: "Link each piece of evidence to the claim it supports or argues against"
+    span_schema: argument_units
+    link_types:
+      - name: "support"
+        directed: true
+        allowed_source_labels: ["Evidence: Case", "Evidence: Expert", "Evidence: Research", "Evidence: Explanation", "Evidence: Other"]
+        allowed_target_labels: ["Claim: supports topic", "Claim: opposes topic", "Claim: neutral"]
+        color: "#16a34a"
+      - name: "against"
+        directed: true
+        allowed_source_labels: ["Evidence: Case", "Evidence: Expert", "Evidence: Research", "Evidence: Explanation", "Evidence: Other"]
+        allowed_target_labels: ["Claim: supports topic", "Claim: opposes topic", "Claim: neutral"]
+        color: "#dc2626"
+
+site_dir: default
