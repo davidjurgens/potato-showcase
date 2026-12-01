@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# Sentence completion norms (cloze probability), illustrative sentences
+#
+# Paper: Peelle, J. E., Miller, R. L., Rogers, C. S., Spehar, B., Sommers, M. S., and Van Engen, K. J.
+#   (2020). Completion norms for 3085 English sentence contexts. Behavior Research Methods 52(4),
+#   1795-1799. DOI: 10.3758/s13428-020-01351-1
+#   Open copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC7406521/ (article under CC BY 4.0)
+# Data: https://osf.io/jnhqb/ (OSF project licence CC BY 4.0). Searchable norms: http://sentencenorms.net
+# Citation (Crossref):
+#   @article{Peelle_2020, title={Completion norms for 3085 English sentence contexts}, volume={52},
+#   number={4}, journal={Behavior Research Methods}, author={Peelle, Jonathan E. and Miller, Ryland L. and
+#   Rogers, Chad S. and Spehar, Brent and Sommers, Mitchell S. and Van Engen, Kristin J.}, year={2020},
+#   pages={1795–1799}, DOI={10.3758/s13428-020-01351-1}}
+#
+# Protocol, quoted from the paper:
+#   "Please do your best to complete the sentences by typing in the first word that enters your mind.
+#   We are looking for the first word that comes to mind, not the most interesting response."
+#   Each sentence has its last word replaced by a blank. The norms cover 3085 sentences in 61 lists of 50
+#   plus one list of 35, with 105 participants requested per list and 309 unique participants.
+#   The paper's participants were recruited on Amazon Mechanical Turk, which has shut down. This design
+#   is not tied to any platform.
+#
+# Adaptations:
+#   - The ten sentences are illustrative, written for this demo. None is from the norms.
+#   - The cloze scheme has no answer key (answer_field is optional), so nothing is scored, as in a
+#     norming study. Cloze probability for a sentence is the share of participants who typed each word,
+#     computed from the exported responses.
+#   - The item text field only labels each sentence ("Sentence 1"). The sentence itself is in the
+#     passage field, which the scheme reads through source_field.
+
+annotation_task_name: "Sentence completion norms (cloze probability)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: csv
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: "Complete each sentence with the first word that comes to mind, not the most interesting response."
+
+annotation_schemes:
+  - annotation_type: cloze
+    name: completion
+    description: "Please do your best to complete the sentence by typing in the first word that enters your mind."
+    source_field: passage
+    input_width: 14
+    label_requirement:
+      required: true

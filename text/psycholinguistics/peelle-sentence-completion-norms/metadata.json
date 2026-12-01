@@ -1,0 +1,71 @@
+{
+  "title": "Peelle Sentence Completion Norms with Cloze Blanks",
+  "description": "Collect cloze completions for sentences with the last word blanked, using the cloze scheme without an answer key. All ten sentences are illustrative.",
+  "overview": [
+    "Peelle, Miller, Rogers, Spehar, Sommers, and Van Engen published completion norms for 3085 English sentence contexts in Behavior Research Methods in 2020. Participants saw each sentence with the last word replaced by a blank and typed the word that came to mind. The sentences were split into 61 lists of 50 and one list of 35, with 105 participants requested per list and 309 unique participants in all. The article and the OSF data are released under CC BY 4.0, and searchable norms are at sentencenorms.net.",
+    "The instruction reads \"Please do your best to complete the sentences by typing in the first word that enters your mind. We are looking for the first word that comes to mind, not the most interesting response.\" The design reproduces that task with Potato's cloze scheme, which reads a passage field and writes each blank as [[]]. A norming study has no right answer, so the scheme has no answer key and nothing is scored. Cloze probability for a sentence is the share of participants who typed each word, which the exported responses give. The paper's participants worked on Amazon Mechanical Turk, which has shut down, and the design is not tied to any platform.",
+    "The ten sentences were written for the showcase and are illustrative, so none comes from the norms. The design has no model_training block, because no registered trainer predicts sentence completions."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sentence contexts",
+      "value": "3085 (paper, abstract)"
+    },
+    {
+      "label": "Lists",
+      "value": "61 lists of 50 sentences and one list of 35 (paper, Methods)"
+    },
+    {
+      "label": "Participants requested per list",
+      "value": "105 (paper, Methods)"
+    },
+    {
+      "label": "Unique participants",
+      "value": "309 (paper, Methods)"
+    },
+    {
+      "label": "Licence",
+      "value": "CC BY 4.0 (article and OSF project)"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative sentences, not norm sentences"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "cloze"
+  ],
+  "domain": [
+    "Psycholinguistics",
+    "Sentence Processing",
+    "Cognitive Science"
+  ],
+  "useCase": [
+    "Cloze Norming",
+    "Predictability Norms",
+    "Sentence Completion"
+  ],
+  "tags": [
+    "peelle",
+    "sentence completion norms",
+    "cloze probability",
+    "cloze test",
+    "predictability",
+    "psycholinguistics"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Peelle et al., Behavior Research Methods 2020",
+  "paperUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7406521/",
+  "datasetUrl": "https://osf.io/jnhqb/",
+  "doi": "10.3758/s13428-020-01351-1",
+  "citation": "@article{Peelle_2020,\n  title = {Completion norms for 3085 English sentence contexts},\n  volume = {52},\n  number = {4},\n  DOI = {10.3758/s13428-020-01351-1},\n  url = {http://dx.doi.org/10.3758/s13428-020-01351-1},\n  journal = {Behavior Research Methods},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Peelle, Jonathan E. and Miller, Ryland L. and Rogers, Chad S. and Spehar, Brent and Sommers, Mitchell S. and Van Engen, Kristin J.},\n  year = {2020},\n  month = {Jan},\n  pages = {1795--1799}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
