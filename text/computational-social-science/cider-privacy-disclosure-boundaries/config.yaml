@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# CIDER: contextual disclosure boundaries for privacy preference alignment.
+#
+# Dataset:   CIDER (Guo, Xu, Zhou, Zhang, Li; COLM 2026), arXiv 2608.09164, DOI 10.48550/arXiv.2608.09164
+#            (COLM has no Crossref DOI; the arXiv DOI is used). Accepted at COLM 2026 (colm.cc/virtual/2026/poster/2463;
+#            the PDF carries "Published as a conference paper at COLM 2026").
+# Data:      https://huggingface.co/datasets/peach-lab/CIDER (MIT), code https://github.com/PEACH-Research-Lab/CIDER (MIT)
+# Protocol (paper Sec. 3.1): participants "indicat[e] Yes or No for each disclosure variant presented in randomized
+#   order without explicit granularity and identifiability labels." Variants are the 3 x 3 grid of granularity
+#   (General, Moderately detailed, Very detailed) by identifiability (Not, Partially, Fully identifiable).
+#   Prompt wording per role (Appendix): "whether they feel comfortable sharing the information in this way" (sender),
+#   "... if the {data sender} shared their information in this way" (subject),
+#   "... if the {data sender} shared the information with them in this way" (recipient); the AI condition adds
+#   "Now {the data sender} is using their AI assistant to share the information."
+# Adaptations: nine radio schemes stand in for the paper's per-variant Yes/No table; variant order is fixed in the
+#   data (shuffle it in sample-data.json to match the paper). Sample scenarios and variants are illustrative,
+#   written for this design (the paper's scenarios derive from PrivacyLens; its license was not checked, so none is copied).
+#   Study facts quoted from Sec. 3.1: participants "rated 10 scenarios"; "Two attention check items"; NFP-S and AIAS-4 closed
+#   the study. The paper's attention checks, NFP-S and AIAS-4 questionnaires belong in `phases`.
+annotation_task_name: "CIDER Disclosure Boundaries"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: scenario
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  Read the situation, then say for each way of sharing whether you would feel comfortable with it from the role shown.
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: scenario
+      type: text
+      label: "Situation"
+    - key: role_prompt
+      type: text
+      label: "Your role"
+    - key: variants_text
+      type: text
+      label: "Ways the information could be shared"
+annotation_schemes:
+  - annotation_type: radio
+    name: variant_1
+    description: "Variant 1: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_2
+    description: "Variant 2: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_3
+    description: "Variant 3: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_4
+    description: "Variant 4: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_5
+    description: "Variant 5: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_6
+    description: "Variant 6: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_7
+    description: "Variant 7: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_8
+    description: "Variant 8: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: radio
+    name: variant_9
+    description: "Variant 9: comfortable with the information being shared in this way?"
+    labels: ["Yes", "No"]
+    horizontal: true

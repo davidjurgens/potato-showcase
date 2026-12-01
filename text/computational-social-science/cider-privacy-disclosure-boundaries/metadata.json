@@ -1,0 +1,65 @@
+{
+  "title": "CIDER Privacy Disclosure Boundaries",
+  "description": "Say Yes or No to nine ways of sharing the same private information from a sender, subject, or recipient role with radio schemes. Scenarios are illustrative.",
+  "overview": [
+    "CIDER is a dataset of contextual disclosure boundaries for aligning language models with individual privacy preferences, built by Guo, Xu, Zhou, Zhang, and Li and accepted at COLM 2026. The dataset holds 14,850 human annotations from 169 users, which form 1,650 disclosure boundary sets across 60 interpersonal communication scenarios. Each boundary records one person's decisions over 9 sharing variants of a scenario, for one communication role and one AI-mediated condition.",
+    "In the paper's protocol, participants indicate Yes or No for each disclosure variant, presented in randomized order and without explicit granularity and identifiability labels. The 9 variants form a grid of three granularity levels (General, Moderately detailed, and Very detailed) and three identifiability levels (Not, Partially, and Fully identifiable). Each participant takes one role, sender, subject, or recipient, and rated 10 scenarios in the main task. The role prompts in the data follow the paper's wording, and an AI-assistant sentence marks the AI-mediated condition.",
+    "The design uses nine radio schemes in place of the paper's per-variant table, and the variant order is fixed in the data rather than randomized. The paper's scenarios derive from PrivacyLens, whose license was not checked, so the ten scenarios were written for the showcase and none is copied. The paper's attention checks and two closing questionnaires would belong in the phases of a full study. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotations",
+      "value": "14,850 from 169 users"
+    },
+    {
+      "label": "Disclosure boundary sets",
+      "value": "1,650"
+    },
+    {
+      "label": "Scenarios",
+      "value": "60 interpersonal communication scenarios"
+    },
+    {
+      "label": "Sharing variants per scenario",
+      "value": "9 (3 granularity levels by 3 identifiability levels)"
+    },
+    {
+      "label": "Roles",
+      "value": "Data sender, data subject, and recipient"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Privacy",
+    "LLM Alignment"
+  ],
+  "useCase": [
+    "Preference Elicitation",
+    "Privacy Preference Modeling",
+    "Personalization"
+  ],
+  "tags": [
+    "cider",
+    "privacy",
+    "contextual integrity",
+    "disclosure boundaries",
+    "preference alignment"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Guo et al., COLM 2026",
+  "paperUrl": "https://colm.cc/virtual/2026/poster/2463",
+  "datasetUrl": "https://huggingface.co/datasets/peach-lab/CIDER",
+  "doi": "10.48550/arXiv.2608.09164",
+  "citation": "@misc{guo2026cider,\n  doi = {10.48550/ARXIV.2608.09164},\n  url = {https://arxiv.org/abs/2608.09164},\n  author = {Guo, Bingcan and Xu, Eryue and Zhou, Jijie and Zhang, Zhiping and Li, Tianshi},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences},\n  title = {CIDER: A Dataset of Contextual Disclosure Boundaries for Privacy Preference Alignment},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
