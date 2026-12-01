@@ -1,0 +1,62 @@
+{
+  "title": "SHiAnn Subjective Japanese Text Difficulty",
+  "description": "Mark difficult words, then rate sentence and article difficulty on four levels with span and radio schemes. The ten Japanese news items are illustrative.",
+  "overview": [
+    "SHiAnn is a difficulty-annotated corpus of Japanese newspaper articles, built by Maekawa, Omura, Tarumoto, Ishihara, and Kajiwara and published at EMNLP 2026. Difficulty is hierarchical, labeled at the word, sentence, and document levels, and subjective, labeled by 99 readers from diverse backgrounds according to their own perceptions. The corpus covers 61 articles in 18 genres.",
+    "The paper defines four levels (L0 to L3) with shared criteria. For words, L2 means recognized but meaning unknown, and L3 means unrecognized and meaning unknown. For sentences and documents, L2 means a few incomprehensible parts, and L3 means multiple incomprehensible parts. Krippendorff's alpha is low at every level (0.177 for words, 0.076 for sentences, and 0.051 for documents). In the paper, a first stage screens words and sentences as easy or difficult, and a second stage assigns four-class labels to units that any annotator marked difficult.",
+    "The design reproduces the second stage in one view. Stage 1 would be a separate task, and the data_files entry of this design could take a filter_by_prior_annotation block (annotation_dir, schema, and value) to pass only the units marked difficult. Annotators mark words as L2 or L3 spans, then choose a level for the sentence shown and for the whole article. Unmarked words count as L0 or L1. The annotations are CC BY-NC-SA 4.0 and the articles are sold by Nikkei, so the ten articles are short Japanese texts written for the showcase. A native reader has not checked the Japanese. Run the design with several users and open the agreement dashboard to see the disagreement the paper reports. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotators",
+      "value": "99 readers"
+    },
+    {
+      "label": "Articles",
+      "value": "61 Japanese newspaper articles in 18 genres"
+    },
+    {
+      "label": "Levels",
+      "value": "Word, sentence, and document, each with four difficulty classes (L0 to L3)"
+    },
+    {
+      "label": "Krippendorff's alpha",
+      "value": "0.177 (word), 0.076 (sentence), 0.051 (document)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "radio"
+  ],
+  "domain": [
+    "Japanese",
+    "Readability"
+  ],
+  "useCase": [
+    "Text Difficulty Estimation",
+    "Subjective Annotation",
+    "Annotator Disagreement"
+  ],
+  "tags": [
+    "shiann",
+    "japanese",
+    "text difficulty",
+    "readability",
+    "subjective annotation"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Maekawa et al., EMNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.emnlp-main.926/",
+  "datasetUrl": "https://github.com/Nikkei/SHiAnn",
+  "doi": "10.18653/2026.emnlp-main.926",
+  "citation": "@inproceedings{maekawa-etal-2026-subjective,\n    title = \"Subjective and Hierarchical Annotation of Text Difficulty in {J}apanese\",\n    author = \"Maekawa, Daisuke  and\n      Omura, Kazumasa  and\n      Tarumoto, Sora  and\n      Ishihara, Shotaro  and\n      Kajiwara, Tomoyuki\",\n    editor = \"Lee, Hung-Yi  and\n      Dev, Sunipa  and\n      Li, Junyi Jessy  and\n      Elliott, Desmond\",\n    booktitle = \"Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.emnlp-main.926/\",\n    doi = \"10.18653/2026.emnlp-main.926\",\n    pages = \"21316--21327\",\n    ISBN = \"979-8-89176-459-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

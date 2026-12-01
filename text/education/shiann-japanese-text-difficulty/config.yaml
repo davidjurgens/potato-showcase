@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# SHiAnn: subjective, hierarchical difficulty labels (word, sentence, document) for Japanese news text.
+#
+# Dataset:   SHiAnn (Maekawa, Omura, Tarumoto, Ishihara, Kajiwara; EMNLP 2026 main, ACL Anthology 2026.emnlp-main.926)
+# Paper DOI: 10.18653/2026.emnlp-main.926 (Crossref 200). Data: https://github.com/Nikkei/SHiAnn
+# License:   annotations CC BY-NC-SA 4.0 (paper Sec. 2); the Nikkei articles "are available for a fee", so all
+#            sample sentences here are illustrative, written for this design.
+# Protocol (paper Sec. 2, Table 1): four-class subjective difficulty on shared criteria.
+#   Word:     L0 Very Easy "Can use routinely"; L1 Easy "Understand the meaning"; L2 Difficult "Recognized, but meaning
+#             unknown"; L3 Very Difficult "Unrecognized and meaning unknown".
+#   Sentence/Document: L0 "Can use naturally"; L1 "Understand fully, though not used naturally"; L2 "Contains a few
+#             incomprehensible parts"; L3 "Contains multiple incomprehensible parts".
+#   Two stages: Stage 1 screens words and sentences as easy or difficult; Stage 2 gives four-class labels to units that
+#   any annotator marked difficult.
+#   The paper reports 99 annotators and 61 articles in 18 genres, with Krippendorff's alpha 0.177 (word), 0.076 (sentence),
+#   0.051 (document). Table 1 quotes above are verbatim. Sample Japanese sentences were written for this design and have
+#   not been checked by a native reader.
+# Multi-stage protocol: Stage 1 would be its own task with a radio scheme (easy or difficult) on each sentence. Stage 2 would
+#   be this config, with its data_files entry given a filter_by_prior_annotation block (keys annotation_dir, schema, value,
+#   invert) so that only sentences marked difficult in Stage 1 reach the Stage 2 annotators. This design ships Stage 2 only.
+# Adaptations: one annotator view for Stage 2 only. Words are marked as spans (L2 or L3; unmarked words are L0/L1).
+#   The sentence and document radios use the paper's four levels. Every item is annotated by many readers in the
+#   paper, so run it with several users and use /admin/iaa to see the disagreement the paper reports.
+annotation_task_name: "SHiAnn Subjective Text Difficulty"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: document
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  Judge difficulty from your own reading experience, not from what you think is average. Mark words you do not
+  fully know, then rate the sentence and the whole article.
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: document
+      type: text
+      label: "Article"
+      span_target: true
+    - key: target_sentence
+      type: text
+      label: "Sentence to rate"
+annotation_schemes:
+  - annotation_type: span
+    name: word_difficulty
+    description: "Mark words that are difficult for you."
+    target_field: document
+    labels:
+      - {name: "L2 Difficult", tooltip: "Recognized, but meaning unknown"}
+      - {name: "L3 Very Difficult", tooltip: "Unrecognized and meaning unknown"}
+  - annotation_type: radio
+    name: sentence_difficulty
+    description: "Sentence difficulty (the sentence shown above)"
+    labels:
+      - {name: "L0 Very Easy", tooltip: "Can use naturally"}
+      - {name: "L1 Easy", tooltip: "Understand fully, though not used naturally"}
+      - {name: "L2 Difficult", tooltip: "Contains a few incomprehensible parts"}
+      - {name: "L3 Very Difficult", tooltip: "Contains multiple incomprehensible parts"}
+  - annotation_type: radio
+    name: document_difficulty
+    description: "Document difficulty (the whole article)"
+    labels:
+      - {name: "L0 Very Easy", tooltip: "Can use naturally"}
+      - {name: "L1 Easy", tooltip: "Understand fully, though not used naturally"}
+      - {name: "L2 Difficult", tooltip: "Contains a few incomprehensible parts"}
+      - {name: "L3 Very Difficult", tooltip: "Contains multiple incomprehensible parts"}
