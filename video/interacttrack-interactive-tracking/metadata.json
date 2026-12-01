@@ -1,0 +1,32 @@
+{
+  "title": "InteractTrack Interactive Single-Object Tracking",
+  "description": "Box tracks with absent flags and timed instructions for single-object tracking, with a video-track model_training loop. Sample clips are illustrative.",
+  "overview": [
+    "InteractTrack is a benchmark for interactive tracking, built by Yuqing Huang, Guotian Zeng, Zhenqiao Yuan, Zhenyu He, Xin Li, Yaowei Wang, and Ming-Hsuan Yang and published at CVPR 2026. The authors report 150 videos with over 140K frames and more than 700 natural-language descriptions. The scenarios include sports, daily activities, and surveillance.",
+    "Each video carries frame-by-frame, axis-aligned bounding boxes that tightly enclose the visible region of the target. At least two annotators verify every box, and a senior annotator resolves disagreement. A frame where the target is fully occluded or out of view gets an explicit absent label instead of a box. Each sequence also has four to five natural-language descriptions inserted at critical moments, of the types initialization, drift correction, focus refinement, and intent switching. The design uses a video_annotation scheme in tracking mode with linear interpolation between keyframes, a per-keyframe bool for absence, a select for the instruction type, and a text attribute for the instruction. Boxes are placed at keyframes rather than on every frame, the instruction time is typed by the annotator, and the human-GPT-human drafting of instructions is not reproduced.",
+    "The model_training block lets the video-track trainer learn from finished tracks. The trainer fine-tunes a Faster R-CNN on frames sampled from the annotated boxes, links detections across frames into tracks, and writes the predicted tracks back for annotators to review as pre-labels. Only boxes are learned, so the absent flags and instructions are not used. Local video files are read, and the run needs at least two annotated videos in the training split plus the train-vision extra with OpenCV. The four sample clips are CC0 Wikimedia Commons footage cut to at most 12 seconds and stored in media/, and the item descriptions are illustrative."
+  ],
+  "datasetStats": [
+    { "label": "Videos", "value": "150" },
+    { "label": "Frames", "value": "over 140K" },
+    { "label": "Natural-language descriptions", "value": "more than 700" },
+    { "label": "Descriptions per sequence", "value": "4 to 5" },
+    { "label": "Interaction types", "value": "4" }
+  ],
+  "category": "video",
+  "annotationTypes": ["video_annotation"],
+  "domain": ["Computer Vision", "Object Tracking", "Human-in-the-Loop"],
+  "useCase": ["Object Tracking", "Interactive Tracking", "Model-Assisted Annotation"],
+  "tags": ["interacttrack", "video", "tracking", "bounding-box", "absent-target", "model-training", "cvpr"],
+  "complexity": "advanced",
+  "paperReference": "Huang et al., CVPR 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Interactive_Tracking_A_Human-in-the-Loop_Paradigm_with_Memory-Augmented_Adaptation_CVPR_2026_paper.html",
+  "datasetUrl": "https://github.com/NorahGreen/InteractTrack",
+  "doi": "10.48550/arXiv.2604.01974",
+  "citation": "@InProceedings{Huang_2026_CVPR,\n  author = {Huang, Yuqing and Zeng, Guotian and Yuan, Zhenqiao and He, Zhenyu and Li, Xin and Wang, Yaowei and Yang, Ming-Hsuan},\n  title = {Interactive Tracking: A Human-in-the-Loop Paradigm with Memory-Augmented Adaptation},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2026},\n  pages = {35166--35176}\n}",
+  "author": { "name": "Potato Team", "github": "davidjurgens" },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
