@@ -1,0 +1,68 @@
+{
+  "title": "MIST Multilingual Scene Text Regions",
+  "description": "Image polygon annotation with script, legibility, and transcription attributes for scene text in 11 scripts. Sample photos are CC BY street scenes.",
+  "overview": [
+    "MIST is a multilingual incidental scene text dataset built by Saumya Mundra, Ajoy Mondal, and C.V. Jawahar and published at WACV 2026. The authors report about 12K scene images with about 608,974 text instances across 11 scripts, extracted from 150 hours of video at 1920x1080.",
+    "In the original protocol, every word gets a polygonal region, a script, a legibility tag, and a transcription. The 11 scripts are English, Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Oriya, Punjabi, Tamil, and Telugu. Other languages, digital watermarks, logos, and illegible text are marked as do not care. Annotators verify and edit automatic OCR estimates, add the text that OCR missed, and label text as legible or illegible. The authors report about three months and about 2,000 annotator hours for the full process.",
+    "The design uses an image_annotation scheme with the polygon tool and three attributes per polygon, a select for script, a bool for legibility, and a text field for the transcription. The OCR pre-fill is not reproduced, so annotators draw every polygon, and do not care is a script option. The three sample photographs are CC BY 2.0 images by McKay Savage from Wikimedia Commons, and none is a MIST frame. Nothing from MIST is shipped because the project page states all rights reserved."
+  ],
+  "datasetStats": [
+    {
+      "label": "Scene images",
+      "value": "about 12K"
+    },
+    {
+      "label": "Text instances",
+      "value": "about 609K"
+    },
+    {
+      "label": "Scripts",
+      "value": "11"
+    },
+    {
+      "label": "Source video",
+      "value": "150 hours"
+    },
+    {
+      "label": "Annotation effort",
+      "value": "about 2,000 annotator hours"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "image_annotation"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Scene Text",
+    "Multilingual"
+  ],
+  "useCase": [
+    "Text Detection",
+    "Text Recognition",
+    "Script Identification"
+  ],
+  "tags": [
+    "mist",
+    "scene-text",
+    "multilingual",
+    "polygon",
+    "ocr",
+    "indic-scripts",
+    "wacv"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Mundra et al., WACV 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Mundra_MIST_Multilingual_Incidental_Dataset_for_Scene_Text_Detection_WACV_2026_paper.html",
+  "datasetUrl": "https://saumya-svm.github.io/mist/",
+  "doi": "10.1109/wacv61042.2026.00739",
+  "citation": "@inproceedings{Mundra_2026,\n  title = {MIST: Multilingual Incidental Dataset for Scene Text Detection},\n  url = {http://dx.doi.org/10.1109/wacv61042.2026.00739},\n  doi = {10.1109/wacv61042.2026.00739},\n  booktitle = {2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  publisher = {IEEE},\n  author = {Mundra, Saumya and Mondal, Ajoy and Jawahar, C.V.},\n  year = {2026},\n  month = mar,\n  pages = {7658--7667}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Dataset: MIST, Mundra, Mondal and Jawahar, WACV 2026, pp. 7658-7667.
+# DOI 10.1109/wacv61042.2026.00739 (Crossref OK); open copy
+#   https://openaccess.thecvf.com/content/WACV2026/html/Mundra_MIST_Multilingual_Incidental_Dataset_for_Scene_Text_Detection_WACV_2026_paper.html
+# Project page: https://saumya-svm.github.io/mist/ (no dataset licence stated)
+# Sample images: three CC BY 2.0 Kerala street photographs by McKay Savage (London, UK) from Wikimedia
+# Commons, files India_-_Kerala_-_012_-_local_transport_(2069281782).jpg, ..._013_..._(2069290120).jpg and
+# ..._029_-_local_taxi_(2068546909).jpg, not MIST frames. Licence read from the Commons API.
+#
+# Protocol (paper section 3.2): "Each word is annotated with a polygonal region, its
+# script, legibility, and transcription." Eleven languages are covered (English,
+# Bengali, Gujarati, Hindi, Kannada, Malayalam, Marathi, Oriya, Punjabi, Tamil, Telugu);
+# "other languages, digital watermarks, logos, and illegible text are marked as do
+# not care". Annotators verify and edit automatic OCR estimates, add the text OCR
+# missed, and label text as legible or illegible.
+#
+# Venue: WACV 2026, pp. 7658-7667 (CVF page above; section 3.2 "Annotation"). Dataset page says
+# "All rights reserved", so no MIST data is shipped.
+# Adaptations: the OCR pre-fill is not reproduced, so annotators draw every polygon.
+# "Do not care" is a script option rather than a separate flag.
+
+annotation_task_name: "Multilingual scene text regions"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+port: 8000
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+annotation_instructions: |
+  Draw a polygon around each word, then set its script, say whether it is legible and
+  type what it says. Mark other scripts, watermarks and logos as do_not_care.
+
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: text_regions
+    description: "Draw a tight polygon around each word and fill in its script, legibility and transcription."
+    source_field: image_url
+    tools: [polygon]
+    labels:
+      - name: word
+        color: "#2563eb"
+    attributes:
+      - name: script
+        type: select
+        options: [english, bengali, gujarati, hindi, kannada, malayalam, marathi, oriya, punjabi, tamil, telugu, do_not_care]
+        required: true
+        description: Script of the word
+      - name: legible
+        type: bool
+        default: true
+        description: The word can be read
+      - name: transcription
+        type: text
+        description: What the word says
+
+user_config:
+  allow_all_users: true
+  users: []
