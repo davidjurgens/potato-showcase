@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# AgentAsk: Multi-Agent Systems Need to Ask
+# Lin, Yang, Tan, Lai, Zhang, Zhang, Yu, Yu, Wang, Zhang, and Wang. arXiv preprint 2510.07593 (v2, 19 Jan 2026).
+# DOI: 10.48550/arXiv.2510.07593    arXiv: https://arxiv.org/abs/2510.07593
+# Code: https://github.com/BoHan-LIN04/AgentAsk (MIT). The annotated 824-case audit is not released there, so every trace below is
+# hand-written for this design and illustrative.
+# Venue: the paper names none and arXiv lists no journal reference, so the paper is treated as an unreviewed preprint.
+#
+# Protocol (paper sec. 3): the audit annotates "each agent-to-agent message" as the unit of analysis, by "multiple professional
+# annotators with expertise in MAS", with "several rounds of cross-annotation and adjudication" and a Fleiss' kappa of 0.84.
+# Edge-level error taxonomy (sec. 3.1 to 3.4): Data Gap, Referential Drift, Signal Corruption, Capability Gap, with shares of
+# 29.1%, 27.3%, 36.8%, and 6.8% of N=824 (sec. 3.5).
+# The definitions in annotation_instructions below are PARAPHRASED from the paper and are not quoted guideline text. The paper gives
+# the categories as prose. Supporting passages: sec. 3.2 "pronouns, variable names, or record keys are passed without grounding";
+# sec. 3.3 "a wrong fact, a malformed structure, or a unit mistake is presented with fluency and then reused without scrutiny";
+# appendix D.4 "The role at the edge lacks the skill required by the subtask".
+#
+# Multi-stage protocol: the audit used several annotators and then adjudication. In Potato the annotator count is
+# num_annotators_per_item and the adjudication queue is the adjudication block, both set below.
+#
+# Adaptations:
+#   1. The handoff_review scheme also asks for a 1-5 handoff quality rating. The paper does not collect a rating.
+#   2. Potato derives a handoff wherever the acting agent changes between consecutive steps, so handoffs are not annotated as free
+#      standing edges.
+#   3. The flag names are snake_case forms of the four category names.
+annotation_task_name: "Handoff error types between agents (AgentAsk taxonomy)"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: task
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+# Replace the adjudicator name with a real account before a study.
+num_annotators_per_item: 3
+adjudication:
+  enabled: true
+  adjudicator_users: [adjudicator]
+  min_annotations: 2
+
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: task
+      type: text
+      label: "Task"
+    - key: steps
+      type: agent_trace
+      label: "Agent messages"
+      display_options: {show_step_numbers: true, speaker_key: agent, text_key: content}
+
+annotation_schemes:
+  - annotation_type: handoff_review
+    name: handoff_errors
+    description: "For each agent-to-agent handoff, flag the error type (if any) and rate how well the message carried the task forward."
+    steps_key: steps
+    agent_key: agent
+    flags: [data_gap, referential_drift, signal_corruption, capability_gap]
+    quality_scale: 5
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  A handoff is a message from one agent to the next. The definitions below are paraphrased from the AgentAsk paper.
+  Flag data_gap when a required detail is left out, referential_drift when a pronoun, variable name, or key is passed without
+  grounding, signal_corruption when a wrong intermediate result is reused as true, and capability_gap when the task goes to a role
+  that lacks the skill. Leave a handoff unflagged if the message is fine.
