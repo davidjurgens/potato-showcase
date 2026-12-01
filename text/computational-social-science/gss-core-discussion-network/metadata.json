@@ -1,0 +1,63 @@
+{
+  "title": "GSS Core Discussion Network with Ego Network Stages",
+  "description": "Collect a respondent's discussion partners, closeness, and who knows whom with the ego_network scheme and the GSS 1985 wording. No GSS data is shipped.",
+  "overview": [
+    "The General Social Survey (GSS) is published by NORC at the University of Chicago. Its 1985 Topical Module on Social Networks asked respondents to name the people with whom they discussed important matters. McPherson, Smith-Lovin, and Brashears used the module in their 2006 American Sociological Review article on changes in core discussion networks over two decades. The question wording here comes from the GSS codebook.",
+    "The name generator reads \"From time to time, most people discuss important matters with other people. Looking back over the last six months - who are the people with whom you discussed matters important to you?\" The interviewer is told to record only the first five names. The design reproduces the interview as three ordered stages of one ego_network scheme. A name_generator stage with max_alters set to 5 collects the people, a name_interpreter stage asks about each person, and a dyad_census stage asks \"Are A and B total strangers?\" for every pair. All three stages share one set of named people, so no chaining across annotators is needed.",
+    "Three adaptations apply. Closeness is a yes or no question per person, where the GSS asks which of the named people the respondent feels especially close to. The \"especially close\" follow-up for each pair is left out. Potato records a tie when the first dyad button is pressed, so the button reads \"No, they are not strangers.\" NORC holds copyright on the GSS website contents and asks data users to cite the GSS, so the design quotes only brief question wording and ships no GSS data. The ten items are empty interview slots. The design has no model_training block, because no registered trainer predicts network answers. The ego_network export writes ego, alter, and edge tables and GraphML."
+  ],
+  "datasetStats": [
+    {
+      "label": "Module",
+      "value": "GSS 1985 Topical Module \"Social Networks\" (GSS 1972-2024 Cumulative Datafile Release 3 codebook)"
+    },
+    {
+      "label": "Names recorded",
+      "value": "At most five (codebook: \"ONLY RECORD FIRST 5 NAMES\")"
+    },
+    {
+      "label": "Stages in this design",
+      "value": "Name generator, name interpreter, and dyad census"
+    },
+    {
+      "label": "Data shipped",
+      "value": "None, and the 10 items are empty interview slots"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "ego_network"
+  ],
+  "domain": [
+    "Sociology",
+    "Social Networks",
+    "Survey Research"
+  ],
+  "useCase": [
+    "Name Generator",
+    "Personal Network Elicitation",
+    "Dyad Census"
+  ],
+  "tags": [
+    "general social survey",
+    "gss",
+    "core discussion network",
+    "ego network",
+    "name generator",
+    "personal networks"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "McPherson et al., American Sociological Review 2006",
+  "paperUrl": "https://doi.org/10.1177/000312240607100301",
+  "datasetUrl": "https://sda.berkeley.edu/sdaweb/docs/gss24rel3/DOC/hcbk0074.htm",
+  "doi": "10.1177/000312240607100301",
+  "citation": "@article{McPherson_2006,\n  title = {Social Isolation in America: Changes in Core Discussion Networks over Two Decades},\n  volume = {71},\n  number = {3},\n  DOI = {10.1177/000312240607100301},\n  url = {http://dx.doi.org/10.1177/000312240607100301},\n  journal = {American Sociological Review},\n  publisher = {SAGE Publications},\n  author = {McPherson, Miller and Smith-Lovin, Lynn and Brashears, Matthew E.},\n  year = {2006},\n  month = {June},\n  pages = {353--375}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

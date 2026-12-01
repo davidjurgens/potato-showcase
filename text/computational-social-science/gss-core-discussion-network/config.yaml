@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# Core discussion network (General Social Survey 1985 Social Networks module), no GSS data shipped
+#
+# Instrument: General Social Survey (GSS) 1985 Topical Module "Social Networks", as printed in the
+#   GSS 1972-2024 Cumulative Datafile Release 3 codebook:
+#   https://sda.berkeley.edu/sdaweb/docs/gss24rel3/DOC/hcbk0074.htm
+#   Terms: https://gss.norc.org/terms-and-conditions.html (website contents are under NORC copyright and
+#   data users must cite the GSS, so cite the GSS as that page asks).
+# Use of the module: McPherson, M., Smith-Lovin, L., and Brashears, M. E. (2006). Social Isolation in
+#   America: Changes in Core Discussion Networks over Two Decades. American Sociological Review 71(3),
+#   353-375. DOI: 10.1177/000312240607100301. The paper is the citation for the module's use, not the
+#   source of the wording below.
+# Citation (Crossref):
+#   @article{McPherson_2006, title={Social Isolation in America: Changes in Core Discussion Networks over
+#   Two Decades}, volume={71}, number={3}, journal={American Sociological Review}, publisher={SAGE
+#   Publications}, author={McPherson, Miller and Smith-Lovin, Lynn and Brashears, Matthew E.}, year={2006},
+#   pages={353–375}, DOI={10.1177/000312240607100301}}
+#
+# Wording, quoted briefly from the codebook:
+#   Name generator (numgiven): "From time to time, most people discuss important matters with other
+#   people." "Looking back over the last six months - who are the people with whom you discussed matters
+#   important to you?" The interviewer note reads "Just tell me their first names or initials. If LESS THAN 5 NAMES MENTIONED, PROBE, Anyone else? ONLY RECORD FIRST 5 NAMES."
+#   Name interpreters: "Do you feel equally close to all these people?" (eqclose) and "Which of these people
+#   do you feel especially close to?" (rclose1r-rclose5r).
+#   Dyad items: "A. Are __________ and __________ total strangers?" and "B. Are they especially close?"
+#
+# Multi-stage protocol: the GSS asks three things of one respondent in one interview, so Potato holds them
+#   as ordered stages of a single ego_network scheme (name_generator, name_interpreter, dyad_census). All
+#   stages share one set of named people, and no chaining across annotators is needed.
+#   The "especially close" follow-up for each pair (close12-close45) is not reproduced.
+#
+# Adaptations:
+#   - Closeness is asked as a yes/no question per named person, instead of the GSS "which of these" pick.
+#   - The dyad stage asks only the "total strangers" question. Potato records a tie when the yes_label
+#     button is pressed, so that button reads "No, they are not strangers" and a recorded tie means the two
+#     people are not strangers.
+#   - The five-name cap follows the interviewer instruction "ONLY RECORD FIRST 5 NAMES" (max_alters: 5).
+#   - The respondent answers about themselves, so each item is a bare interview slot and carries no excerpt.
+#   - No GSS data are shipped, and ego_network export (ego, alter, and edge tables, GraphML) is run with
+#     python -m potato.export.
+
+annotation_task_name: "Core discussion network (GSS 1985 module)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: "Answer for the person being interviewed. Type first names or initials only."
+
+annotation_schemes:
+  - annotation_type: ego_network
+    name: discussion_network
+    description: "Core discussion network"
+    stage_layout: steps
+    label_requirement:
+      required: true
+    stages:
+      - type: name_generator
+        id: discussed
+        title: People named
+        prompt: "From time to time, most people discuss important matters with other people. Looking back over the last six months, who are the people with whom you discussed matters important to you?"
+        min_alters: 0
+        max_alters: 5
+        sets: {discussed: true}
+      - type: name_interpreter
+        id: closeness
+        title: Closeness
+        prompt: "Answer for each person named."
+        required: true
+        questions:
+          - name: especially_close
+            type: radio
+            description: "Do you feel especially close to {name}?"
+            labels:
+              - {name: "yes", text: "Yes"}
+              - {name: "no", text: "No"}
+      - type: dyad_census
+        id: strangers
+        title: Who knows whom
+        prompt: "Are {a} and {b} total strangers?"
+        yes_label: "No, they are not strangers"
+        no_label: "Yes, total strangers"
