@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# PreScam: psychological-technique actions in a conversational scam report.
+#
+# Dataset:   PreScam (Sun, Ma, Li, Ma, Wang, Nelson, Xiao, Ye; arXiv 2605.12243, DOI 10.48550/arXiv.2605.12243).
+#            Accepted at COLM 2026 (colm.cc/virtual/2026/poster/1717 lists the same title and authors). The arXiv PDF still
+#            reads "Preprint. Under review", and no published DOI exists, so the arXiv DOI is used.
+# Data:      built from public BBB Scam Tracker reports (February 2024 to November 2025). The paper names no download
+#            location, so no dataset URL is given and every report in this design is illustrative, written for the showcase.
+# Protocol (paper Sec. 3.2 and Appendix A, B.2): a scam kill chain has three phases (Initial Contact, Engagement,
+#   Termination); a PT action is a scammer utterance that operationalizes a psychological technique (PT) from a
+#   nine-label taxonomy (Table 3). "an extracted scammer action as valid only when it is grounded in the source report and
+#   paired with at least one PT label". Each instance also carries "a binary scammed label indicating whether the scammer
+#   succeeded; and a scammed reason field explaining the decision." In the paper an LLM (MiniMax-2.5) made these
+#   labels and three PhD-level reviewers scored a random sample of 200 generated instances with an 8-point rubric
+#   (Sec. 4, Appendix D); the original data was not labeled by humans and no human labeling guideline is published.
+# Table 3 (PT taxonomy, descriptions quoted and cut after the first sentence for Liking, Evoking Social Norms): Authority "From Cialdini's 6 principles of persuasion: People tend to obey
+#   authorities and trust credible individuals."; Phantom Riches "Visceral triggers of desire that override rationality.";
+#   Fear and Intimidation "Leverages the fear response which overrides rational thought."; Liking "Preference for saying
+#   'yes' to requests from people they know and like."; Urgency and Scarcity "A sense of urgency and scarcity assigns more
+#   value to items."; Pretext and Trust "Scammers make up stories to add source credibility and gain victims' trust.";
+#   Evoking Social Norms "Exploiting socially desired rules or norms such as being kind, giving, helpful, or the tendency
+#   to feel obliged to repay favors from others."; Consistency "Tendency to behave in a way consistent with past decisions
+#   and behaviors."; Social Proof "Tendency to reference the behavior of others, using majority behavior to guide actions."
+# Adaptations: a human annotator marks scammer actions as spans on the narrative, where the paper's pipeline extracts
+#   actions with an LLM. Phase assignment, the 20 scam categories and the victim actions are left out. One span carries
+#   one PT label, while the paper allows several labels per action; mark the span again for a second technique.
+annotation_task_name: "PreScam Psychological Techniques"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: report
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+annotation_instructions: |
+  Read the victim's report. Mark each scammer action that applies a psychological technique, and give it that technique's
+  label. An action counts only when the report states it. Then say whether the scammer succeeded and why.
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: report
+      type: text
+      label: "Victim report (illustrative)"
+      span_target: true
+annotation_schemes:
+  - annotation_type: span
+    name: pt_actions
+    description: "Mark each scammer action and label the psychological technique it uses."
+    target_field: report
+    labels:
+      - {name: "Authority", tooltip: "From Cialdini's 6 principles of persuasion: People tend to obey authorities and trust credible individuals."}
+      - {name: "Phantom Riches", tooltip: "Visceral triggers of desire that override rationality."}
+      - {name: "Fear and Intimidation", tooltip: "Leverages the fear response which overrides rational thought."}
+      - {name: "Liking", tooltip: "From Cialdini's 6 principles of persuasion: Preference for saying yes to requests from people they know and like."}
+      - {name: "Urgency and Scarcity", tooltip: "From Cialdini's 6 principles of persuasion: A sense of urgency and scarcity assigns more value to items."}
+      - {name: "Pretext and Trust", tooltip: "Scammers make up stories to add source credibility and gain victims' trust."}
+      - {name: "Evoking Social Norms", tooltip: "Exploiting socially desired rules or norms such as being kind, giving, helpful, or the tendency to feel obliged to repay favors from others."}
+      - {name: "Consistency", tooltip: "From Cialdini's 6 principles of persuasion: Tendency to behave in a way consistent with past decisions and behaviors."}
+      - {name: "Social Proof", tooltip: "From Cialdini's 6 principles of persuasion: Tendency to reference the behavior of others, using majority behavior to guide actions."}
+  - annotation_type: radio
+    name: scammed
+    description: "Did the scammer succeed?"
+    labels: ["Yes", "No"]
+    horizontal: true
+  - annotation_type: text
+    name: scammed_reason
+    description: "Scammed reason: why did the scammer succeed or fail?"
+    multiline: true
+    rows: 2

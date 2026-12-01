@@ -1,0 +1,66 @@
+{
+  "title": "PreScam Scammer Psychological Techniques",
+  "description": "Mark scammer actions in a victim report with one of nine psychological techniques and judge success, using span, radio, and text. Reports are illustrative.",
+  "overview": [
+    "PreScam is a benchmark for modeling how conversational scams progress, built by Sun, Ma, Li, Ma, Wang, Nelson, Xiao, and Ye from public BBB Scam Tracker reports and accepted at COLM 2026. The paper filters 177,989 raw reports into 11,573 structured scam instances across 20 scam categories. Each instance follows a scam kill chain with three phases, Initial Contact, Engagement, and Termination, and carries turn-level labels for the scammer's psychological techniques.",
+    "The taxonomy has nine techniques, Authority, Phantom Riches, Fear and Intimidation, Liking, Urgency and Scarcity, Pretext and Trust, Evoking Social Norms, Consistency, and Social Proof, defined in the paper's Table 3. The tooltips quote those definitions. In the paper, a scammer action is valid only when the source report states it and at least one technique label goes with it. Each instance also records whether the scammer succeeded and why.",
+    "The paper's labels came from an LLM pipeline, and three reviewers checked a random sample of 200 instances, so no human labeling guideline exists and humans did not label the original data. The design is an adaptation, in which an annotator marks scammer actions as spans, labels each with one technique, and answers the success question. Phase assignment and victim actions are left out. The paper names no download location, so the ten reports are illustrative and written for the showcase. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Raw reports",
+      "value": "177,989 from BBB Scam Tracker, February 2024 to November 2025"
+    },
+    {
+      "label": "Structured scam instances",
+      "value": "11,573"
+    },
+    {
+      "label": "Scam categories",
+      "value": "20"
+    },
+    {
+      "label": "Psychological techniques",
+      "value": "9"
+    },
+    {
+      "label": "Kill chain phases",
+      "value": "3 (Initial Contact, Engagement, Termination)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Online Fraud",
+    "Social Engineering"
+  ],
+  "useCase": [
+    "Scam Analysis",
+    "Psychological Technique Labeling",
+    "Risk Forecasting"
+  ],
+  "tags": [
+    "prescam",
+    "scam",
+    "psychological techniques",
+    "kill chain",
+    "fraud"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Sun et al., COLM 2026",
+  "paperUrl": "https://colm.cc/virtual/2026/poster/1717",
+  "doi": "10.48550/arXiv.2605.12243",
+  "citation": "@misc{sun2026prescam,\n  doi = {10.48550/ARXIV.2605.12243},\n  url = {https://arxiv.org/abs/2605.12243},\n  author = {Sun, Weixiang and Ma, Shang and Li, Yiyang and Ma, Tianyi and Wang, Zehong and Nelson, Colby and Xiao, Xusheng and Ye, Yanfang},\n  keywords = {Computation and Language (cs.CL), FOS: Computer and information sciences, FOS: Computer and information sciences},\n  title = {PreScam: A Benchmark for Predicting Scam Progression from Early Conversations},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {arXiv.org perpetual, non-exclusive license}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
