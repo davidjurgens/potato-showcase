@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# VocalCoachBench: expert coaching feedback on singing audio
+#
+# Dataset: Bang, Kim, Kim and Nam, "VocalCoachBench: Benchmarking Audio-Language Models on
+#   Expert Feedback for Singing", NeurIPS 2026 Evaluations & Datasets Track.
+#   arXiv 2609.04241 (DOI 10.48550/arXiv.2609.04241). Accepted to NeurIPS 2026 (proceedings not yet
+#   published). Poster: https://neurips.cc/virtual/2026/poster/139246
+#   Preprint: https://arxiv.org/abs/2609.04241
+#   Dataset page: https://hayeonbang.github.io/VocalCoachBench/
+# Licence: arXiv record CC BY-NC-SA 4.0; audio follows each source corpus's terms (paper appendix F),
+#   e.g. DAMP-S-AG is research-use only with no redistribution. Sample audio here is NOT from the dataset.
+# Protocol (paper section 3.3): "Annotators listened to the full recording and wrote a natural-language
+#   coaching review addressed to the student." "The final taxonomy consists of seven fine-grained issue
+#   categories under three parent categories": Technical Production (breath support, vocalization,
+#   technique), Musical Accuracy (pitch, rhythm), Delivery (diction, expression).
+#   Diverse-song subset: "annotators selected main problem regions on a waveform display and wrote
+#   segment-grounded comments."
+# Adaptations: (1) the original ranked Top-3 issue selection is a plain multiselect here, because
+#   multiselect has no selection cap and records no order; (2) feedback blocks are one free-text review,
+#   not blocks tagged one by one; (3) the same-song triplet ranking is left out; (4) sample audio is three
+#   public-domain or CC0 recordings from Wikimedia Commons, so the items are illustrative; (5) the region
+#   tags use the seven issue labels, whereas the paper's diverse-song protocol has annotators select
+#   problem regions and write a comment per region (section 3.3), with the issue tags set on feedback
+#   blocks of the review; (6) label names carry underscores for config keys ("breath_support" for
+#   "breath support"); (7) the label tooltips are the parenthetical definitions of section 3.3, not
+#   the longer guidance of appendix E (Table 18, translated from the Korean annotation guide);
+#   (8) the paper's original annotations were written in Korean, the form is English.
+
+port: 8000
+annotation_task_name: "Vocal coaching feedback"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: audio_url
+user_config:
+  allow_all_users: true
+  users: []
+site_dir: default
+
+annotation_schemes:
+  - annotation_type: audio_annotation
+    name: problem_segments
+    description: "Mark the main problem regions on the waveform and tag each with the issue it shows."
+    mode: label
+    labels:
+      - name: breath_support
+        color: "#4ECDC4"
+        key_value: "1"
+      - name: vocalization
+        color: "#FF6B6B"
+        key_value: "2"
+      - name: technique
+        color: "#F39C12"
+        key_value: "3"
+      - name: pitch
+        color: "#6E56CF"
+        key_value: "4"
+      - name: rhythm
+        color: "#2E86DE"
+        key_value: "5"
+      - name: diction
+        color: "#16A085"
+        key_value: "6"
+      - name: expression
+        color: "#C0392B"
+        key_value: "7"
+    min_segments: 0
+    zoom_enabled: true
+    playback_rate_control: true
+
+  - annotation_type: multiselect
+    name: main_issues
+    description: "Which issues matter most for this singer? Choose the issues that a coach would raise first."
+    labels:
+      - name: breath_support
+        tooltip: "Use and control of breath"
+      - name: vocalization
+        tooltip: "Phonation, resonance, register, and voice placement"
+      - name: technique
+        tooltip: "Specialized skills such as vibrato and ornamentation"
+      - name: pitch
+        tooltip: "Note accuracy and stability"
+      - name: rhythm
+        tooltip: "Beat and timing"
+      - name: diction
+        tooltip: "Lyric intelligibility and pronunciation"
+      - name: expression
+        tooltip: "Musical interpretation and emotional delivery"
+
+  - annotation_type: text
+    name: coaching_review
+    description: "Write a coaching review addressed to the singer. Name the main problems, a corrective direction for each, and what the singer does well."
+    multiline: true
+    rows: 6

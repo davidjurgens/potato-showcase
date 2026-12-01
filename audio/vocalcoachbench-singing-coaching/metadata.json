@@ -1,0 +1,74 @@
+{
+  "title": "VocalCoachBench Singing Coaching Feedback",
+  "description": "Tag problem regions on a singing waveform, pick the main issues, and write a coaching review with audio_annotation and text. Sample audio is illustrative.",
+  "overview": [
+    "VocalCoachBench is a benchmark of expert vocal coaching feedback for singing, accepted to the NeurIPS 2026 Evaluations & Datasets Track. Hayeon Bang, Hounsu Kim, Wonil Kim, and Juhan Nam wrote the paper. The dataset holds 515 recordings annotated by 18 professional vocal trainers, which yields 1,064 expert audio-level reviews and 12,216 atomic coaching claims. A same-song subset supports controlled comparison, and a diverse-song subset supports segment-grounded feedback across varied songs and recording conditions.",
+    "In the protocol, annotators listened to the full recording and wrote a natural-language coaching review addressed to the student. The taxonomy has seven issue categories under three parents, which are Technical Production (breath support, vocalization, technique), Musical Accuracy (pitch, rhythm), and Delivery (diction, expression). On the diverse-song subset, annotators also selected main problem regions on a waveform display and wrote segment-grounded comments. The design shows an audio_annotation scheme for tagged waveform regions, a multiselect for the main issues, and a multiline text field for the review.",
+    "The design adapts the protocol in several declared ways. The original ranked Top-3 selection becomes a plain multiselect, because multiselect has no selection cap and records no order. The same-song triplet ranking is left out. Region tags use the seven issue labels, while the paper sets issue tags on feedback blocks of the review and pairs each region with a free-text comment. The three sample recordings are public-domain or CC0 singing from Wikimedia Commons and not from the dataset, whose audio follows each source corpus license and cannot be redistributed. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Recordings",
+      "value": "515"
+    },
+    {
+      "label": "Professional vocal trainers",
+      "value": "18"
+    },
+    {
+      "label": "Expert audio-level reviews",
+      "value": "1,064"
+    },
+    {
+      "label": "Atomic coaching claims",
+      "value": "12,216"
+    },
+    {
+      "label": "Issue categories",
+      "value": "7 under 3 parent categories"
+    },
+    {
+      "label": "Sample recordings in this design",
+      "value": "3 (illustrative)"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "audio_annotation",
+    "multiselect",
+    "text"
+  ],
+  "domain": [
+    "Singing",
+    "Music Education",
+    "Audio-Language Models"
+  ],
+  "useCase": [
+    "Expert Feedback Collection",
+    "Segment-Grounded Comments",
+    "Benchmark Construction"
+  ],
+  "tags": [
+    "vocalcoachbench",
+    "singing",
+    "vocal coaching",
+    "expert feedback",
+    "audio-language models",
+    "waveform regions",
+    "neurips 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Bang et al., NeurIPS 2026 Evaluations & Datasets Track",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139246",
+  "datasetUrl": "https://hayeonbang.github.io/VocalCoachBench/",
+  "doi": "10.48550/arXiv.2609.04241",
+  "citation": "@misc{https://doi.org/10.48550/arxiv.2609.04241,\n  doi = {10.48550/ARXIV.2609.04241},\n  url = {https://arxiv.org/abs/2609.04241},\n  author = {Bang, Hayeon and Kim, Hounsu and Kim, Wonil and Nam, Juhan},\n  keywords = {Sound (cs.SD), Audio and Speech Processing (eess.AS), FOS: Computer and information sciences, FOS: Electrical engineering, electronic engineering, information engineering},\n  title = {VocalCoachBench: Benchmarking Audio-Language Models on Expert Feedback for Singing},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution Non Commercial Share Alike 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
