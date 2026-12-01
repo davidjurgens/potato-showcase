@@ -12,7 +12,7 @@ This category contains annotation task designs for text-based NLP research, incl
 |--------|-------------|-----------|
 | [argument-quality](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/argument-quality) | Multi-dimensional argument quality annotation based on the Wachsmuth et al. (2017) taxonomy | Wachsmuth et al., EACL 2017 |
 | [argument-reasoning](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/argument-reasoning) | Identify implicit warrants in arguments | Habernal et al., NAACL 2018 |
-| [cedar-chinese-debate-argument-mining](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) | Mark claims, evidence, and rhetorical figures in Chinese debate speeches and link evidence to… | Lan et al., ACL 2026 |
+| [cedar-chinese-debate-argument-mining](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) | Mark claims with a stance attribute, evidence, and rhetorical figures in Chinese debate speeches… | Lan et al., ACL 2026 |
 | [claim-perspectives](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/claim-perspectives) | Annotate diverse perspectives on claims with stance and evidence | Chen et al., NAACL 2019 |
 | [rumor-stance](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/rumor-stance) | Classify stance toward rumors in social media threads | Zubiaga et al., COLING 2016 |
 | [stance-detection](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/stance-detection) | Detect the stance of a text toward a given topic | Allaway & McKeown, EMNLP 2020 |

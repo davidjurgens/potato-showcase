@@ -1,6 +1,6 @@
 {
  "schema": "potato-showcase-manifest/1",
- "count": 523,
+ "count": 524,
  "categories": {
   "agentic": 33,
   "audio": 31,
@@ -12,9 +12,12 @@
   "semeval": 100,
   "templates": 20,
   "text": 174,
-  "video": 45
+  "video": 46
  },
  "annotation_types": {
+  "affect_grid": [
+   "audio/memo2496-music-emotion-valence-arousal"
+  ],
   "agent_interaction_graph": [
    "agentic/traceelephant-failure-graph"
   ],
@@ -252,7 +255,6 @@
    "audio/emotion-recognition",
    "audio/music-genre-classification",
    "audio/speaker-diarization",
-   "audio/vocalcoachbench-singing-coaching",
    "evaluation/donotanswer-safety-eval",
    "evaluation/ifeval-instruction-following",
    "evaluation/machine-translation-eval",
@@ -740,6 +742,7 @@
    "video/cmu-mosei-multimodal-sentiment",
    "video/dgs-corpus-sign-language",
    "video/ego4d-episodic-memory",
+   "video/exddv-explainable-deepfake-detection",
    "video/finesports-action-recognition",
    "video/how2sign-sign-language",
    "video/iemocap-dyadic-emotion",
@@ -760,6 +763,7 @@
    "video/vstar-video-dialogue"
   ],
   "ranking": [
+   "audio/vocalcoachbench-singing-coaching",
    "evaluation/wmt15-relative-ranking"
   ],
   "region_caption": [
@@ -785,7 +789,6 @@
   "slider": [
    "audio/crema-d-speech-emotion",
    "audio/librispeech-transcription",
-   "audio/memo2496-music-emotion-valence-arousal",
    "science/chemistry/odor-perception-rating-keller-vosshall",
    "semeval/2017/task02-word-similarity",
    "semeval/2020/task03-graded-word-similarity",
@@ -1137,6 +1140,7 @@
    "video/cmu-mosei-multimodal-sentiment",
    "video/dgs-corpus-sign-language",
    "video/ego4d-episodic-memory",
+   "video/exddv-explainable-deepfake-detection",
    "video/how2sign-sign-language",
    "video/instructional/howto100m-instructional",
    "video/instructional/youcook2-instructional",
@@ -1200,6 +1204,7 @@
    "video/cmu-mosei-multimodal-sentiment",
    "video/dgs-corpus-sign-language",
    "video/ego4d-episodic-memory",
+   "video/exddv-explainable-deepfake-detection",
    "video/finesports-action-recognition",
    "video/geneva-ai-video-artifacts",
    "video/harmony4d-interaction-tracking",
@@ -1209,6 +1214,7 @@
    "video/instructional/youcook2-instructional",
    "video/interacttrack-interactive-tracking",
    "video/msad-anomaly-detection",
+   "video/mtg-ad-inline-audio-description-rating",
    "video/saga-gesture-speech",
    "video/segmentation/davis-video-object-segmentation",
    "video/segmentation/long-rvos-referring-descriptions",
@@ -1236,7 +1242,7 @@
    "science/medical-volumes/msd-spleen-ct-segmentation"
   ]
  },
- "with_instructions": 358,
+ "with_instructions": 359,
  "designs": [
   {
    "id": "agentic/agentask-handoff-error-types",
@@ -4124,7 +4130,7 @@
    "subcategory": null,
    "name": "memo2496-music-emotion-valence-arousal",
    "title": "Memo2496 Music Valence and Arousal Rating",
-   "description": "Rate the valence and arousal of instrumental music while the track plays, using two slider schemes. Items are illustrative, with synthetic audio.",
+   "description": "Rate the valence and arousal of instrumental music on a circular affect grid traced during playback, using affect_grid. Items are illustrative, audio synthetic.",
    "complexity": "beginner",
    "tags": [
     "memo2496",
@@ -4146,7 +4152,7 @@
     "Affective Audio Labeling"
    ],
    "annotation_types": [
-    "slider"
+    "affect_grid"
    ],
    "paper_reference": "Li et al., IEEE TAFFC 2026",
    "paper_url": "https://arxiv.org/abs/2512.13998",
@@ -4154,18 +4160,17 @@
    "featured": false,
    "sample_items": 10,
    "annotation_types_in_config": [
-    "slider"
+    "affect_grid"
    ],
    "display_types": [
     "audio"
    ],
    "scheme_names": [
-    "valence",
-    "arousal"
+    "emotion"
    ],
-   "scheme_count": 2,
+   "scheme_count": 1,
    "has_instructions": true,
-   "instruction_words": 43,
+   "instruction_words": 53,
    "has_codebook_url": false,
    "has_phases": false,
    "has_training": false,
@@ -4693,7 +4698,7 @@
    "subcategory": null,
    "name": "vocalcoachbench-singing-coaching",
    "title": "VocalCoachBench Singing Coaching Feedback",
-   "description": "Tag problem regions on a singing waveform, pick the main issues, and write a coaching review with audio_annotation and text. Sample audio is illustrative.",
+   "description": "Tag problem regions on a singing waveform, rank the top three issues, and write a coaching review (audio_annotation, ranking, text). Audio is illustrative.",
    "complexity": "intermediate",
    "tags": [
     "vocalcoachbench",
@@ -4716,7 +4721,7 @@
    ],
    "annotation_types": [
     "audio_annotation",
-    "multiselect",
+    "ranking",
     "text"
    ],
    "paper_reference": "Bang et al., NeurIPS 2026 Evaluations & Datasets Track",
@@ -4726,7 +4731,7 @@
    "sample_items": 3,
    "annotation_types_in_config": [
     "audio_annotation",
-    "multiselect",
+    "ranking",
     "text"
    ],
    "display_types": [],
@@ -18525,7 +18530,7 @@
    "subcategory": "argumentation-stance",
    "name": "cedar-chinese-debate-argument-mining",
    "title": "CEDAR Argument Mining in Chinese Debates",
-   "description": "Mark claims, evidence, and rhetorical figures in Chinese debate speeches and link evidence to claims, using span and span_link schemes. Items are illustrative.",
+   "description": "Mark claims with a stance attribute, evidence, and rhetorical figures in Chinese debate speeches and link evidence to claims, using span and span_link schemes.",
    "complexity": "advanced",
    "tags": [
     "cedar",
@@ -27062,7 +27067,7 @@
    "subcategory": "psycholinguistics",
    "name": "things-odd-one-out-triplets",
    "title": "THINGS Odd-One-Out Triplets with the Triad Test",
-   "description": "Pick the odd one out in balanced triads of object concepts with the triad_test scheme. Concept words, all illustrative, stand in for the original images.",
+   "description": "Pick the odd one out in balanced triads of object pictures with the triad_test scheme. The pictures are public domain and the concepts are illustrative.",
    "complexity": "intermediate",
    "tags": [
     "things",
@@ -29169,6 +29174,68 @@
    "config": "video/ego4d-episodic-memory/config.yaml"
   },
   {
+   "id": "video/exddv-explainable-deepfake-detection",
+   "path": "video/exddv-explainable-deepfake-detection",
+   "category": "video",
+   "subcategory": null,
+   "name": "exddv-explainable-deepfake-detection",
+   "title": "ExDDV Deepfake Artifact Clicks and Explanations",
+   "description": "Points on video frames, text explanations, and difficulty ratings for deepfake artifacts, after ExDDV. Sample clips are synthetic and illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "exddv",
+    "deepfake",
+    "video",
+    "points",
+    "clicks",
+    "explainability",
+    "wacv",
+    "potato-2.15"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Media Forensics",
+    "Video"
+   ],
+   "use_case": [
+    "Deepfake Detection",
+    "Explainable AI",
+    "Spatial Annotation"
+   ],
+   "annotation_types": [
+    "video_annotation",
+    "text",
+    "radio"
+   ],
+   "paper_reference": "Hondru et al., WACV 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/WACV2026/html/Hondru_ExDDV_A_New_Dataset_for_Explainable_Deepfake_Detection_in_Video_WACV_2026_paper.html",
+   "dataset_url": "https://github.com/vladhondru25/ExDDV",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio",
+    "text",
+    "video_annotation"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "artifact_clicks",
+    "explanation",
+    "difficulty"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 35,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Deepfake artifact clicks and explanations",
+   "config": "video/exddv-explainable-deepfake-detection/config.yaml"
+  },
+  {
    "id": "video/finesports-action-recognition",
    "path": "video/finesports-action-recognition",
    "category": "video",
@@ -29702,7 +29769,7 @@
    "subcategory": null,
    "name": "mtg-ad-inline-audio-description-rating",
    "title": "MTG-AD Inline Audio Description Rating",
-   "description": "Rate a timestamped audio description script against a video on 11 agreement statements with multirate. Scripts are illustrative, and the video is CC0.",
+   "description": "Draft audio descriptions in the gaps between speech with video_annotation, then rate a timestamped script on 11 statements with multirate.",
    "complexity": "beginner",
    "tags": [
     "mtg-ad",
@@ -29724,6 +29791,7 @@
     "Accessibility Evaluation"
    ],
    "annotation_types": [
+    "video_annotation",
     "multirate"
    ],
    "paper_reference": "Venugopalan et al., NeurIPS 2026 Evaluations & Datasets Track",
@@ -29732,16 +29800,17 @@
    "featured": false,
    "sample_items": 8,
    "annotation_types_in_config": [
-    "multirate"
+    "multirate",
+    "video_annotation"
    ],
    "display_types": [
-    "text",
-    "video"
+    "text"
    ],
    "scheme_names": [
+    "ad_draft",
     "ad_quality"
    ],
-   "scheme_count": 1,
+   "scheme_count": 2,
    "has_instructions": false,
    "instruction_words": 0,
    "has_codebook_url": false,

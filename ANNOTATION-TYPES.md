@@ -1,6 +1,6 @@
 # Annotation Type Reference
 
-A guide to the 66 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
+A guide to the 67 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
 
 ---
 
@@ -75,7 +75,6 @@ A guide to the 66 annotation types used in this showcase, with example configura
 - [STS Benchmark](https://github.com/davidjurgens/potato-showcase/tree/main/text/semantic-similarity/stsb-sentence-similarity) -- Continuous 0-5 semantic similarity scoring
 - [Automated Essay Scoring](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/automated-essay-scoring) -- Holistic essay quality rating
 - [Semantic Similarity Template](https://github.com/davidjurgens/potato-showcase/tree/main/templates/text/semantic-similarity) -- Reusable slider-based similarity template
-- See also [Memo2496 Music Valence and Arousal Rating](https://github.com/davidjurgens/potato-showcase/tree/main/audio/memo2496-music-emotion-valence-arousal) -- Rate the valence and arousal of instrumental music while the track plays, using two slider schemes. Items are illustrative, with synthetic audio.
 
 ---
 
@@ -104,7 +103,7 @@ A guide to the 66 annotation types used in this showcase, with example configura
 - [MultiTACRED](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/multitacred-multilingual-relations) -- Multilingual relation extraction with 41 relation types
 - [CrossRE](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/crossre-cross-domain-relations) -- Cross-domain relation extraction across 6 domains
 - [RadGraph-XL](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/radgraph-radiology-relations) -- Radiology entity and relation extraction
-- See also [CEDAR Argument Mining in Chinese Debates](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) -- Mark claims, evidence, and rhetorical figures in Chinese debate speeches and link evidence to claims, using span and span_link schemes. Items are illustrative.
+- See also [CEDAR Argument Mining in Chinese Debates](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) -- Mark claims with a stance attribute, evidence, and rhetorical figures in Chinese debate speeches…
 - See also [DocRED Document-Level Relation Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-extraction/docred-document-relation-extraction) -- Mark entities and link them with relations using span and span_link, plus an hf-relation model_training block. Sample documents are original and illustrative.
 
 ---
@@ -152,7 +151,7 @@ A guide to the 66 annotation types used in this showcase, with example configura
 - [SemEval Sentiment Multi-Rating](https://github.com/davidjurgens/potato-showcase/tree/main/text/emotion-sentiment/semeval-sentiment-multirate) -- Multi-dimensional sentiment rating of tweets
 - [RewardBench Reward Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/rewardbench-reward-eval) -- Multi-aspect reward model evaluation
 - See also [PARETO Approval of AI Responses to Contested Issues](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/pareto-ai-response-approval) -- Rate an AI response to a contested question on seven agreement statements after stating a position, using radio, multirate, and text. Items are illustrative.
-- See also [MTG-AD Inline Audio Description Rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating) -- Rate a timestamped audio description script against a video on 11 agreement statements with multirate. Scripts are illustrative, and the video is CC0.
+- See also [MTG-AD Inline Audio Description Rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating) -- Draft audio descriptions in the gaps between speech with video_annotation, then rate a timestamped…
 
 ---
 
@@ -229,7 +228,7 @@ A guide to the 66 annotation types used in this showcase, with example configura
 - [DCASE Few-Shot Bioacoustic Events](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/dcase-few-shot-bioacoustic-events) -- Event boundaries for one target call class
 - See also [BeatlesFC Harmonic Function Labeling](https://github.com/davidjurgens/potato-showcase/tree/main/audio/beatlesfc-harmonic-function) -- Label chord segments of a song as tonic, predominant, or dominant with an audio_annotation scheme. Items are illustrative, with synthetic audio.
 - See also [CASTELLA Audio Moment Captioning](https://github.com/davidjurgens/potato-showcase/tree/main/audio/castella-audio-moment-retrieval) -- Mark up to five moments in a long recording and caption each one, with audio_annotation and text schemes. Items are illustrative, with synthetic audio.
-- See also [VocalCoachBench Singing Coaching Feedback](https://github.com/davidjurgens/potato-showcase/tree/main/audio/vocalcoachbench-singing-coaching) -- Tag problem regions on a singing waveform, pick the main issues, and write a coaching review with audio_annotation and text. Sample audio is illustrative.
+- See also [VocalCoachBench Singing Coaching Feedback](https://github.com/davidjurgens/potato-showcase/tree/main/audio/vocalcoachbench-singing-coaching) -- Tag problem regions on a singing waveform, rank the top three issues, and write a coaching review…
 
 ---
 
@@ -247,6 +246,7 @@ A guide to the 66 annotation types used in this showcase, with example configura
 - [Ego4D Episodic Memory](https://github.com/davidjurgens/potato-showcase/tree/main/video/ego4d-episodic-memory) -- Egocentric video activity segmentation and narration
 - See also [GeneVA Artifact Tracks in AI-Generated Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/geneva-ai-video-artifacts) -- Video tracking and Likert ratings for artifacts in AI-generated video from the GeneVA protocol. Sample clips and prompts are illustrative.
 - See also [InteractTrack Interactive Single-Object Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking) -- Box tracks with absent flags and timed instructions for single-object tracking, with a video-track model_training loop. Sample clips are illustrative.
+- See also [{em['title']}]({B}{ex}) -- {trunc(em['description'])}
 - See also [Long-RVOS Referring Descriptions for Video Objects](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/long-rvos-referring-descriptions) -- Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the Long-RVOS protocol. Sample clips are illustrative.
 
 ---
@@ -930,3 +930,16 @@ A guide to the 66 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [THINGS Odd-One-Out Triplets with the Triad Test](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics/things-odd-one-out-triplets) -- Pick the odd one out in balanced triads of object concepts with the triad_test scheme. Concept words, all illustrative, stand in for the original images.
+
+---
+
+## affect_grid
+
+**Description:** A two-dimensional affect grid (valence by arousal, or any two axes), square or circular. The annotator places one point, or with `continuous` the point is traced while the audio or video plays. New in Potato 2.15.0.
+
+**Required fields:**
+- None. `x_axis` and `y_axis` default to valence and arousal from -1 to 1
+- Optional `x_axis`, `y_axis`, `shape`, `quadrant_labels`, `continuous`
+
+**Example tasks:**
+- [Memo2496 Music Valence and Arousal Rating](https://github.com/davidjurgens/potato-showcase/tree/main/audio/memo2496-music-emotion-valence-arousal) -- Rate the valence and arousal of instrumental music on a circular affect grid traced during…

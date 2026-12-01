@@ -6,8 +6,8 @@
 
 [Website](https://www.potatoannotator.com) · [Docs](https://www.potatoannotator.com/docs) · [Quick Start](https://www.potatoannotator.com/docs/getting-started/quick-start) · [Showcase](https://www.potatoannotator.com/showcase) · [Blog](https://www.potatoannotator.com/blog) · [Community](https://www.potatoannotator.com/community)
 
-![Designs](https://img.shields.io/badge/designs-523-ff6b35?style=flat-square)
-![Annotation types](https://img.shields.io/badge/annotation_types-66-555?style=flat-square)
+![Designs](https://img.shields.io/badge/designs-524-ff6b35?style=flat-square)
+![Annotation types](https://img.shields.io/badge/annotation_types-67-555?style=flat-square)
 ![SemEval tasks](https://img.shields.io/badge/SemEval_tasks-100-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-4c9a2a?style=flat-square)
 
@@ -15,7 +15,7 @@
 
 </div>
 
-These **523** [text and multimodal annotation](https://www.potatoannotator.com/why-potato) designs cover 66 Potato annotation types, 100 SemEval shared tasks (2013-2026), 33 agentic evaluation tasks, 18 science designs, and benchmarks from ACL, EMNLP, NeurIPS, ICML, ICLR, and CVPR.
+These **524** [text and multimodal annotation](https://www.potatoannotator.com/why-potato) designs cover 67 Potato annotation types, 100 SemEval shared tasks (2013-2026), 33 agentic evaluation tasks, 18 science designs, and benchmarks from ACL, EMNLP, NeurIPS, ICML, ICLR, and CVPR.
 
 The point is to save you from starting an annotation project at a blank config file. Find a task close to what you need, copy the folder, and change the labels and instructions. Most are built from a real dataset or paper, so they show how a published annotation scheme turns into a working Potato setup.
 
@@ -29,7 +29,7 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 |----------|-------------|-------|
 | [**text/**](./text/) | Text-based NLP tasks (emotion, NER, IE, QA, parsing, etc.) | 174 |
 | [**image/**](./image/) | Image annotation (classification, VQA, grounding, medical) | 41 |
-| [**video/**](./video/) | Video annotation (action recognition, QA, summarization) | 45 |
+| [**video/**](./video/) | Video annotation (action recognition, QA, summarization) | 46 |
 | [**audio/**](./audio/) | Audio annotation (transcription, commands, captioning) | 31 |
 | [**evaluation/**](./evaluation/) | AI output evaluation (LLM judging, code, benchmarks) | 30 |
 | [**preference-learning/**](./preference-learning/) | RLHF, DPO, and preference annotation tasks | 19 |
@@ -105,7 +105,7 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 
 ---
 
-## Video Annotation (45 tasks)
+## Video Annotation (46 tasks)
 
 *Guides: [Frame-by-frame video annotation](https://www.potatoannotator.com/blog/video-frame-annotation) · [Multi-object tracking](https://www.potatoannotator.com/blog/multi-object-tracking)*
 
@@ -119,7 +119,7 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [Scene Understanding](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding) | 1 | MovieNet Scene Classification |
 | [Instructional Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional) | 2 | HowTo100M, YouCook2 |
 | [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation) | 2 | DAVIS, Long-RVOS |
-| [Other Video Tasks](./video/) | 17 | Video-ChatGPT, Sign Language, Child Language, etc. |
+| [Other Video Tasks](./video/) | 18 | Video-ChatGPT, Sign Language, Child Language, etc. |
 
 ---
 
@@ -246,7 +246,7 @@ Comprehensive coverage of SemEval shared tasks from 2013-2026. Browse by year be
 
 ## Annotation Type Coverage
 
-These designs use 66 distinct Potato annotation types. Counts below are scheme instances, so a task with three schemes appears in three rows.
+These designs use 67 distinct Potato annotation types. Counts below are scheme instances, so a task with three schemes appears in three rows.
 
 | Type | Count | Example Tasks |
 |------|-------|---------------|
@@ -307,6 +307,7 @@ These designs use 66 distinct Potato annotation types. Counts below are scheme i
 | vas | 1 | MLQE-PE direct assessment of translation quality |
 | cloze | 1 | Peelle sentence completion norms |
 | triad_test | 1 | THINGS odd-one-out triplets |
+| affect_grid | 1 | Memo2496 music valence and arousal |
 | rollout_evaluation | 1 | VideoPhy-2 rollout evaluation |
 | listening_test | 1 | ODAQ MUSHRA audio quality |
 | spectrogram_annotation | 1 | Powdermill bird soundscape boxes |

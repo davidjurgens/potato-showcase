@@ -59,6 +59,12 @@ This category contains annotation task designs for video understanding research,
 |--------|-------------|-----------|
 | [ego4d-episodic-memory](https://github.com/davidjurgens/potato-showcase/tree/main/video/ego4d-episodic-memory) | Annotate egocentric (first-person) video for episodic memory tasks including activity segmentation, hand… | Grauman et al., CVPR 2022 |
 
+### [ExDDV Deepfake Artifact Clicks and Explanations](https://github.com/davidjurgens/potato-showcase/tree/main/video/exddv-explainable-deepfake-detection)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [exddv-explainable-deepfake-detection](https://github.com/davidjurgens/potato-showcase/tree/main/video/exddv-explainable-deepfake-detection) | Points on video frames, text explanations, and difficulty ratings for deepfake artifacts, after… | Hondru et al., WACV 2026 |
+
 ### [FineSports: Fine-grained Basketball Action Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/video/finesports-action-recognition)
 
 | Design | Description | Reference |
@@ -112,7 +118,7 @@ This category contains annotation task designs for video understanding research,
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
-| [mtg-ad-inline-audio-description-rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating) | Rate a timestamped audio description script against a video on 11 agreement statements with… | Venugopalan et al., NeurIPS 2026 Evaluations & Datasets Track |
+| [mtg-ad-inline-audio-description-rating](https://github.com/davidjurgens/potato-showcase/tree/main/video/mtg-ad-inline-audio-description-rating) | Draft audio descriptions in the gaps between speech with video_annotation, then rate a timestamped… | Venugopalan et al., NeurIPS 2026 Evaluations & Datasets Track |
 
 ### [SaGA Gesture-Speech Alignment Multi-Tier Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/video/saga-gesture-speech)
 
@@ -192,4 +198,4 @@ The `video_annotation` scheme takes a `mode` setting. In `segment` mode annotato
 
 ## Task Count
 
-**Total: 45 video annotation tasks** across 25 subcategories
+**Total: 46 video annotation tasks** across 25 subcategories
