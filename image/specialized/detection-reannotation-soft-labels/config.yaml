@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Object detection re-annotation, stage 3: class vote for a boxed object (soft labels)
+#
+# Dataset: Penquitt, Klees et al., "Object Detection Benchmarks are Incomplete: The Role of Label Errors
+#   and Annotation Uncertainty", NeurIPS 2026 Evaluations & Datasets Track (accepted, proceedings not yet
+#   published). Poster: https://neurips.cc/virtual/2026/poster/139282
+#   Preprint: https://arxiv.org/abs/2609.21822 (DOI 10.48550/arXiv.2609.21822). Code https://github.com/JonathanKlees/Uncertainty-aware-Object-Detection
+#   and data https://huggingface.co/datasets/JKlees/Uncertainty_Aware_Object_Detection (cc-by-sa-4.0 in the
+#   Hugging Face metadata). The sample here uses a Wikimedia Commons CC0 photograph, not dataset images.
+# Protocol (paper section III, Table 10): Stage 3, "Each bounding box is presented to annotators, who are
+#   asked to assign it to one of the dataset classes or select can't solve if the object is ambiguous or
+#   not recognizable. The class for which the keypoint was set serves as a proposal. By aggregating the
+#   response of at least 11 annotators, we obtain a soft label". Task wording (Table 10): "Is the object
+#   in the box a <class>? If so, click class. If not, select the correct label." Description: "If you are
+#   not sure, press 'can't solve'."
+# Multi-stage protocol: the paper's pipeline has four stages, each answered independently by several
+#   annotators (section III). Stage 1 collects keypoints (three repeats, each shown the earlier keypoints),
+#   stage 2 draws a tight box per keypoint (two annotators), stage 3 is the class vote built here, and stage 4
+#   post-processes (11 more responses for ambiguous cases, bias correction, expert duplicate removal). This
+#   design reproduces stage 3 only. Because the stages are done by different annotators, they chain as
+#   separate Potato tasks. The boxes exported from the stage 2 task become the data file of this task. A
+#   data_files entry may carry filter_by_prior_annotation (annotation_dir, schema, value, optional invert and
+#   rule) to admit only items that an earlier task marked a given way, which is how a second pass over the
+#   items whose first-pass class vote came back as "can't solve" would be selected. num_annotators_per_item
+#   sets how many annotators vote on each box. Both keys were read in potato/server_utils/config_module.py
+#   and potato/flask_server.py (v2.14.2). The drawing stages and the expert duplicate removal are not built.
+# Adaptations: (1) only stage 3 is built; stages 1 (keypoints) and 2 (tight boxes) are drawing tasks
+#   that a separate image_annotation task would cover; (2) five of the 20 Pascal VOC classes stand in for the
+#   full class list; (3) the soft label is the share of annotators choosing each class and is computed
+#   after export, so each item needs at least 11 annotators to match the paper; (4) the box is drawn as
+#   an outline with image_region, and its position in the sample is hand-placed and illustrative; (5) several
+#   proposals in the ten sample items are deliberately wrong (a bicycle proposed for a market stall, a bus
+#   for a car) so the correct-the-label path shows up.
+# Sample image: Wikimedia Commons "Traffic and pedestrians on Calle Velasquez near Catedral San Nicolas
+#   de Bari in Porlamar, Venezuela.jpg", CC0.
+
+port: 8000
+annotation_task_name: "Detection class vote with can't-solve"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: proposal
+user_config:
+  allow_all_users: true
+  users: []
+site_dir: default
+
+# Stage 3 collects at least 11 independent class votes per box (paper section III).
+num_annotators_per_item: 11
+
+instance_display:
+  fields:
+    - key: proposal
+      type: text
+      label: "Proposed class"
+    - key: boxed_object
+      type: image_region
+      label: "Object in the box"
+      display_options:
+        padding: 120
+
+annotation_schemes:
+  - annotation_type: radio
+    name: object_class
+    description: "Is the object in the box the proposed class? If so, click that class. If not, select the correct label. If you are not sure, press can't solve."
+    labels:
+      - name: person
+      - name: car
+      - name: bus
+      - name: bicycle
+      - name: motorbike
+      - name: "can't solve"
+        tooltip: "The object is ambiguous or cannot be recognized"

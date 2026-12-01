@@ -1,0 +1,72 @@
+{
+  "title": "Object Detection Re-Annotation With Soft Labels",
+  "description": "Vote on the class of a boxed object, with a can't-solve option, using image_region and radio. Stage 3 of a four-stage pipeline, with illustrative boxes.",
+  "overview": [
+    "Penquitt, Klees, van Betteray, Jashnieh, Stehr, Rottmann, and Schmarje re-annotated four object detection benchmarks (COCO, Pascal VOC, Cityscapes, and KITTI) and report the paper at the NeurIPS 2026 Evaluations & Datasets Track. The validated ground truth holds 63,348 objects on KITTI against 39,597 in the original labels (+60.0%), and 51,487 on COCO against 36,781 (+40.0%). Each object carries a soft label, which is a probability distribution over classes aggregated from at least 11 annotators.",
+    "The pipeline is multi-stage. Stage 1 collects keypoints for every possible object of a class, stage 2 draws a tight bounding box for each keypoint, stage 3 asks annotators to assign each box to a dataset class or to select can't solve, and stage 4 post-processes the labels with 11 additional responses for ambiguous cases, bias correction, and expert duplicate removal. Each stage is answered independently by several annotators. The design reproduces stage 3 with the image_region display, which crops and outlines the box, and a radio scheme. The task wording from the paper is whether the object in the box is the proposed class, and the proposal is the class for which the keypoint was set. The config header describes how the stages chain as separate Potato tasks through data_files[].filter_by_prior_annotation, and sets num_annotators_per_item to 11.",
+    "The design adapts the protocol. Five of the 20 Pascal VOC class names stand in for the full class list, and the soft label is the share of annotators choosing each class, which is computed after export. The sample uses one CC0 Wikimedia Commons photograph with ten hand-placed boxes and not images from the dataset, whose source images keep the terms of the source, so all items are illustrative. Several proposals are wrong on purpose so the correct-the-label path shows. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotators per object for the soft label",
+      "value": "At least 11"
+    },
+    {
+      "label": "Objects on KITTI, original vs. validated",
+      "value": "39,597 vs. 63,348 (+60.0%)"
+    },
+    {
+      "label": "Objects on COCO, original vs. validated",
+      "value": "36,781 vs. 51,487 (+40.0%)"
+    },
+    {
+      "label": "Objects on Pascal VOC, original vs. validated",
+      "value": "31,561 vs. 34,262 (+8.6%)"
+    },
+    {
+      "label": "Objects on Cityscapes, original vs. validated",
+      "value": "62,649 vs. 65,856 (+5.1%)"
+    },
+    {
+      "label": "Boxes in this design",
+      "value": "10 (illustrative)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Object Detection",
+    "Label Errors",
+    "Annotation Uncertainty"
+  ],
+  "useCase": [
+    "Soft Label Collection",
+    "Benchmark Re-Annotation",
+    "Multi-Stage Annotation"
+  ],
+  "tags": [
+    "object detection re-annotation",
+    "soft labels",
+    "label errors",
+    "can't solve",
+    "image_region",
+    "microtasks",
+    "neurips 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Penquitt et al., NeurIPS 2026 Evaluations & Datasets Track",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139282",
+  "datasetUrl": "https://huggingface.co/datasets/JKlees/Uncertainty_Aware_Object_Detection",
+  "doi": "10.48550/arXiv.2609.21822",
+  "citation": "@misc{https://doi.org/10.48550/arxiv.2609.21822,\n  doi = {10.48550/ARXIV.2609.21822},\n  url = {https://arxiv.org/abs/2609.21822},\n  author = {Penquitt, Sarina and Klees, Jonathan and van Betteray, Antonia and Jashnieh, Parssa and Stehr, Peter and Rottmann, Matthias and Schmarje, Lars},\n  keywords = {Computer Vision and Pattern Recognition (cs.CV), FOS: Computer and information sciences},\n  title = {Object Detection Benchmarks are Incomplete: The Role of Label Errors and Annotation Uncertainty},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {arXiv.org perpetual, non-exclusive license}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
