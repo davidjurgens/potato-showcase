@@ -30,8 +30,9 @@
 #   relations at once. A split into stages by different annotators, such as checking claim spans before
 #   linking evidence, could chain a second task with data_files[].filter_by_prior_annotation, or use
 #   assignment_strategy: model_review or adjudication. The pre_annotation export format writes stage 1's span
-#   answers as the next stage's predictions_file; its documented span shape lists start, end, name and target
-#   field, so check whether the stance attribute carries over before relying on it.
+#   answers as the next stage's predictions_file, including each span's stance when the annotators who marked
+#   the span agree on it under the export's source rule (majority, consensus or one annotator). A stance
+#   without agreement is left off, and the span is still written.
 # model_training: the span scheme argument_units is consumed by the hf-token-classification trainer (pick it on
 #   /admin/training), which fine-tunes a Hugging Face transformer to tag spans and writes predictions back as
 #   pre-labels. It needs the train-text extra and a model download, and it learns the span labels of claims and evidence only.

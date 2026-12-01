@@ -38,8 +38,10 @@
 #   found in a local copy of the Sintel excerpt. Characters speak in the first 29 s (in a shaman's tent, then
 #   over a city skyline), with a short utterance at 80 s, so the 50-second gap in between is where most of a
 #   description fits. The regions were checked against ffmpeg silencedetect output. For your own videos, run
-#   `potato transcripts vad data.json --media-dir ./media` first. The command skips remote video URLs, so
-#   download the clip before running it. The timeline needs an audio track the browser can decode.
+#   `potato transcripts vad data.json --media-dir ./media` first. From Potato 2.15.0 the command downloads
+#   http(s) clips to a temporary file and keeps the URL in the item. Check the regions it finds (a loud
+#   animal call can score as speech) and raise --threshold or --min-speech-ms if needed; --dry-run shows
+#   what each setting finds. The timeline needs an audio track the browser can decode.
 
 port: 8000
 annotation_task_name: "Inline audio description quality"
