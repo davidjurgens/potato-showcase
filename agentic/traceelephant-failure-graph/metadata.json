@@ -1,0 +1,67 @@
+{
+  "title": "TraceElephant Failure Attribution on an Agent Graph",
+  "description": "Mark the responsible agent and the decisive step in a failed multi-agent run with agent_interaction_graph and number. Sample traces are illustrative.",
+  "overview": [
+    "TraceElephant is a benchmark for failure attribution in LLM-based multi-agent systems, built by Chen, Wang, Mu, Wang, Liu, Feng, and Wang and published at ACL 2026. Each item is a recorded run that failed, and the label names the agent primarily responsible and the step where the failure originates. The released data holds Magentic-One and Captain runs on GAIA and AssistantBench, plus SWE-agent runs on SWE-bench.",
+    "In the protocol, three annotators with at least one year of experience in developing and debugging multi-agent systems marked the responsible agent and the earliest step at which failure becomes inevitable. The first round reached a Krippendorff's alpha of 0.72 for the agent and 0.64 for the step, and the annotators then reached consensus. The design shows the agent as a clickable node in an interaction graph that Potato builds from the trace turns, with a number field for the decisive step. In the multi-stage protocol, the first round maps to num_annotators_per_item and the consensus round maps to the adjudication block, and the discussion itself happens outside Potato.",
+    "The design adds one element that the released labels lack, a problematic-edge mark on the message that carried the error onward. Real step_records.json files run from about 0.04 to 11 MB uncompressed and the full archive is about 597 MB, so all ten sample traces are short and hand-written for this design. Real step_records.json files load after renaming agent_name to agent and output to content. No model_training block is included, because no registered Potato trainer consumes an interaction graph."
+  ],
+  "datasetStats": [
+    {
+      "label": "Venue",
+      "value": "ACL 2026 (long papers)"
+    },
+    {
+      "label": "Annotators per trace",
+      "value": "3"
+    },
+    {
+      "label": "Krippendorff's alpha, first round",
+      "value": "0.72 for the agent, 0.64 for the step"
+    },
+    {
+      "label": "Released archive",
+      "value": "data.zip, about 597 MB"
+    },
+    {
+      "label": "Sample traces in this design",
+      "value": "10 (illustrative)"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "agent_interaction_graph",
+    "number"
+  ],
+  "domain": [
+    "Multi-Agent Systems",
+    "Agent Debugging"
+  ],
+  "useCase": [
+    "Failure Attribution",
+    "Agent Trace Analysis",
+    "Benchmark Construction"
+  ],
+  "tags": [
+    "traceelephant",
+    "failure attribution",
+    "multi-agent",
+    "agent trace",
+    "interaction graph",
+    "acl 2026"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Chen et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.912/",
+  "datasetUrl": "https://huggingface.co/datasets/TraceElephant/TraceElephant",
+  "doi": "10.18653/v1/2026.acl-long.912",
+  "citation": "@inproceedings{chen-etal-2026-seeing,\n  title = \"Seeing the Whole Elephant: A Benchmark for Failure Attribution in {LLM}-based Multi-Agent Systems\",\n  author = \"Chen, Mengzhuo and Wang, Junjie and Mu, Fangwen and Wang, Yawen and Liu, Zhe and Feng, Huanxiang and Wang, Qing\",\n  editor = \"Liakata, Maria and Moreira, Viviane P. and Zhang, Jiajun and Jurgens, David\",\n  booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n  month = jul,\n  year = \"2026\",\n  address = \"San Diego, California, United States\",\n  publisher = \"Association for Computational Linguistics\",\n  url = \"https://aclanthology.org/2026.acl-long.912/\",\n  doi = \"10.18653/v1/2026.acl-long.912\",\n  pages = \"19888--19905\",\n  ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

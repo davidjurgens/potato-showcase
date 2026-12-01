@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# TraceElephant: "Seeing the Whole Elephant: A Benchmark for Failure Attribution in LLM-based Multi-Agent Systems"
+# Chen, Wang, Mu, Wang, Liu, Feng, and Wang. ACL 2026 (long), San Diego, pp. 19888-19905.
+# DOI: 10.18653/v1/2026.acl-long.912    Anthology: https://aclanthology.org/2026.acl-long.912/
+# arXiv: https://arxiv.org/abs/2604.22708
+# Data: https://huggingface.co/datasets/TraceElephant/TraceElephant (data.zip, cc-by-4.0 in the Hugging Face metadata)
+# Code: https://github.com/TraceElephant/TraceElephant (CC BY 4.0 LICENSE file). Paper App. A.10 places traces and annotations
+# under CC BY 4.0.
+#
+# Real files: data/<run>/<task id>/trace_metadata.json (task_instruction, mistake_agent, mistake_step, mistake_reason) and
+# step_records.json (step_id, agent_id, agent_name, input, output). The archive is about 597 MB and none of it is used here. Every
+# trace below is hand-written for this design and illustrative. Rename agent_name to agent and output to content to load real traces.
+#
+# Protocol (App. A.5): "(1) the agent primarily responsible for the failure, and (2) the execution step where the failure originates".
+# Annotators: three people "with at least one year of experience in developing and debugging MASs", Krippendorff's alpha 0.72 for the
+# agent and 0.64 for the step in the first round, then consensus. Sec. 3.2: "step-level attribution identifies the earliest point at
+# which failure becomes inevitable".
+#
+# Multi-stage protocol: the first round has three independent annotators and the second round resolves disagreements. In Potato the
+# first round is num_annotators_per_item and the second round is the adjudication block, both set below. The consensus discussion
+# itself happens outside Potato, and the adjudication queue records the resolved answer.
+#
+# Adaptations:
+#   1. The responsible agent is marked as a critical node in the interaction graph, and the message that carried the failure onward
+#      can be marked as a problematic edge. The edge marking is an addition and is not in the released labels.
+#   2. The decisive step is a number from 1 to 12, matching the traces shown here. Real traces are far longer.
+#   3. The free-text mistake_reason field is not collected.
+annotation_task_name: "Failure attribution on the agent interaction graph (TraceElephant)"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: task
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+# Three annotators per trace, then an adjudication pass. Replace the adjudicator name with a real account before a study.
+num_annotators_per_item: 3
+adjudication:
+  enabled: true
+  adjudicator_users: [adjudicator]
+  min_annotations: 2
+
+instance_display:
+  layout: {direction: vertical, gap: 16px}
+  fields:
+    - key: task
+      type: text
+      label: "Task (the run failed)"
+    - key: steps
+      type: agent_trace
+      label: "Execution trace"
+      display_options: {show_step_numbers: true, speaker_key: agent, text_key: content}
+
+annotation_schemes:
+  - annotation_type: agent_interaction_graph
+    name: responsible_agent_graph
+    description: "Click the agent primarily responsible for the failure, then click the edge that carried the error onward until it reads problematic."
+    steps_key: steps
+    agent_key: agent
+  - annotation_type: number
+    name: decisive_step
+    description: "Which step number is the earliest point at which the failure becomes inevitable?"
+    min_value: 1
+    max_value: 12
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  The decisive step is the earliest point at which the failure becomes inevitable. If a later verifier or orchestrator was
+  responsible for catching an upstream error, attribute the failure to the step where that check was missed.
