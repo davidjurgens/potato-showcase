@@ -14,19 +14,23 @@
 #   emotion terms as spatial anchors; 20 practice tracks, one a covert duplicate,
 #   and calibration passes when the two ratings are within a mean Euclidean
 #   distance of 0.25.
-# Adaptations: Potato has no circumplex disc, so valence and arousal are two
-#   sliders from -100 to 100 (divide by 100 for the paper's scale), which allows
-#   corner values the circular domain forbids. The calibration duplicate is not
-#   modeled. The twelve emotion anchors of the disc are not shown. Sample items are illustrative. Audio is synthetic (generated chord
-#   sequences, CC0), not Memo2496 tracks.
+# Requires Potato 2.15.0 or later (affect_grid with a circular pad and continuous tracing).
+# Adaptations: the pad is a circle from -1 to 1 on both axes, which is the paper's circular domain.
+#   Potato's trace samples ten times a second of playback, and the paper does not state its sampling
+#   rate. The final position is the item's answer, while the paper averages the trajectory over
+#   a 15 to 75 second segment, so the stored final position is not that average. The twelve emotion
+#   anchors of the paper's disc are not shown, because only three (Angry, Calm, Happy) are named in
+#   the text read here. The calibration duplicate is not modeled. Sample items are illustrative. Audio
+#   is synthetic (generated chord sequences, CC0), not Memo2496 tracks.
 
 # Multi-stage protocol: the original starts with interface familiarization (20 practice
 # tracks, one a covert duplicate) and then the main rating, with the duplicate used
 # to calibrate each annotator. Potato can place a practice phase before the task
 # through phases, and the duplicate would be a repeated item in sample-data.json.
-# This design reproduces only the main rating.
+# This design reproduces only the main rating. The pre_annotation export format
+# writes stage 1's answers as the next stage's predictions_file.
 #
-# No model_training block: no registered Potato trainer consumes slider ratings of
+# No model_training block: no registered Potato trainer consumes affect-grid ratings of
 # audio.
 #
 # Run: potato start config.yaml -p 8000
@@ -56,9 +60,9 @@ user_config:
 annotation_instructions: |
   ## Rate the emotion the music expresses
 
-  Listen to the track, and adjust both sliders while it plays. Valence runs from
-  negative to positive. Arousal runs from calm to excited. Both scales run from
-  -100 to 100, which stands for -1 to 1.
+  Place the marker on the disc, press play, and move the marker as the perceived emotion
+  changes while the track plays. Valence runs from negative to positive, left to right.
+  Arousal runs from calm to excited, bottom to top. Both axes run from -1 to 1.
 
 instance_display:
   fields:
@@ -73,18 +77,28 @@ instance_display:
     gap: 16px
 
 annotation_schemes:
-  - annotation_type: slider
-    name: valence
-    description: "Valence: how negative or positive does the music feel? (-100 negative, 0 neutral, 100 positive)"
-    min_value: -100
-    max_value: 100
-    starting_value: 0
-    step: 1
-
-  - annotation_type: slider
-    name: arousal
-    description: "Arousal: how calm or excited does the music feel? (-100 calm, 0 neutral, 100 excited)"
-    min_value: -100
-    max_value: 100
-    starting_value: 0
-    step: 1
+  - annotation_type: affect_grid
+    name: emotion
+    description: "Keep the marker on the emotion the music expresses while the track plays."
+    x_axis:
+      name: valence
+      label: Valence
+      min: -1
+      max: 1
+      min_label: Negative
+      max_label: Positive
+    y_axis:
+      name: arousal
+      label: Arousal
+      min: -1
+      max: 1
+      min_label: Calm
+      max_label: Excited
+    shape: circle
+    grid_lines: 4
+    center_marker: true
+    continuous:
+      display_field: audio_url
+      sample_hz: 10
+    label_requirement:
+      required: true

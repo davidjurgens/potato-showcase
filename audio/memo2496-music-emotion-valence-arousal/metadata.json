@@ -1,10 +1,10 @@
 {
   "title": "Memo2496 Music Valence and Arousal Rating",
-  "description": "Rate the valence and arousal of instrumental music while the track plays, using two slider schemes. Items are illustrative, with synthetic audio.",
+  "description": "Rate the valence and arousal of instrumental music on a circular affect grid traced during playback, using affect_grid. Items are illustrative, audio synthetic.",
   "overview": [
     "Memo2496 is a dataset of 2,496 instrumental music tracks with continuous valence-arousal labels, from Li, Chen, and Zhang, published in IEEE Transactions on Affective Computing in 2026. Thirty specialists with formal music-theory training from South China University of Technology annotated the tracks, which the paper describes as CC0 instrumental tracks from Pixabay and FreePD plus one track from Storyblocks. The dataset record on figshare carries a CC BY 4.0 license.",
-    "Annotators rate continuous valence and arousal coordinates on a circular domain from -1 to 1, moving a point on a circumplex disc during playback, with twelve emotion terms as spatial anchors. The paper adds interface familiarization with 20 practice tracks, one of them a covert duplicate, and a calibration check on the distance between the two ratings of the duplicate. Potato has no circumplex disc, so the design uses two slider schemes from -100 to 100, which stand for -1 to 1 and allow corner values that the circular domain rules out. The twelve anchor terms, the rating during playback as a time series, and the duplicate calibration are not modeled. All ten items are illustrative. The audio is synthetic chord sequences under CC0 and stand in for Memo2496 tracks.",
-    "The config has no model_training block, because no registered Potato trainer consumes slider ratings of audio."
+    "Annotators rate continuous valence and arousal coordinates on a circular domain from -1 to 1, moving a point on a circumplex disc during playback, with twelve emotion terms as spatial anchors. The paper adds interface familiarization with 20 practice tracks, one of them a covert duplicate, and a calibration check on the distance between the two ratings of the duplicate. The design uses an affect_grid scheme with a circular pad from -1 to 1 and traces the marker during playback, and it needs Potato 2.15.0 or later. The axis end labels (Negative, Positive, Calm, Excited) are chosen here, because the paper names only valence and arousal. The paper averages the trajectory over a 15 to 75 second segment, while this design stores the final marker position and the trace. The twelve anchor terms and the duplicate calibration are not modeled. The pre_annotation export format writes stage 1's answers as the next stage's predictions_file. All ten items are illustrative. The audio is synthetic chord sequences under CC0 and stands in for Memo2496 tracks.",
+    "The config has no model_training block, because no registered Potato trainer consumes affect-grid ratings of audio."
   ],
   "datasetStats": [
     {
@@ -26,7 +26,7 @@
   ],
   "category": "audio",
   "annotationTypes": [
-    "slider"
+    "affect_grid"
   ],
   "domain": [
     "Music Information Retrieval",
