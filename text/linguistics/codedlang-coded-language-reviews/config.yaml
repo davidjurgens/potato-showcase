@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# CodedLang: coded language in Chinese Google Maps reviews
+# Paper: Wan, Li and Huang (2026), "Newspaper Eat" Means "Not Tasty": A Taxonomy and Benchmark for
+#   Coded Language in Real-World Chinese Online Reviews, ACL 2026 (long, pages 9433-9446),
+#   DOI 10.18653/v1/2026.acl-long.426, https://aclanthology.org/2026.acl-long.426/
+#   (arXiv preprint: https://arxiv.org/abs/2601.19932)
+# Dataset: https://huggingface.co/datasets/RuyuanWan/CodedLang (CC BY 4.0), code at
+#   https://github.com/Crowd-AI-Lab/CodedLang
+# Sample data: 8 real reviews from CodedLang.csv (ids 12, 26, 39, 83, 259, 526, 901, 902),
+#   redistributed under CC BY 4.0 with attribution to the dataset authors. The dataset card does not say
+#   whether the rights to the underlying Google Maps review text reach beyond that license.
+# Glossary (Table 1 of the paper):
+#   Ambiguous Homophone: "Existing lexical phrases whose surface form is a valid expression,
+#     but whose intended meaning differs from the literal meaning via homophones."
+#   Non-Lexical Homophone: "Homophonic characters that do not form a valid lexical expression
+#     on the surface, but can be decoded phonetically into a conventional phrase."
+#   Phonetic Substitution: "Use of phonetic symbols, including Pinyin, Zhuyin, or Roman letters,
+#     to substitute for standard Chinese characters based on pronunciation."
+#   Emoji Substitution: "Emoji replace textual content and convey an encoded meaning that differs
+#     from the literal emoji semantics."
+#   Orthographic Substitution: "Encoding through visual or orthographic similarity between
+#     characters and symbols."
+#   Cross-Lingual Phonetic Encoding: "Encoding meaning through cross-lingual phonetic
+#     approximation, often involving transliteration or translation of homophones."
+#   Cipher: "The whole sentence is a nonsensical expression without a clear literal semantic meaning."
+# Adaptations: the paper has annotators first decide whether a review contains coded language and
+#   then mark each coded span with one category (Section 3.2). Both steps are kept. The released
+#   labels call the sixth class "transliteration"; this design uses the paper's name. Label tooltips are shortened
+#   paraphrases of the Table 1 definitions quoted above. The dataset has no per-span class column (coded_lang_class is
+#   review-level and multi-label; code_span holds the span text), so the sample items carry no gold span labels. The
+#   machine translation shown is the dataset's translated_review (Google Translate per the paper).
+#   Multi-stage protocol: the paper's two decisions (is there coded language, then which category per
+#   span) run for the same annotator here. A second stage by different annotators, such as checking the
+#   first annotator's spans, would chain a second task with data_files[].filter_by_prior_annotation, or
+#   use assignment_strategy: model_review or adjudication.
+# model_training: the radio scheme contains_coded_language is nominal text classification, which the
+#   sklearn-text trainer consumes (pick it on /admin/training). It fits a bag-of-words or
+#   sentence-embedding classifier on the labeled reviews and writes its predictions back as pre-labels
+#   on unlabeled reviews. It does not learn the span categories and does not decode any text.
+annotation_task_name: "Coded Language in Chinese Reviews (CodedLang)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+instance_display:
+  fields:
+    - key: text
+      type: text
+      label: "Review (original Chinese)"
+      span_target: true
+    - key: translation
+      type: text
+      label: "Machine translation (reference only)"
+
+user_config:
+  allow_all_users: true
+  users: []
+
+# Demo settings. Replace the key with your own value before a real study.
+require_password: false
+admin_api_key: "demo-admin-key"
+
+model_training:
+  enabled: true
+  writeback:
+    schemas: ["contains_coded_language"]
+    include_unlabeled: true
+    min_confidence: 0.6
+
+annotation_instructions: |
+  Coded language is the intentional encoding or obfuscation of meaning, so that the surface text
+  differs from the intended meaning and must be decoded to be understood. Dialect, jargon and
+  ordinary multilingual text are not coded language unless the meaning is disguised through an
+  explicit encoding mechanism. First decide whether the review contains coded language, then
+  highlight each coded span and give it the one category that names its main encoding strategy.
+
+annotation_schemes:
+  - annotation_type: radio
+    name: contains_coded_language
+    description: "Does this review contain coded language?"
+    labels:
+      - "Yes, it contains coded language"
+      - "No, it contains no coded language"
+
+  - annotation_type: span
+    name: coded_spans
+    description: "Highlight each coded expression and choose its encoding strategy"
+    labels:
+      - name: "Ambiguous Homophone"
+        tooltip: "A valid expression whose intended meaning differs from the literal one via homophones"
+        color: "#3b82f6"
+      - name: "Non-Lexical Homophone"
+        tooltip: "Homophonic characters that are not a valid expression on the surface but decode phonetically"
+        color: "#6366f1"
+      - name: "Phonetic Substitution"
+        tooltip: "Pinyin, Zhuyin or Roman letters standing in for Chinese characters"
+        color: "#22c55e"
+      - name: "Emoji Substitution"
+        tooltip: "Emoji replacing text and carrying an encoded meaning"
+        color: "#f59e0b"
+      - name: "Orthographic Substitution"
+        tooltip: "Encoding through visual similarity between characters and symbols"
+        color: "#ec4899"
+      - name: "Cross-Lingual Phonetic Encoding"
+        tooltip: "Transliteration or translation of homophones across languages"
+        color: "#14b8a6"
+      - name: "Cipher"
+        tooltip: "The whole sentence is a nonsensical expression with no clear literal meaning"
+        color: "#8b5cf6"
+    sequential_key_binding: true
+
+site_dir: default

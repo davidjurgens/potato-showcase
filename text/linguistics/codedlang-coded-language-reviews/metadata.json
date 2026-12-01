@@ -1,0 +1,61 @@
+{
+  "title": "CodedLang Coded Language in Chinese Online Reviews",
+  "description": "Judge whether Chinese restaurant reviews contain coded language and highlight each coded span, using radio and span schemes. Items are real CodedLang reviews.",
+  "overview": [
+    "CodedLang is a dataset of Chinese Google Maps reviews built by Ruyuan Wan, Changye Li, and Ting-Hao Kenneth Huang and published at ACL 2026. The paper defines coded language as the intentional encoding of meaning, so that the surface text differs from the intended meaning and must be decoded to be understood. The dataset is released under CC BY 4.0 on Hugging Face with an English machine translation for each review.",
+    "The paper has annotators decide whether a review contains coded language and then mark each coded span with one of seven encoding strategies. The design keeps both steps. A radio scheme holds the review-level decision, and a span scheme holds the seven categories with the paper's Table 1 names. The released data call the sixth class transliteration, and the design uses the paper's name. The glossary in the config header is quoted from Table 1, and the label tooltips are shortened paraphrases. The release has no per-span class column, so the eight sample reviews carry no gold span labels. The reviews are real CodedLang items with the dataset's own machine translation shown for reference only. The dataset card does not say whether the rights to the underlying review text reach beyond the dataset license.",
+    "The config header describes a multi-stage protocol. The two decisions run for the same annotator here, and a second stage by different annotators could chain a second task with data_files[].filter_by_prior_annotation, assignment_strategy: model_review, or adjudication. The model_training block lets the sklearn-text trainer learn the review-level radio scheme and write predictions back as pre-labels on unlabeled reviews. The trainer does not learn the span categories and does not decode any text."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sample items in this design",
+      "value": "8 real reviews (ids 12, 26, 39, 83, 259, 526, 901, 902), checked row by row against the Hugging Face dataset"
+    },
+    {
+      "label": "Encoding strategies",
+      "value": "7 (Table 1 of the paper)"
+    },
+    {
+      "label": "License",
+      "value": "CC BY 4.0 (dataset card)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "span"
+  ],
+  "domain": [
+    "Computational Linguistics",
+    "Online Reviews",
+    "Chinese NLP"
+  ],
+  "useCase": [
+    "Coded Language Detection",
+    "Span Annotation",
+    "Content Moderation"
+  ],
+  "tags": [
+    "codedlang",
+    "coded language",
+    "chinese",
+    "online reviews",
+    "homophones",
+    "emoji",
+    "span annotation"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Wan et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.426/",
+  "datasetUrl": "https://huggingface.co/datasets/RuyuanWan/CodedLang",
+  "doi": "10.18653/v1/2026.acl-long.426",
+  "citation": "@inproceedings{wan-etal-2026-newspaper,\n    title = \"``Newspaper Eat'' Means ``Not Tasty'': A Taxonomy and Benchmark for Coded Language in Real-World {C}hinese Online Reviews\",\n    author = \"Wan, Ruyuan  and\n      Li, Changye  and\n      Huang, Ting-Hao Kenneth\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.426/\",\n    doi = \"10.18653/v1/2026.acl-long.426\",\n    pages = \"9433--9446\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
