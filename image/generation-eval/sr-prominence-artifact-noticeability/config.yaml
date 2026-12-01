@@ -27,9 +27,9 @@
 #   (7) the ten items reuse two photographs with different hand-placed regions; (8) the control item in
 #   attention-checks.json is a stand-in, and its expected answer is not a measurement.
 # Media: the four JPEGs in media/ are derived from two CC0 Wikimedia Commons photographs (see
-#   media/LICENSE-media.txt). The plain image field names its file relative to media_directory. The
-#   image_region display does not resolve media_directory itself, so its image is the served path
-#   /media/<file>, which Potato maps to the same media/ folder wherever the project runs.
+#   media/LICENSE-media.txt). Both the plain image field and the image_region field name their file
+#   relative to media_directory.
+# Requires Potato 2.15.0 or later (the image_region display reads bare file names from media_directory).
 
 port: 8000
 annotation_task_name: "Super-resolution artifact noticeability"
