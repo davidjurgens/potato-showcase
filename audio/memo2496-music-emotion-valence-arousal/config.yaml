@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Memo2496: expert valence-arousal annotation of instrumental music
+# Paper: Li, Chen and Zhang, "Memo2496: Expert-Annotated Dataset and Dual-View
+#   Adaptive Framework for Music Emotion Recognition", IEEE Transactions on
+#   Affective Computing 17(4), 2026, pp. 4684-4697, DOI 10.1109/TAFFC.2026.3715195
+#   (open copy: arXiv:2512.13998, https://arxiv.org/abs/2512.13998).
+# DOI: 10.1109/TAFFC.2026.3715195
+# Dataset: https://doi.org/10.6084/m9.figshare.25827034 (DataCite rights: CC BY 4.0).
+#   The paper describes the tracks as "2,496 CC0 instrumental tracks" from Pixabay,
+#   FreePD and one from Storyblocks; no track is shipped here.
+# Protocol (arXiv HTML): thirty specialists with formal music-theory training
+#   rate "continuous valence and arousal coordinates on a circular domain" in
+#   [-1, 1], moving a point on a circumplex disc "during playback", with twelve
+#   emotion terms as spatial anchors; 20 practice tracks, one a covert duplicate,
+#   and calibration passes when the two ratings are within a mean Euclidean
+#   distance of 0.25.
+# Adaptations: Potato has no circumplex disc, so valence and arousal are two
+#   sliders from -100 to 100 (divide by 100 for the paper's scale), which allows
+#   corner values the circular domain forbids. The calibration duplicate is not
+#   modeled. The twelve emotion anchors of the disc are not shown. Sample items are illustrative. Audio is synthetic (generated chord
+#   sequences, CC0), not Memo2496 tracks.
+
+# Multi-stage protocol: the original starts with interface familiarization (20 practice
+# tracks, one a covert duplicate) and then the main rating, with the duplicate used
+# to calibrate each annotator. Potato can place a practice phase before the task
+# through phases, and the duplicate would be a repeated item in sample-data.json.
+# This design reproduces only the main rating.
+#
+# No model_training block: no registered Potato trainer consumes slider ratings of
+# audio.
+#
+# Run: potato start config.yaml -p 8000
+
+port: 8000
+annotation_task_name: "Memo2496: Music Valence and Arousal"
+task_dir: "."
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: title
+
+media_directory: media
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+require_password: false
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  ## Rate the emotion the music expresses
+
+  Listen to the track, and adjust both sliders while it plays. Valence runs from
+  negative to positive. Arousal runs from calm to excited. Both scales run from
+  -100 to 100, which stands for -1 to 1.
+
+instance_display:
+  fields:
+    - key: audio_url
+      type: audio
+      label: "Track"
+      display_options:
+        controls: true
+        preload: "auto"
+  layout:
+    direction: vertical
+    gap: 16px
+
+annotation_schemes:
+  - annotation_type: slider
+    name: valence
+    description: "Valence: how negative or positive does the music feel? (-100 negative, 0 neutral, 100 positive)"
+    min_value: -100
+    max_value: 100
+    starting_value: 0
+    step: 1
+
+  - annotation_type: slider
+    name: arousal
+    description: "Arousal: how calm or excited does the music feel? (-100 calm, 0 neutral, 100 excited)"
+    min_value: -100
+    max_value: 100
+    starting_value: 0
+    step: 1

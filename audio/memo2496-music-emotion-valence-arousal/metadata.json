@@ -1,0 +1,65 @@
+{
+  "title": "Memo2496 Music Valence and Arousal Rating",
+  "description": "Rate the valence and arousal of instrumental music while the track plays, using two slider schemes. Items are illustrative, with synthetic audio.",
+  "overview": [
+    "Memo2496 is a dataset of 2,496 instrumental music tracks with continuous valence-arousal labels, from Li, Chen, and Zhang, published in IEEE Transactions on Affective Computing in 2026. Thirty specialists with formal music-theory training from South China University of Technology annotated the tracks, which the paper describes as CC0 instrumental tracks from Pixabay and FreePD plus one track from Storyblocks. The dataset record on figshare carries a CC BY 4.0 license.",
+    "Annotators rate continuous valence and arousal coordinates on a circular domain from -1 to 1, moving a point on a circumplex disc during playback, with twelve emotion terms as spatial anchors. The paper adds interface familiarization with 20 practice tracks, one of them a covert duplicate, and a calibration check on the distance between the two ratings of the duplicate. Potato has no circumplex disc, so the design uses two slider schemes from -100 to 100, which stand for -1 to 1 and allow corner values that the circular domain rules out. The twelve anchor terms, the rating during playback as a time series, and the duplicate calibration are not modeled. All ten items are illustrative. The audio is synthetic chord sequences under CC0 and stand in for Memo2496 tracks.",
+    "The config has no model_training block, because no registered Potato trainer consumes slider ratings of audio."
+  ],
+  "datasetStats": [
+    {
+      "label": "Tracks",
+      "value": "2,496 instrumental tracks"
+    },
+    {
+      "label": "Annotators",
+      "value": "30 music specialists"
+    },
+    {
+      "label": "Label",
+      "value": "Continuous valence and arousal in [-1, 1]"
+    },
+    {
+      "label": "Items in the design",
+      "value": "10 illustrative items"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "slider"
+  ],
+  "domain": [
+    "Music Information Retrieval",
+    "Affective Computing",
+    "Music Emotion Recognition"
+  ],
+  "useCase": [
+    "Music Emotion Annotation",
+    "Valence-Arousal Rating",
+    "Affective Audio Labeling"
+  ],
+  "tags": [
+    "memo2496",
+    "music emotion recognition",
+    "valence",
+    "arousal",
+    "circumplex",
+    "ieee taffc",
+    "instrumental music"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Li et al., IEEE TAFFC 2026",
+  "paperUrl": "https://arxiv.org/abs/2512.13998",
+  "datasetUrl": "https://doi.org/10.6084/m9.figshare.25827034",
+  "doi": "10.1109/TAFFC.2026.3715195",
+  "datasetDoi": "10.6084/m9.figshare.25827034",
+  "citation": "@article{Li_2026,\n  title = {Memo2496: Expert-Annotated Dataset and Dual-View Adaptive Framework for Music Emotion Recognition},\n  volume = {17},\n  ISSN = {1949-3045},\n  url = {http://dx.doi.org/10.1109/TAFFC.2026.3715195},\n  doi = {10.1109/taffc.2026.3715195},\n  number = {4},\n  journal = {IEEE Transactions on Affective Computing},\n  publisher = {Institute of Electrical and Electronics Engineers (IEEE)},\n  author = {Li, Qilin and Chen, C. L. Philip and Zhang, Tong},\n  year = {2026},\n  month = oct,\n  pages = {4684--4697}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
