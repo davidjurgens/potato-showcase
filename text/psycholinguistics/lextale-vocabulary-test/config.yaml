@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# LexTALE-style vocabulary test (illustrative items)
+#
+# Paper: Lemhofer, K., and Broersma, M. (2012). Introducing LexTALE: A quick and valid Lexical Test for
+#   Advanced Learners of English. Behavior Research Methods 44(2), 325-343.
+#   DOI: 10.3758/s13428-011-0146-0
+#   Open copy: https://pmc.ncbi.nlm.nih.gov/articles/PMC3356522 (article under CC BY-NC 4.0)
+# Test page and item list: https://www.lextale.com (no licence statement was found for the item list)
+# Citation (Crossref):
+#   @article{Lemh_fer_2012, title={Introducing LexTALE: A quick and valid Lexical Test for Advanced
+#   Learners of English}, volume={44}, number={2}, journal={Behavior Research Methods},
+#   author={Lemhöfer, Kristin and Broersma, Mirjam}, year={2012}, pages={325–343},
+#   DOI={10.3758/s13428-011-0146-0}}
+#
+# Protocol, quoted from the paper:
+#   "LexTALE consists of 60 items (40 words, 20 nonwords)."
+#   Participants answer yes or no (keys "y" and "n") to whether each letter string is an existing English
+#   word. "In case of doubt, participants were instructed to respond no."
+#   Score: "a simple percentage correct measure, but corrected for the unequal proportion of words and
+#   nonwords by averaging the percentages correct for these two item types". The authors' scoring page
+#   gives ((words correct / 40 * 100) + (nonwords correct / 20 * 100)) / 2.
+#
+# Adaptations:
+#   - All ten items are illustrative strings written for this demo (five words, five invented nonwords).
+#     The 60 LexTALE items are not reproduced. Get the list from www.lextale.com under the authors' terms.
+#   - The question text "Is this an existing English word?" is Potato's paraphrase of the paper.
+#   - The authors' scoring page says the first three items of the original test are dummies. This demo has none.
+#
+# Scoring: the `lextale` block names the item field that holds each answer (is_word), which Potato keeps
+#   off the page, and the two label values. Export the averaged percentage per participant with
+#     python -m potato.export --config config.yaml --format lextale --output out/
+
+annotation_task_name: "LexTALE-style vocabulary test"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+  private_keys: [is_word]
+
+assignment_strategy: random
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: "For each letter string, say whether it is an existing English word. In case of doubt, answer no."
+
+annotation_schemes:
+  - annotation_type: radio
+    name: lexicality
+    description: "Is this an existing English word?"
+    labels: ["yes", "no"]
+    horizontal: true
+    lextale:
+      answer_field: is_word
+      word: "yes"
+      nonword: "no"
+    label_requirement:
+      required: true

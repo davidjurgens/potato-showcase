@@ -1,0 +1,63 @@
+{
+  "title": "LexTALE Vocabulary Test with Word and Nonword Scoring",
+  "description": "Judge whether letter strings are English words with a radio scheme and the lextale scoring block. All ten sample items are illustrative.",
+  "overview": [
+    "LexTALE is a short vocabulary test for advanced learners of English, made by Kristin Lemhöfer and Mirjam Broersma and published in Behavior Research Methods in 2012. The test consists of 60 items, 40 words and 20 nonwords. Participants press yes or no for whether each letter string is an existing English word, and participants were instructed to respond no in case of doubt.",
+    "The score is a percentage correct, corrected for the unequal proportion of words and nonwords by averaging the percentage correct for the two item types. The design reproduces that procedure with a radio scheme and Potato's lextale block, which names the item field that holds each answer and keeps that field off the annotator's page. The lextale export then computes the averaged percentage per participant. The 60 LexTALE items are available from the authors at lextale.com, and no license statement was found for the list, so the ten sample items are illustrative strings written for the showcase (five words and five invented nonwords). The original test starts with dummy items, and this design has none.",
+    "The design has no model_training block, because no registered trainer predicts vocabulary scores. Run python -m potato.export with the lextale format to get one score per participant."
+  ],
+  "datasetStats": [
+    {
+      "label": "Items in LexTALE",
+      "value": "60, of which 40 words and 20 nonwords (paper, Methods)"
+    },
+    {
+      "label": "Response",
+      "value": "Yes or no for each letter string"
+    },
+    {
+      "label": "Score",
+      "value": "Mean of the percentage of words and the percentage of nonwords answered correctly"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative letter strings, not LexTALE items"
+    }
+  ],
+  "category": "survey",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Psycholinguistics",
+    "Second Language Acquisition",
+    "Cognitive Science"
+  ],
+  "useCase": [
+    "Vocabulary Testing",
+    "Proficiency Screening",
+    "Lexical Decision"
+  ],
+  "tags": [
+    "lextale",
+    "vocabulary test",
+    "lexical decision",
+    "english proficiency",
+    "nonwords",
+    "psycholinguistics"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Lemhöfer and Broersma, Behavior Research Methods 2012",
+  "paperUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3356522",
+  "datasetUrl": "https://www.lextale.com",
+  "doi": "10.3758/s13428-011-0146-0",
+  "citation": "@article{Lemh_fer_2012,\n  title = {Introducing LexTALE: A quick and valid Lexical Test for Advanced Learners of English},\n  volume = {44},\n  number = {2},\n  DOI = {10.3758/s13428-011-0146-0},\n  url = {http://dx.doi.org/10.3758/s13428-011-0146-0},\n  journal = {Behavior Research Methods},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Lemhöfer, Kristin and Broersma, Mirjam},\n  year = {2012},\n  pages = {325--343}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
