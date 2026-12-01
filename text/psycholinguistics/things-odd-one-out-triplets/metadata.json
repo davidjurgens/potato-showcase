@@ -1,10 +1,10 @@
 {
   "title": "THINGS Odd-One-Out Triplets with the Triad Test",
-  "description": "Pick the odd one out in balanced triads of object concepts with the triad_test scheme. Concept words, all illustrative, stand in for the original images.",
+  "description": "Pick the odd one out in balanced triads of object pictures with the triad_test scheme. The pictures are public domain and the concepts are illustrative.",
   "overview": [
     "THINGS-data is a collection of datasets on object representations in human brain and behavior, made by Martin Hebart and eight co-authors and published in eLife in 2023. The behavioral part is an odd-one-out task. Participants were asked to \"indicate which object is the most dissimilar\", and they \"were told to focus on the object but no additional instructions were provided as to what constitutes the odd-one out.\" Triplets were drawn from 1,854 object concepts, and the final dataset holds 4,699,160 triplets from 12,340 workers. The article is released under CC0, and the OSF project that holds the behavioral data states no license, so no triplet from the dataset appears here.",
-    "The original task shows pictures of the objects. Potato's triad_test takes text items, so this design shows concept words instead, and a word is a different stimulus from a picture. The design also uses the steiner design, which builds balanced triads over a small set of nine or seven concepts, where the paper sampled triplets randomly across 1,854 concepts so that each cell of the similarity matrix was sampled roughly equally often. The question wording follows the paper's phrase.",
-    "The four items are illustrative sets of concept words written for the showcase. The design has no model_training block, because no registered trainer predicts odd-one-out choices. The cultural_domain export turns the choices into a triad similarity matrix."
+    "The original task shows pictures of the objects, and the design does the same with Potato's triad_test picture options and show_names set to false, so each triad shows pictures only. The pictures are public-domain (CC0) images from THINGSplus, the extension of THINGS by Laura Stoinski, Jonas Perkuhn, and Martin Hebart, with one picture per concept. They are not the THINGS images the paper used, which are for academic use only, so judgments are not comparable to the dataset's. The design needs Potato 2.15.0 or later. It also uses the steiner design, which builds balanced triads over a small set of nine or seven concepts, where the paper sampled triplets randomly across 1,854 concepts so that each cell of the similarity matrix was sampled roughly equally often. The question wording follows the paper's phrase.",
+    "The four items are illustrative sets of concepts chosen for the showcase, and media/LICENSE-media.txt records the source and licence of each picture. The design has no model_training block, because no registered trainer predicts odd-one-out choices. The cultural_domain export turns the choices into a triad similarity matrix."
   ],
   "datasetStats": [
     {
@@ -21,7 +21,7 @@
     },
     {
       "label": "Sample items in this design",
-      "value": "4 illustrative sets of 9 or 7 concept words, not THINGS images"
+      "value": "4 illustrative sets of 9 or 7 public-domain THINGSplus pictures, not THINGS images"
     }
   ],
   "category": "survey",

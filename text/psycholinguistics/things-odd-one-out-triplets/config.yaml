@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
 #
-# Odd-one-out similarity judgments on object concepts (THINGS style), concept words as stimuli
+# Odd-one-out similarity judgments on object pictures (THINGS style)
+# Requires Potato 2.15.0 or later (triad_test pictures with show_names: false).
 #
 # Paper: Hebart, M. N., Contier, O., Teichmann, L., Rockter, A. H., Zheng, C. Y., Kidder, A., Corriveau, A.,
 #   Vaziri-Pashkam, M., and Baker, C. I. (2023). THINGS-data, a multimodal collection of large-scale datasets
@@ -22,11 +23,17 @@
 #   The final dataset holds 4,699,160 triplets from 12,340 workers. The paper's data were collected on
 #   Amazon Mechanical Turk, which has shut down, and this design is not tied to any platform.
 #
+# Pictures: the paper says participants "saw three images of objects side by side" (Methods, online
+#   crowdsourcing procedure) and does not say that names were shown, so show_names is false and each triad shows pictures only.
+#   The 32 pictures are from the THINGSplus public-domain (CC0) image set, one per THINGS concept
+#   (https://osf.io/jum2f/, Stoinski, Perkuhn and Hebart 2023, DOI 10.3758/s13428-023-02110-8). The THINGS
+#   database's own images are for academic use only and are not used. Files, source and changes are in
+#   media/LICENSE-media.txt.
+#
 # Adaptations:
-#   - The original task shows pictures of the 1,854 THINGS object concepts. Potato's triad_test takes text
-#     items, so this design shows concept words. A word is a different stimulus from a picture, and the
+#   - The pictures are the THINGSplus public-domain alternatives, not the THINGS images the paper used, so
 #     judgments are not comparable to the dataset's.
-#   - The concept words are illustrative picks, not a sample of the THINGS concepts.
+#   - The concepts are illustrative picks, not a sample of the 1,854 THINGS concepts.
 #   - `design: steiner` builds balanced triads over a small set (9 or 7 concepts here, a size that is
 #     1 or 3 mod 6), instead of the paper's random sampling across 1,854 concepts.
 #   - The question wording follows the paper's phrase. The interface is Potato's.
@@ -48,6 +55,8 @@ user_config:
   allow_all_users: true
   users: []
 
+media_directory: media
+
 annotation_instructions: "Choose the object that is the most dissimilar. Focus on the object, and there is no right answer."
 
 annotation_schemes:
@@ -58,5 +67,6 @@ annotation_schemes:
     instructions: "Each triad shows three objects. Choose the odd one out."
     items_field: items
     design: steiner
+    show_names: false
     label_requirement:
       required: true
