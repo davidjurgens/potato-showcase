@@ -16,16 +16,30 @@
 #   response levels are the appendix's Strongly disagree ... Strongly agree.
 # Adaptations: (1) the rated audio description is shown as a timestamped script next to the video, not
 #   as synthesized speech in a custom playback interface; (2) the per-level explanations in appendix F
-#   (for example "All important information was not covered") are left out; (3) the sample video is
-#   Wikimedia Commons "Peacock walking and eating.webm" (CC0) and its script is illustrative, written
-#   for this sample and describes the 15-second clip as seen in frames at 2 s and 9 s; (4) the blind and
+#   (for example "All important information was not covered") are left out; (3) the sample video is an 82-second
+#   excerpt of the Blender Foundation short film Sintel ("Sintel webm extract.webm" on Wikimedia Commons,
+#   (c) copyright Blender Foundation, www.sintel.org, licensed CC BY 3.0, https://creativecommons.org/licenses/by/3.0),
+#   and its script is illustrative, written for this sample after viewing frames across the clip; (4) the blind and
 #   low-vision listener study (no video shown) is not reproduced; (5) the statements of Descriptive
 #   and Objective are shortened (the "in that" clauses and the example parenthesis are dropped), and
 #   the item names are the appendix's headings; (6) the authoring task of the dataset (paired sighted
 #   and blind professionals drafting timestamped descriptions in an audio-editing environment, paper
-#   section 3.2) is not part of this form; (7) the eight sample items pair one clip with eight invented
+#   section 3.2) is reduced to one rater writing text into the speech gaps, with no spoken playback,
+#   no blind partner and no end-to-end listening review; (7) the eight sample items pair one clip with eight invented
 #   scripts of different quality (sparse, subjective, late, inaccurate, redundant), so a rater sees the
 #   range the statements are meant to separate. All eight scripts are illustrative.
+# Requires Potato 2.15.0 or later (video_annotation speech lane and description fit check).
+# Authoring (paper section 3.2): before rating, the rater writes their own description into the gaps
+#   between speech. The paper says writers adjusted "phrasing and start times so each spoken description fit
+#   cleanly into natural pauses without overlapping dialogue" and gives annotators no words-per-second cap
+#   (its 11-33 words rate targets belong to the model prompts). The fit check is therefore a warning here,
+#   not a block on Next, and its 2.5 words per second is Potato's default, not a figure from the paper.
+# Speech regions: speech_activity holds the ten regions that `potato transcripts vad` (Silero, offline)
+#   found in a local copy of the Sintel excerpt. Characters speak in the first 29 s (in a shaman's tent, then
+#   over a city skyline), with a short utterance at 80 s, so the 50-second gap in between is where most of a
+#   description fits. The regions were checked against ffmpeg silencedetect output. For your own videos, run
+#   `potato transcripts vad data.json --media-dir ./media` first. The command skips remote video URLs, so
+#   download the clip before running it. The timeline needs an audio track the browser can decode.
 
 port: 8000
 annotation_task_name: "Inline audio description quality"
@@ -36,7 +50,7 @@ data_files:
   - sample-data.json
 item_properties:
   id_key: id
-  text_key: ad_script
+  text_key: video_url
 user_config:
   allow_all_users: true
   users: []
@@ -47,14 +61,30 @@ instance_display:
     direction: vertical
     gap: 16px
   fields:
-    - key: video_url
-      type: video
-      label: "Video"
     - key: ad_script
       type: text
       label: "Audio description script (start time, then text)"
 
 annotation_schemes:
+  - annotation_type: video_annotation
+    name: ad_draft
+    description: "Watch the clip, then write a description for each gap between speech. Double-click a gap to make a segment."
+    source_field: video_url
+    mode: segment
+    labels:
+      - name: AD
+        color: "#4ECDC4"
+    speech_activity_key: speech_activity
+    segment_schemes:
+      - annotation_type: text
+        name: description
+        description: "Description"
+    description_fit:
+      scheme: description
+      words_per_second: 2.5
+      block_on_overflow: false
+    show_timecode: true
+
   - annotation_type: multirate
     name: ad_quality
     description: "Rate your agreement with each statement about the audio descriptions."
