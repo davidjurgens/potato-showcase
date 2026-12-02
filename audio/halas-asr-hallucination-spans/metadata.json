@@ -1,0 +1,67 @@
+{
+  "title": "HALAS ASR Hallucination Spans",
+  "description": "Listen, then mark hallucinated and looping words in ASR output with span and radio schemes. Audio is real speech, and the ASR text is illustrative.",
+  "overview": [
+    "HALAS, by Mateusz Barański, Jan Jasiński, Julitta Bartolewska, Marcin Witkowski, and Konrad Kowalczyk, is a human-annotated dataset of hallucinations in the output of modern ASR systems. The paper appeared at Interspeech 2026. The Hugging Face card gives no license, so no HALAS item is copied.",
+    "The paper defines a hallucination as a prediction, or a fragment of one, that has no phonetic correspondence with the content of the audio signal. Annotators listen to the audio and mark words or phrases as Hallucination, Looping, or Looping Hallucination, depending on whether a wrongly repeated word was in the speech or was itself a hallucination. Files with no speech, simultaneous speakers, or mostly non-English speech were excluded first. Ten paid annotators took part, two per file plus an arbitrator, and the paper reports kappa 0.87.",
+    "The design shows one prediction per item with a radio scheme for audio validation and a span scheme over the prediction text. The two-annotator-plus-arbitrator protocol maps to num_annotators_per_item and the adjudication block, which the config header describes. The audio is real read speech from LibriSpeech dev-clean (CC BY 4.0). The ASR outputs are illustrative text written from the known transcripts with hallucinations and looping inserted by hand, and the tooltips are a paraphrase of the paper."
+  ],
+  "datasetStats": [
+    {
+      "label": "Audio files in the paper",
+      "value": "3,611"
+    },
+    {
+      "label": "ASR systems compared in the paper",
+      "value": "7"
+    },
+    {
+      "label": "Annotators",
+      "value": "10 paid annotators"
+    },
+    {
+      "label": "Agreement (kappa)",
+      "value": "0.87"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "6 LibriSpeech clips with illustrative ASR text"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "span",
+    "radio"
+  ],
+  "domain": [
+    "Speech Recognition",
+    "ASR Evaluation"
+  ],
+  "useCase": [
+    "Hallucination Detection",
+    "ASR Error Analysis",
+    "Span Annotation on Transcripts"
+  ],
+  "tags": [
+    "halas",
+    "asr",
+    "hallucination",
+    "looping",
+    "whisper",
+    "interspeech2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Barański et al., Interspeech 2026",
+  "paperUrl": "https://www.isca-archive.org/interspeech_2026/baranski26_interspeech.html",
+  "datasetUrl": "https://huggingface.co/datasets/MatBar99/HALAS",
+  "doi": "10.21437/Interspeech.2026-337",
+  "citation": "@inproceedings{Baranski_2026, title={HALAS: A Human-Annotated Dataset of Hallucinations of Modern ASR Systems}, DOI={10.21437/interspeech.2026-337}, booktitle={Interspeech 2026}, publisher={ISCA}, author={Bara{\\'n}ski, Mateusz and Jasi{\\'n}ski, Jan and Bartolewska, Julitta and Witkowski, Marcin and Kowalczyk, Konrad}, year={2026}, month=Sept, pages={6698--6702}}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

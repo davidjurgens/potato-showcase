@@ -1,0 +1,87 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# HALAS: marking hallucinations in ASR output (Interspeech 2026)
+#
+# Paper:   Barański et al., "HALAS: A Human-Annotated Dataset of Hallucinations of Modern ASR
+#          Systems", doi 10.21437/Interspeech.2026-337
+# Data:    https://github.com/DSP-AGH/HALAS and https://huggingface.co/datasets/MatBar99/HALAS
+#          (licence field on the Hugging Face card: unknown). Audio: Earnings-22 (CC BY-SA 4.0).
+# Protocol (paper section 2.2): annotators defined a hallucination as "A prediction, or a fragment
+#          thereof, that has no phonetic correspondence with the content of the audio signal analyzed
+#          by the ASR model". For each model's prediction they listened to the audio and "mark the
+#          words or phrases that follow the hallucination definition and tag them as
+#          'Hallucination,' 'Looping,' or 'Looping Hallucination'". Before that, files with no
+#          speech, simultaneous speakers or mostly non-English speech were excluded.
+# Paraphrased (verifier note): the three span tooltips are the draft's paraphrase of the paper's sentence that "the distinction
+#          between the last two tags is based on whether the word or phrase, which is repeated erroneously, was present in the
+#          speech or was itself a hallucination". The audio_validation options (including "Usable") are the draft's own
+#          rendering of the paper's validation step ("absence of speech, simultaneous speech from multiple speakers, or
+#          predominantly non-English speech"); the paper does not print them as a labelled list.
+# Multi-stage protocol: two independent annotators and an arbitrator. In Potato, two
+#          independent passes are num_annotators_per_item: 2, and the arbitration pass is the
+#          adjudication block (adjudicator_users). This design shows the annotation pass only.
+# Adaptations: one prediction per item (the dataset holds seven models per audio file). The
+#          audio is real read speech from LibriSpeech dev-clean (CC BY 4.0, read by LibriVox
+#          volunteers), not Earnings-22 segments. The ASR outputs are illustrative. They are written
+#          for this design from the known LibriSpeech transcripts, with hallucinations and looping
+#          inserted by hand, and were not produced by any ASR model. Sources are listed in
+#          media/LICENSE-media.txt.
+
+annotation_task_name: "HALAS ASR hallucination spans"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+instance_display:
+  fields:
+    - key: audio
+      type: audio
+      label: "Audio"
+      display_options:
+        controls: true
+    - key: model
+      type: text
+      label: "ASR model"
+    - key: text
+      type: text
+      label: "Prediction"
+      span_target: true
+
+annotation_schemes:
+  - annotation_type: radio
+    name: audio_validation
+    description: "Audio validation. Does the audio have one clear English speaker?"
+    labels:
+      - "Usable"
+      - "No speech"
+      - "Simultaneous speech"
+      - "Mostly non-English"
+    label_requirement:
+      required: true
+
+  - annotation_type: span
+    name: hallucination
+    description: "Listen to the audio, then mark the words or phrases in the prediction that have no phonetic correspondence with the audio."
+    labels:
+      - name: "Hallucination"
+        tooltip: "Words with no phonetic correspondence with the audio"
+      - name: "Looping"
+        tooltip: "A word or phrase repeated erroneously, where the repeated words were spoken"
+      - name: "Looping Hallucination"
+        tooltip: "A word or phrase repeated erroneously, where the repeated words were themselves a hallucination"
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Compare the prediction with the audio only, not with any reference text. A phonetic error (a
+  wrong word that sounds like the speech) is not a hallucination. Leave the prediction unmarked
+  when it has none.
