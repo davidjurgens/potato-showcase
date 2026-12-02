@@ -1,0 +1,62 @@
+{
+  "title": "LitEval Literary Translation MQM Error Spans",
+  "description": "Mark MQM error spans with category and severity in a German translation of English literature and give a 0-6 quality rating. Translations are illustrative.",
+  "overview": [
+    "LitEval is a human and LLM evaluation of literary machine translation, by Ran Zhang, Wei Zhao, and Steffen Eger. The paper appeared at NAACL 2025 and won an Outstanding Paper award. Evaluators read a source and candidate translation pair, mark error spans, and categorize them under six categories, Terminology, Accuracy, Fluency, Style, Locale-convention, and Non-translation. Each error is labeled major or minor, and evaluators also give an overall scale rating from 0 to 6.",
+    "The design reproduces the error-span step with an error_span scheme and the overall rating with a seven-level radio scheme, using the paper's wording for the rating question. The paper's best-worst scaling step is not reproduced, because bws tuples cannot be tied to one item. Tuples are drawn from the whole pool, and no other field of an item travels with a tuple, so the translations of one source paragraph cannot be shown together. The paper's severity weights also differ, since the paper weights non-translations at 25 and normalizes by sentence count, so the displayed score is switched off. The English sources are public-domain passages from Project Gutenberg works. The German candidates were written for the design, some with deliberate errors, and none comes from the corpus, which is released on request for academic use. A native reader of German should check the translations."
+  ],
+  "datasetStats": [
+    {
+      "label": "Error categories",
+      "value": "6"
+    },
+    {
+      "label": "Severities",
+      "value": "2 (major, minor)"
+    },
+    {
+      "label": "Quality scale",
+      "value": "0 to 6"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "9 source and translation pairs"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "error_span",
+    "radio"
+  ],
+  "domain": [
+    "Machine Translation",
+    "Literary Translation",
+    "Translation Evaluation"
+  ],
+  "useCase": [
+    "MQM Annotation",
+    "Quality Rating",
+    "Error Span Marking"
+  ],
+  "tags": [
+    "liteval",
+    "literary translation",
+    "mqm",
+    "german",
+    "naacl 2025"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Zhang et al., NAACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.naacl-long.548/",
+  "datasetUrl": "https://github.com/zhangr2021/LitMT_eval",
+  "doi": "10.18653/v1/2025.naacl-long.548",
+  "citation": "@inproceedings{zhang-etal-2025-good,\n    title = \"How Good Are {LLM}s for Literary Translation, Really? Literary Translation Evaluation with Humans and {LLM}s\",\n    author = \"Zhang, Ran  and\n      Zhao, Wei  and\n      Eger, Steffen\",\n    editor = \"Chiruzzo, Luis  and\n      Ritter, Alan  and\n      Wang, Lu\",\n    booktitle = \"Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)\",\n    month = apr,\n    year = \"2025\",\n    address = \"Albuquerque, New Mexico\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.naacl-long.548/\",\n    doi = \"10.18653/v1/2025.naacl-long.548\",\n    pages = \"10961--10988\",\n    ISBN = \"979-8-89176-189-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

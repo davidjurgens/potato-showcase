@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# LitEval: MQM error spans and a 0-6 quality rating for literary translations (NAACL 2025 Outstanding Paper)
+#
+# Paper:   Zhang, Zhao and Eger, "How Good Are LLMs for Literary Translation, Really? Literary
+#          Translation Evaluation with Humans and LLMs", NAACL 2025, doi 10.18653/v1/2025.naacl-long.548
+# Data:    https://github.com/zhangr2021/LitMT_eval (LitEval-Corpus, released after a request form,
+#          "intended for academic purposes only"; no license is stated). No corpus text is used here.
+# Protocol (paper section 3.2 and Appendix E.2): evaluators "read the source/candidate translation
+#          pair, identify error spans, and categorize them" under six categories, "(1) Terminology;
+#          (2) Accuracy; (3) Fluency; (4) Style; (5) Locale-convention; and (6) Non-translation",
+#          and "Each error is then labeled as major or minor". Major errors "seriously distort the
+#          meaning of the source"; minor errors "dont lead to loss of meaning" but "would be noticed".
+#          Separately, "evaluators provide a scale rating between 0-6 for the overall quality of the
+#          translation, especially the translation's stylistic and artistic qualities based on the
+#          source". The guideline says "You only need to annotate once if the error is repeated
+#          several times."
+# Adaptations: the paper's best-worst scaling step (section 3.2) is not reproduced, because Potato's
+#          bws tuples cannot be tied to one item. Tuples are drawn at random from the whole pool, and
+#          no other field of an item travels with a tuple, so the translations of one source
+#          paragraph cannot be shown together. Each item therefore holds one candidate. The error_span scheme sums weights of
+#          minor (-1) and major (-5) errors, while the paper also weights non-translations at 25 and
+#          divides by sentences per paragraph, so the displayed score is switched off and Non-translation
+#          is a type, not a severity. The source passages are public-domain English (Project Gutenberg
+#          texts) and the German candidates were written for this design, some with deliberate errors,
+#          not taken from the corpus.
+
+annotation_task_name: "LitEval literary translation MQM"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: source
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: book
+      type: text
+      label: "Work"
+    - key: source
+      type: text
+      label: "Source paragraph (English)"
+
+annotation_schemes:
+  - annotation_type: error_span
+    name: mqm_errors
+    description: "Highlight each error in the German translation, choose its category and rate its severity."
+    source_field: translation
+    error_types:
+      - name: Terminology
+      - name: Accuracy
+      - name: Fluency
+      - name: Style
+      - name: Locale-convention
+      - name: Non-translation
+    severities:
+      - name: Minor
+        weight: -1
+      - name: Major
+        weight: -5
+    show_score: false
+
+  - annotation_type: radio
+    name: sqm_rating
+    description: "SQM. How do you like the translation, especially in reflecting the stylistic, artistic and emotional qualities of the original work? Rate 0 (worst) to 6 (best)."
+    labels:
+      - "0"
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+    horizontal: true
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Read the source paragraph and the translation. Evaluate in this order, as the guideline does:
+  is the sentence comprehensible at all (if not, Non-translation), is anything untranslated, is a
+  culture-specific term mistranslated, are there accuracy errors such as addition, omission,
+  misnomer or an overly literal rendering, are there style errors, and are there fluency errors.
+  Mark a repeated error once. Major errors seriously distort the meaning, minor errors do not.
