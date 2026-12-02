@@ -1,0 +1,68 @@
+{
+  "title": "Infinity-Chat Open-Ended Response Preference",
+  "description": "Choose between two LLM responses on a five-point preference scale and rate each from 1 to 5 using radio and likert. Items are real CC BY 4.0 rows.",
+  "overview": [
+    "Infinity-Chat is the dataset behind the paper Artificial Hivemind by Jiang, Chai, Li, Liu, Fok, Dziri, Tsvetkov, Sap, and Choi, which studies how alike language-model answers are on open-ended queries. The paper received a Best Paper award in the Datasets and Benchmarks track at NeurIPS 2025. The human annotations hold 31,250 annotations from 2,296 annotators in 38 nationalities, with 25 annotations per item. Annotators gave absolute 1 to 5 ratings of response quality and pairwise preferences between two responses to the same query.",
+    "The five pairwise answers are the strings in the dataset's human_labels_raw column, from Response 1 is much better than Response 2 to Response 2 is much better than Response 1, with a middle option for responses that are similar or hard to tell apart. This design asks for the pairwise choice with a radio scheme and, optionally, a 1 to 5 score for each response with two likert schemes. The study ran the two tasks as separate Prolific sessions, with 15 examples per session in the absolute task and 20 in the pairwise task. The paper prints the interface only as screenshots, so the question wording and the scale end captions are written for this design. The study's 25 annotations per item are modeled by num_annotators_per_item, set to 5 here.",
+    "The ten items are real rows from the pairwise dataset, copied unchanged under its CC BY 4.0 license, with the source row recorded in each item. The data file has no labels. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Human annotations",
+      "value": "31,250"
+    },
+    {
+      "label": "Annotators",
+      "value": "2,296"
+    },
+    {
+      "label": "Nationalities",
+      "value": "38"
+    },
+    {
+      "label": "Annotations per item",
+      "value": "25"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 (real rows)"
+    }
+  ],
+  "category": "preference",
+  "annotationTypes": [
+    "radio",
+    "likert"
+  ],
+  "domain": [
+    "AI Alignment",
+    "Language Model Evaluation",
+    "Creative Generation"
+  ],
+  "useCase": [
+    "Pairwise Preference",
+    "Response Rating",
+    "Output Diversity"
+  ],
+  "tags": [
+    "infinity-chat",
+    "artificial hivemind",
+    "open-ended queries",
+    "pairwise preference",
+    "neurips 2025",
+    "best paper"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Jiang et al., NeurIPS 2025 Datasets and Benchmarks",
+  "paperUrl": "https://neurips.cc/virtual/2025/loc/san-diego/poster/121421",
+  "datasetUrl": "https://huggingface.co/datasets/liweijiang/infinite-chats-human-pairwise",
+  "doi": "10.52202/085713-2732",
+  "citation": "@inproceedings{Jiang_2025,\n  series = {NeurIPS 2025},\n  title = {Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)},\n  url = {http://dx.doi.org/10.52202/085713-2732},\n  doi = {10.52202/085713-2732},\n  booktitle = {Advances in Neural Information Processing Systems 38},\n  publisher = {Neural Information Processing Systems Foundation, Inc. (NeurIPS)},\n  author = {Jiang, Liwei and Chai, Yuanjun and Li, Margaret and Liu, Mickel and Fok, Raymond and Dziri, Nouha and Tsvetkov, Yulia and Sap, Maarten and Choi, Yejin},\n  year = {2025},\n  pages = {90705--90774},\n  collection = {NeurIPS 2025}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

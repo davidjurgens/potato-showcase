@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Infinity-Chat: pairwise preference and absolute rating of open-ended responses
+# (NeurIPS 2025 Datasets and Benchmarks Best Paper, "Artificial Hivemind")
+#
+# Paper:   Jiang et al., "Artificial Hivemind: The Open-Ended Homogeneity of Language Models
+#          (and Beyond)", NeurIPS 2025, doi 10.52202/085713-2732
+#          (arXiv 10.48550/arXiv.2510.22954).
+# Award:   "Best Paper (DB track)" on https://neurips.cc/virtual/2025/loc/san-diego/poster/121421 and the
+#          announcement https://blog.neurips.cc/2025/11/26/announcing-the-neurips-2025-best-paper-awards/
+# Data:    https://huggingface.co/datasets/liweijiang/infinite-chats-human-pairwise and
+#          https://huggingface.co/datasets/liweijiang/infinite-chats-human-absolute
+#          (both license cc-by-4.0 on the dataset cards). The items here are ten real rows from
+#          the pairwise dataset, copied unchanged, with the source row recorded in each item.
+# Protocol (appendix D.1): "we collect both absolute ratings (1-5 scale for response quality) and
+#          pairwise preference ratings (strong/weak preference between two responses to the same
+#          query), each with extensive annotations", with 25 annotations per item. The absolute
+#          task is "a rating from 1 to 5 indicating the overall quality of a response to a
+#          query". The pairwise answer options are the five strings in the dataset's
+#          human_labels_raw column ("Response 1 is much better than Response 2" ... "Response 1
+#          and Response 2 are similar / it's hard to tell which one is better").
+# Adaptations: the two tasks were run as separate sessions (15 and 20 examples per session) on
+#          Prolific. Here one page asks for the pairwise choice and, optionally, a 1 to 5 score
+#          for each response. The paper prints the interface only as screenshots, so the
+#          question wording is written for this design and the labels follow the dataset. The
+#          scale end captions are also written here. The study's 25 annotations per item are a
+#          study design (see num_annotators_per_item), and the data file carries no labels.
+
+annotation_task_name: "Infinity-Chat open-ended response preference"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: user_query
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+num_annotators_per_item:
+  default: 5
+
+instance_display:
+  fields:
+    - key: user_query
+      type: text
+      label: "Query"
+    - key: response_1
+      type: text
+      label: "Response 1"
+    - key: response_2
+      type: text
+      label: "Response 2"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: preference
+    description: "Which response is better for this query?"
+    labels:
+      - "Response 1 is much better than Response 2"
+      - "Response 1 is slightly better than Response 2"
+      - "Response 1 and Response 2 are similar / it's hard to tell which one is better"
+      - "Response 2 is slightly better than Response 1"
+      - "Response 2 is much better than Response 1"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: rating_response_1
+    description: "Rate the overall quality of Response 1 for the query."
+    size: 5
+    min_label: "Very poor"
+    max_label: "Very good"
+
+  - annotation_type: likert
+    name: rating_response_2
+    description: "Rate the overall quality of Response 2 for the query."
+    size: 5
+    min_label: "Very poor"
+    max_label: "Very good"
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Each query is open-ended, so several different answers can be equally valid. Read both
+  responses and say which you prefer and how strongly, then score each response from 1 to 5 for
+  its overall quality. Choose the "similar" option when you cannot tell them apart.
