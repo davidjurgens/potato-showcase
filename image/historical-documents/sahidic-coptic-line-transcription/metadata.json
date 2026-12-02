@@ -1,0 +1,31 @@
+{
+  "title": "Sahidic Coptic Manuscript Line Transcription",
+  "description": "Outline each Coptic manuscript line as a polygon and type its diplomatic transcription with image_annotation. Pages are public-domain or CC0 photos.",
+  "overview": [
+    "SCAM is a text recognition dataset of Sahidic Coptic manuscripts from Quattrini, Zaccagnino, Bianchi, Cascianelli, and Cucchiara, published in the proceedings of ICDAR 2026. It holds 53 pages and 3,240 lines from 27 leaves, and the text is written in scriptio continua, with no spaces between words.",
+    "The authors traced a polygon around each line in the open-source annotation tool CVAT, and a single expert Coptologist provided the diplomatic transcription of each line, using a special keyboard for Sahidic Coptic. Polygons suit lines that are slanted and sometimes begin with large ornate letters. This design uses the image_annotation polygon tool with a required text attribute on each shape for the transcription. The keyboard is whatever input method the annotator uses.",
+    "The six sample pages are photographs of Coptic manuscripts from Wikimedia Commons, all public domain or CC0. Only the Chester Beatty Library page and the Louvre homily are described as Sahidic by their sources, and the other four are described only as Coptic. None is a SCAM page, because the dataset's manuscript images are not distributed, and none carries SCAM labels. The annotation files and transcriptions are released under CC BY 4.0. No model_training block is included."
+  ],
+  "datasetStats": [
+    {"label": "Pages", "value": "53"},
+    {"label": "Text lines", "value": "3,240"},
+    {"label": "Leaves", "value": "27"},
+    {"label": "Items in this design", "value": "6 (public-domain or CC0 photographs)"}
+  ],
+  "category": "image",
+  "annotationTypes": ["image_annotation"],
+  "domain": ["Historical Documents", "Digital Humanities", "Handwriting Recognition"],
+  "useCase": ["Text Line Segmentation", "Diplomatic Transcription", "Polygon Annotation"],
+  "tags": ["scam", "sahidic coptic", "manuscripts", "text line transcription", "polygon", "icdar 2026"],
+  "complexity": "intermediate",
+  "paperReference": "Quattrini et al., ICDAR 2026",
+  "paperUrl": "https://doi.org/10.1007/978-3-032-36023-6_16",
+  "datasetUrl": "https://scam.silviacascianelli.com",
+  "doi": "10.1007/978-3-032-36023-6_16",
+  "citation": "@inbook{Quattrini_2026,\n  title = {A Text Recognition Dataset from Sahidic Coptic Ancient Manuscripts},\n  ISBN = {9783032360236},\n  ISSN = {1611-3349},\n  url = {http://dx.doi.org/10.1007/978-3-032-36023-6_16},\n  DOI = {10.1007/978-3-032-36023-6_16},\n  booktitle = {Document Analysis and Recognition – ICDAR 2026},\n  publisher = {Springer Nature Switzerland},\n  author = {Quattrini, Fabio and Zaccagnino, Carmine and Bianchi, Costanza and Cascianelli, Silvia and Cucchiara, Rita},\n  year = {2026},\n  month = aug,\n  pages = {269–286}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

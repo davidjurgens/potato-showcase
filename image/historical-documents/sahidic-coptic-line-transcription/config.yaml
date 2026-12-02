@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# A Text Recognition Dataset from Sahidic Coptic Ancient Manuscripts (SCAM)
+# Quattrini, Zaccagnino, Bianchi, Cascianelli and Cucchiara, ICDAR 2026, LNCS pp. 269-286.
+# DOI: https://doi.org/10.1007/978-3-032-36023-6_16 (Crossref). Open copy: https://doi.org/10.48550/arXiv.2606.15987
+# Data: https://scam.silviacascianelli.com , hosted at huggingface.co/datasets/blowing-up-groundhogs/scam (card licence cc-by-4.0 for the
+# annotation XML and transcriptions; the manuscript page images are not distributed, "due to intellectual property restrictions").
+# Protocol (paper section 3.1): "we resort to the popular open-source computer vision annotation tool CVAT to trace polygons around each
+# line" (polygons rather than boxes because some lines are not straight and some begin with large ornate letters; paraphrased), and
+# "an expert Coptologist provided their diplomatic transcriptions for each line" with "a special keyboard for Sahidic Coptic". Text is
+# "written in scriptio continua", with no word spaces, encoded in Unicode. The dataset is 53 pages and 3,240 lines from 27 leaves.
+# Adaptations: CVAT is replaced by Potato's polygon tool with a text attribute for the transcription. Only the line outline and its
+# diplomatic transcription are modeled. The keyboard layout is the annotator's own input method.
+# Media: six public-domain or CC0 photographs of Coptic manuscript pages from Wikimedia Commons (license as stated on each Commons file page, repeated in sample-data.json):
+# a Chester Beatty Library page that its file page calls Sahidic, a Louvre homily from the White Monastery, a Louvre liturgical codex,
+# two Museo Egizio papyrus codex pages, and a Cleveland Museum of Art homily leaf. The file pages for the last four do not name the
+# dialect, so they are described only as Coptic. None is a SCAM page, none carries SCAM labels, and the dataset's own images are not shipped.
+# Note: image attribute type text requires 2.12 or later.
+
+annotation_task_name: "Coptic line transcription"
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: text_lines
+    description: "Outline each line of text as a polygon and type its diplomatic transcription."
+    source_field: image_url
+    tools:
+      - polygon
+    labels:
+      - name: Text line
+        color: "#B8860B"
+    attributes:
+      - name: transcription
+        type: text
+        description: "Diplomatic transcription of this line (Unicode, no spaces between words)."
+        required: true
+    zoom_enabled: true
+    pan_enabled: true
+
+annotation_instructions: |
+  Outline each line with a polygon that follows its slant, including ornate initial letters that overlap a neighboring line.
+  Type the line exactly as written, with no spaces between words.
