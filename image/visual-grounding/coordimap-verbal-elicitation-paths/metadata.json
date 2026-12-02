@@ -1,0 +1,59 @@
+{
+  "title": "CoordiMap Verbal Elicitation Paths on a Stimulus",
+  "description": "Anchor each unit of a spoken description on a picture with image_annotation points, polygons, and step numbers. Descriptions are illustrative.",
+  "overview": [
+    "CoordiMap is an annotation tool for verbal elicitation paths on visual experiment stimuli, presented by Schacht at the Gaze4NLP workshop at LREC 2026, the Second International Workshop on Eye-Tracking Resources and Evaluation for Human-Aligned NLP. The paper is work in progress, demonstrates the tool on a toy example, and releases no annotated corpus. The paper names no annotators, since the tool is demonstrated on a toy example, and it aims the tool at researchers in experimental linguistics.",
+    "In the protocol, the annotator clicks a point on the image for each linguistic unit that refers to something in the picture and assigns a label to the point. The points are connected in the order of annotation and form the elicitation path. Large areas are outlined as polygons, and the tool exports label, X, and Y coordinates as a CSV file.",
+    "Four adaptations are declared. Potato has no path object with labeled vertices, so each anchor is a landmark or polygon with a unit attribute for the label and a step attribute for the position in the path. Polygon centroids are not computed by Potato and can be derived from the exported coordinates. The growing dot for repeated mentions and the reuse control have no counterpart, so a repeated mention is a new point with its own step. Coordinates are fractions of the image and not pixels. The three descriptions were written for this design and come from no study, and the three images are CC0 photographs from Wikimedia Commons."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sample items in this design",
+      "value": "3 (illustrative descriptions, CC0 images)"
+    },
+    {
+      "label": "Anchor types",
+      "value": "landmark point or polygon"
+    },
+    {
+      "label": "Tool license",
+      "value": "CC BY 4.0 (stated in the paper)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "image_annotation"
+  ],
+  "domain": [
+    "Psycholinguistics",
+    "Eye Tracking",
+    "Visual Stimuli"
+  ],
+  "useCase": [
+    "Elicitation Path Annotation",
+    "Visual World Studies",
+    "Gaze Linguistics"
+  ],
+  "tags": [
+    "coordimap",
+    "elicitation path",
+    "visual stimuli",
+    "landmark",
+    "gaze4nlp",
+    "workshop paper"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Schacht, Gaze4NLP workshop at LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.gaze4nlp-1.6/",
+  "datasetUrl": "https://osf.io/8ke4c/",
+  "doi": "10.63317/3pgk5582pu3t",
+  "citation": "@inproceedings{Schacht_2026, series={LREC}, title={CoordiMap: Conceptual Proposition of a new Framework for the Annotation of Verbal Elicitation Paths on Visual Experiment Stimuli and Introduction of the Associated Annotation Tool}, ISSN={2522-2686}, url={http://dx.doi.org/10.63317/3pgk5582pu3t}, DOI={10.63317/3pgk5582pu3t}, booktitle={Proceedings fo the Second International Workshop on Eye-Tracking Resources and Evaluation for Human-Aligned NLP}, publisher={European Language Resources Association (ELRA)}, author={Schacht, Carmen}, year={2026}, month=May, pages={35–40}, collection={LREC} }",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# CoordiMap: verbal elicitation paths on a visual stimulus
+# Paper: Schacht, "CoordiMap: Conceptual Proposition of a new Framework for the Annotation of
+#   Verbal Elicitation Paths on Visual Experiment Stimuli and Introduction of the Associated
+#   Annotation Tool", Second International Workshop on Eye-Tracking Resources and Evaluation
+#   for Human-Aligned NLP (Gaze4NLP), LREC 2026 workshops, pp. 35-40.
+#   DOI 10.63317/3pgk5582pu3t; ACL Anthology 2026.gaze4nlp-1.6.
+# Tool: CoordiMap, "made available under a CC BY 4.0 license" at https://osf.io/8ke4c/overview.
+#   The paper is "work in progress" and demonstrates the tool on a toy example; it releases no
+#   annotated corpus. The sample elicitations below are therefore illustrative.
+# Sample images: Wikimedia Commons, CC0, linked per item in sample-data.json.
+#
+# Protocol quoted from the paper (section 3):
+#   - "Users can upload an image, mark relevant points according to the chosen linguistic
+#     paradigm by clicking on them, and assign a label to each point. These points are then
+#     connected in the chronological order of annotation, forming the elicitation path."
+#   - Polygon mode: "larger entities or collective descriptions, which span extended areas of
+#     the image" are outlined, and "the tool will automatically calculate the centroid and use
+#     it as a representative position for the region."
+#   - Export: "label, X, and Y coordinates" as a .csv file, in pixels.
+#   - Worked example: 'There is a tree. A bird is sitting next to a branch.' yields three
+#     anchors, Tree, Bird and Branch.
+#
+# Adaptations:
+#   - Potato has no path object whose vertices carry labels. Each anchor is a landmark point
+#     (or polygon) with a `unit` attribute for the label and a `step` number for the position in
+#     the path, so the path order is stored explicitly and not inferred from drawing order.
+#   - The centroid of a polygon is not computed by Potato. It can be derived from the stored
+#     polygon coordinates after export.
+#   - Repeated mentions of the same place are separate points with their own step numbers. The
+#     paper's dot that grows with consecutive repeats and the "reuse selected point" control have
+#     no counterpart here.
+#   - Potato's coordinates are fractions of the image, not pixels.
+
+annotation_task_name: "CoordiMap: verbal elicitation paths on a stimulus"
+
+task_dir: .
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: elicitation
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Read the participant's description under the image. For each linguistic unit that refers to
+  something in the picture, click that place (or outline it as a polygon if it is a large area),
+  type the unit, and give its position in the description as step 1, 2, 3 and so on.
+
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: elicitation_path
+    description: "Anchor each mentioned unit on the stimulus, in the order it was said"
+    source_field: image_url
+    tools: [landmark, polygon]
+    labels:
+      - name: mention
+        color: "#6E56CF"
+    attributes:
+      - name: unit
+        type: text
+        required: true
+        description: The linguistic unit being anchored, for example "bird"
+      - name: step
+        type: number
+        min: 1
+        required: true
+        description: Position of this unit in the description (1 for the first unit mentioned)
