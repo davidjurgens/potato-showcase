@@ -9,9 +9,11 @@
 #          Model B, Both Good, or Both Bad". Then "raters assess the same audio pair across six
 #          granular perceptual axes (Table 2) on an identical scale". Table 2 axes: Intelligibility,
 #          Expressiveness, Voice Quality, Liveliness, Hallucinations, Presence of Noise.
-# Adaptations: the six axis questions stay hidden until overall_preference has an answer (display_logic
-#          show_when not_empty, added by the verifier). The paper says the overall choice is then "permanently
-#          locked"; Potato has no lock, so annotators can still change the overall answer afterwards. Per-axis answers use the same four
+# Requires Potato 2.15.0 or later (lock_after_answer).
+# Adaptations: the six axis questions stay hidden until the annotator locks overall_preference
+#          (lock_after_answer; the axis schemes read it through display_logic show_when not_empty). The
+#          paper says the overall choice is then "permanently locked", and the server refuses any later
+#          change to it. Per-axis answers use the same four
 #          options as the overall one, which is how the paper's analysis reads them (1 = better or
 #          both-good). pairwise multi_dimension mode was not used because its tiles carry only A, B
 #          and one tie label, with no Both Good / Both Bad. Items are illustrative stand-ins, not
@@ -56,6 +58,7 @@ annotation_schemes:
     name: overall_preference
     description: "Overall preference. Which sample is better for this sentence?"
     labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    lock_after_answer: true
     label_requirement:
       required: true
 
@@ -129,5 +132,5 @@ user_config:
   allow_all_users: true
 
 annotation_instructions: |
-  Listen to both samples. Choose your overall preference first, then judge the same pair on each
+  Listen to both samples. Choose your overall preference first and lock it in, then judge the same pair on each
   of the six axes. "Both Good" and "Both Bad" are answers on every axis.
