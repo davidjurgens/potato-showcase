@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Per-shape attributes are available from Potato 2.12.0.
+#
+# DentalDS: tooth boxes and Demirjian development stages on panoramic radiographs
+#
+# Paper: Wang, He, Wang, Zhou, Guan and Li (2025), "Towards Automated Pediatric Dental Development Staging:
+#   A Dataset and Model", MICCAI 2025, LNCS pp. 605-615. DOI 10.1007/978-3-032-05169-1_58
+#   https://papers.miccai.org/miccai-2025/0937-Paper0115.html
+# Dataset: DentalDS, 2,583 orthopantomogram (OPG) images and 18,081 annotated teeth from the pediatric
+#   orthodontics department of Tianjin Stomatological Hospital (paper). The repository offers 1,500 images
+#   with annotations for academic research only, after a signed application
+#   (https://github.com/ybupengwang/DDSNet), so the five images in sample-data.json are openly
+#   licensed panoramic radiographs from Wikimedia Commons instead (CC0, CC BY 3.0 and CC BY 4.0, read
+#   on each file page on 2026-12-02; credit and file page listed per item). Three show adult dentition, one a 16-year-old with
+#   impacted wisdom teeth, and one a mixed dentition at age 9, so they only illustrate the interface. Replace them with
+#   pediatric OPGs you may use.
+#   Image credits (file pages under https://commons.wikimedia.org/wiki/File:<name>, also in sample-data.json):
+#     dentalds_001 Mixed_dentition_pan.jpg, Coronation Dental Specialty Group, CC BY 3.0
+#     dentalds_002 Pano-GH21101912.jpg, Fastsmiles, CC0
+#     dentalds_003 Basic_panoramic_radiograph.jpg, Coronation Dental Specialty Group, CC BY 3.0
+#     dentalds_004 Idealpano.png, Roquex, CC0
+#     dentalds_005 Dental_Panorama_X-ray.jpg, Farhang Amini, CC BY 4.0
+#
+# Protocol (paper Section 2, Dataset): "The data annotation was divided into two steps: (a) localization of
+#   each left permanent mandibular tooth with a bounding box, and (b) annotation of tooth development stages
+#   based on the Demirjian method." The Demirjian method "divides tooth development levels into eight stages"
+#   (Introduction). Three dental experts with at least ten years of experience used LabelMe: two experts
+#   annotated each image independently, a third reviewed quality, and disagreements were settled by vote.
+#   18,081 teeth were annotated; Cohen's kappa showed substantial agreement (no value is given in the paper).
+#
+# Adaptations:
+#  - The eight stages are the letters A to H of Demirjian's scheme. The paper does not define them, and the
+#    stage descriptions from Demirjian et al. (1973) are not reproduced here, so annotators need the
+#    reference chart beside them.
+#  - The paper's label set is one class, the left permanent mandibular tooth. Tooth position is not
+#    recorded as a second attribute here, matching the paper.
+#  - The review step by a third expert is not modelled. Run two annotators per image with
+#    max_annotations_per_item and compare their boxes and stages.
+annotation_task_name: "DentalDS dental development staging"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: image_url
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 2
+annotation_instructions: |
+  Draw a box around each left permanent mandibular tooth on the radiograph, then set its Demirjian development stage from A to H in the panel under the image.
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: teeth
+    description: "Draw a box around each left permanent mandibular tooth, then set its development stage."
+    source_field: image_url
+    tools: [bbox]
+    labels:
+      - name: tooth
+        color: "#2563eb"
+    attributes:
+      - name: demirjian_stage
+        type: select
+        options: [A, B, C, D, E, F, G, H]
+        required: true
+        description: "Demirjian development stage of this tooth, A to H"

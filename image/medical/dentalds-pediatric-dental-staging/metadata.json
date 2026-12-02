@@ -1,0 +1,32 @@
+{
+  "title": "DentalDS Pediatric Dental Staging",
+  "description": "Box each left mandibular tooth and set the Demirjian stage with image_annotation attributes, after DentalDS. Sample radiographs are openly licensed.",
+  "overview": [
+    "DentalDS is a dataset for pediatric dental development staging. Wang, He, Wang, Zhou, Guan, and Li presented the dataset at MICCAI 2025. The dataset holds 2,583 panoramic radiographs and 18,081 annotated teeth from the pediatric orthodontics department of Tianjin Stomatological Hospital. Three dental experts with at least ten years of experience annotated in LabelMe, with two experts labeling each image independently and a third reviewing quality, and disagreements were settled by vote. Cohen's kappa was reported as substantial agreement.",
+    "Annotation had two steps. Each left permanent mandibular tooth received a bounding box, and each tooth then received one of the eight Demirjian development stages, A to H. The design reproduces both steps with an image_annotation scheme, a bbox tool, and a required demirjian_stage select attribute on each box. The paper does not define the eight stages, so annotators need Demirjian's reference chart beside the page. The third-expert review step is not modeled, and two annotators per image allow a comparison of boxes and stages.",
+    "Only 1,500 of the 2,583 images are released, for academic research after a signed application, so no dataset image ships here. The five sample items are openly licensed panoramic radiographs from Wikimedia Commons under CC0, CC BY 3.0, and CC BY 4.0, with credit and file page listed on each item. Three show adult dentition, one shows a 16-year-old, and one shows a mixed dentition at age 9, so the images illustrate the interface and do not reproduce the pediatric data. No model_training block is included."
+  ],
+  "datasetStats": [
+    {"label": "Panoramic radiographs in the paper", "value": "2,583"},
+    {"label": "Annotated teeth", "value": "18,081"},
+    {"label": "Images released on request", "value": "1,500"},
+    {"label": "Demirjian stages", "value": "8 (A to H)"},
+    {"label": "Items in this design", "value": "5 openly licensed Commons radiographs (illustrative)"}
+  ],
+  "category": "image",
+  "annotationTypes": ["image_annotation"],
+  "domain": ["Dentistry", "Medical Imaging", "Pediatrics"],
+  "useCase": ["Tooth Localization", "Developmental Staging", "Age Estimation Support"],
+  "tags": ["dentalds", "demirjian", "panoramic radiograph", "orthopantomogram", "object attributes", "miccai 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Wang et al., MICCAI 2025",
+  "paperUrl": "https://papers.miccai.org/miccai-2025/0937-Paper0115.html",
+  "datasetUrl": "https://github.com/ybupengwang/DDSNet",
+  "doi": "10.1007/978-3-032-05169-1_58",
+  "citation": "@inbook{Wang_2025,\n  title = {Towards Automated Pediatric Dental Development Staging: A Dataset and Model},\n  ISBN = {9783032051691},\n  ISSN = {1611-3349},\n  url = {http://dx.doi.org/10.1007/978-3-032-05169-1_58},\n  DOI = {10.1007/978-3-032-05169-1_58},\n  booktitle = {Medical Image Computing and Computer Assisted Intervention – MICCAI 2025},\n  publisher = {Springer Nature Switzerland},\n  author = {Wang, Peng and He, Along and Wang, Anli and Zhou, Zhenhuan and Guan, Xiaohang and Li, Tao},\n  year = {2025},\n  month = sep,\n  pages = {605–615}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
