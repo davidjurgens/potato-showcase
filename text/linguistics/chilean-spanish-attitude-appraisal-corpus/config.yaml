@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Two-stage Attitude annotation (Appraisal theory) in Chilean Spanish
+#
+# Paper: Attitude Analysis in Systemic Functional Linguistics: A New Corpus and
+#   Benchmark Task, Findings of the Association for Computational Linguistics:
+#   EMNLP 2026, pp. 28000-28023. DOI 10.18653/2026.findings-emnlp.1321
+#   https://aclanthology.org/2026.findings-emnlp.1321/
+# Corpus: https://huggingface.co/datasets/jorgeortizfuentes/chilean-spanish-attitude-corpus
+#   (HF licence tag "other"; items below are illustrative and not copied).
+#
+# Protocol (paper Section 3.2, Figure 1): campaign 1 marks the boundaries of
+# "nominal groups (noun phrases) and adjectival groups that could potentially
+# carry attitudinal meaning". Campaign 2 labels those groups "with the most
+# specific Attitude category possible", and annotators "could choose a more
+# general category (e.g., 'Judgment') if a more specific one (e.g., 'Propriety')
+# was not clearly distinguishable." Attitude types are Affect, Judgment and
+# Appreciation. Judgment divides into Social Esteem (Normality: how unusual?
+# Capacity: how capable? Tenacity: how resolute?) and Social Sanction (Veracity:
+# how truthful? Propriety: how ethical?). The corpus focuses on negative Judgment.
+#
+# Adaptations:
+#  - Both campaigns run on one page as two span schemes over the same text. The
+#    paper runs them as separate campaigns with linguists checking groups first.
+#
+# Multi-stage protocol: the paper's two campaigns are two stages with a check in
+# between. In Potato, the first stage is a study with only the "groups" scheme.
+# From Potato 2.15.0, the pre_annotation export format (python -m potato.export
+# --format pre_annotation) writes the checked groups as predictions.json, which the
+# second stage reads as pre_annotation.predictions_file, so annotators open each
+# sentence with the groups already marked and add the Attitude labels. This
+# design is the one-page version of the two stages.
+# Requires Potato 2.15.0 or later (pre_annotation export) for the chained form only.
+#  - Labels are flat in Potato spans, so the hierarchy is flattened to the leaf
+#    names plus the general Judgment, Affect and Appreciation labels.
+#  - Polarity is not collected. The paper's corpus focuses on negative Judgment.
+#  - Sample sentences are illustrative Chilean Spanish written for this design
+#    and should be checked by a native reader.
+annotation_task_name: "Attitude annotation in Chilean Spanish"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: |
+  Stage 1: mark nominal groups (noun phrases) and adjectival groups that could carry attitudinal meaning. Stage 2: label the evaluative groups with the most specific Attitude category you can defend. Use the general label Judgment when no subtype is clearly distinguishable. Judgment labels cover Normality (how unusual?), Capacity (how capable?), Tenacity (how resolute?), Veracity (how truthful?) and Propriety (how ethical?).
+annotation_schemes:
+  - annotation_type: span
+    name: groups
+    description: "Stage 1: mark nominal groups and adjectival groups that could carry attitudinal meaning."
+    labels:
+      - nominal_group
+      - adjectival_group
+  - annotation_type: span
+    name: attitude
+    description: "Stage 2: label each evaluative group with the most specific Attitude category."
+    labels:
+      - Affect
+      - Appreciation
+      - Judgment
+      - Normality
+      - Capacity
+      - Tenacity
+      - Veracity
+      - Propriety

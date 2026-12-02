@@ -1,0 +1,63 @@
+{
+  "title": "Attitude Annotation in a Chilean Spanish Corpus",
+  "description": "Mark attitudinal groups, then label them Affect, Judgment, or Appreciation subtypes using two span schemes. Sentences are illustrative Chilean Spanish.",
+  "overview": [
+    "Jorge Ortiz-Fuentes, Felipe Bravo-Marquez, and Beatriz Quiroz built a corpus of Chilean Spanish texts annotated for Attitude in Systemic Functional Linguistics, with a benchmark task on top. The corpus has 2,546 texts and focuses on negative Judgment. The paper appeared in Findings of EMNLP 2026.",
+    "The first campaign marks nominal groups and adjectival groups that could carry attitudinal meaning. The second campaign labels those groups with the most specific Attitude category possible, and annotators may choose a more general category such as Judgment when a subtype is not clearly distinguishable. Attitude covers Affect, Judgment, and Appreciation, and Judgment divides into Social Esteem (Normality, Capacity, Tenacity) and Social Sanction (Veracity, Propriety). Three linguists annotated in Argilla.",
+    "The design runs both campaigns on one page as two span schemes over the same sentence, with the hierarchy flattened to the leaf names plus the general labels. Polarity is not collected. In the paper, linguists check the groups between campaigns. The config header describes how to chain the two stages with the pre_annotation export, which needs Potato 2.15.0 or later. The Hugging Face corpus is gated and carries a license tag of other, so the sentences are illustrative Chilean Spanish and a native reader should check them."
+  ],
+  "datasetStats": [
+    {
+      "label": "Texts in the corpus",
+      "value": "2,546"
+    },
+    {
+      "label": "Attitude categories in the design",
+      "value": "8 (3 general plus 5 Judgment subtypes)"
+    },
+    {
+      "label": "Annotators",
+      "value": "3 linguists"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative sentences"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "Computational Linguistics",
+    "Systemic Functional Linguistics",
+    "Spanish NLP"
+  ],
+  "useCase": [
+    "Appraisal Analysis",
+    "Attitude Annotation",
+    "Two-Stage Span Annotation"
+  ],
+  "tags": [
+    "chilean spanish attitude corpus",
+    "appraisal",
+    "attitude",
+    "judgment",
+    "spanish",
+    "sfl"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Ortiz-Fuentes et al., Findings of EMNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.findings-emnlp.1321/",
+  "datasetUrl": "https://huggingface.co/datasets/jorgeortizfuentes/chilean-spanish-attitude-corpus",
+  "doi": "10.18653/2026.findings-emnlp.1321",
+  "citation": "@inproceedings{ortiz-fuentes-etal-2026-attitude,\n    title = \"Attitude Analysis in Systemic Functional Linguistics: A New Corpus and Benchmark Task\",\n    author = \"Ortiz-Fuentes, Jorge  and\n      Bravo-Marquez, Felipe  and\n      Quiroz, Beatriz\",\n    editor = \"Lee, Hung-Yi  and\n      Dev, Sunipa  and\n      Li, Jessy  and\n      Elliott, Desmond\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.findings-emnlp.1321/\",\n    doi = \"10.18653/2026.findings-emnlp.1321\",\n    pages = \"28000--28023\",\n    ISBN = \"979-8-89176-462-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
