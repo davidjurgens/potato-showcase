@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Detecting Latin in historical books (EACL 2026)
+#
+# Paper:   Wu et al., "Detecting Latin in Historical Books with Large Language Models: A Multimodal
+#          Benchmark", EACL 2026 long paper, pages 5305-5328, doi 10.18653/v1/2026.eacl-long.245
+#          https://aclanthology.org/2026.eacl-long.245/
+# Data:    https://github.com/COMHIS/EACL26-detect-latin and https://doi.org/10.5281/zenodo.18377924
+#          (dataset CC BY-NC 4.0, code MIT; the page images come from Eighteenth Century Collections
+#          Online (ECCO, Gale), "used for non-commercial academic research"). No ECCO page is
+#          redistributed here.
+# Protocol (paper section 4.1): "Annotators were tasked with drawing bounding boxes around all
+#          Latin fragments on the page images". The guidelines "stated marking all instances of Latin
+#          text semantically used as Latin. This included single Latin words if presented with
+#          explanations in a dictionary, as well as Latin found in headlines, editorial annotations,
+#          or footnotes." Pages with incompletely OCR-transcribed regions were vetoed. Section 4.2:
+#          "all Latin text segments were assigned to one or multiple categories" from 12 language
+#          integration categories (Appendix A.1). Three scholars annotated and one expert reviewer
+#          validated, using Label Studio.
+# Adaptations: (1) the page-level Yes/No radio restates the paper's Task 1 (README: "Predict a binary
+#          label") and is not an annotator question the paper describes. (2) The 12 category names are
+#          those of the dataset README (paper Appendix A.1 words two of them "Direct Quotations in Latin"
+#          and "Indexes and Catalogs", and Table 1 says "Indices and Catalogs"). They form a multi-select
+#          attribute on each box, which image_annotation has supported since Potato 2.12.0. (3) The
+#          Label Studio setup, the three-annotator plus expert workflow and the mapping of boxes to OCR
+#          offsets are study design or the authors' own code and are outside this config.
+# Media:   the six images are pages of Johnson's "A Dictionary of the English Language" (1755), a
+#          public-domain scan from Wikimedia Commons (see media/LICENSE-media.txt). They are real
+#          eighteenth-century printed pages with Latin etymologies and Latin glosses in English text,
+#          but they are not ECCO pages and carry no benchmark labels.
+
+annotation_task_name: "Latin in historical books"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+user_config:
+  allow_all_users: true
+
+annotation_schemes:
+  - annotation_type: radio
+    name: has_latin
+    description: "Does this page contain Latin text used as Latin?"
+    labels:
+      - "Yes"
+      - "No"
+    label_requirement:
+      required: true
+
+  - annotation_type: image_annotation
+    name: latin_fragments
+    description: "Draw a box around every Latin fragment on the page, then pick its categories."
+    source_field: image_url
+    tools:
+      - bbox
+    labels:
+      - name: Latin fragment
+        color: "#8E44AD"
+    attributes:
+      - name: category
+        type: multi
+        description: "How is the Latin used? Pick one or more."
+        options:
+          - Bilingual Editions
+          - Independent Latin Text
+          - Direct Quotations
+          - Code Switching
+          - Dictionaries
+          - Footnotes
+          - Emblematic Quotes
+          - Sidenotes
+          - Legal Formulae
+          - Ecclesiastical Formulae
+          - Tables and Charts
+          - Indexes and Catalogs
+    zoom_enabled: true
+    pan_enabled: true
+
+annotation_instructions: |
+  Mark Latin that is used as Latin, including a single Latin word given with an explanation in a
+  dictionary, and Latin in headlines, editorial annotations and footnotes. Leave English and
+  other languages unmarked. A page with no Latin gets "No" and no boxes.

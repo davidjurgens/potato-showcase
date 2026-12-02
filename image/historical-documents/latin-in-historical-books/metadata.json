@@ -1,0 +1,65 @@
+{
+  "title": "Latin in Historical Books Page Annotation",
+  "description": "Box every Latin fragment on a printed page and pick its categories with image_annotation. Pages are public-domain 1755 scans from Wikimedia Commons.",
+  "overview": [
+    "This benchmark comes from Wu, Shu, Fischer, Pivovarova, Rosson, Mäkelä, and Tolonen, and appeared as a long paper at EACL 2026. It asks whether large language models can find Latin on page images of eighteenth-century books, where Latin sits inside English text as quotations, dictionary entries, footnotes, and legal or church formulae. The pages come from Eighteenth Century Collections Online, and the annotated set holds 724 pages, 594 of which contain Latin.",
+    "Annotators drew bounding boxes around all Latin fragments on the page images and marked only Latin that is semantically used as Latin. Each fragment then received one or more of 12 language integration categories. Three scholars annotated and one expert reviewer validated the result in Label Studio.",
+    "This design pairs a page-level Yes or No question with an image_annotation scheme that offers a bbox tool and a multi-select category attribute on each box. The page-level question restates the paper's Task 1, which is an evaluation task and not an annotator question. The Label Studio workflow and the mapping of boxes to OCR offsets are left out. The six pages are real, public-domain scans of Samuel Johnson's 1755 Dictionary of the English Language from Wikimedia Commons. They show Latin etymologies and Latin glosses inside English text, but they are not ECCO pages and carry no benchmark labels, because the dataset license is CC BY-NC 4.0 and the page images belong to ECCO. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotated pages",
+      "value": "724"
+    },
+    {
+      "label": "Pages with Latin",
+      "value": "594"
+    },
+    {
+      "label": "Language integration categories",
+      "value": "12"
+    },
+    {
+      "label": "Items in this design",
+      "value": "6 (public-domain 1755 pages)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "radio",
+    "image_annotation"
+  ],
+  "domain": [
+    "Historical Documents",
+    "Digital Humanities",
+    "Multilingual Text"
+  ],
+  "useCase": [
+    "Language Identification",
+    "Bounding Box Annotation",
+    "Code Switching"
+  ],
+  "tags": [
+    "latin",
+    "ecco",
+    "historical books",
+    "bounding box",
+    "per-shape attributes",
+    "eacl 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Wu et al., EACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.eacl-long.245/",
+  "datasetUrl": "https://github.com/COMHIS/EACL26-detect-latin",
+  "doi": "10.18653/v1/2026.eacl-long.245",
+  "datasetDoi": "10.5281/zenodo.18377924",
+  "citation": "@inproceedings{wu-etal-2026-detecting,\n  title = {Detecting {L}atin in Historical Books with Large Language Models: A Multimodal Benchmark},\n  author = {Wu, Yu and Shu, Ke and Fischer, Jonas and Pivovarova, Lidia and Rosson, David and M{\\\"a}kel{\\\"a}, Eetu and Tolonen, Mikko},\n  editor = {Demberg, Vera and Inui, Kentaro and Marquez, Llu{\\'i}s},\n  booktitle = {Proceedings of the 19th Conference of the {E}uropean Chapter of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)},\n  month = mar,\n  year = {2026},\n  address = {Rabat, Morocco},\n  publisher = {Association for Computational Linguistics},\n  url = {https://aclanthology.org/2026.eacl-long.245/},\n  doi = {10.18653/v1/2026.eacl-long.245},\n  pages = {5305--5328},\n  isbn = {979-8-89176-380-7}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
