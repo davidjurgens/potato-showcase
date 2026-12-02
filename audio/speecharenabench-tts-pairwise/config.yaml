@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# SpeechArenaBench: multidimensional pairwise TTS comparison (Interspeech 2026)
+#
+# Paper:   Anand et al., "Preferences of a Voice-First Nation: Large-Scale Pairwise Evaluation and
+#          Preference Analysis for TTS in Indian Languages", doi 10.21437/Interspeech.2026-3357
+# Data:    https://huggingface.co/datasets/ai4bharat/SpeechArenaBench (MIT; gated, doi 10.57967/hf/9219)
+# Protocol (paper section 3.3): "raters are shown the text prompt and two anonymous, randomized audio
+#          samples (MODEL A and MODEL B) and must submit a holistic overall preference - Model A,
+#          Model B, Both Good, or Both Bad". Then "raters assess the same audio pair across six
+#          granular perceptual axes (Table 2) on an identical scale". Table 2 axes: Intelligibility,
+#          Expressiveness, Voice Quality, Liveliness, Hallucinations, Presence of Noise.
+# Adaptations: the six axis questions stay hidden until overall_preference has an answer (display_logic
+#          show_when not_empty, added by the verifier). The paper says the overall choice is then "permanently
+#          locked"; Potato has no lock, so annotators can still change the overall answer afterwards. Per-axis answers use the same four
+#          options as the overall one, which is how the paper's analysis reads them (1 = better or
+#          both-good). pairwise multi_dimension mode was not used because its tiles carry only A, B
+#          and one tie label, with no Both Good / Both Bad. Items are illustrative stand-ins, not
+#          TTS output. Each pair is one real LibriSpeech dev-clean reading (CC BY 4.0, read by
+#          LibriVox volunteers) and a copy of the same reading that ffmpeg degraded (added noise,
+#          telephone band-pass, faster or slower tempo, a cut-out stretch of words, or echo), so
+#          the two sides say the same text and differ in the axes that the six questions probe.
+#          The sentence prompt is the LibriSpeech transcript. English only, no Indian languages.
+#          Sources and the filter used for each file are in media/LICENSE-media.txt.
+
+annotation_task_name: "SpeechArenaBench TTS pairwise"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: text
+      type: text
+      label: "Text prompt"
+    - key: audio_a
+      type: audio
+      label: "Model A"
+    - key: audio_b
+      type: audio
+      label: "Model B"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: overall_preference
+    description: "Overall preference. Which sample is better for this sentence?"
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: intelligibility
+    display_logic:
+      show_when:
+        - schema: overall_preference
+          operator: not_empty
+    description: "Intelligibility. Clarity and correctness of pronunciation, including native and code-mixed words."
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: expressiveness
+    display_logic:
+      show_when:
+        - schema: overall_preference
+          operator: not_empty
+    description: "Expressiveness. Appropriateness of prosody, intonation, and emotional delivery."
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: voice_quality
+    display_logic:
+      show_when:
+        - schema: overall_preference
+          operator: not_empty
+    description: "Voice quality. Naturalness and human-likeness of the voice, including timbre and absence of artifacts."
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: liveliness
+    display_logic:
+      show_when:
+        - schema: overall_preference
+          operator: not_empty
+    description: "Liveliness. Energy and pacing of the speech, indicating engaging vs. monotonous delivery."
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: hallucinations
+    display_logic:
+      show_when:
+        - schema: overall_preference
+          operator: not_empty
+    description: "Hallucinations. Fidelity to the input text, penalizing skipped words or unintended sounds."
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: noise
+    display_logic:
+      show_when:
+        - schema: overall_preference
+          operator: not_empty
+    description: "Presence of noise. Background artifacts or signal distortions such as hiss, clicks, or static."
+    labels: ["Model A", "Model B", "Both Good", "Both Bad"]
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Listen to both samples. Choose your overall preference first, then judge the same pair on each
+  of the six axes. "Both Good" and "Both Bad" are answers on every axis.

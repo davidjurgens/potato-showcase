@@ -1,0 +1,34 @@
+Media sources and licences
+==========================
+
+Dataset:  LibriSpeech (dev-clean), Panayotov, Chen, Povey and Khudanpur,
+          "Librispeech: An ASR corpus based on public domain audio books",
+          ICASSP 2015, DOI 10.1109/ICASSP.2015.7178964.
+Licence:  CC BY 4.0 (license field of https://huggingface.co/datasets/openslr/librispeech_asr,
+          read 2026-12-01). The recordings are LibriVox volunteer readings, which LibriVox
+          dedicates to the public domain.
+Source:   https://huggingface.co/datasets/openslr/librispeech_asr (config clean, split validation).
+Attribution: LibriSpeech corpus, CC BY 4.0, derived from LibriVox public domain recordings.
+Conversion: the original FLAC was converted to 16 kHz mono WAV with ffmpeg and otherwise unchanged,
+          except where a processing note appears below. File names carry the LibriSpeech utterance
+          id (speaker-chapter-utterance).
+
+Files:
+  ls_174-168635-0017.wav
+  ls_174-168635-0017_noisy.wav - ffmpeg amix with generated pink or white noise (synthetic, CC0) added to the original reading
+  ls_2035-147960-0001.wav
+  ls_2035-147960-0001_fast.wav - ffmpeg atempo=1.45 on the original reading
+  ls_2277-149896-0002.wav
+  ls_2277-149896-0002_skipped.wav - ffmpeg removed 1.2 seconds of speech (1.4 s to 2.6 s) from the original reading
+  ls_2412-153954-0022.wav
+  ls_2412-153954-0022_echo.wav - ffmpeg aecho added to the original reading
+  ls_3081-166546-0027.wav
+  ls_3081-166546-0027_slow.wav - ffmpeg atempo=0.7 on the original reading
+  ls_422-122949-0016.wav
+  ls_422-122949-0016_narrowband.wav - ffmpeg high-pass and low-pass filtering to a telephone band, derived from the original reading
+  ls_6345-93302-0003.wav
+  ls_6345-93302-0003_narrowband.wav - ffmpeg high-pass and low-pass filtering to a telephone band, derived from the original reading
+  ls_777-126732-0021.wav
+  ls_777-126732-0021_noisy.wav - ffmpeg amix with generated pink or white noise (synthetic, CC0) added to the original reading
+
+The processed copies are derivative works of the corresponding original reading and are released under the same CC BY 4.0 licence.

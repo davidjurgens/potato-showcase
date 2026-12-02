@@ -1,0 +1,58 @@
+{
+  "title": "SpeechArenaBench Pairwise TTS Comparison",
+  "description": "Choose an overall preference between two speech samples, then judge six perceptual axes using radio schemes and display logic. Audio pairs are stand-ins.",
+  "overview": [
+    "SpeechArenaBench, by Srija Anand, Ashwin Sankar, Ishvinder Sethi, Mitesh Khapra, and colleagues, is a large-scale pairwise evaluation of text-to-speech systems in Indian languages. The paper appeared at Interspeech 2026. The dataset is hosted by AI4Bharat on Hugging Face, gated, under an MIT tag, so no SpeechArenaBench item is copied.",
+    "Raters see a text prompt and two anonymous audio samples, and first give a holistic overall preference of Model A, Model B, Both Good, or Both Bad. The same pair is then judged on six perceptual axes, namely Intelligibility, Expressiveness, Voice Quality, Liveliness, Hallucinations, and Presence of Noise. The design uses one radio scheme for the overall choice and six radio schemes for the axes. The axis questions stay hidden through display_logic until the overall choice has an answer. The paper locks the overall choice at that point, and Potato has no lock, so annotators can still change it. Each axis uses the same four options, which is an inference from the paper's analysis.",
+    "The eight pairs are stand-ins, not TTS output. Each pair holds a real LibriSpeech dev-clean reading (CC BY 4.0, from LibriVox volunteers) and a copy of the same reading that ffmpeg degraded with noise, a telephone band, a faster or slower tempo, a cut-out stretch of words, or echo. The sentences are in English. Filters are listed in media/LICENSE-media.txt."
+  ],
+  "datasetStats": [
+    {
+      "label": "Overall answer options",
+      "value": "4"
+    },
+    {
+      "label": "Perceptual axes",
+      "value": "6"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "8 stand-in audio pairs"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Speech Synthesis",
+    "Speech Evaluation"
+  ],
+  "useCase": [
+    "TTS Preference Evaluation",
+    "Pairwise Comparison",
+    "Multi-Axis Rating"
+  ],
+  "tags": [
+    "speecharenabench",
+    "tts",
+    "pairwise preference",
+    "indian languages",
+    "interspeech2026",
+    "display logic"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Anand et al., Interspeech 2026",
+  "paperUrl": "https://www.isca-archive.org/interspeech_2026/anand26b_interspeech.html",
+  "datasetUrl": "https://huggingface.co/datasets/ai4bharat/SpeechArenaBench",
+  "doi": "10.21437/Interspeech.2026-3357",
+  "citation": "@inproceedings{Anand_2026, title={Preferences of a Voice-First Nation: Large-Scale Pairwise Evaluation and Preference Analysis for TTS in Indian Languages}, DOI={10.21437/interspeech.2026-3357}, booktitle={Interspeech 2026}, publisher={ISCA}, author={Anand, Srija and Sankar, Ashwin and Sethi, Ishvinder and Pareek, Aaditya and Rajput, Kartik and Yadav, Gaurav and Narasimhan, Nikhil and Pandya, Adish and Halder, Deepon and Khan, Mohammed Safi Ur Rahman and Varadhan, Praveen Srinivasa and Banga, Shobhit and Khapra, Mitesh M}, year={2026}, month=Sept, pages={2498--2503}}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
