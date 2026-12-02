@@ -1,0 +1,59 @@
+{
+  "title": "OATH-Frames Attitudes Towards Homelessness in Social Media Posts",
+  "description": "Filter posts for relevance, then tag each with the nine OATH-Frames attitudes towards homelessness using radio and multiselect schemes. Items are illustrative.",
+  "overview": [
+    "OATH-Frames is a set of nine issue-specific frames for online attitudes towards homelessness, by Jaspreet Ranjit, Brihi Joshi, Rebecca Dorn, Laura Petry, Olga Koumoundouros, Jayne Bottarini, Peichen Liu, Eric Rice, and Swabha Swayamdipta. The paper appeared at EMNLP 2024 and won an Outstanding Paper award. Expert annotators label posts with the frames, and the paper then studies how language model assistants can help scale the labeling.",
+    "In the paper, each expert first decides whether a post should be filtered out as not relevant to public attitudes towards homelessness, and for relevant posts selects at least one frame. The design reproduces that two-step form with a relevance radio scheme and a multiselect over the nine frames from the paper's Table 1, with the definitions shortened for tooltips. The relevance question and its two labels are written for this design, since the original interface is shown only as an image. The posts are illustrative and were written for the design, so no dataset rows are copied. Some posts contain demeaning statements about people experiencing homelessness, and the instructions open with a content note. Potato has no content-warning feature, so the note is plain text."
+  ],
+  "datasetStats": [
+    {
+      "label": "Frames",
+      "value": "9, multilabel"
+    },
+    {
+      "label": "Annotators in the paper",
+      "value": "Domain experts and trained annotators"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative posts, one of them off-topic"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "multiselect"
+  ],
+  "domain": [
+    "Computational Social Science",
+    "Social Media Analysis",
+    "Public Attitudes"
+  ],
+  "useCase": [
+    "Frame Analysis",
+    "Multilabel Classification",
+    "Relevance Filtering"
+  ],
+  "tags": [
+    "oath-frames",
+    "homelessness",
+    "frames",
+    "social media",
+    "emnlp 2024",
+    "multilabel"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Ranjit et al., EMNLP 2024",
+  "paperUrl": "https://aclanthology.org/2024.emnlp-main.724/",
+  "datasetUrl": "https://dill-lab.github.io/oath-frames/",
+  "doi": "10.18653/v1/2024.emnlp-main.724",
+  "citation": "@inproceedings{ranjit-etal-2024-oath,\n    title = \"{OATH}-Frames: Characterizing Online Attitudes Towards Homelessness with {LLM} Assistants\",\n    author = \"Ranjit, Jaspreet  and\n      Joshi, Brihi  and\n      Dorn, Rebecca  and\n      Petry, Laura  and\n      Koumoundouros, Olga  and\n      Bottarini, Jayne  and\n      Liu, Peichen  and\n      Rice, Eric  and\n      Swayamdipta, Swabha\",\n    editor = \"Al-Onaizan, Yaser  and\n      Bansal, Mohit  and\n      Chen, Yun-Nung\",\n    booktitle = \"Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing\",\n    month = nov,\n    year = \"2024\",\n    address = \"Miami, Florida, USA\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.emnlp-main.724/\",\n    doi = \"10.18653/v1/2024.emnlp-main.724\",\n    pages = \"13033--13059\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
