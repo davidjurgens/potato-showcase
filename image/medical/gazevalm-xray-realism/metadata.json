@@ -1,0 +1,64 @@
+{
+  "title": "GazeVaLM Real or Synthetic Chest X-ray Judgments",
+  "description": "Judge chest X-rays as real or synthetic and record the visual cues aloud with record_audio, after GazeVaLM. Sample images are real CC0 radiographs from Commons.",
+  "overview": [
+    "GazeVaLM is a multi-observer eye-tracking benchmark for evaluating the clinical realism of AI-generated chest X-rays. Wong, Isik, Wang, and 22 co-authors presented it at ETRA '26. Sixteen board-certified radiologists viewed the same 60 chest X-rays, 30 real from MIMIC-CXR and 30 synthetic from RoentGen, in random order while an EyeLink 1000 Plus recorded their gaze.",
+    "The design reproduces the second task of the paper, a Visual Turing Test in which radiologists classified each image as real or synthetic and reported the visual cues behind the decision. A radio scheme takes the judgment, and a record_audio scheme takes the cues as a spoken clip of up to 60 seconds that the annotator can replay and record again. Only the judgment is required, and the clip is optional because the paper does not say whether cues were mandatory. The paper does not say how the cues were captured, so spoken capture is this design's own choice. The first task of the paper, spoken findings for each image, and the eye tracking itself are left out. The observers were radiologists, and a crowd cannot judge chest X-rays to that standard, so the design shows the form and not the expertise. This design needs Potato 2.15.0 or later. Browsers allow the microphone only on https pages and on localhost, and recordings are personal data that the consent text should mention.",
+    "The sample holds eight real chest radiographs from Wikimedia Commons, all marked CC0 on their file pages. None comes from MIMIC-CXR or RoentGen, and none is synthetic, so the sample shows the interface and carries no ground truth. No model_training block is included, because no registered Potato trainer consumes a record_audio scheme."
+  ],
+  "datasetStats": [
+    {
+      "label": "Radiologists",
+      "value": "16 board-certified"
+    },
+    {
+      "label": "Chest X-rays viewed",
+      "value": "60 (30 real, 30 synthetic)"
+    },
+    {
+      "label": "Washout between tasks",
+      "value": "10 days on average"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 real CC0 radiographs (illustrative)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "radio",
+    "record_audio"
+  ],
+  "domain": [
+    "Radiology",
+    "Medical Imaging",
+    "Eye Tracking"
+  ],
+  "useCase": [
+    "Real versus Synthetic Judgment",
+    "Spoken Rationales",
+    "Clinical Realism Evaluation"
+  ],
+  "tags": [
+    "gazevalm",
+    "chest x-ray",
+    "synthetic images",
+    "visual turing test",
+    "record audio",
+    "etra 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Wong et al., ETRA '26",
+  "paperUrl": "https://arxiv.org/abs/2604.11653",
+  "datasetUrl": "https://huggingface.co/datasets/davidcwong/GazeVaLM",
+  "doi": "10.1145/3797246.3806796",
+  "citation": "@inproceedings{Wong_2026,\n  series = {ETRA '26},\n  title = {GazeVaLM: A Multi-Observer Eye-Tracking Benchmark for Evaluating Clinical Realism in AI-Generated X-Rays},\n  url = {http://dx.doi.org/10.1145/3797246.3806796},\n  doi = {10.1145/3797246.3806796},\n  booktitle = {Proceedings of the 2026 Symposium on Eye Tracking Research and Applications},\n  publisher = {ACM},\n  author = {Wong, David C and Isik, Zeynep and Wang, Bin and Tliba, Marouane and Durak, Gorkem and Keles, Elif and Aktas, Halil Ertugrul and Chetouani, Aladine and Topel, Cagdas and Gennaro, Nicolo and Vendrami, Camila Lopes and Agirlar Trabzonlu, Tugce and Rahsepar, Amir Ali and Perronne, Laetitia and Antalek, Matthew and Ozturk, Onural and Okur, Gokcan and Gordon, Andrew C and Pyrros, Ayis and Miller, Frank H and Borhani, Amir A and Savas, Hatice and Hart, Eric M. and Krupinski, Elizabeth A and Bagci, Ulas},\n  year = {2026},\n  month = may,\n  pages = {1--6}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
