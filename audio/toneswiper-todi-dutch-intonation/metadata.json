@@ -1,0 +1,64 @@
+{
+  "title": "ToneSwiper ToDI Transcription of Dutch Intonation",
+  "description": "Transcribe Dutch intonation with ToDI labels on a point tier using tiered_annotation. Audio is three public-domain read-aloud excerpts.",
+  "overview": [
+    "ToneSwiper is a Python tool for manual transcription of Dutch intonation in the ToDI system, described by Westera and Reitsema at LREC 2026. In the paper, the two transcribers were the authors, linguists trained in ToDI with prior Praat experience. They transcribed 4 minutes of the Dutch Map Task Corpus in a pilot. No corpus is released with the paper.",
+    "The design adds Dutch ToDI and a point tier on an audio timeline to the showcase, next to the ToBI design for English prosody. The annotator listens to a recording, picks one of the 16 ToDI labels from Table 1 of the paper, and clicks the tier at the moment where the pitch accent or phrase boundary occurs. Output exports as a TextGrid point tier that Praat can open.",
+    "Three adaptations are declared. ToneSwiper is driven by arrow-key swipes while the audio plays, and Potato offers label buttons, a click on the tier, and playback-speed control instead. Potato draws a waveform and not the spectrogram and pitch track of the original interface. The three 25-second clips are excerpts from a public-domain LibriVox reading of a Dutch children's book, which is read-aloud fiction and far from the Map Task dialogue. ToDI transcription is an expert task, so clips from this design suit practice and tool demonstration and not a gold standard."
+  ],
+  "datasetStats": [
+    {
+      "label": "ToDI labels offered",
+      "value": "16 (Table 1 of the paper)"
+    },
+    {
+      "label": "Transcribers in the paper's pilot",
+      "value": "2, both authors"
+    },
+    {
+      "label": "Pilot audio in the paper",
+      "value": "4 minutes of the Dutch Map Task Corpus"
+    },
+    {
+      "label": "Sample clips in this design",
+      "value": "3 excerpts of 25 seconds, public domain"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "tiered_annotation"
+  ],
+  "domain": [
+    "Phonetics",
+    "Dutch",
+    "Prosody"
+  ],
+  "useCase": [
+    "Intonation Transcription",
+    "ToDI Labeling",
+    "Tool Evaluation"
+  ],
+  "tags": [
+    "toneswiper",
+    "todi",
+    "dutch",
+    "intonation",
+    "point tier",
+    "praat",
+    "textgrid"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Westera and Reitsema, LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.lrec-1.464/",
+  "datasetUrl": "https://pypi.org/project/toneswiper/",
+  "doi": "10.63317/5ctuktk6ffpi",
+  "citation": "@inproceedings{Westera_2026, series={LREC}, title={ToneSwiper: Facilitating Manual ToDI-annotation of Dutch Prosody}, ISSN={2522-2686}, url={http://dx.doi.org/10.63317/5ctuktk6ffpi}, DOI={10.63317/5ctuktk6ffpi}, booktitle={Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026)}, publisher={European Language Resources Association (ELRA)}, author={Westera, Matthijs and Reitsema, Ariëlle}, year={2026}, month=May, pages={5856–5863}, collection={LREC} }",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

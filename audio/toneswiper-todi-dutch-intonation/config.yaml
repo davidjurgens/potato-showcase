@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# ToneSwiper: manual ToDI transcription of Dutch intonation
+# Paper: Westera and Reitsema, "ToneSwiper: Facilitating manual ToDI-annotation of Dutch prosody",
+#   LREC 2026, pp. 5856-5863. DOI 10.63317/5ctuktk6ffpi; ACL Anthology 2026.lrec-1.464.
+# Tool: ToneSwiper is a Python program on PyPI (version 0.3.3 at publication). The paper reports
+#   a pilot with two annotators on 4 minutes of the Dutch Map Task Corpus. That corpus is not
+#   redistributed here.
+# Sample audio: three 25-second Dutch excerpts, one from each of chapters 1 to 3 of the LibriVox
+#   recording of "Uit het leven van Dik Trom" by Cornelis Johannes Kieviet, read by Bart de Leeuw
+#   (https://archive.org/details/dik_trom_0905_librivox, language nld, public domain). The clips
+#   in media/ are trimmed with ffmpeg; see media/LICENSE-media.txt.
+# Annotators: the paper's two transcribers were its authors, linguists trained in ToDI with
+#   prior Praat experience (paper section 4.1). The paper is a tool paper with a pilot, not a
+#   corpus release.
+#
+# Label glossary, quoted from Table 1 of the paper ("Categories in the ToDI system"):
+#   H*, L* level high/low accent; H*L, L*H falling/rising accent; H*LH fall-rising accent;
+#   L*HL 'delayed' falling accent; !H*, !H*L, L*!HL 'downstepped' versions;
+#   H%, L%, % high/low/level IP-final boundary; %H, %L high/low IP-initial boundary;
+#   %HL non-accent initial falling pitch; H*!H vocative chant.
+# Output: the paper says transcriptions import into Praat as "a 'Point' tier"; the `textgrid`
+#   export of a point tier writes a Praat TextTier.
+#
+# Adaptations:
+#   - ToneSwiper is driven by arrow-key "swipes" while the audio plays, with pitch-preserving
+#     slow-down. Potato offers label buttons and a click on the tier, plus playback-speed
+#     control. The keyboard gesture mapping is not reproduced.
+#   - Potato's tiered_annotation shows a waveform, not the spectrogram and pitch track the
+#     paper's interface draws. The annotator hears the audio and places points by ear and time.
+#   - The sample items are 25-second excerpts of read-aloud children's fiction, not the Map Task
+#     dialogue of the pilot (fragments of about 50 seconds), so they are less demanding.
+
+annotation_task_name: "ToDI intonation transcription (ToneSwiper protocol)"
+
+task_dir: .
+media_directory: media
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+output_annotation_dir: annotation_output/
+export_annotation_format: textgrid
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Listen to the recording and mark each pitch accent and each intonation phrase boundary
+  with a point on the "tones" tier. Choose the ToDI label first, then click the tier at the
+  moment where the event occurs. Slow the playback down for dense stretches.
+
+annotation_schemes:
+  - annotation_type: tiered_annotation
+    name: todi
+    description: "Place ToDI pitch accents and boundaries on the tones tier"
+    source_field: audio_url
+    media_type: audio
+    tier_height: 70
+    show_tier_labels: true
+    zoom_enabled: true
+    playback_rate_control: true
+    tiers:
+      - name: tones
+        point: true
+        description: "ToDI accents (*) and intonation phrase boundaries (%)"
+        labels:
+          - name: "H*"
+            tooltip: "level high accent"
+          - name: "L*"
+            tooltip: "level low accent"
+          - name: "H*L"
+            tooltip: "falling accent"
+          - name: "L*H"
+            tooltip: "rising accent"
+          - name: "H*LH"
+            tooltip: "fall-rising accent"
+          - name: "L*HL"
+            tooltip: "delayed falling accent"
+          - name: "!H*"
+            tooltip: "downstepped level high accent"
+          - name: "!H*L"
+            tooltip: "downstepped falling accent"
+          - name: "L*!HL"
+            tooltip: "downstepped delayed falling accent"
+          - name: "H*!H"
+            tooltip: "vocative chant"
+          - name: "H%"
+            tooltip: "high IP-final boundary"
+          - name: "L%"
+            tooltip: "low IP-final boundary"
+          - name: "%"
+            tooltip: "level IP-final boundary"
+          - name: "%H"
+            tooltip: "high IP-initial boundary"
+          - name: "%L"
+            tooltip: "low IP-initial boundary"
+          - name: "%HL"
+            tooltip: "non-accent initial falling pitch"
