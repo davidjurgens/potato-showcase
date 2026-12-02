@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (span attributes).
+#
+# SYNUR: observations from nurse dictations
+#
+# Papers: Corbeil et al. (2025), "Empowering Healthcare Practitioners with Language Models:
+#   Structuring Speech Transcripts in Two Real-World Clinical Applications", EMNLP 2025 Industry
+#   Track, DOI 10.18653/v1/2025.emnlp-industry.58 (https://aclanthology.org/2025.emnlp-industry.58/).
+#   Michalopoulos et al. (2026), "Overview of the MEDIQA-SYNUR 2026 Shared Task on Observation
+#   Extraction from Nurse Dictations", Clinical NLP @ LREC 2026, DOI 10.63317/3s6vwtvsw85q
+#   (https://aclanthology.org/2026.clinicalnlp-1.3/).
+# Dataset: https://huggingface.co/datasets/microsoft/SYNUR (CDLA-Permissive-2.0, not gated).
+#   The dictation transcripts are synthetic: language-model drafts checked and annotated by expert
+#   nurses. The ten transcripts here come from the dataset's dev split, unchanged apart from
+#   blank lines between speaker turns collapsed. Credit: Microsoft Healthcare & Life Sciences.
+#   License: Community Data License Agreement, Permissive, Version 2.0 (https://cdla.dev/permissive-2-0/),
+#   which allows sharing and use of the data, including this copy of ten transcripts, provided the
+#   license text travels with it (LICENSE-data.txt in this folder).
+#
+# Protocol (overview paper, Sections 2 and 3): the task "focuses on automatically populating the
+#   flowsheet by extracting all relevant medical information that are defined in the flowsheet and
+#   exist in each dictation." The flowsheet schema lists "all the rows (keys) in the flowsheet, the
+#   data type associated with each row (string, picklist, etc.), and, for rows associated with a
+#   picklist, a list of all valid values." Expert nurses "verified the synthetic transcripts and
+#   produced reference annotations using the ontology". Each observation has a concept name, a
+#   value type (SINGLE_SELECT, MULTI_SELECT, STRING or NUMERIC) and a value (dataset card).
+#
+# Adaptations:
+#  - The real schema has 193 concepts. This design carries twelve of them (Skin turgor, Urine odor,
+#    Oxygen saturation, Edema, Oral mucosa status, Urinary symptoms, Urine appearance, Nausea,
+#    Vomiting, Heart rate, Dyspnea, Breath sounds) with their value lists copied from synur_schema.json.
+#    Value units (Oxygen saturation unit, Heart rate unit) are left out.
+#  - The annotator marks the phrase in the dictation that carries each observation, then sets its
+#    value. The dataset stores concept and value only, with no span, so the highlighted phrase is
+#    an addition that makes the evidence visible.
+#  - The authors annotated against the full schema with adjudicated disagreements on the test split;
+#    this interface has no adjudication step.
+annotation_task_name: "SYNUR nurse dictation observations"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 2
+annotation_instructions: |
+  Read the nurse's dictation. For every observation that matches one of the flowsheet concepts, highlight the words that state it, choose the concept, and set its value in the panel. Use only the value lists offered. Skip anything the flowsheet has no concept for.
+annotation_schemes:
+  - annotation_type: span
+    name: observations
+    description: "Highlight each statement that fills a flowsheet row, choose the row, then set its value."
+    labels:
+      - Skin turgor
+      - Urine odor
+      - Oxygen saturation
+      - Edema
+      - Oral mucosa status
+      - Urinary symptoms
+      - Urine appearance
+      - Nausea
+      - Vomiting
+      - Heart rate
+      - Dyspnea
+      - Breath sounds
+    attributes:
+      - name: skin_turgor
+        type: select
+        options: [Tented, Normal]
+        labels: [Skin turgor]
+        required: true
+      - name: urine_odor
+        type: select
+        options: [foul, strong unpleasant]
+        labels: [Urine odor]
+        required: true
+      - name: oxygen_saturation
+        type: number
+        min: 0
+        max: 100
+        labels: [Oxygen saturation]
+        required: true
+      - name: edema
+        type: select
+        options: [No edema, Trace edema, "+1 edema", Generalized edema, Bilateral pedal edema, Bilateral pedal and ankle edema]
+        labels: [Edema]
+        required: true
+      - name: oral_mucosa_status
+        type: select
+        options: [Moist, Dry]
+        labels: [Oral mucosa status]
+        required: true
+      - name: urinary_symptoms
+        type: multi
+        options: [difficulty urinating, urgency, urine frequency, voids without difficulty]
+        labels: [Urinary symptoms]
+        required: true
+      - name: urine_appearance
+        type: multi
+        options: [cloudy, dark, yellow, clear, blood]
+        labels: [Urine appearance]
+        required: true
+      - name: nausea
+        type: select
+        options: ["Yes", "No"]
+        labels: [Nausea]
+        required: true
+      - name: vomiting
+        type: select
+        options: ["Yes", "No"]
+        labels: [Vomiting]
+        required: true
+      - name: heart_rate
+        type: number
+        min: 0
+        max: 300
+        labels: [Heart rate]
+        required: true
+      - name: dyspnea
+        type: select
+        options: ["None", Mild, Moderate, Severe]
+        labels: [Dyspnea]
+        required: true
+      - name: breath_sounds
+        type: multi
+        options: [clear, diminished, wheezes]
+        labels: [Breath sounds]
+        required: true

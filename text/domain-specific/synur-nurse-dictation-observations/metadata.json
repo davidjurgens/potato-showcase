@@ -1,0 +1,31 @@
+{
+  "title": "SYNUR Nurse Dictation Observations",
+  "description": "Highlight flowsheet observations in nurse dictation transcripts and set each value with span attributes, after SYNUR. Transcripts are synthetic dev items.",
+  "overview": [
+    "SYNUR is a dataset for turning nurse dictations into flowsheet entries, released by Microsoft Healthcare and Life Sciences. Corbeil and 14 co-authors described the dataset in the EMNLP 2025 Industry Track, and Michalopoulos and colleagues ran the dataset as the MEDIQA-SYNUR 2026 shared task at the Clinical NLP workshop at LREC 2026. The transcripts are synthetic. Language models drafted the dictations from fabricated seed dictations, and expert nurse annotators verified the transcripts and produced the reference annotations against a flowsheet ontology of 193 concepts. Each observation has a concept name, a value type, and a value.",
+    "The design shows twelve of the 193 concepts as span labels. The annotator highlights the words that state an observation, picks the concept, and sets the value in a panel of span attributes, with single-select, multi-select, and number controls that take value lists from the dataset schema. The dataset stores concept and value only, so the highlighted phrase is an addition that makes the evidence visible. The authors annotated against the full schema with adjudication, and the design has no adjudication step. Span attributes need Potato 2.15.0 or later.",
+    "The ten transcripts are real dev-split items, shipped unchanged apart from collapsed blank lines, under the CDLA-Permissive-2.0 license of the dataset. No patient data is involved. No model_training block is included, because no registered Potato trainer consumes span attributes."
+  ],
+  "datasetStats": [
+    {"label": "Flowsheet concepts in the schema", "value": "193"},
+    {"label": "Concepts in this design", "value": "12"},
+    {"label": "Value types", "value": "single select, multi select, string, numeric"},
+    {"label": "Items in this design", "value": "10 synthetic dev-split transcripts"}
+  ],
+  "category": "text",
+  "annotationTypes": ["span"],
+  "domain": ["Nursing Documentation", "Clinical NLP", "Speech Transcripts"],
+  "useCase": ["Observation Extraction", "Flowsheet Population", "Structured Clinical Documentation"],
+  "tags": ["synur", "nurse dictation", "flowsheet", "span attributes", "mediqa-synur", "emnlp 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Corbeil et al., EMNLP 2025 Industry Track",
+  "paperUrl": "https://aclanthology.org/2025.emnlp-industry.58/",
+  "datasetUrl": "https://huggingface.co/datasets/microsoft/SYNUR",
+  "doi": "10.18653/v1/2025.emnlp-industry.58",
+  "citation": "@inproceedings{corbeil-etal-2025-empowering,\n    title = \"Empowering Healthcare Practitioners with Language Models: Structuring Speech Transcripts in Two Real-World Clinical Applications\",\n    author = \"Corbeil, Jean-Philippe  and\n      Ben Abacha, Asma  and\n      Michalopoulos, George  and\n      Swazinna, Phillip  and\n      Del-Agua, Miguel  and\n      Tremblay, Jerome  and\n      Daniel, Akila Jeeson  and\n      Bader, Cari  and\n      Cho, Kevin  and\n      Krishnan, Pooja  and\n      Bodenstab, Nathan  and\n      Lin, Thomas  and\n      Teng, Wenxuan  and\n      Beaulieu, Francois  and\n      Vozila, Paul\",\n    editor = \"Potdar, Saloni  and\n      Rojas-Barahona, Lina  and\n      Montella, Sebastien\",\n    booktitle = \"Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing: Industry Track\",\n    month = nov,\n    year = \"2025\",\n    address = \"Suzhou (China)\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.emnlp-industry.58/\",\n    doi = \"10.18653/v1/2025.emnlp-industry.58\",\n    pages = \"859--870\",\n    ISBN = \"979-8-89176-333-3\"\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
