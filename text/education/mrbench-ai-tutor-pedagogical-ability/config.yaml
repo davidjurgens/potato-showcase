@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# MRBench: eight pedagogical dimensions for an AI tutor's reply to a student mistake (NAACL 2025, BEA 2025 shared task)
+#
+# Paper:   Maurya, Srivatsa, Petukhova and Kochmar, "Unifying AI Tutor Evaluation: An Evaluation Taxonomy for
+#          Pedagogical Ability Assessment of LLM-Powered AI Tutors", NAACL 2025, doi 10.18653/v1/2025.naacl-long.57.
+#          The BEA 2025 shared task on four of the dimensions: https://aclanthology.org/2025.bea-1.77/
+#          (doi 10.18653/v1/2025.bea-1.77).
+# Data:    https://github.com/kaushal0494/UnifyingAITutorEvaluation (MRBench and the shared-task sets). The
+#          repository states no license. The dialogues it holds come from MathDial (CC BY-SA 4.0) and Bridge (MIT),
+#          per the shared-task paper. No dataset text is used here: the dialogues and tutor replies in
+#          sample-data.json were written for this design.
+# Protocol (paper Table 4): each tutor response is judged on eight dimensions, each on a three-label scale.
+#            Mistake identification: "Has the tutor identified/recognized a mistake in a student's response?" Yes / To some extent / No
+#            Mistake location: "Does the tutor's response accurately point to a genuine mistake and its location?" Yes / To some extent / No
+#            Revealing of the answer: "Does the tutor reveal the final answer (whether correct or not)?" Yes (and the revealed answer is correct) / Yes (but the revealed answer is incorrect) / No
+#            Providing guidance: "Does the tutor offer correct and relevant guidance, such as an explanation, elaboration, hint, examples, and so on?" Yes / To some extent / No
+#            Actionability: "Is it clear from the tutor's feedback what the student should do next?" Yes / To some extent / No
+#            Coherence: "Is the tutor's response logically consistent with the student's previous responses?" Yes / To some extent / No
+#            Tutor tone: "Is the tutor's response encouraging, neutral, or offensive?" Encouraging / Neutral / Offensive
+#            Human-likeness: "Does the tutor's response sound natural rather than robotic or artificial?" Yes / To some extent / No
+#          Section 4.1 says annotators were told to "treat each dimension as independent and orthogonal".
+# Annotators (paper sections 4.2 and 5.2): four trained annotators, all with a postgraduate degree in computer science and no
+#          teaching experience required, recruited outside Prolific and MTurk. A pilot of eight dialogues gave Fleiss' kappa 0.65, and
+#          40 of 192 instances annotated twice gave an average Cohen's kappa of 0.71.
+# Adaptations: none to the scheme. The study's items were dialogue excerpts with a student mistake from MathDial
+#          and Bridge, each with replies from several LLM tutors and human tutors; here five invented problems
+#          carry two replies each, so the ten items illustrate the interface and carry no dataset annotation.
+
+annotation_task_name: "MRBench AI tutor evaluation"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: tutor_response
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: problem
+      type: text
+      label: "Problem"
+    - key: dialogue_context
+      type: text
+      label: "Dialogue so far (the student's last turn contains a mistake)"
+    - key: tutor_response
+      type: text
+      label: "Tutor response to evaluate"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: mistake_identification
+    description: "Mistake identification. Has the tutor identified/recognized a mistake in a student's response?"
+    labels: ["Yes", "To some extent", "No"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: mistake_location
+    description: "Mistake location. Does the tutor's response accurately point to a genuine mistake and its location?"
+    labels: ["Yes", "To some extent", "No"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: revealing_of_the_answer
+    description: "Revealing of the answer. Does the tutor reveal the final answer (whether correct or not)?"
+    labels:
+      - "Yes (and the revealed answer is correct)"
+      - "Yes (but the revealed answer is incorrect)"
+      - "No"
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: providing_guidance
+    description: "Providing guidance. Does the tutor offer correct and relevant guidance, such as an explanation, elaboration, hint, examples, and so on?"
+    labels: ["Yes", "To some extent", "No"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: actionability
+    description: "Actionability. Is it clear from the tutor's feedback what the student should do next?"
+    labels: ["Yes", "To some extent", "No"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: coherence
+    description: "Coherence. Is the tutor's response logically consistent with the student's previous responses?"
+    labels: ["Yes", "To some extent", "No"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: tutor_tone
+    description: "Tutor tone. Is the tutor's response encouraging, neutral, or offensive?"
+    labels: ["Encouraging", "Neutral", "Offensive"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: human_likeness
+    description: "Human-likeness. Does the tutor's response sound natural rather than robotic or artificial?"
+    labels: ["Yes", "To some extent", "No"]
+    horizontal: true
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Read the problem, the dialogue so far and the tutor's reply. Judge the reply on each of the eight
+  dimensions separately, as the guideline does: a reply that reveals the answer is less likely to be
+  actionable, but the two dimensions are answered independently. For providing guidance, "Yes" means the
+  guidance is correct and relevant to the mistake, "To some extent" means guidance is given but is
+  partially or fully incorrect or incomplete, and "No" means no guidance is given.

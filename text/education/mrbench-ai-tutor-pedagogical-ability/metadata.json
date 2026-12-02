@@ -1,0 +1,67 @@
+{
+  "title": "MRBench AI Tutor Pedagogical Ability Evaluation",
+  "description": "Judge an AI tutor's reply to a student's math mistake on eight pedagogical dimensions, using eight radio schemes. Dialogues and replies are illustrative.",
+  "overview": [
+    "MRBench comes from an evaluation taxonomy for LLM-powered AI tutors, introduced by Maurya, Srivatsa, Petukhova, and Kochmar at NAACL 2025. The taxonomy rates a tutor's reply to a student mistake in a math dialogue on eight dimensions, and a BEA 2025 shared task used four of them.",
+    "The eight dimensions are mistake identification, mistake location, revealing of the answer, providing guidance, actionability, coherence, tutor tone, and human-likeness. Question wording and labels are quoted from Table 4 of the paper. Annotators were told to treat each dimension as independent and orthogonal. They were four trained annotators with postgraduate degrees in computer science. A pilot on eight dialogues gave a Fleiss' kappa of 0.65, and 40 of 192 instances annotated twice gave an average Cohen's kappa of 0.71.",
+    "The page shows how to rate AI tutor replies, which differs from the MathDial design that labels teacher moves in human tutoring dialogue. Five invented problems carry two replies each, so the ten items are illustrative and carry no MRBench annotation. The source dialogues come from MathDial (CC BY-SA 4.0) and Bridge (MIT), and none of their text is used. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Pedagogical dimensions",
+      "value": "8"
+    },
+    {
+      "label": "Annotators",
+      "value": "4"
+    },
+    {
+      "label": "Pilot agreement (8 dialogues)",
+      "value": "Fleiss' kappa 0.65"
+    },
+    {
+      "label": "Agreement on 40 of 192 instances",
+      "value": "Cohen's kappa 0.71"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 illustrative replies"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Education",
+    "AI Tutoring",
+    "Mathematics"
+  ],
+  "useCase": [
+    "Tutor Response Evaluation",
+    "Pedagogical Rating",
+    "LLM Evaluation"
+  ],
+  "tags": [
+    "mrbench",
+    "ai tutor",
+    "pedagogical ability",
+    "mathdial",
+    "bea 2025",
+    "naacl 2025"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Maurya et al., NAACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.naacl-long.57/",
+  "datasetUrl": "https://github.com/kaushal0494/UnifyingAITutorEvaluation",
+  "doi": "10.18653/v1/2025.naacl-long.57",
+  "citation": "@inproceedings{maurya-etal-2025-unifying,\n    title = \"Unifying {AI} Tutor Evaluation: An Evaluation Taxonomy for Pedagogical Ability Assessment of {LLM}-Powered {AI} Tutors\",\n    author = \"Maurya, Kaushal Kumar  and\n      Srivatsa, Kv Aditya  and\n      Petukhova, Kseniia  and\n      Kochmar, Ekaterina\",\n    editor = \"Chiruzzo, Luis  and\n      Ritter, Alan  and\n      Wang, Lu\",\n    booktitle = \"Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)\",\n    month = apr,\n    year = \"2025\",\n    address = \"Albuquerque, New Mexico\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.naacl-long.57/\",\n    doi = \"10.18653/v1/2025.naacl-long.57\",\n    pages = \"1234--1251\",\n    ISBN = \"979-8-89176-189-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
