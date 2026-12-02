@@ -1,0 +1,65 @@
+{
+  "title": "EgoSurgHands Hand Skeleton Review",
+  "description": "Judge whether a projected hand skeleton matches the real hand and mark the true wrist with radio, image_annotation, and text. Overlays are drawn by hand.",
+  "overview": [
+    "EgoSurgHands is an egocentric 3D hand pose dataset and benchmark for open surgery training, from Pal, Kugener, Volpi, Schwartz, Idarraga, Rajpurkar, and Brat. The paper is an arXiv preprint, and the NeurIPS 2026 site lists a poster for it. Hand poses are projected onto the frames of head-worn recordings, so human reviewers have to check where the projection fails.",
+    "The review tool overlays the projected 21-joint skeleton on the RGB crop and supports keep, reject, and drag-correct actions. Each frame receives one of three states, Good, Drag-and-save, or Reject, plus a Skip option for low-confidence frames. A free-text note records the reason for a rejection, such as motion blur, partial occlusion, or a hand-side mislabel. Three raters made keep or reject decisions on a 500-frame audit subset, with a pooled pairwise agreement of 72.9%.",
+    "This design shows each frame with a radio scheme for the four states, an image_annotation landmark for the true wrist position on drag corrections, and a text note. Dragging the whole skeleton is replaced by one click on the wrist. The three-tier review of the paper is a study design and is not configured here. The dataset is gated on Hugging Face and carries a non-commercial license, so all eight frames repeat one real CC0 photograph of an open operation from Wikimedia Commons, with a different 21-joint skeleton drawn over each frame by the design author. The skeletons are not Project Aria output. The photograph shows blood and an open wound. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Review states",
+      "value": "3 plus Skip"
+    },
+    {
+      "label": "Audit subset",
+      "value": "500 frames"
+    },
+    {
+      "label": "Pooled pairwise agreement on the audit",
+      "value": "72.9%"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 (one CC0 photograph with drawn overlays)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "radio",
+    "image_annotation",
+    "text"
+  ],
+  "domain": [
+    "Surgery",
+    "Egocentric Vision",
+    "Hand Pose Estimation"
+  ],
+  "useCase": [
+    "Keypoint Verification",
+    "Quality Control",
+    "Correction Review"
+  ],
+  "tags": [
+    "egosurghands",
+    "hand pose",
+    "surgery",
+    "keypoint review",
+    "landmark",
+    "neurips 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Pal et al., arXiv 2026",
+  "paperUrl": "https://arxiv.org/abs/2611.27101",
+  "datasetUrl": "https://huggingface.co/datasets/surgicalinformatics/EgoSurgHands",
+  "doi": "10.48550/arXiv.2611.27101",
+  "citation": "@misc{pal2026egosurghands,\n  doi = {10.48550/ARXIV.2611.27101},\n  url = {https://arxiv.org/abs/2611.27101},\n  author = {Pal, Ankit and Kugener, Guillaume and Volpi, Sofia and Schwartz, Joshua and Idarraga, Alex and Rajpurkar, Pranav and Brat, Gabriel A.},\n  keywords = {Computer Vision and Pattern Recognition (cs.CV), Machine Learning (cs.LG), Robotics (cs.RO), FOS: Computer and information sciences},\n  title = {{EgoSurgHands}: An Egocentric 3D Hand Pose Dataset \\& Benchmark for Open Surgery Training},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution Share Alike 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

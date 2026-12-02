@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# EgoSurgHands: reviewing projected 21-joint hand skeletons on egocentric surgical frames (arXiv 2026)
+#
+# Paper:   Pal et al., "EgoSurgHands: An Egocentric 3D Hand Pose Dataset & Benchmark for Open Surgery
+#          Training", arXiv preprint https://arxiv.org/abs/2611.27101, doi 10.48550/arXiv.2611.27101
+#          (the NeurIPS 2026 site lists a poster at https://neurips.cc/virtual/2026/poster/139540)
+# Data:    https://huggingface.co/datasets/surgicalinformatics/EgoSurgHands, CC BY-NC-SA 4.0 plus the
+#          Project Aria research licence (the Hugging Face repository is manually gated). Project page https://egosurghands.github.io
+# Protocol (arXiv paper section 3.4 and Appendix E.1): a keypoint-verification tool "overlays the
+#          MPS-projected 21-joint skeleton on the RGB crop and supports keep / reject / drag-correct
+#          actions". "Each frame receives one of three primary states, plus a Skip option for low-confidence
+#          frames returned to later: (i) Good: the overlay aligns with the real hand as is; (ii)
+#          Drag-and-save: the skeleton shape is correct but its position is offset, requiring a translation
+#          to align it; (iii) Reject: the skeleton shape itself is wrong, indicating a tracker failure".
+#          "A free-text per-frame note can be attached to capture the reason for rejection (e.g., motion
+#          blur, partial occlusion, hand-side mislabel)." Expert annotators did primary review, an examiner
+#          cross-reviewed flagged cases and a surgeon adjudicated; three raters made keep/reject decisions
+#          on a 500-frame audit subset (pooled pairwise agreement 72.9%).
+# Adaptations: the paper's tool lets the reviewer drag the skeleton and stores a global image-plane
+#          translation. Here the overlay is a pre-rendered image and a drag correction is recorded as one
+#          click on the true wrist position. The shortcuts 1 to 3 follow the paper's accept, drag and reject
+#          states, and key 4 for Skip is this design's own. The three-tier review (primary, examiner,
+#          surgeon) is a study design, which /admin can reproduce with adjudication but is not a config
+#          block. Media: the frames are a real CC0 photograph of an open operation from Wikimedia Commons
+#          (see media/LICENSE-media.txt). The 21-joint skeletons were drawn over it by the design author,
+#          some well placed, some shifted and some wrong, and are not Aria or MPS output. The photograph
+#          shows blood and an open wound.
+
+annotation_task_name: "EgoSurgHands skeleton review"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: hand
+      type: text
+      label: "Hand under review"
+    - key: image_url
+      type: image
+      label: "Frame with projected skeleton (red lines, yellow joints)"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: overlay_state
+    description: "Does the skeleton overlay match the real hand?"
+    labels:
+      - name: "Good"
+        tooltip: "The overlay aligns with the real hand as is"
+        key_value: "1"
+      - name: "Drag-and-save"
+        tooltip: "The skeleton shape is correct but its position is offset"
+        key_value: "2"
+      - name: "Reject"
+        tooltip: "The skeleton shape itself is wrong, a tracker failure to exclude from evaluation"
+        key_value: "3"
+      - name: "Skip"
+        tooltip: "Low-confidence frame to return to later"
+        key_value: "4"
+    label_requirement:
+      required: true
+
+  - annotation_type: image_annotation
+    name: corrected_wrist
+    description: "Only for Drag-and-save: click where the wrist really is."
+    source_field: image_url
+    tools:
+      - landmark
+    labels:
+      - name: true wrist
+        color: "#2ECC71"
+    zoom_enabled: true
+    pan_enabled: true
+
+  - annotation_type: text
+    name: note
+    description: "Reason for rejection or other note (for example motion blur, partial occlusion, hand-side mislabel)"
+    label_requirement:
+      required: false
+
+annotation_instructions: |
+  The photographs show a real operation, including blood and an open wound.
+  Judge the overlay against the real hand. Good means no change. Drag-and-save means the shape is
+  right but shifted, so mark the true wrist. Reject means the shape itself is wrong, and the note
+  says why.
