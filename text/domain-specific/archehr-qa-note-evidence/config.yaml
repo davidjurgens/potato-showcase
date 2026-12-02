@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (span_units).
+#
+# ArchEHR-QA: which sentences of a clinical note answer a patient's question
+#
+# Dataset paper: Soni and Demner-Fushman (2026), "A Dataset for Addressing Patient's Information Needs
+#   related to Clinical Course of Hospitalization", Scientific Data 13. DOI 10.1038/s41597-026-06639-z
+# Shared-task overviews: Soni, Gayen and Demner-Fushman (2025), BioNLP 2025, DOI 10.18653/v1/2025.bionlp-1.34;
+#   Soni and Demner-Fushman (2026), CL4Health @ LREC 2026, DOI 10.63317/3nmxw7vuu7mn
+#   (https://aclanthology.org/2026.cl4health-1.23/). Task page: https://archehr-qa.github.io/
+# Dataset: PhysioNet, https://doi.org/10.13026/zzax-sy62 (credentialed access: sign up and complete the
+#   required training). The notes derive from MIMIC and may not be redistributed, so the eight cases in
+#   sample-data.json are illustrative cases written for this design. They are not ArchEHR-QA cases.
+#
+# Protocol (2025 overview, Section 3, and 2026 overview, Section 3; item numbers in the quote removed): each case holds "a free-text patient
+#   question; a clinician-interpreted question; a sentence-segmented clinical note excerpt; sentence-level
+#   relevance annotations for the note sentences (essential, supplementary, or not relevant); a
+#   clinician-authored reference answer; sentence-level answer-to-evidence alignments; and one or more
+#   clinical specialty labels." Each sentence "is manually annotated to mark its importance in answering the
+#   question as 'essential' (must be cited in the answer), 'supplementary' (may be cited to provide support),
+#   or 'not-relevant' (should not be cited)." The alignments are many-to-many: one answer sentence may be
+#   supported by several note sentences and one note sentence by several answer sentences.
+#
+# Annotators (Scientific Data article, Methods): "Alignment and sentence labeling was performed by the
+#   authors and reviewed by a licensed clinician, who revised the annotations as needed and authored
+#   an answer." Licensed clinicians hired through Centaur Labs reviewed and updated the relevance labels
+#   and composed the roughly 75-word reference answers. The published release has 134 cases. Annotators
+#   here are not clinicians, so treat the output as practice data, not as a replacement for that review.
+#
+# Adaptations:
+#  - The annotator marks note sentences as essential or supplementary. A sentence left unmarked is
+#    not-relevant, which is how the dataset's third label is represented here.
+#  - span_units snaps each selection to a whole numbered sentence, using the item's own sentences list.
+#  - The alignment between answer sentences and note sentences is entered as free text (for example
+#    "A1: 1, 4"). The dataset stores it as a mapping from answer sentence to note sentence IDs.
+#  - The clinician-interpreted question and the specialty label are shown as context. The authors'
+#    release also asks for the clinician question to be written from the patient question (Subtask 1),
+#    which is not part of this design.
+annotation_task_name: "ArchEHR-QA note evidence"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 2
+instance_display:
+  fields:
+    - {key: patient_question, type: text, label: "Patient question"}
+    - {key: clinician_question, type: text, label: "Clinician-interpreted question"}
+    - {key: specialty, type: text, label: "Clinical specialty"}
+    - {key: text, type: text, label: "Clinical note excerpt (numbered sentences)", span_target: true}
+    - {key: reference_answer, type: text, label: "Reference answer (clinician-authored)"}
+  layout: {direction: vertical, gap: 10px}
+annotation_instructions: |
+  Read the patient's question and the clinician's version of it, then read the numbered note sentences.
+  Mark each sentence as essential if the answer must cite it, or supplementary if the answer may cite it for support. Leave a sentence unmarked if it should not be cited.
+  Then say which note sentences support each sentence of the reference answer.
+annotation_schemes:
+  - annotation_type: span
+    name: relevance
+    description: "Mark the note sentences that answer the question. Unmarked sentences are not relevant."
+    target_field: text
+    span_units:
+      field: sentences
+    labels:
+      - name: essential
+        tooltip: "Must be cited in the answer"
+      - name: supplementary
+        tooltip: "May be cited to provide support"
+  - annotation_type: text
+    name: alignment
+    description: "For each answer sentence (A1, A2, ...), list the note sentence numbers that support it, for example A1: 1, 4."
+    multiline: true
+    rows: 4

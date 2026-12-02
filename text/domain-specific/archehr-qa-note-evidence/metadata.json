@@ -1,0 +1,32 @@
+{
+  "title": "ArchEHR-QA Clinical Note Evidence",
+  "description": "Mark the clinical note sentences that answer a patient's question with sentence-snapped spans, after ArchEHR-QA. All eight cases are illustrative.",
+  "overview": [
+    "ArchEHR-QA is a dataset of patient questions about a hospital stay, each paired with a sentence-segmented excerpt from the clinical note, sentence-level relevance labels, and a clinician-written answer. Soni and Demner-Fushman published the dataset in Scientific Data in 2026 after running the task as shared tasks at BioNLP 2025 and at CL4Health at LREC 2026. The authors aligned and labeled the sentences, and licensed clinicians reviewed the relevance labels and wrote the answers of roughly 75 words. The published release has 134 cases.",
+    "Each note sentence is labeled essential (must be cited in the answer), supplementary (may be cited to provide support), or not-relevant (should not be cited). The design reproduces that sentence labeling with a span scheme. The span_units option snaps every selection to a whole numbered sentence, and a sentence left unmarked counts as not-relevant. The answer-to-note alignment is entered as free text, because the dataset stores the alignment as a mapping from answer sentences to note sentences and the design keeps the entry simple. The annotators here are not clinicians, so the output is practice data and not a substitute for clinician review. The design needs Potato 2.15.0 or later (span_units).",
+    "The dataset notes derive from MIMIC and come with PhysioNet credentialed access, so no dataset row is copied. The eight cases are illustrative cases written for the showcase. No model_training block is included, because no registered Potato trainer consumes the label set."
+  ],
+  "datasetStats": [
+    {"label": "Cases in the published release", "value": "134"},
+    {"label": "Relevance labels", "value": "essential, supplementary, not-relevant"},
+    {"label": "Reference answer length", "value": "about 75 words"},
+    {"label": "Items in this design", "value": "8 illustrative cases"}
+  ],
+  "category": "text",
+  "annotationTypes": ["span", "text"],
+  "domain": ["Clinical NLP", "Patient Communication", "Electronic Health Records"],
+  "useCase": ["Evidence Sentence Selection", "Patient Question Answering", "Answer Attribution"],
+  "tags": ["archehr-qa", "clinical notes", "patient questions", "span units", "evidence alignment", "bionlp 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Soni and Demner-Fushman, Scientific Data 2026",
+  "paperUrl": "https://doi.org/10.1038/s41597-026-06639-z",
+  "datasetUrl": "https://doi.org/10.13026/zzax-sy62",
+  "doi": "10.1038/s41597-026-06639-z",
+  "datasetDoi": "10.13026/zzax-sy62",
+  "citation": "@article{Soni_2026,\n  title = {A Dataset for Addressing Patient’s Information Needs related to Clinical Course of Hospitalization},\n  volume = {13},\n  ISSN = {2052-4463},\n  url = {http://dx.doi.org/10.1038/s41597-026-06639-z},\n  DOI = {10.1038/s41597-026-06639-z},\n  number = {1},\n  journal = {Scientific Data},\n  publisher = {Springer Science and Business Media LLC},\n  author = {Soni, Sarvesh and Demner-Fushman, Dina},\n  year = {2026},\n  month = feb\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
