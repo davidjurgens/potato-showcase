@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# CapMIT1003: click-contingent image exploration while captioning (arXiv 2024)
+# Requires Potato 2.15.0 or later (click_reveal).
+#
+# Paper:   Zanca, Zugarini, Dietz, Altstidl, Turban Ndjeuha, Schwinn and Eskofier, "Caption-Driven
+#          Explorations: Aligning Image and Text Embeddings through Human-Inspired Foveated Vision",
+#          arXiv 2408.09948, doi 10.48550/arXiv.2408.09948 (an arXiv preprint)
+# Data:    https://huggingface.co/datasets/azugarini/CapMIT1003 (no license on the card; the stimuli are
+#          MIT1003 images). The eight photographs here are CC0 images from Wikimedia Commons, credited in
+#          the "credit" field and checked on each file page, so no CapMIT1003 item or image is copied.
+# Protocol (paper section 2): a web application "presents images from MIT1003 to participants and prompts
+#          them to provide captions while performing click-contingent image explorations". "A click will
+#          reveal information in an area corresponding to two degrees of visual angle, to simulate
+#          foveated vision. Participants can click up to 10 times, before providing a caption. We
+#          instructed users to describe the content of the image with 'one or two sentences', in
+#          English."
+# Adaptation (radius): the paper gives a window of two degrees of visual angle but no screen size, image
+#          size or viewing distance, so the pixel radius cannot be recovered. Radius 0.05 (a fraction of
+#          the image width, and the click_reveal default) is this design's own choice and is NOT claimed
+#          to equal two degrees. The click_reveal docs give radius = D * tan(a / 2) / W for an image W cm
+#          wide seen from D cm, where a is the window width in degrees. For a = 2, W = 30 and D = 60 that
+#          gives about 0.035. A web page does not control viewing distance, so set the radius for your
+#          own setup.
+# Other adaptations: the paper's collection protocol cites an earlier work for the click interface, which
+#          this design does not read. Images are illustrative cafe scenes, not MIT1003 stimuli.
+annotation_task_name: "Click-contingent captioning"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: credit
+      type: text
+      label: "Photo credit"
+
+annotation_schemes:
+  - annotation_type: click_reveal
+    name: attention
+    description: "The image is blurred. Click the places you want to see clearly, up to 10 times, then write the caption."
+    source_field: image
+    blur: 24
+    radius: 0.05
+    max_clicks: 10
+    min_clicks: 1
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: caption
+    description: "Describe the content of the image in one or two sentences, in English."
+    multiline: true
+    rows: 2
+    cols: 60
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Click up to 10 points on the blurred image to reveal them, then describe the image in one or two
+  sentences. A click cannot be taken back. Each click reveals a circle with a radius of 5 percent of the
+  image width, a setting chosen for this demo. The paper's window is two degrees of visual angle, and
+  the radius for a given screen and viewing distance is D * tan(a / 2) / W, with D the viewing distance,
+  W the image width on screen, and a the window width in degrees.

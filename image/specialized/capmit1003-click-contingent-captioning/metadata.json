@@ -1,0 +1,67 @@
+{
+  "title": "CapMIT1003 Click-Contingent Image Captioning",
+  "description": "Reveal a blurred image with up to 10 clicks, then caption it, using click_reveal and text on eight CC0 Commons photographs instead of the MIT1003 images.",
+  "overview": [
+    "CapMIT1003 is a dataset of captions paired with click-contingent image explorations, collected by Zanca and colleagues and described in an arXiv preprint from 2024. A web application showed images from MIT1003 to participants and asked for captions while they explored the image through clicks. Each click revealed an area corresponding to two degrees of visual angle, to simulate foveated vision, and participants could click up to 10 times before writing a caption. Participants were told to describe the content of the image in one or two sentences, in English. The paper does not say who the participants were, and it reports 27,865 clicks on 4,573 observations over 153 sessions. The paper names no venue, and the dataset card has no license.",
+    "This design reproduces that flow with the click_reveal scheme followed by a text scheme. The image is shown blurred, each click shows a sharp circle, and the clicks are stored with position and time. The radius is an adaptation. The paper gives a two-degree window but no screen size, image size, or viewing distance, so the radius of 0.05 of the image width is the design's own choice and the click_reveal default. The design does not claim that value equals two degrees. The click_reveal docs give radius = D * tan(a / 2) / W for an image W wide viewed from distance D, with a the window width in degrees, and the formula appears in the task instructions.",
+    "The eight sample images are CC0 photographs of cafe scenes from Wikimedia Commons by Nicolas Vigier and Willem van de Poll, each checked on its file page, and are not MIT1003 stimuli. The paper's click interface cites an earlier work that this design does not read. The design requires Potato 2.15.0 or later."
+  ],
+  "datasetStats": [
+    {
+      "label": "Click limit",
+      "value": "Up to 10 clicks per image"
+    },
+    {
+      "label": "Revealed window in the paper",
+      "value": "Two degrees of visual angle"
+    },
+    {
+      "label": "Caption length",
+      "value": "One or two sentences, in English"
+    },
+    {
+      "label": "Sample images",
+      "value": "8 CC0 Wikimedia Commons photographs"
+    },
+    {
+      "label": "Radius in this design",
+      "value": "0.05 of the image width (own choice, not two degrees)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "click_reveal",
+    "text"
+  ],
+  "domain": [
+    "vision science",
+    "image captioning"
+  ],
+  "useCase": [
+    "attention collection",
+    "click-contingent exploration",
+    "image captioning"
+  ],
+  "tags": [
+    "capmit1003",
+    "mit1003",
+    "foveated vision",
+    "click reveal",
+    "image captioning",
+    "human attention"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Zanca et al., arXiv 2024",
+  "paperUrl": "https://arxiv.org/abs/2408.09948",
+  "datasetUrl": "https://huggingface.co/datasets/azugarini/CapMIT1003",
+  "doi": "10.48550/arXiv.2408.09948",
+  "citation": "@misc{zanca2024capmit1003,\n  doi = {10.48550/ARXIV.2408.09948},\n  url = {https://arxiv.org/abs/2408.09948},\n  author = {Zanca, Dario and Zugarini, Andrea and Dietz, Simon and Altstidl, Thomas R. and Ndjeuha, Mark A. Turban and Schwinn, Leo and Eskofier, Bjoern},\n  title = {Caption-Driven Explorations: Aligning Image and Text Embeddings through Human-Inspired Foveated Vision},\n  publisher = {arXiv},\n  year = {2024}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
