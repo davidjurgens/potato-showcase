@@ -1,0 +1,65 @@
+{
+  "title": "BeLAS Repetitions in Autistic Children's Speech",
+  "description": "Mark utterances in French and Dutch transcripts and link each repetition to its source, using span and span_link schemes. Items are illustrative.",
+  "overview": [
+    "The Belgian Language in Autism Study (BeLAS) recorded 14 French-speaking and 15 Dutch-speaking children aged 2 to 6 with an autism diagnosis. Federica Beccaria, Marie Kolenberg, Pierre Labendzki, the BeLAS Consortium, Inge Zink, and Mikhail Kissine used 760 minutes of the recordings to study direct repetitions and self-repetitions, in a paper at the RaPID workshop at LREC 2026. The paper's goal is automatic detection, and the manual coding provides the reference.",
+    "The paper defines a direct repetition as a unit within 10 seconds of the source clause that shares at least one content word with it, whatever the morphology. A self-repetition is an exact reiteration of material from the child's own speech. Coders marked these on audio in Praat, and two coders agreed on 10 percent of the files with Cohen's kappa of 0.84 for direct repetitions and 0.82 for self-repetitions. The paper does not say who the coders were or how they were trained.",
+    "The design shows a timestamped transcript instead of audio. A span scheme marks each child and other-speaker unit, and a span_link scheme draws a direct_repetition or self_repetition link from the repeating unit to its source. The recordings and transcripts of the children are not released, so every item is illustrative. Two items are the paper's own Dutch and French examples, and eight are short exchanges written for this design with invented timestamps. The Dutch and French lines need a check by a native reader."
+  ],
+  "datasetStats": [
+    {
+      "label": "Children in the study",
+      "value": "29 (14 French-speaking, 15 Dutch-speaking), aged 2 to 6"
+    },
+    {
+      "label": "Audio coded",
+      "value": "760 minutes"
+    },
+    {
+      "label": "Agreement on 10 percent of files",
+      "value": "Cohen's kappa 0.84 (direct repetitions), 0.82 (self-repetitions)"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative items, 2 from the paper's examples"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "span_link"
+  ],
+  "domain": [
+    "Clinical Child Language",
+    "Autism",
+    "Speech Disorders"
+  ],
+  "useCase": [
+    "Repetition Coding",
+    "Linguistic Resource Creation"
+  ],
+  "tags": [
+    "belas",
+    "autism",
+    "echolalia",
+    "repetition",
+    "child speech",
+    "french",
+    "dutch",
+    "span link"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Beccaria et al., RaPID workshop at LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.rapid-1.12/",
+  "datasetUrl": "https://aclanthology.org/2026.rapid-1.12/",
+  "doi": "10.63317/4eo4uey3z8kj",
+  "citation": "@inproceedings{Beccaria_2026,\n  series = {LREC},\n  title = {Automatic Detection of Direct and Self-Repetitions in Naturalistic Speech Recordings of French- and Dutch-Speaking Autistic Children},\n  ISSN = {2522-2686},\n  url = {http://dx.doi.org/10.63317/4eo4uey3z8kj},\n  DOI = {10.63317/4eo4uey3z8kj},\n  booktitle = {Proceedings of the Sixth Resources and ProcessIng of linguistic, para-linguistic and extra-linguistic Data from people with various forms of cognitive/psychiatric/developmental impairments in cooperation with the MENTAL.ai consortium},\n  publisher = {European Language Resources Association (ELRA)},\n  author = {Beccaria, Federica and Kolenberg, Marie and Labendzki, Pierre and Zink, Inge and Kissine, Mikhail},\n  year = {2026},\n  month = May,\n  pages = {146--156},\n  collection = {LREC}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

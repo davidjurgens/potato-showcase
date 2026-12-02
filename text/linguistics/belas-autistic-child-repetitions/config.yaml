@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# BeLAS: direct repetitions and self-repetitions in the speech of autistic children
+# Paper: Beccaria, Kolenberg, Labendzki, BeLAS Consortium, Zink and Kissine, "Automatic Detection
+#   of Direct and Self-Repetitions in Naturalistic Speech Recordings of French- and Dutch-Speaking
+#   Autistic Children", RaPID workshop, LREC 2026, pp. 146-156.
+#   DOI 10.63317/4eo4uey3z8kj; ACL Anthology 2026.rapid-1.12.
+# Data: the Belgian Language in Autism Study (BeLAS) recordings of 14 French- and 15 Dutch-speaking
+#   children aged 2 to 6 with an autism diagnosis. The paper says the coding protocol is in an OSF
+#   repository and does not state that the recordings or transcripts are released. This design
+#   therefore carries no study data.
+# Sample items: the two examples printed in the paper (Dutch example 1, French example 2) and
+#   eight short exchanges written for this design. Timestamps are invented.
+#
+# Protocol quoted from the paper (section 2.1):
+#   - "Direct repetitions were defined as linguistic units occurring within a maximum of 10
+#     seconds of the source clause, sharing at least one content word irrespective of
+#     morphological changes."
+#   - "Self-repetitions were defined as exact reiterations of segments from the child's own
+#     language productions." Of the French examples 2a, 2b and 2c, "2a and 2b are considered
+#     self-repetitions, but 2a and 2c are not, since not all the material of 2a is repeated."
+#   - Coders worked in Praat on 760 minutes of audio. For 10 percent of the files, two coders
+#     reached 95.5 percent agreement on direct repetitions (Cohen's kappa 0.84) and 99.4 percent
+#     on self-repetitions (kappa 0.82).
+#
+# Adaptations:
+#   - The paper's coders marked intervals on audio in Praat. Here a transcript with timestamps is
+#     shown, the units are marked as spans, and each repetition is a link from the repeating unit
+#     to its source.
+#   - The paper's coding protocol on OSF is not quoted beyond the definitions above.
+
+annotation_task_name: "Repetitions in the speech of autistic children (BeLAS protocol)"
+
+task_dir: .
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Mark each utterance that matters for the coding as a unit, saying who produced it.
+  Then link a repeated unit to its source. A direct repetition is a child unit that comes within
+  10 seconds of another speaker's unit and shares at least one content word with it, in any
+  inflected form. A self-repetition is an exact reiteration of the child's own earlier unit.
+  A unit that repeats only part of an earlier one is not a self-repetition.
+
+annotation_schemes:
+  - annotation_type: span
+    name: units
+    description: "Highlight each utterance and say who produced it"
+    labels:
+      - name: child_unit
+        tooltip: "an utterance by the child"
+        color: "#6E56CF"
+      - name: other_speaker_unit
+        tooltip: "an utterance by another speaker"
+        color: "#0891b2"
+
+  - annotation_type: span_link
+    name: repetitions
+    description: "Link each repeated unit to its source"
+    span_schema: units
+    link_types:
+      - name: direct_repetition
+        directed: true
+        allowed_source_labels: [child_unit]
+        allowed_target_labels: [other_speaker_unit]
+        color: "#dc2626"
+      - name: self_repetition
+        directed: true
+        allowed_source_labels: [child_unit]
+        allowed_target_labels: [child_unit]
+        color: "#f59e0b"
+    visual_display:
+      enabled: true
+      arc_position: above
+      show_labels: true
