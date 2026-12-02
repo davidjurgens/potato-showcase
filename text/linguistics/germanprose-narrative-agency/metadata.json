@@ -1,0 +1,64 @@
+{
+  "title": "GermAnProse Narrative Events and Character Agency",
+  "description": "Mark German verb phrases with event type, verb class, and character agency, plus mentions and speech, using span attributes. Passages are from Krambambuli.",
+  "overview": [
+    "GermAnProse is a multi-phenomenon dataset of short German prose for computational literary analysis, published by Hans Ole Hatzel, Haimo Stiemer, Evelyn Gius, and Chris Biemann at the 10th SIGHUM workshop on Computational Linguistics for Cultural Heritage, Social Sciences, Humanities and Literature in 2026. The agency, mention, and direct-speech annotations were made in the tool CATMA by students of literary studies, working as student assistants, and by researchers who are co-authors of the paper. At least two annotators covered each text, and a further annotator reconciled their inconsistencies into the gold standard. The narrativity and verb-class annotations come from earlier work and have a single annotator, so this design asks annotators to supply all of them as an adaptation.",
+    "The annotation unit is the verb phrase, which carries one of four event types (change of state, process, state, or non-event), one of fifteen verb classes (as counted in the paper), and the characters who take part as agentive, low-agency, or passive. The design adds character mentions with canonical names and direct speech with a speaker. A span scheme holds the event type as the label, and span attributes hold the verb class and the three agency roles. Span attributes need Potato 2.15.0 or later.",
+    "The sample passages are sentences from Krambambuli by Marie von Ebner-Eschenbach (1896), one of the four texts in the release. The text is out of copyright and no annotation from the release is used. The paper counts fifteen verb classes, and the release uses fourteen tag strings, which are the options here. The paper does not give English glosses for them. Plot keyness, scenes, and audiobook timing are not annotated."
+  ],
+  "datasetStats": [
+    {
+      "label": "Event types",
+      "value": "4"
+    },
+    {
+      "label": "Verb classes",
+      "value": "15"
+    },
+    {
+      "label": "Texts in the release",
+      "value": "4"
+    },
+    {
+      "label": "Sample passages in this design",
+      "value": "10 passages from Krambambuli (1896), no release annotations"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "Computational Literary Studies",
+    "German Literature",
+    "Digital Humanities"
+  ],
+  "useCase": [
+    "Narrativity Annotation",
+    "Character Agency",
+    "Span Annotation"
+  ],
+  "tags": [
+    "germanprose",
+    "german",
+    "narrative",
+    "character agency",
+    "literary analysis",
+    "krambambuli",
+    "span attributes"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Hatzel et al., SIGHUM 2026",
+  "paperUrl": "https://aclanthology.org/2026.latechclfl-1.25/",
+  "datasetUrl": "https://github.com/forTEXT/GermAnProse",
+  "doi": "10.18653/v1/2026.latechclfl-1.25",
+  "citation": "@inproceedings{hatzel-etal-2026-narrative-short,\n    title = \"Narrative in Short {G}erman Prose: A Multi-Phenomenon Dataset for Computational Literary Analysis\",\n    author = \"Hatzel, Hans Ole  and\n      Stiemer, Haimo  and\n      Gius, Evelyn  and\n      Biemann, Chris\",\n    editor = \"Alves, Diego  and\n      Bizzoni, Yuri  and\n      Degaetano-Ortlieb, Stefania  and\n      Kazantseva, Anna  and\n      Pagel, Janis  and\n      Szpakowicz, Stan\",\n    booktitle = \"Proceedings of the 10th Joint {SIGHUM} Workshop on Computational Linguistics for Cultural Heritage, Social Sciences, Humanities and Literature 2026\",\n    month = mar,\n    year = \"2026\",\n    address = \"Rabat, Morocco\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.latechclfl-1.25/\",\n    doi = \"10.18653/v1/2026.latechclfl-1.25\",\n    pages = \"257--265\",\n    ISBN = \"979-8-89176-373-9\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

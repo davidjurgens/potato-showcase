@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# GermAnProse: character mentions, direct speech, narrativity and character agency in short German prose (SIGHUM 2026)
+# Requires Potato 2.15.0 or later (span attributes).
+#
+# Paper:   Hatzel, Stiemer, Gius and Biemann, "Narrative in Short German Prose: A Multi-Phenomenon Dataset for
+#          Computational Literary Analysis", Proceedings of SIGHUM 2026, pages 257-265,
+#          https://aclanthology.org/2026.latechclfl-1.25/ (doi 10.18653/v1/2026.latechclfl-1.25).
+# Data:    https://github.com/forTEXT/GermAnProse (four texts as JSON standoff annotations; the repository states no
+#          licence). The passages in sample-data.json are sentences of Krambambuli by Marie von Ebner-Eschenbach (1896),
+#          an out-of-copyright text that is one of the four in the release. No annotation from the release is used.
+# Protocol (paper section 3): the annotation unit is the verb phrase, "each annotation semantically describing the
+#          finite verb in a phrase". Narrativity (section 3.1.1): "each finite verb in the texts is annotated as
+#          expressing one of four event types: change of state, process, state, or non-event", in order of decreasing
+#          narrativity. Semantic verb classes (3.1.2): "one of fifteen verb classes such as communication, emotion,
+#          location, change, or perception". Characters in Action, ChiA (3.5): character mentions, direct speech, and
+#          agency, where agency distinguishes "agentive", "low-agency" and "passive" participants. "All three tags are
+#          linked to their corresponding characters"; mentions carry a canonical character name, and the special
+#          characters "background character" and "crowd" cover non-specific people and groups. Text inside speech acts
+#          is not considered for agency annotations. A phrase may have no participants.
+# Annotators: students of literary studies (student assistants) and co-author researchers, in CATMA; at least two per
+#          text, with a further annotator reconciling them into gold. Narrativity and verb classes come from earlier work.
+# Adaptations: the paper's tool was CATMA, and narrativity and verb classes were not annotated by this group. Here the verb-phrase
+#          span carries the event type as its label, and verb class and the three agency roles as attributes. The roles
+#          take comma-separated canonical character names. The paper counts fifteen verb classes; the release's JSON uses
+#          fourteen tag strings (checked across all four texts), which are the options. English glosses are not given in the paper's text. Plot keyness, scenes and audiobook
+#          timing are not annotated here.
+
+annotation_task_name: "GermAnProse narrative annotation"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: passage
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: work
+      type: text
+      label: "Work"
+    - key: passage
+      type: text
+      label: "Passage"
+      span_target: true
+
+annotation_schemes:
+  - annotation_type: span
+    name: verb_phrases
+    description: "Mark each verb phrase with its event type, then set its verb class and the characters taking part."
+    labels:
+      - name: change_of_state
+        tooltip: "Most eventful. A change of state."
+      - name: process
+        tooltip: "An ongoing activity or process."
+      - name: state
+        tooltip: "A state."
+      - name: non_event
+        tooltip: "Descriptive passages, questions and counterfactual statements that denote no event in the fictional world."
+    attributes:
+      - name: verb_class
+        type: select
+        required: true
+        options: [Allgemein, Lokation, Kognition, Kommunikation, Veraenderung, Perzeption, Gefuehl, Gesellschaft, Kontakt, Besitz, Koerperfunktion, Schoepfung, Verbrauch, Konkurrenz]
+        description: "Semantic class of the finite verb (GermaNet semantic field)"
+      - name: agentive
+        type: text
+        description: "Characters acting intentionally and in control, comma-separated canonical names"
+      - name: low_agentive
+        type: text
+        description: "Characters whose action is involuntary or imagined, comma-separated canonical names"
+      - name: passive
+        type: text
+        description: "Characters merely affected by the event, comma-separated canonical names"
+
+  - annotation_type: span
+    name: character_mentions
+    description: "Mark every mention of an individual character and give the character's canonical name."
+    labels:
+      - name: name
+        tooltip: "A proper name"
+      - name: appellative
+        tooltip: "A common noun or title that refers to the character"
+      - name: pronoun
+        tooltip: "A pronoun that refers to the character"
+    attributes:
+      - name: character
+        type: text
+        required: true
+        description: "Canonical name of the character, or background character, or crowd"
+
+  - annotation_type: span
+    name: direct_speech
+    description: "Mark each stretch of direct speech and name its speaker."
+    labels:
+      - name: direct_speech
+        tooltip: "Text inside a speech act"
+    attributes:
+      - name: speaker
+        type: text
+        required: true
+        description: "Canonical name of the speaking character"
+
+annotation_instructions: |
+  Work through the passage in three passes. First mark each verb phrase, one finite verb per phrase, choose its
+  event type and verb class, and enter the characters who take part in it as agentive, low-agency or passive.
+  Then mark every mention of an individual character, using a canonical name so that "Hopp" and "er" point to the
+  same character. Collective references such as "the three friends" are split into individual characters, and
+  unspecific people or groups are background character or crowd. Last, mark direct speech and its speaker. Words
+  inside direct speech are not given agency.
