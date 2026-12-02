@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# MultiHiertt ambiguity: source and degree of ambiguity in questions about financial reports (FinNLP 2026)
+#
+# Paper:   Rook, Arrington, Strzalkowski and Bunescu, "Characterizing Ambiguity in Financial Document Question Answering",
+#          Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing, 2026, pages 441-453,
+#          https://aclanthology.org/2026.finnlp-1.37/ (ACL Anthology bib doi 10.18653/2026.finnlp-1.37).
+# Data:    https://github.com/shmewtep/MultihierttAmbig, "a subset of the MultiHiertt hybrid document/tabular QA dataset,
+#          annotated with further ambiguity labeling". The README gives an MIT license for the base MultiHiertt questions and states none for the ambiguity annotations, so none of its items are used.
+#          The ten questions, text passages and tables in sample-data.json were written for this design.
+# Protocol (paper sections 4 and 5.1): "we sampled ~200 pairs [from MultiHiertt], annotating according to our ambiguity
+#          dimensions and providing a text description of the precise source of ambiguity". Source (section 4.1):
+#            Query ambiguity: "The query has multiple interpretations; all of which can be answered for any given document."
+#            Data ambiguity: "The query has multiple interpretations, and the document's structure or content determines
+#              which interpretations are answerable."
+#            Both (Query and Data): "The query has multiple interpretations. Some interpretations are answerable for any
+#              given document, and for at least one interpretation, whether it is answerable depends on the specific document."
+#          Degree (section 4.2):
+#            Unambiguous: "There are no conditions unstated in the query that, when changed, also change the correct answer
+#              or add additional interpretations."
+#            Inferable (representational): "Multiple interpretations align with the user's broad intent, and would be
+#              acceptable to most human interlocutors", for example the same rate written as a range or a difference.
+#            Inferable (pragmatic): "One or more technically correct answers coexist with the clearly intended one, and domain
+#              knowledge or communicative context strongly favors the intended read".
+#            Ambiguous: "There are multiple interpretations of user intent, each which differing answers."
+# Annotators: the paper does not say who labeled the questions. Its limitations section says the labeling relied on secondary
+#          financial data and not on financial experts, and reports no inter-annotator agreement. The released set holds 217 questions
+#          (73 unambiguous, 31 and 42 inferable, 71 ambiguous, Tables 2 and 3), after unambiguous samples were added to the ~200 sampled.
+#          Several items here follow the paper's own worked examples (the "Granted - Exercised" dash, gross and net CET1 capital, the
+#          train-speed range, the office charge-off rate) with new numbers.
+# Adaptations: the paper also assigns each question a type from the AT-CoT and CLAMBER taxonomies, which is left out because
+#          the type lists are not reproduced in the paper's text. The source question has no value for an unambiguous
+#          question in the paper, so "Not applicable" is added to it. Reports are shown as a short text passage and one
+#          table, where MultiHiertt reports are full documents with several tables.
+
+annotation_task_name: "Financial QA ambiguity"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: question
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: report_text
+      type: text
+      label: "Report text"
+    - key: report_table
+      type: spreadsheet
+      label: "Report table"
+      display_options:
+        show_headers: true
+        compact: true
+    - key: question
+      type: text
+      label: "Question"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: ambiguity_degree
+    description: "How ambiguous is the question, given this report?"
+    labels:
+      - "Unambiguous"
+      - "Inferable (representational)"
+      - "Inferable (pragmatic)"
+      - "Ambiguous"
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: ambiguity_source
+    description: "Where does the ambiguity come from?"
+    labels:
+      - "Query"
+      - "Data"
+      - "Both (query and data)"
+      - "Not applicable (unambiguous)"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: ambiguity_description
+    description: "Describe the precise source of the ambiguity, or write 'none'."
+    multiline: true
+    rows: 3
+    cols: 60
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Read the question against the report. Ask whether a condition the question leaves unstated would change the
+  correct answer if it were changed. Query ambiguity could be fixed by rewriting the question. Data ambiguity
+  depends on this document, which may hold gross and net values, missing years or overlapping subcategories.
+  Representational ambiguity is a matter of how the same answer is written, and pragmatic ambiguity is a
+  technically correct reading that the context makes unhelpful.

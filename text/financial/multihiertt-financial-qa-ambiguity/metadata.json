@@ -1,0 +1,67 @@
+{
+  "title": "MultiHiertt Ambiguity in Financial Report Questions",
+  "description": "Rate the degree and source of ambiguity in questions about financial report tables, using radio, text, and a spreadsheet display. Items are illustrative.",
+  "overview": [
+    "Rook, Arrington, Strzalkowski, and Bunescu relabeled a subset of MultiHiertt, a question answering dataset over financial reports with several tables, for ambiguity. Each question carries the source of the ambiguity (query, data, or both), its degree, and a free-text description. The paper appeared at the FinNLP workshop in 2026.",
+    "The source and degree definitions are quoted from sections 4.1 and 4.2 of the paper. The paper does not name the annotators. Its limitations section says the labeling relied on secondary financial data rather than financial experts, and it reports no inter-annotator agreement. This design adds a Not applicable option to the source question for unambiguous items, and leaves out the second labeling with question types from the AT-CoT and CLAMBER taxonomies.",
+    "The ten questions, passages, and tables are illustrative, because the repository README states no license for the ambiguity annotations. Several follow the paper's own worked examples, such as the Granted - Exercised dash and gross against net capital, with new numbers. Each report is shown as a short passage and one table in the spreadsheet display, where MultiHiertt reports are full documents with several tables. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Questions in the released set",
+      "value": "217"
+    },
+    {
+      "label": "Unambiguous",
+      "value": "73"
+    },
+    {
+      "label": "Inferable (representational and pragmatic)",
+      "value": "73"
+    },
+    {
+      "label": "Ambiguous",
+      "value": "71"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 illustrative questions"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Finance",
+    "Financial Reports",
+    "Question Answering"
+  ],
+  "useCase": [
+    "Ambiguity Labeling",
+    "Table Question Answering",
+    "Dataset Quality"
+  ],
+  "tags": [
+    "multihiertt",
+    "ambiguity",
+    "financial qa",
+    "hybrid tabular text",
+    "finnlp 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Rook et al., FinNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.finnlp-1.37/",
+  "datasetUrl": "https://github.com/shmewtep/MultihierttAmbig",
+  "doi": "10.18653/2026.finnlp-1.37",
+  "citation": "@inproceedings{rook-etal-2026-characterizing,\n    title = \"Characterizing Ambiguity in Financial Document Question Answering\",\n    author = \"Rook, Kelsey  and\n      Arrington, Clare  and\n      Strzalkowski, Tomek  and\n      Bunescu, Razvan\",\n    editor = \"Huang, Jimin  and\n      Lee, Yongjae  and\n      Ananiadou, Sophia  and\n      Chen, Hsin-Hsi  and\n      Takamura, Hiroya  and\n      Chen, Chung-Chi\",\n    booktitle = \"Proceedings of the 11th Workshop on Financial Technology and Natural Language Processing\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.finnlp-1.37/\",\n    doi = \"10.18653/2026.finnlp-1.37\",\n    pages = \"441--453\",\n    ISBN = \"979-8-89176-466-8\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
