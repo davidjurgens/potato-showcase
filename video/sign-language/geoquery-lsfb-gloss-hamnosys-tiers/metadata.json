@@ -1,0 +1,77 @@
+{
+  "title": "GeoQuery-LSFB Gloss and HamNoSys Tiers for Belgian Sign Language",
+  "description": "Transcribe signed video with ID-gloss and HamNoSys text tiers for each hand using tiered_annotation. Videos are real LSFB clips, a stand-in for the corpus.",
+  "overview": [
+    "GeoQuery-LSFB extends the multilingual GeoQuery corpus with French Belgian Sign Language (LSFB), as described by De Vos, Meurant, Van Eecke, and Beuls at the 12th Workshop on the Representation and Processing of Sign Languages, held with LREC 2026. A native LSFB signer recorded 124 videos of LSFB expressions for the GeoQuery questions, and one expert transcriber annotated them in ELAN with French ID-glosses and HamNoSys phonetic transcriptions. The corpus is released under the GNU General Public License 2.0.",
+    "The design adds a sign-language transcription protocol to the showcase. The annotator watches a video and fills four tiers, a gloss tier and a HamNoSys tier for each hand, as in Figure 2 of the paper. Each tier holds typed text. The gloss tiers offer a lexicon as suggestions, the right-hand tier accepts new glosses as the paper's transcriber created nine, and the left-hand tier accepts only a suggested gloss. The paper treats both hands alike, so that difference is a demonstration of suggestions_only and not part of the protocol. Each HamNoSys segment is drawn inside a gloss segment, and the EAF export writes it as a reference annotation of that gloss, which takes the gloss's time span and matches the paper's copying of the segmentation.",
+    "The sample videos are not the corpus recordings, which carry the GPL license. They are five real LSFB announcements by the Federation francophone des sourds de Belgique, licensed CC BY 3.0 on Wikimedia Commons and hotlinked, so the signed content is COVID-19 information and not GeoQuery questions. The suggested glosses are a short sample printed in the paper, not the lex-LSFB lexicon. HamNoSys characters need a HamNoSys font on the annotator's machine, and the design adds no symbol palette. The design needs Potato 2.15.0 or later for text tiers."
+  ],
+  "datasetStats": [
+    {
+      "label": "Video recordings in the corpus",
+      "value": "124, 21 minutes 44 seconds in total"
+    },
+    {
+      "label": "Utterances",
+      "value": "250 in the main corpus, 4,519 in the augmented corpus"
+    },
+    {
+      "label": "Right-hand segments",
+      "value": "2,681"
+    },
+    {
+      "label": "Left-hand segments",
+      "value": "1,258"
+    },
+    {
+      "label": "Distinct lexicalized ID-glosses",
+      "value": "143"
+    },
+    {
+      "label": "Transcribers",
+      "value": "1 expert transcriber"
+    },
+    {
+      "label": "Sample videos in this design",
+      "value": "5 real LSFB clips, CC BY 3.0, not from the corpus"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "tiered_annotation"
+  ],
+  "domain": [
+    "Sign Language",
+    "Linguistics",
+    "French Belgian Sign Language"
+  ],
+  "useCase": [
+    "Sign Language Transcription",
+    "ID-Gloss Annotation",
+    "HamNoSys Transcription"
+  ],
+  "tags": [
+    "geoquery-lsfb",
+    "lsfb",
+    "hamnosys",
+    "id-gloss",
+    "elan",
+    "sign language",
+    "text tiers"
+  ],
+  "complexity": "advanced",
+  "paperReference": "De Vos et al., SignLang workshop at LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.signlang-1.11/",
+  "datasetUrl": "https://doi.org/10.5281/zenodo.19220833",
+  "doi": "10.63317/3beia2n27dp3",
+  "datasetDoi": "10.5281/zenodo.19220833",
+  "citation": "@inproceedings{De_Vos_2026, series={LREC}, title={GeoQuery-LSFB: A French Belgian Sign Language Corpus with Procedural Semantic Annotations}, ISSN={2522-2686}, url={http://dx.doi.org/10.63317/3beia2n27dp3}, DOI={10.63317/3beia2n27dp3}, booktitle={Proceedings of the LREC 2026 12th Workshop on the Representation and Processing of Sign Languages: Language in Motion}, publisher={European Language Resources Association (ELRA)}, author={De Vos, Liesbet and Meurant, Laurence and Van Eecke, Paul and Beuls, Katrien}, year={2026}, month=May, pages={100–112}, collection={LREC} }",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

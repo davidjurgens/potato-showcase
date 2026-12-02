@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (tiered_annotation text tiers: value_type, suggestions, suggestions_only).
+#
+# GeoQuery-LSFB: ID-gloss and HamNoSys tiers for French Belgian Sign Language (LSFB)
+# Paper: De Vos, Meurant, Van Eecke and Beuls, "GeoQuery-LSFB: A French Belgian Sign Language
+#   Corpus with Procedural Semantic Annotations", 12th Workshop on the Representation and
+#   Processing of Sign Languages at LREC 2026, pp. 100-112. DOI 10.63317/3beia2n27dp3;
+#   https://aclanthology.org/2026.signlang-1.11/
+# Dataset: https://doi.org/10.5281/zenodo.19220833 (Zenodo, GNU GPL 2.0). The corpus videos and
+#   ELAN files are not redistributed here because of that license.
+#
+# Protocol, from section 3 of the paper: an expert transcriber annotated each video recording in
+#   ELAN, first with French ID-glosses and then with HamNoSys phonetic transcriptions. "ID-gloss
+#   annotation layers were created for the left and right hands using glosses from the lex-LSFB
+#   lexical database." Five new ID-glosses were created for namesigns and four new regular
+#   ID-glosses (kilometre-carre, taille, me-dire, serrer). "A separate HamNoSys annotation layer
+#   was added for each hand. The segmentation of the layers was copied from the corresponding
+#   ID-gloss layers." Two-handed signs get an ID-gloss on both hands' gloss layers (PALM-UP and
+#   DANS in Figure 2), and their HamNoSys is transcribed once, in the dominant-hand layer, with the
+#   segment for the other hand left empty. Figure 2 of the paper shows four tiers (right-hand
+#   ID-gloss, right-hand HamNoSys, left-hand ID-gloss, left-hand HamNoSys). Glosses quoted in the
+#   paper include PALM-UP, DANS, FS:MISSISSIPPI, IL-Y-A, DS(BENT5):ETAT+, PT:DET/LOC(1)+, HAUT,
+#   QUOI, ville and riviere, with fs for fingerspelling, ds for depicting sign and pt for
+#   pointing sign.
+#
+# Media: five real LSFB videos from the Federation francophone des sourds de Belgique (FFSB),
+#   hosted on Wikimedia Commons under CC BY 3.0 and hotlinked (see the item text for each URL).
+#   They are announcements about COVID-19 signed in LSFB, not the GeoQuery utterances, so they
+#   are a declared stand-in for the corpus recordings. No annotation from the paper is shipped.
+#
+# Adaptations:
+#   - The paper's tiers are filled in ELAN, with a HamNoSys input palette and a font. Potato
+#     shows the tier names and values in the browser's own font. HamNoSys characters (Private Use
+#     Area code points) display only if the annotator's machine has a HamNoSys font, such as the
+#     font in the corpus release. Typing a HamNoSys string means pasting characters from the
+#     Hamburg input palette.
+#   - The right-hand gloss tier offers suggestions and accepts any typed value, because the paper
+#     created nine new glosses during annotation. The left-hand gloss tier sets
+#     suggestions_only: true to show the enforced-lexicon mode. The paper treats both hands
+#     alike, so the difference between the two tiers is a demonstration choice.
+#   - The suggestion list is a short sample of glosses printed in the paper and the lex-LSFB
+#     entries are not shipped. It does not contain the 143 distinct glosses of the corpus.
+#   - HamNoSys tiers are dependent tiers with constraint_type: symbolic_association. The page
+#     accepts a HamNoSys segment only inside a gloss segment, so the annotator draws it over the
+#     gloss's span, and the EAF export writes it as a reference annotation of that gloss, which
+#     takes the gloss's time span, as in "the segmentation was copied". Draw one HamNoSys segment
+#     per gloss segment.
+#   - The paper's tiers carry no labels. Potato's tiered_annotation draws segments on a timeline,
+#     and a text tier needs no labels, so each segment is named after its tier.
+#   - The procedural semantic representations (GeoQuery, FunQL and SQL), the other ten spoken
+#     languages and the 4519-utterance augmented corpus are not part of this design.
+
+annotation_task_name: "LSFB ID-gloss and HamNoSys tiers (GeoQuery-LSFB protocol)"
+
+task_dir: .
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+output_annotation_dir: annotation_output/
+export_annotation_format: eaf
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Watch the signed video. On each hand's gloss tier, draw one segment per sign and type its
+  ID-gloss in the Value box, then press Enter. Pick a gloss from the suggestions where one fits.
+  The right-hand tier also accepts a new gloss. The left-hand tier accepts only a suggested gloss.
+  Then draw a segment on the same hand's HamNoSys tier over the span of each gloss segment and type
+  the phonetic transcription. For a two-handed sign, give the gloss on both hands' gloss tiers,
+  transcribe the HamNoSys on the right-hand tier, and leave the left-hand HamNoSys tier empty for
+  that segment.
+
+annotation_schemes:
+  - annotation_type: tiered_annotation
+    name: lsfb_tiers
+    description: "Gloss and HamNoSys tiers for each hand"
+    source_field: video_url
+    media_type: video
+    tier_height: 60
+    show_tier_labels: true
+    zoom_enabled: true
+    playback_rate_control: true
+    tiers:
+      - name: rh_gloss
+        tier_type: independent
+        description: "Right-hand French ID-gloss (new glosses allowed)"
+        value_type: text
+        suggestions:
+          - palm-up
+          - dans
+          - il-y-a
+          - "ds(bent5):etat+"
+          - "pt:det/loc(1)+"
+          - haut
+          - quoi
+          - ville
+          - riviere
+          - un
+          - kilometre-carre
+          - taille
+          - me-dire
+          - serrer
+          - "fs:mississippi"
+          - "ns:texas"
+      - name: rh_hamnosys
+        tier_type: dependent
+        parent_tier: rh_gloss
+        constraint_type: symbolic_association
+        description: "Right-hand HamNoSys transcription"
+        value_type: text
+      - name: lh_gloss
+        tier_type: independent
+        description: "Left-hand French ID-gloss (suggested glosses only)"
+        value_type: text
+        suggestions:
+          - palm-up
+          - dans
+          - il-y-a
+          - "ds(bent5):etat"
+          - haut
+          - quoi
+          - ville
+          - riviere
+          - un
+        suggestions_only: true
+      - name: lh_hamnosys
+        tier_type: dependent
+        parent_tier: lh_gloss
+        constraint_type: symbolic_association
+        description: "Left-hand HamNoSys transcription"
+        value_type: text
