@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# MedErrBench: medical error detection, localization and correction
+#   Paper: Ma et al., Findings of ACL 2026, doi 10.18653/v1/2026.findings-acl.573 (https://aclanthology.org/2026.findings-acl.573/)
+#   Dataset: https://github.com/congboma/MedErrBench (MIT licence on the repository, HTTP 200)
+# Protocol (paper sections 3.2 to 3.5, Table 1, and the dataset README columns):
+#   The benchmark's record fields are Error Flag, Error Sentence ID, Error Type (ten clinician-defined
+#   categories, Table 1), Corrected Sentence, Difficulty ("Easy, Medium, or Hard") and Reasoning Type
+#   ("Factual Recall, Single-hop Reasoning, and Multi-hop Reasoning"). Errors were injected into notes
+#   (section 3.3); humans then verified and labelled them (section 3.5: three NLP researchers, then two clinicians per language).
+#   Error types: Diagnosis, Management, Treatment, Pharmacotherapy, Causal Organism/Pathogen,
+#   Lab/Serum Value Interpretation, Physiology, Histology, Anatomy, Epidemiology. Tooltips are the Table 1 definitions
+#   (Management reads "medical decision" there; Table S1 reads "clinical decision").
+# Adaptations: the paper does not publish an annotator-facing form. The paper's own error-detection task is the
+#   model task (appendix prompt), and its human stage verified injected errors. This design turns the record fields
+#   into a reviewer form for one person on one note, and the question wording is ours. The sentence is marked as a
+#   span instead of typed as a sentence ID. The "important medical words" attribute is left out.
+#   Sample notes are illustrative, written for this design (not rows of the dataset).
+annotation_task_name: MedErrBench Medical Error Review
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+annotation_codebook_url: ''
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+alert_time_each_instance: 10000000
+annotation_schemes:
+  - annotation_type: radio
+    name: error_flag
+    description: "Does this clinical note contain a medical error?"
+    labels:
+      - name: "Error present"
+        tooltip: "One sentence states something medically incorrect"
+      - name: "No error"
+        tooltip: "The note is medically correct"
+  - annotation_type: span
+    name: error_sentence
+    description: "Highlight the sentence that contains the error."
+    labels:
+      - name: "Erroneous sentence"
+        color: "#dc2626"
+    display_logic:
+      show_when:
+        - schema: error_flag
+          operator: equals
+          value: "Error present"
+  - annotation_type: radio
+    name: error_type
+    description: "Which kind of error is it?"
+    labels:
+      - name: "Diagnosis"
+        tooltip: "Failure to correctly identify the underlying condition based on medical presentation"
+      - name: "Management"
+        tooltip: "Inappropriate non-pharmacologic, non-surgical medical decision such as observation, monitoring, or disposition"
+      - name: "Treatment"
+        tooltip: "Inappropriate definitive intervention (surgical, procedural, or pharmacologic); distinct from general management"
+      - name: "Pharmacotherapy"
+        tooltip: "Incorrect drug selection, dosage, route, timing, interaction, or duration"
+      - name: "Causal Organism / Pathogen"
+        tooltip: "Misidentification of the causative microorganism in infectious disease"
+      - name: "Lab / Serum Value Interpretation"
+        tooltip: "Misreading or misapplying diagnostic thresholds, reference ranges, or derived values"
+      - name: "Physiology"
+        tooltip: "Misconception or misinterpretation of physiological principles (e.g., ECG, PFT)"
+      - name: "Histology"
+        tooltip: "Misinterpretation of tissue morphology, cellular structures, or microscopic patterns"
+      - name: "Anatomy"
+        tooltip: "Errors in anatomical structure, relation, or spatial understanding"
+      - name: "Epidemiology"
+        tooltip: "Misuse of statistical tools or misstatement of incidence, prevalence, or risk factors"
+    display_logic:
+      show_when:
+        - schema: error_flag
+          operator: equals
+          value: "Error present"
+  - annotation_type: text
+    name: corrected_sentence
+    description: "Write the medically correct version of the erroneous sentence."
+    multiline: true
+    rows: 3
+    cols: 60
+    display_logic:
+      show_when:
+        - schema: error_flag
+          operator: equals
+          value: "Error present"
+  - annotation_type: radio
+    name: difficulty
+    description: "How difficult is this case?"
+    labels:
+      - name: "Easy"
+      - name: "Medium"
+      - name: "Hard"
+  - annotation_type: radio
+    name: reasoning_type
+    description: "What kind of reasoning does the case require?"
+    labels:
+      - name: "Factual recall"
+      - name: "Single-hop reasoning"
+      - name: "Multi-hop reasoning"
+annotation_instructions: |
+  The notes in this task are illustrative, and some of them contain deliberately wrong medical statements. They are not clinical advice.
+  Read the clinical note. Decide whether one sentence is medically wrong. If so, mark that sentence,
+  choose the error type, and write the corrected sentence. Then rate the case difficulty and the reasoning it needs.
+site_dir: default

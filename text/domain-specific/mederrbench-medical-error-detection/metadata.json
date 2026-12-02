@@ -1,0 +1,65 @@
+{
+  "title": "MedErrBench Medical Error Detection and Correction",
+  "description": "Flag medical errors in clinical notes with radio, span, and text schemes plus display logic. Notes are illustrative and written for the design.",
+  "overview": [
+    "MedErrBench is a multilingual benchmark for detecting and correcting errors in clinical text, by Congbo Ma, Yichun Zhang, Yousef Al-Jazzazi, Ahamed Foisal, Laasya Sharma, Yousra Sadqi, Khaled Saleh, Jihad Mallat, and Farah E. Shamout. The paper appeared in Findings of ACL 2026. Errors fall into ten clinician-defined types, from Diagnosis and Management to Histology, Anatomy, and Epidemiology. Each record also carries a difficulty level (Easy, Medium, or Hard) and a reasoning type (Factual Recall, Single-hop Reasoning, or Multi-hop Reasoning). Errors were injected into notes, then verified by three NLP researchers and by two clinicians per language.",
+    "The paper does not publish an annotator-facing form, so the design turns the record fields into a reviewer form. A radio scheme flags whether a note holds an error. Display logic then reveals a span scheme for the erroneous sentence, a radio scheme for the error type, and a text scheme for the corrected sentence. Difficulty and reasoning type close the form. Question wording is written for the design, the sentence is marked as a span instead of typed as an index, and the important-medical-words attribute is left out. The notes are illustrative and were written for the design, because the benchmark rows derive from MedQA and MedArabiQ. Some notes contain deliberately wrong statements, and the instructions say so."
+  ],
+  "datasetStats": [
+    {
+      "label": "Error types",
+      "value": "10 clinician-defined types (Table 1)"
+    },
+    {
+      "label": "Difficulty levels",
+      "value": "3 (Easy, Medium, Hard)"
+    },
+    {
+      "label": "Reasoning types",
+      "value": "3 (Factual Recall, Single-hop, Multi-hop)"
+    },
+    {
+      "label": "Human verification",
+      "value": "3 NLP researchers, then 2 clinicians per language"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative notes"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "span",
+    "text"
+  ],
+  "domain": [
+    "Clinical NLP",
+    "Medical Question Answering"
+  ],
+  "useCase": [
+    "Error Detection",
+    "Error Correction"
+  ],
+  "tags": [
+    "mederrbench",
+    "medical error detection",
+    "clinical notes",
+    "error correction",
+    "acl 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Ma et al., Findings of ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.findings-acl.573/",
+  "datasetUrl": "https://github.com/congboma/MedErrBench",
+  "doi": "10.18653/v1/2026.findings-acl.573",
+  "citation": "@inproceedings{ma-etal-2026-mederrbench,\n    title = \"{M}ed{E}rr{B}ench: A Fine-Grained Multilingual Benchmark for Medical Error Detection and Correction with Clinical Expert Annotations\",\n    author = \"Ma, Congbo  and\n      Zhang, Yichun  and\n      Al-Jazzazi, Yousef  and\n      Foisal, Ahamed  and\n      Sharma, Laasya  and\n      Sadqi, Yousra  and\n      Saleh, Khaled  and\n      Mallat, Jihad  and\n      Shamout, Farah E.\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2026\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.findings-acl.573/\",\n    doi = \"10.18653/v1/2026.findings-acl.573\",\n    pages = \"11802--11827\",\n    ISBN = \"979-8-89176-395-1\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
