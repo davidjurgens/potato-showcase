@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# HateDay: hateful, offensive or neutral, plus the targeted group (ACL 2025 Outstanding Paper)
+#
+# Paper:   Tonneau et al., "HateDay: Insights from a Global Hate Speech Dataset Representative of a Day
+#          on Twitter", ACL 2025, doi 10.18653/v1/2025.acl-long.115
+# Data:    https://huggingface.co/datasets/manueltonneau/hateday (gated: access request; the card
+#          metadata carries no licence field). Guidelines:
+#          https://github.com/manueltonneau/hateday_acl/blob/main/annotation_guidelines.pdf
+# Protocol (paper section 2.2): "the annotation consists of assigning each tweet to one of three
+#          classes: (i) hateful, if it promotes violence or contains a direct attack, abuse or threat
+#          against an individual or a group based on the perceived belonging of a certain
+#          characteristic (e.g., gender, race), (ii) offensive, if it contains potentially
+#          objectionable language that is not hateful, including insults, threats, and posts
+#          containing profanity or swear words, or (iii) neutral if it is neither hateful nor
+#          offensive. For tweets labeled as hateful, we also ask annotators to specify the groups
+#          being targeted as a free-text label."
+# Adaptations: English only. Three annotators per tweet and majority vote, and the pilot rounds to
+#          Krippendorff alpha 0.7, are study design, not config blocks. The tweets are illustrative
+#          sentences written for this design (the dataset is gated and its licence is not stated),
+#          and none quotes a real post. The tooltips condense the section 2.2 definitions (the
+#          full wording is in the quote above). The released guideline (annotation_guidelines.pdf,
+#          section 3) also gives annotators a flag_unsure column and says one hateful post may have
+#          several targets; neither is in this config. The released guideline opens with a content
+#          warning. Potato has no content-warning feature, so this design shows a pre-task
+#          instructions phase (surveys/content-warning.html) and repeats the note in
+#          annotation_instructions.
+
+annotation_task_name: "HateDay tweet annotation"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+phases:
+  order:
+    - content_warning
+    - annotation
+  content_warning:
+    type: instructions
+    file: surveys/content-warning.html
+
+annotation_schemes:
+  - annotation_type: radio
+    name: harm_class
+    description: "Which class does this tweet belong to?"
+    labels:
+      - name: "Hateful"
+        tooltip: "Promotes violence or contains a direct attack, abuse or threat against an individual or a group based on perceived belonging to a certain characteristic"
+      - name: "Offensive"
+        tooltip: "Potentially objectionable language that is not hateful, including insults, threats, and profanity"
+      - name: "Neutral"
+        tooltip: "Neither hateful nor offensive"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: hate_target
+    description: "Which group is targeted? (free text)"
+    display_logic:
+      show_when:
+        - schema: harm_class
+          operator: equals
+          value: "Hateful"
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Content warning: some posts contain hateful or offensive language. Stop at any time if the
+  material is distressing.
+
+  Follow the three-class taxonomy. Offensive content does not target a group based on its perceived
+  identity. For a hateful post, write the targeted group as free text, and list every target that
+  applies (for example gender, religion, race or ethnicity, national origin, sexual orientation).

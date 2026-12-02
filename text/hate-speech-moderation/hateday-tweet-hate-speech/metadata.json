@@ -1,0 +1,64 @@
+{
+  "title": "HateDay Hate Speech Classes and Targets in Tweets",
+  "description": "Classify tweets as hateful, offensive, or neutral and name the targeted group using radio and text schemes and a content warning page. Tweets are illustrative.",
+  "overview": [
+    "HateDay is a global hate speech dataset built from a sample of tweets representative of one day on Twitter, by Tonneau, Liu, Malhotra, Hale, Fraiberger, Orozco-Olvera, and Röttger. The paper received an Outstanding Paper award at ACL 2025. The annotators assign each tweet to one of three classes, hateful, offensive, or neutral, and name the targeted groups of hateful tweets as free text.",
+    "The design reproduces that two-step protocol for English. A radio scheme holds the three classes with tooltips condensed from the paper's section 2.2 definitions, and a text box for the targeted group appears only after Hateful is selected. The released guideline also has a flag_unsure column and allows several targets for one post, and neither is modeled here. The study's three annotators per tweet and its pilot rounds are study design and not configuration.",
+    "The dataset is gated and its license is not stated, so the ten tweets were written for the showcase, and none quotes a real post. Potato has no content-warning feature. The design opens with a pre-task instructions page that carries a content warning, as the released guideline does, and repeats the note in the instructions banner. The design has no model_training block, because it shows labeling only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Classes",
+      "value": "Hateful, offensive, neutral"
+    },
+    {
+      "label": "Targets",
+      "value": "Free-text group names for hateful tweets"
+    },
+    {
+      "label": "Annotators per tweet",
+      "value": "3"
+    },
+    {
+      "label": "Pilot agreement target",
+      "value": "Krippendorff's alpha of 0.7"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "NLP",
+    "Hate Speech Detection",
+    "Computational Social Science"
+  ],
+  "useCase": [
+    "Hate Speech Detection",
+    "Content Moderation",
+    "Target Identification"
+  ],
+  "tags": [
+    "hateday",
+    "hate-speech",
+    "twitter",
+    "content-warning",
+    "acl-2025",
+    "outstanding-paper"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Tonneau et al., ACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.acl-long.115/",
+  "datasetUrl": "https://huggingface.co/datasets/manueltonneau/hateday",
+  "doi": "10.18653/v1/2025.acl-long.115",
+  "citation": "@inproceedings{tonneau-etal-2025-hateday,\n    title = \"{H}ate{D}ay: Insights from a Global Hate Speech Dataset Representative of a Day on {T}witter\",\n    author = {Tonneau, Manuel  and\n      Liu, Diyi  and\n      Malhotra, Niyati  and\n      Hale, Scott A.  and\n      Fraiberger, Samuel  and\n      Orozco-Olvera, Victor  and\n      R{\\\"o}ttger, Paul},\n    editor = \"Che, Wanxiang  and\n      Nabende, Joyce  and\n      Shutova, Ekaterina  and\n      Pilehvar, Mohammad Taher\",\n    booktitle = \"Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2025\",\n    address = \"Vienna, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.acl-long.115/\",\n    doi = \"10.18653/v1/2025.acl-long.115\",\n    pages = \"2297--2321\",\n    ISBN = \"979-8-89176-251-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
