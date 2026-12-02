@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# PsychDepth: rating the psychological depth of short stories (EMNLP 2024, Outstanding Paper)
+#
+# Paper:   Harel-Canada et al., "Measuring Psychological Depth in Language Models", EMNLP 2024,
+#          pages 17162-17196, doi 10.18653/v1/2024.emnlp-main.953
+#          (aclanthology.org/2024.emnlp-main.953)
+# Data:    https://github.com/PlusLabNLP/psychdepth (MIT license on the repository; the repository
+#          page does not state whether the human-written story texts are redistributed, so no
+#          real story is used here).
+# Protocol (paper section 4, Evaluation Protocol): "The evaluation criteria required participants
+#          to (1) read the prompts and stories thoroughly; (2) rate the five components of
+#          psychological depth on a Likert scale from 1 to 5; (3) assess the likelihood of
+#          authorship on a Likert scale from 1 (LLM) to 5 (human); (4) provide explanations for
+#          ratings (optional)". The five components of the
+#          Psychological Depth Scale (section 2) are Emotion Provocation, Empathy, Engagement,
+#          Authenticity and Narrative Complexity. Each story was rated by all 5 annotators, in
+#          batches of 20 stories.
+# Adaptations: the paper collected ratings with Google Forms (appendix A.5), and its screenshots
+#          are the only source of the exact question wording. The one-line component prompts
+#          below are written for this design from the section 2 definitions and are not the
+#          original wording. The study design (5 raters, batches of 20, a tutorial session with
+#          calibration questions) is not config. The items are illustrative premises and short
+#          stories written for this design, not PsychDepth stories.
+
+annotation_task_name: "PsychDepth story ratings"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: story
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: premise
+      type: text
+      label: "Writing prompt"
+    - key: story
+      type: text
+      label: "Story"
+
+annotation_schemes:
+  - annotation_type: multirate
+    name: psychological_depth
+    description: "Rate the story on each component of psychological depth (1 = not at all, 5 = very strongly)."
+    options:
+      - "Emotion Provocation: the story elicits strong emotional responses, positive or negative"
+      - "Empathy: the story makes you identify with a character and take part in their experience"
+      - "Engagement: the story captivates and holds your attention"
+      - "Authenticity: the story expresses genuine human experiences and emotions"
+      - "Narrative Complexity: the story has rich, intricate storylines and character development"
+    labels:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: authorship
+    description: "How likely is it that this story was written by a human or by an LLM?"
+    size: 5
+    min_label: "1 (LLM)"
+    max_label: "5 (human)"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: explanation
+    description: "Explain your ratings (optional)."
+    multiline: true
+    rows: 3
+    cols: 60
+    label_requirement:
+      required: false
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Read the writing prompt and the story. Rate how strongly the story achieves each component
+  of psychological depth. The scale measures your reaction as a reader, so there is no need
+  to judge grammar or length. Then say whether you think a person or a language model wrote
+  the story.

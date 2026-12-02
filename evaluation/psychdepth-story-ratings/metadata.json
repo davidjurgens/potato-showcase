@@ -1,0 +1,60 @@
+{
+  "title": "PsychDepth Story Ratings of Psychological Depth",
+  "description": "Rate short stories on five components of psychological depth with a multirate grid, a 1-5 authorship Likert, and a rationale. Items are illustrative.",
+  "overview": [
+    "PsychDepth is a study of psychological depth in stories written by humans and by language models, by Fabrice Y. Harel-Canada, Hanyu Zhou, Sreya Muppalla, Zeynep Senahan Yildiz, Miryung Kim, Amit Sahai, and Nanyun Peng. The paper appeared at EMNLP 2024 and won an Outstanding Paper award. The Psychological Depth Scale has five components, Emotion Provocation, Empathy, Engagement, Authenticity, and Narrative Complexity.",
+    "In the evaluation protocol, raters read each prompt and story, rate the five components on a Likert scale from 1 to 5, rate the likelihood of authorship from 1 (LLM) to 5 (human), and may explain the ratings. The design reproduces that form with a multirate grid, a five-point Likert scale, and an optional text box. The paper collected ratings in Google Forms, so the one-line component prompts are written for this design from the paper's definitions and are not the original wording. Rater training, batches of 20 stories, and the five-rater panel are study design and not config. The writing prompts and stories are illustrative and were written for the design, because the repository does not state whether the human-written story texts may be redistributed."
+  ],
+  "datasetStats": [
+    {
+      "label": "Components rated",
+      "value": "5 (Emotion Provocation, Empathy, Engagement, Authenticity, Narrative Complexity)"
+    },
+    {
+      "label": "Raters in the paper",
+      "value": "5 UCLA students, each rating every story in batches of 20"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "8 illustrative prompt and story pairs"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "multirate",
+    "likert",
+    "text"
+  ],
+  "domain": [
+    "Story Evaluation",
+    "Creative Writing",
+    "Language Model Evaluation"
+  ],
+  "useCase": [
+    "Quality Rating",
+    "Human vs LLM Authorship",
+    "Rubric Rating"
+  ],
+  "tags": [
+    "psychdepth",
+    "psychological depth",
+    "story evaluation",
+    "creative writing",
+    "likert",
+    "emnlp 2024"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Harel-Canada et al., EMNLP 2024",
+  "paperUrl": "https://aclanthology.org/2024.emnlp-main.953/",
+  "datasetUrl": "https://github.com/PlusLabNLP/psychdepth",
+  "doi": "10.18653/v1/2024.emnlp-main.953",
+  "citation": "@inproceedings{harel-canada-etal-2024-measuring,\n    title = \"Measuring Psychological Depth in Language Models\",\n    author = \"Harel-Canada, Fabrice Y  and\n      Zhou, Hanyu  and\n      Muppalla, Sreya  and\n      Yildiz, Zeynep Senahan  and\n      Kim, Miryung  and\n      Sahai, Amit  and\n      Peng, Nanyun\",\n    editor = \"Al-Onaizan, Yaser  and\n      Bansal, Mohit  and\n      Chen, Yun-Nung\",\n    booktitle = \"Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing\",\n    month = nov,\n    year = \"2024\",\n    address = \"Miami, Florida, USA\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.emnlp-main.953/\",\n    doi = \"10.18653/v1/2024.emnlp-main.953\",\n    pages = \"17162--17196\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
