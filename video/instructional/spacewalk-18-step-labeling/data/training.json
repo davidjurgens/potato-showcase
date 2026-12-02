@@ -1,0 +1,44 @@
+{
+  "training_instances": [
+    {
+      "id": "train_1",
+      "text": "Illustrative training item (a written scene, not footage). A spacewalker unzips a bag on the outside of the station and lifts out a coiled power cable.",
+      "correct_answers": {
+        "step": "1. Open the equipment bag and retrieve the power cable"
+      },
+      "explanation": "The scene shows the bag being opened and a cable being taken out, which is step 1."
+    },
+    {
+      "id": "train_2",
+      "text": "Illustrative training item (a written scene, not footage). A spacewalker pulls hand over hand along a long truss, with the worksite still far ahead.",
+      "correct_answers": {
+        "step": "2. Translate along the truss to the worksite"
+      },
+      "explanation": "The spacewalker is moving between locations along the truss, which is step 2."
+    },
+    {
+      "id": "train_3",
+      "text": "Illustrative training item (a written scene, not footage). Two cable ends are pushed together at a panel, and the connector is turned until it locks.",
+      "correct_answers": {
+        "step": "3. Connect the power and data cables"
+      },
+      "explanation": "Joining the cable ends at the panel is step 3."
+    },
+    {
+      "id": "train_4",
+      "text": "Illustrative training item (a written scene, not footage). A spacewalker floats toward an open hatch, pulls the hatch shut, and starts to pressurize the airlock.",
+      "correct_answers": {
+        "step": "5. Return to the airlock"
+      },
+      "explanation": "Heading back inside and closing the hatch is step 5."
+    },
+    {
+      "id": "train_5",
+      "text": "Illustrative training item (a written scene, not footage). Mission control is shown, with screens and flight controllers at desks and no spacewalker in view.",
+      "correct_answers": {
+        "step": "Irrelevant"
+      },
+      "explanation": "The scene shows none of the five planned steps, so the answer is Irrelevant."
+    }
+  ]
+}

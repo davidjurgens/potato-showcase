@@ -1,0 +1,67 @@
+{
+  "title": "Spacewalk-18 Step Labeling in Spacewalk Video",
+  "description": "Clip-level step labeling with a training gate, after Spacewalk-18. Sample clips are public-domain NASA video, and steps and training items are illustrative.",
+  "overview": [
+    "Spacewalk-18 is a benchmark for multimodal and long-form procedural video understanding in a novel domain, built from recordings of spacewalks by Zitian Tang, Rohan Myer Krishnan, Zhiqiu Yu, and Chen Sun and published at WACV 2026. The project page reports 18 videos, 96 hours of footage, and 455 step labels.",
+    "In the protocol, recordings are over-segmented into short clips that each correspond to at most one step. Annotators label each clip from a pre-defined list of steps, or choose Irrelevant or Unsure, and at least three workers label each clip, with the most common label taken as the true label. Annotators who reach 80% accuracy on a held-out set after training are recruited. The design plays each clip as a time window of one video through a media fragment on the video URL, with a radio scheme for the step and num_annotators_per_item set to 3. A phases entry of type training and a training block set the gate at 4 of 5 questions, which stands in for the 80% pass mark. The training items are written scene descriptions, not footage, and the correct answer follows from each description alone. Merging adjacent clips with identical labels happens outside Potato, and the paper's access to the whole recording as context is not modeled.",
+    "The sample clips are two NASA videos from Wikimedia Commons that are marked public domain, and the five-step list is illustrative, where the study uses roughly 25 steps per spacewalk. The clips are not Spacewalk-18 recordings and carry no reference labels. Nothing from the dataset is shipped, because the project page states no license for the data and the recordings are YouTube videos."
+  ],
+  "datasetStats": [
+    {
+      "label": "Spacewalk videos",
+      "value": "18"
+    },
+    {
+      "label": "Footage",
+      "value": "96 hours"
+    },
+    {
+      "label": "Step labels",
+      "value": "455"
+    },
+    {
+      "label": "Workers per clip",
+      "value": "at least 3"
+    },
+    {
+      "label": "Sample clips in this design",
+      "value": "10 (two public-domain NASA videos)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Procedural Video Understanding",
+    "Spaceflight"
+  ],
+  "useCase": [
+    "Step Labeling",
+    "Annotator Training",
+    "Video Segmentation"
+  ],
+  "tags": [
+    "spacewalk-18",
+    "spacewalk",
+    "procedural video",
+    "step labeling",
+    "training gate",
+    "wacv"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Tang et al., WACV 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Tang_Spacewalk-18_A_Benchmark_for_Multimodal_and_Long-form_Procedural_Video_Understanding_WACV_2026_paper.html",
+  "datasetUrl": "https://brown-palm.github.io/Spacewalk-18/",
+  "doi": "10.48550/arXiv.2311.18773",
+  "citation": "@InProceedings{Tang_2026_WACV,\n  author = {Tang, Zitian and Krishnan, Rohan Myer and Yu, Zhiqiu and Sun, Chen},\n  title = {Spacewalk-18: A Benchmark for Multimodal and Long-form Procedural Video Understanding in Novel Domains},\n  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  month = {March},\n  year = {2026},\n  pages = {4472--4482}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

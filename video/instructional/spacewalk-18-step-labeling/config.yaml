@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Spacewalk-18: A Benchmark for Multimodal and Long-form Procedural Video Understanding in Novel Domains
+# Tang, Krishnan, Yu, and Sun. WACV 2026, pp. 4472-4482.
+# arXiv preprint: https://doi.org/10.48550/arXiv.2311.18773 (first posted 2023)
+# Open copy: https://openaccess.thecvf.com/content/WACV2026/html/Tang_Spacewalk-18_A_Benchmark_for_Multimodal_and_Long-form_Procedural_Video_Understanding_WACV_2026_paper.html
+# Project page: https://brown-palm.github.io/Spacewalk-18/ (the page's own text is CC BY-SA 4.0; the page states no licence for the
+# dataset, and the recordings are YouTube videos, so no Spacewalk-18 video or label is shipped).
+# Licence of the sample items: two NASA spacewalk videos from Wikimedia Commons, both marked Public domain by the Commons API
+# ("Russian Spacewalk 56" and "Spacewalk 101"). They are not Spacewalk-18 recordings. The step list and the clip windows are
+# illustrative, not the dataset's labels. Nobody has matched the Commons footage to the steps, so the clips are shown for labeling
+# only and no reference label exists for them.
+#
+# Protocol (paper section 3.1, "Labeling Process"): "We propose to over-segment the recordings into short clips, each of
+# which corresponds to at most a single step. We then ask the annotators to label each clip from a pre-defined list of steps
+# for a spacewalk, while having access to an unbounded-length context from its neighboring video clips." Annotators "select a
+# label for each clip from the set of step labels, 'Irrelevant', or 'Unsure'". "We have at least three human workers annotate
+# each clip and we choose the most commonly selected label as the true label." Annotators get training, and (section 3.2) "those
+# who achieve at least 80% accuracy on a held-out set after training are recruited".
+#
+# Adaptations:
+#   1. Each item is one clip, played from the Commons video with a media fragment (#t=start,end). The paper's tool also lets
+#      annotators see the whole recording as context, which this design does not.
+#   2. The training gate is illustrative. The study's held-out set is not public here, so five training items stand in for it.
+#      Each training item is a written scene description, not footage, and the correct answer follows from the description
+#      alone (see data/training.json). Passing needs 4 of 5, which is the study's 80%.
+#   3. Merging adjacent clips with identical labels is a post-processing step outside Potato.
+#   4. The step list of five steps is invented for this design. The study uses roughly 25 steps per spacewalk.
+
+annotation_task_name: "Spacewalk step labeling"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: clip_url
+
+num_annotators_per_item: 3
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: clip_url
+      type: video
+      label: "Clip to label"
+      display_options:
+        max_width: 640
+        controls: true
+    - key: step_list
+      type: text
+      label: "Steps planned for this spacewalk"
+    - key: clip_window
+      type: text
+      label: "Clip position in the recording"
+
+annotation_instructions: |
+  Watch the clip. Pick the planned step it shows. Choose Irrelevant when it shows none of the steps (mission control,
+  a blue screen, or work that was not planned). Choose Unsure when you cannot tell.
+
+phases:
+  order:
+    - training
+    - annotation
+  training:
+    type: training
+    file: data/training.json
+
+training:
+  enabled: true
+  data_file: data/training.json
+  passing_criteria:
+    min_correct: 4
+  allow_retry: true
+  failure_action: repeat_training
+  feedback:
+    show_explanations: true
+
+annotation_schemes:
+  - annotation_type: radio
+    name: step
+    description: "Which planned step does this clip show?"
+    labels:
+      - "1. Open the equipment bag and retrieve the power cable"
+      - "2. Translate along the truss to the worksite"
+      - "3. Connect the power and data cables"
+      - "4. Secure the cable bundle with tethers"
+      - "5. Return to the airlock"
+      - Irrelevant
+      - Unsure
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+  users: []
