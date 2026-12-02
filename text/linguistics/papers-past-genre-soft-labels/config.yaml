@@ -19,9 +19,9 @@
 #          and the label "various" could be entered where there were more topics than could be identified. Section 3.1 adds
 #          that the interface captured whether the article was legible and whether "it was a single article or if it consisted
 #          of multiple items due to errors in the article segmentation process". The 22 genres are those of the paper's Table 2.
-# Slider note: the confidence slider opens at 50 and stores nothing until its first input event (annotation.js,
-#          range listener and syncAnnotationsFromDOM), so a score of exactly 50 needs a drag away and back. Fill genres
-#          in order and leave later genres empty.
+# Slider note: the confidence slider opens at 50 and stores nothing until it is moved, clicked in place, or given
+#          Enter or Space, so a score of 50 is one click on the handle (Potato 2.15.0 or later). Fill genres in order
+#          and leave later genres empty.
 # Adaptations: the paper's interface was a Google Colab notebook, and the illegible and multiple-item options were
 #          interface items (appendix A, items 6 and 7: "Is the article legible?" with a reason, "Single article or multiple items?" with "Multiple" for unrelated items), so two radio questions stand in for them. The paper also lets annotators leave every genre blank when none fits (appendix A, item 8); here genre 1 is required. Confidence uses the
 #          confidence type as a 0-100 slider in steps of 10, one per genre slot, where the paper used a dropdown of percentages.
