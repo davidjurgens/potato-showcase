@@ -1,0 +1,65 @@
+{
+  "title": "Explicitations of Implicit Meaning in wikiHow Revisions",
+  "description": "Judge whether an added phrase makes implicit meaning explicit or adds new information, using radio, multiselect, and display logic. Items are illustrative.",
+  "overview": [
+    "Laura Zeidler and Michael Roth built a task and dataset on explicitations, which are revisions that state what readers already infer. Each item pairs an article's original text with a revision in which one sentence gains an added element. The paper appeared at *SEM 2026.",
+    "Annotators see the article title and the two nearly identical texts. They decide whether the change would affect the understanding of most readers. No means the added element was implicit, and Yes means that the revision adds new information. After a No, the annotator picks reasons from Context, Logical Reasoning, and Background Knowledge, or writes another reason, and every item ends with a confidence rating from 1 to 5. The paper collects 8 annotations per item and aggregates them with MACE.",
+    "The design uses a radio scheme, a multiselect scheme, a text scheme, and a second radio scheme, with display_logic showing the two reason questions only after a No. Potato text fields carry no bold or color, so the target sentence sits between << and >> and the insertion sits in double square brackets. The ten revisions are illustrative because the dataset repository has no license file. MACE aggregation is not configured."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotations per item",
+      "value": "8"
+    },
+    {
+      "label": "Agreement (alpha)",
+      "value": "0.311 and 0.370 in the pilot, 0.461 after MACE filtering"
+    },
+    {
+      "label": "Reason categories",
+      "value": "3 plus free text"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative revisions"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "multiselect",
+    "text"
+  ],
+  "domain": [
+    "Computational Linguistics",
+    "Semantics",
+    "Pragmatics"
+  ],
+  "useCase": [
+    "Implicit Meaning",
+    "Revision Analysis",
+    "Conditional Questions"
+  ],
+  "tags": [
+    "explicitation",
+    "implicit meaning",
+    "wikihow",
+    "revisions",
+    "star-sem",
+    "display logic"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Zeidler and Roth, *SEM 2026",
+  "paperUrl": "https://aclanthology.org/2026.starsem-conference.12/",
+  "datasetUrl": "https://github.com/lurr98/classifying_implicit_meaning",
+  "doi": "10.18653/v1/2026.starsem-conference.12",
+  "citation": "@inproceedings{zeidler-roth-2026-explicit,\n    title = \"Can You Be More Explicit? A Task and Dataset on Explicitations of Implicit Meaning\",\n    author = \"Zeidler, Laura  and\n      Roth, Michael\",\n    editor = \"Mohammad, Saif M.  and\n      Ousidhoum, Nedjma\",\n    booktitle = \"Proceedings of the 15th Joint Conference on Lexical and Computational Semantics (*{SEM} 2026)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.starsem-conference.12/\",\n    doi = \"10.18653/v1/2026.starsem-conference.12\",\n    pages = \"178--197\",\n    ISBN = \"979-8-89176-413-2\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

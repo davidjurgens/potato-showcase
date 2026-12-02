@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Explicitation of implicit meaning versus new information in text revisions
+#
+# Paper: Zeidler and Roth (2026), "Can You Be More Explicit? A Task and Dataset
+#   on Explicitations of Implicit Meaning", Proceedings of the 15th Joint
+#   Conference on Lexical and Computational Semantics (*SEM 2026), pp. 178-197.
+#   DOI 10.18653/v1/2026.starsem-conference.12
+#   https://aclanthology.org/2026.starsem-conference.12/
+# Data and code: https://github.com/lurr98/classifying_implicit_meaning
+#   (no licence file found; items below are illustrative and not copied).
+#
+# Protocol (paper Section 3.2, Appendix A and Figure 6): annotators see the article
+# title and two nearly identical texts, "each containing a sentence highlighted
+# in bold. In the second text, the bold sentence includes an additional
+# element marked in blue." They decide "whether the change in the highlighted
+# sentence would affect the understanding of the text for most readers by
+# selecting 'No', indicating implicit meaning, or 'Yes', indicating the addition
+# of new information." On "No" they give reasons from Context, Reasoning and
+# Background Knowledge, "or defining their own category". Guideline cues for
+# Yes: the addition changes the core meaning, or is too specific for a regular
+# reader to be expected to know. The paper collects 8 annotations per item on
+# Prolific and aggregates with MACE.
+# Interface (Figure 6, second study): "What would most readers say? Would
+# altering the bold sentence meaningfully change how they understand the text?"
+# with Yes or No, then "Please specify one or multiple reasons for your choice"
+# (Context, Logical Reasoning, Background Knowledge, Other plus a text box),
+# then "How confident are you about your annotation? 1 corresponds to 'Not at
+# all' and 5 to 'Very much'." (The Section 3.2 prose calls the second reason
+# "Reasoning"; the figure and Appendix A call it "Logical Reasoning".)
+#
+# Adaptations:
+#  - Sample items are illustrative revisions written in the style of wikiHow
+#    edits. wikiHow text is not redistributed.
+#  - No bold or colour markup in Potato text fields, so the target sentence and
+#    the insertion are marked in plain text (target sentence between << and >>,
+#    insertion in double square brackets).
+#  - The question says "the target sentence" where the interface says "the bold
+#    sentence", because Potato text fields carry no bold.
+#  - Annotator aggregation (MACE) is not configured. The interface's closing
+#    free-comment box ("Anything you'd like to point out?") is left out.
+annotation_task_name: "Explicitation or new information"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: revised
+instance_display:
+  fields:
+    - key: title
+      type: text
+      label: "Article title"
+    - key: original
+      type: text
+      label: "Original text (target sentence between << and >>)"
+    - key: revised
+      type: text
+      label: "Revised text (target sentence between << and >>, insertion in double square brackets)"
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: |
+  Compare the original and revised text. Ignore other differences between the two sentences. Select No if the change in the target sentence would not affect the understanding of most readers, even though the original sentence does not state everything explicitly. Typical reasons are that the added information can be inferred from the context or the article title, that it is a logical premise or consequence of the original text, or that general background knowledge already anticipates it. Select Yes if the addition changes the core meaning, or if it introduces specific entities, concepts or events that a regular reader cannot be expected to know.
+annotation_schemes:
+  - annotation_type: radio
+    name: affects_understanding
+    description: "What would most readers say? Would altering the target sentence meaningfully change how they understand the text?"
+    labels:
+      - "No (Implicit)"
+      - "Yes (New Info)"
+  - annotation_type: multiselect
+    name: implicit_reason
+    description: "Please specify one or multiple reasons for your choice:"
+    labels:
+      - Context
+      - Logical Reasoning
+      - Background Knowledge
+    display_logic:
+      show_when:
+        - schema: affects_understanding
+          operator: equals
+          value: ["No (Implicit)"]
+  - annotation_type: text
+    name: own_reason
+    description: "If applicable, specify other reasons for your decision:"
+    display_logic:
+      show_when:
+        - schema: affects_understanding
+          operator: equals
+          value: ["No (Implicit)"]
+  - annotation_type: radio
+    name: confidence
+    description: "How confident are you about your annotation? 1 corresponds to 'Not at all' and 5 to 'Very much'."
+    horizontal: true
+    labels: ["1", "2", "3", "4", "5"]
