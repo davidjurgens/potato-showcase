@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# AbsVis: abstract concepts that images evoke, with explanations (EMNLP 2025, SAC Highlight)
+#
+# Paper:   Tater, Frassinelli and Schulte im Walde, "AbsVis - Benchmarking How Humans and
+#          Vision-Language Models "See" Abstract Concepts in Images", EMNLP 2025,
+#          doi 10.18653/v1/2025.emnlp-main.417
+# Data:    https://github.com/TarunTater/AbsVis_Emnlp2025 (annotations, CC BY 4.0) and
+#          https://huggingface.co/datasets/Tarun/AbsVis (images, each under its Flickr Creative
+#          Commons licence). The eight photos here are the release's CC BY 2.0 images, hotlinked from
+#          Flickr with credit in the "credit" field. Each "candidate_concept" is a concept one human
+#          annotator wrote for that image in the release.
+# Protocol (paper section 3.2 and 3.4): annotators are told "Identify the concepts conveyed by the
+#          images. Avoid naming specific people or objects; instead, focus on summarizing the
+#          situation or the ideas, emotions, or feelings conveyed by the image. For each concept,
+#          provide a brief explanation of how it is conveyed by the image." Each annotator gave three
+#          concept-explanation pairs. For image-concept representativeness, annotators rate whether
+#          an image is "strongly, moderately, weakly, or not at all representative" of a concept
+#          (section 3.4). The four tooltip definitions below are quoted from the appendix prompt
+#          given to the vision-language models (section 9.8.2), which the paper says uses the same
+#          four-point scale as the human evaluation. They are not a screenshot of the human form.
+#          The paper's text gives 220 participants in section 3.2 and the repository README gives
+#          240, so this design states no participant count.
+# Adaptations: the paper collects the two tasks from different annotators and uses best-worst
+#          scaling over four candidates for the preference judgments. Potato's bws type builds its
+#          tuples from a global item pool and cannot show a context image, so the preference task is
+#          not reproduced (see the gap record). Write your own three pairs before you rate the
+#          concept shown, because the shown concept primes the pairs. The task uses one form per
+#          image, not the paper's 18-image Google Forms.
+
+annotation_task_name: "AbsVis abstract concept attributions"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: noun
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: image
+      type: image
+      label: "Image"
+    - key: candidate_concept
+      type: text
+      label: "Concept to rate (use after writing your own pairs)"
+    - key: credit
+      type: text
+      label: "Photo credit"
+
+annotation_schemes:
+  - annotation_type: text
+    name: concept_1
+    description: "Concept 1. One abstract concept the image conveys (an idea, emotion or feeling, not a person or object)."
+    multiline: false
+  - annotation_type: text
+    name: explanation_1
+    description: "Explanation 1. Briefly say how the image conveys concept 1."
+    multiline: true
+    rows: 2
+    cols: 60
+  - annotation_type: text
+    name: concept_2
+    description: "Concept 2."
+    multiline: false
+  - annotation_type: text
+    name: explanation_2
+    description: "Explanation 2. Briefly say how the image conveys concept 2."
+    multiline: true
+    rows: 2
+    cols: 60
+  - annotation_type: text
+    name: concept_3
+    description: "Concept 3."
+    multiline: false
+  - annotation_type: text
+    name: explanation_3
+    description: "Explanation 3. Briefly say how the image conveys concept 3."
+    multiline: true
+    rows: 2
+    cols: 60
+
+  - annotation_type: radio
+    name: representativeness
+    description: "After writing your pairs, rate how well this image represents the concept in the field above."
+    labels:
+      - name: "1 - Not at all representative"
+        tooltip: "The image is not associated with the concept. There are little to no visual or contextual cues connecting it to the concept."
+      - name: "2 - Weakly representative"
+        tooltip: "The image has vague or minimal association with the concept. Significant inference or imagination is required to establish any connection."
+      - name: "3 - Moderately representative"
+        tooltip: "The image moderately represents the concept. There are some visual or contextual cues, but the representation could be even stronger."
+      - name: "4 - Strongly representative"
+        tooltip: "The image clearly and meaningfully evokes the concept. It strongly conveys the essence of the concept with little room for doubt."
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Write three abstract concepts the image conveys, each with a short explanation. Then rate how
+  representative the image is of the candidate concept stored with the item. Raters often
+  differ on this rating, and that is expected.

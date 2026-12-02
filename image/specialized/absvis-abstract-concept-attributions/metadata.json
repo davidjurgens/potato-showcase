@@ -1,0 +1,65 @@
+{
+  "title": "AbsVis Abstract Concept Attributions for Images",
+  "description": "Write abstract concepts with explanations for a photo and rate how well it represents a candidate concept, using text and radio over real CC BY Flickr images.",
+  "overview": [
+    "AbsVis is a benchmark by Tater, Frassinelli, and Schulte im Walde on how humans and vision-language models see abstract concepts in images. The paper appeared at EMNLP 2025 and was named a SAC Highlight. Annotators were shown a photo and asked to name the concepts it conveys, avoiding specific people or objects, and to explain how the image conveys each concept. Each of five annotators gave three concept and explanation pairs per image.",
+    "A second task asks annotators to rate whether an image is strongly, moderately, weakly, or not at all representative of a concept. This design shows both tasks on one page with text fields for three pairs and a four-option radio scheme for representativeness. The four tooltip definitions come from the appendix prompt given to the vision-language models, which the paper says uses the same four-point scale as the human evaluation. The candidate concept on each item is a concept one human annotator wrote for that image in the release. Write your own pairs before you rate it, because the shown concept primes the pairs.",
+    "The design adapts the protocol. The paper collects the two tasks from different annotators in separate forms, and runs a best-worst preference task over four candidate concepts. Potato's bws type builds tuples from a global item pool and cannot show them beside an item's image, so the preference task is not reproduced. The eight sample photos are the CC BY 2.0 images from the release, hotlinked from Flickr with credit in each item. Flickr owners can remove a photo, which breaks its link. The annotations in the release are CC BY 4.0. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Pairs per annotator and image",
+      "value": "3 concept and explanation pairs"
+    },
+    {
+      "label": "Annotators per image",
+      "value": "5"
+    },
+    {
+      "label": "Representativeness scale",
+      "value": "4 points"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 (real CC BY 2.0 photos)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "text",
+    "radio"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Vision-Language Models",
+    "Abstract Concepts"
+  ],
+  "useCase": [
+    "Concept Elicitation",
+    "Image-Concept Rating",
+    "Benchmark Construction"
+  ],
+  "tags": [
+    "absvis",
+    "abstract concepts",
+    "image attribution",
+    "representativeness",
+    "vision-language",
+    "emnlp 2025",
+    "sac highlight"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Tater et al., EMNLP 2025",
+  "paperUrl": "https://aclanthology.org/2025.emnlp-main.417/",
+  "datasetUrl": "https://huggingface.co/datasets/Tarun/AbsVis",
+  "doi": "10.18653/v1/2025.emnlp-main.417",
+  "citation": "@inproceedings{tater-etal-2025-absvis,\n    title = \"{A}bs{V}is {--} Benchmarking How Humans and Vision-Language Models ``See'' Abstract Concepts in Images\",\n    author = \"Tater, Tarun  and\n      Frassinelli, Diego  and\n      Schulte im Walde, Sabine\",\n    editor = \"Christodoulopoulos, Christos  and\n      Chakraborty, Tanmoy  and\n      Rose, Carolyn  and\n      Peng, Violet\",\n    booktitle = \"Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing\",\n    month = nov,\n    year = \"2025\",\n    address = \"Suzhou, China\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.emnlp-main.417/\",\n    doi = \"10.18653/v1/2025.emnlp-main.417\",\n    pages = \"8260--8281\",\n    ISBN = \"979-8-89176-332-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
