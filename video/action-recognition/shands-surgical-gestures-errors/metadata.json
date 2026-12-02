@@ -1,0 +1,63 @@
+{
+  "title": "SHands Surgical Gesture and Error Segmentation",
+  "description": "Gesture segments with per-segment error tags on surgical video, after SHands. Sample clips are CC BY 3.0 suturing demonstrations.",
+  "overview": [
+    "SHands is a multi-view dataset and benchmark for surgical hand-gesture and error recognition toward medical training, built by Le Ma, Thiago Freitas dos Santos, Nadia Magnenat-Thalmann, and Katarzyna Wac and published at CVPR 2026. The annotation taxonomy has two levels, 15 gesture primitives for incision (I1 to I5) and suturing (S1 to S10) with frame-level temporal boundaries, and 8 error categories. A Background/Idle class covers segments with no meaningful gesture.",
+    "In the protocol, a single annotator guided by an educator's definitions labeled the recordings, and an expert surgeon verified the labels. The design shows a video_annotation scheme in segment mode with the 15 primitives and Background/Idle as segment labels, and a multiselect segment scheme for the eight error categories. The paper does not say whether errors attach to a segment or to a whole trial, so the design asks for errors per segment. The dataset records several camera views per trial, and the design shows one video. The expert verification pass is not modeled.",
+    "Access to SHands runs through a data access agreement with the authors, so no SHands video or annotation is shipped and the design links no download. The sample clips are nine suturing demonstrations by Arif Alper Çevik from Wikimedia Commons, licensed CC BY 3.0. The clips illustrate the mechanics only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Gesture primitives",
+      "value": "15, plus Background/Idle"
+    },
+    {
+      "label": "Error categories",
+      "value": "8"
+    },
+    {
+      "label": "Annotators",
+      "value": "1, verified by an expert surgeon"
+    },
+    {
+      "label": "Sample clips in this design",
+      "value": "9 (CC BY 3.0 suturing demonstrations)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "video_annotation",
+    "multiselect"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Surgical Training",
+    "Medical Education"
+  ],
+  "useCase": [
+    "Gesture Segmentation",
+    "Error Annotation",
+    "Skill Assessment"
+  ],
+  "tags": [
+    "shands",
+    "surgical gestures",
+    "suturing",
+    "error recognition",
+    "cvpr"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Ma et al., CVPR 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Ma_SHands_A_Multi-View_Dataset_and_Benchmark_for_Surgical_Hand-Gesture_and_CVPR_2026_paper.html",
+  "datasetUrl": "https://lm-collab.github.io/Shands-project-page/",
+  "doi": "10.48550/arXiv.2603.26400",
+  "citation": "@InProceedings{Ma_2026_CVPR,\n  author = {Ma, Le and dos Santos, Thiago Freitas and Magnenat-Thalmann, Nadia and Wac, Katarzyna},\n  title = {SHands: A Multi-View Dataset and Benchmark for Surgical Hand-Gesture and Error Recognition Toward Medical Training},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2026},\n  pages = {42879--42890}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
