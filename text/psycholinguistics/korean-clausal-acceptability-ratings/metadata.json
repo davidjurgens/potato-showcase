@@ -1,0 +1,63 @@
+{
+  "title": "Korean Clausal Acceptability Ratings",
+  "description": "Rate how acceptable Korean sentences are on a six-point likert scale that locks after each answer. Items are example sentences printed in the paper.",
+  "overview": [
+    "KrCxRating is an open dataset of acceptability ratings for Korean clausal constructions by Gyu-Ho Shin, Soo-Hwan Lee, and Chanyoung Lee, published at LREC 2026. The paper reports ratings from 56 native Korean speakers with a mean age of 23.5, collected in Qualtrics in about 30 minutes, over 224 sentences covering dative, active and passive, and negative polarity item constructions. The paper also compares the human ratings with ratings from GPT models, which this design does not cover.",
+    "In the paper, each participant rated every sentence on a six-point scale from 0 (very unacceptable) to 5 (very acceptable) and could not revise a response once it was submitted. The design uses a likert scheme with lock_after_answer, which needs Potato 2.15.0 or later. The rater presses Lock in answer, the rating is saved, and the server then refuses any change to it on that item. The scale is numbered 1 to 6 because the likert scheme starts at 1, and reaction times are not collected.",
+    "The dataset is released on OSF under CC BY-NC-SA 4.0, so no stimulus or rating file is copied. The eight sample items are the example sentences printed in the paper, shown in the paper's Yale romanization with glosses and English translations. The paper's own judgment marks stay in a private field that raters never see. The romanized Korean and the glosses need a check by a native reader before the design is used in a study."
+  ],
+  "datasetStats": [
+    {
+      "label": "Raters in the paper",
+      "value": "56 native Korean speakers (age M = 23.5, SD = 2.56)"
+    },
+    {
+      "label": "Sentences in the paper",
+      "value": "224 across three constructions"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "8 example sentences printed in the paper"
+    },
+    {
+      "label": "License",
+      "value": "CC BY-NC-SA 4.0 (OSF project)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "likert"
+  ],
+  "domain": [
+    "Experimental Syntax",
+    "Psycholinguistics",
+    "Korean"
+  ],
+  "useCase": [
+    "Acceptability Judgment",
+    "Linguistic Resource Creation"
+  ],
+  "tags": [
+    "krcxrating",
+    "acceptability",
+    "korean",
+    "likert",
+    "lock after answer",
+    "syntax"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Shin et al., LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.lrec-1.23/",
+  "datasetUrl": "https://doi.org/10.17605/OSF.IO/RQZU3",
+  "doi": "10.63317/2icd7h29b849",
+  "datasetDoi": "10.17605/OSF.IO/RQZU3",
+  "citation": "@inproceedings{Shin_2026,\n  series = {LREC},\n  title = {Open-access Dataset on Acceptability Ratings of Korean Clausal Constructions by Humans and GPT Models},\n  ISSN = {2522-2686},\n  url = {http://dx.doi.org/10.63317/2icd7h29b849},\n  DOI = {10.63317/2icd7h29b849},\n  booktitle = {Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026)},\n  publisher = {European Language Resources Association (ELRA)},\n  author = {Shin, Gyu-Ho and Lee, Soo-Hwan and Lee, Chanyoung},\n  year = {2026},\n  month = May,\n  pages = {344--356},\n  collection = {LREC}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

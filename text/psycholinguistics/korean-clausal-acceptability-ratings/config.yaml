@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (lock_after_answer).
+#
+# Acceptability ratings of Korean clausal constructions
+# Paper: Shin, Lee and Lee, "Open-access Dataset on Acceptability Ratings of Korean Clausal
+#   Constructions by Humans and GPT Models", LREC 2026, pp. 344-356.
+#   DOI 10.63317/2icd7h29b849; ACL Anthology 2026.lrec-1.23.
+# Dataset: OSF project "KrCxRating", https://doi.org/10.17605/OSF.IO/RQZU3 (public). License:
+#   CC BY-NC-SA 4.0, as the OSF API reports for the project. That license does not allow
+#   redistribution here, so no stimulus or rating file is copied. The eight sample sentences are
+#   examples printed in the paper itself.
+# Sample items: the eight example sentences printed in the paper (examples 1 to 3), shown in
+#   the paper's Yale romanization with its English translation. The paper's own judgment marks
+#   (* and ??) are kept in the item's `condition` field and are not shown to raters.
+#
+# Protocol quoted from the paper (section 2.1):
+#   - "Participants rated each sentence on a 6-point Likert scale (0 = 'very unacceptable',
+#     5 = 'very acceptable'), responding as quickly as possible while maintaining accuracy.
+#     Once a response was submitted, it could not be revised."
+#   - 56 native Korean speakers (age M = 23.5), in Qualtrics, about 30 minutes, 224 sentences
+#     over dative, active/passive and negative polarity item constructions.
+#
+# Adaptations:
+#   - The scale is numbered 1 to 6, not 0 to 5. Potato's likert starts at 1.
+#   - `lock_after_answer` reproduces "could not be revised": pressing Lock in answer saves the
+#     rating and freezes it.
+#   - Reaction times ("measured from sentence onset to scale selection") are not collected here.
+#   - Items appear in Yale romanization, because that is how the paper prints them. The released
+#     stimuli are Korean.
+
+annotation_task_name: "Korean acceptability ratings"
+
+task_dir: .
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+  private_keys: [condition]  # the paper's judgment marks stay off the raters' page
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Rate how acceptable the sentence is as a Korean sentence. Answer as quickly as you can while
+  staying accurate. When you press Lock in answer the rating is final and cannot be revised.
+
+annotation_schemes:
+  - annotation_type: likert
+    name: acceptability
+    description: "How acceptable is this sentence? (1 = very unacceptable, 6 = very acceptable)"
+    size: 6
+    min_label: "very unacceptable"
+    max_label: "very acceptable"
+    lock_after_answer: true
+    label_requirement:
+      required: true
