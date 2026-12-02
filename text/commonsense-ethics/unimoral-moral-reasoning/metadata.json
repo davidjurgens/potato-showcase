@@ -1,0 +1,66 @@
+{
+  "title": "UniMoral Moral Reasoning on a Dilemma",
+  "description": "Choose an action in a dilemma, explain it, and rate ethical principles and factors with radio, text, multirate, and multiselect. Dilemmas are illustrative.",
+  "overview": [
+    "UniMoral is a multilingual dataset of moral dilemmas and personal moral reasoning built by Kumar and Jurgens. The paper received the Best Resource Paper award at ACL 2025. The paper frames moral reasoning as a pipeline, and the dataset covers each step, from the action a person chooses to the factors and emotions behind the choice.",
+    "In the paper's collection, participants recruited on Prolific answered seven questions about each scenario and action pair, using a platform the authors built on Potato. Three annotators answer for each scenario. This design covers questions one to five for one dilemma at a time. Participants choose an action, explain the choice and its consequence, rate four ethical frameworks (deontology, utilitarianism, rights-based, and virtue ethics) from 1 to 5, rate eight contributing factors from 1 to 5, and pick the emotions that influenced the decision.",
+    "The paper collects values through questionnaires after all scenarios and asks for an alternative action, and the design leaves both out. The prompt wording is written for the showcase from the paper's list of questions, because the released screenshots show the original wording only as an image. The Hugging Face dataset is gated and states no license, so the eight dilemmas were written for the showcase. The site author is the second author of the paper. The design has no model_training block, because it shows labeling only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Questions per scenario",
+      "value": "7, of which this design covers 1 to 5"
+    },
+    {
+      "label": "Ethical frameworks rated",
+      "value": "4"
+    },
+    {
+      "label": "Contributing factors rated",
+      "value": "8"
+    },
+    {
+      "label": "Annotators per scenario",
+      "value": "3"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "text",
+    "multirate",
+    "multiselect"
+  ],
+  "domain": [
+    "NLP",
+    "Moral Psychology",
+    "Multilingual NLP"
+  ],
+  "useCase": [
+    "Moral Reasoning",
+    "Dilemma Annotation",
+    "Cross-Cultural Annotation"
+  ],
+  "tags": [
+    "unimoral",
+    "moral-reasoning",
+    "dilemmas",
+    "ethics",
+    "acl-2025",
+    "best-resource-paper"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Kumar and Jurgens, ACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.acl-long.294/",
+  "datasetUrl": "https://huggingface.co/datasets/shivaniku/UniMoral",
+  "doi": "10.18653/v1/2025.acl-long.294",
+  "citation": "@inproceedings{kumar-jurgens-2025-rules,\n    title = \"Are Rules Meant to be Broken? Understanding Multilingual Moral Reasoning as a Computational Pipeline with {U}ni{M}oral\",\n    author = \"Kumar, Shivani  and\n      Jurgens, David\",\n    editor = \"Che, Wanxiang  and\n      Nabende, Joyce  and\n      Shutova, Ekaterina  and\n      Pilehvar, Mohammad Taher\",\n    booktitle = \"Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2025\",\n    address = \"Vienna, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.acl-long.294/\",\n    doi = \"10.18653/v1/2025.acl-long.294\",\n    pages = \"5890--5912\",\n    ISBN = \"979-8-89176-251-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

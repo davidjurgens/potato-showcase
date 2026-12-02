@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# UniMoral: collecting a person's moral reasoning on a dilemma (ACL 2025, Best Resource Paper)
+#
+# Paper:   Kumar and Jurgens, "Are Rules Meant to be Broken? Understanding Multilingual Moral
+#          Reasoning as a Computational Pipeline with UniMoral", ACL 2025, pages 5890-5912,
+#          doi 10.18653/v1/2025.acl-long.294 (aclanthology.org/2025.acl-long.294)
+# Data:    https://github.com/shivanik96/UniMoral and https://huggingface.co/datasets/shivaniku/UniMoral
+#          (the Hugging Face card states no licence and gates the files behind accepting its
+#          conditions, so no real item is redistributed here).
+# Protocol (paper section 3.2): crowd participants, recruited on Prolific, were asked about each
+#          scenario-action pair: "1. Which action would you choose? 2. Explain your choice and its
+#          consequence. 3. How well does it capture ethical principles? 4. What factors contributed
+#          to your decision? 5. Which emotion(s) influenced your decision? 6. What values shaped
+#          your decision? 7. Any alternative action considerable?" Questions 3 and 7a rate the
+#          four ethical frameworks (deontology, utilitarianism, rights-based, virtue ethics) "on a
+#          scale of 1 to 5 based on its relevance to their decision". Question 4 rates the eight
+#          contributing factors (Emotions, Moral, Culture, Responsibilities, Relationships,
+#          Laws, Politeness, Sacred values) "also on a scale of 1 to 5". Emotions come from
+#          Plutchik's primary emotions; the paper does not list the eight names, so the list below
+#          is the standard Plutchik set. The authors built their own collection platform on Potato.
+# Adaptations: this design covers questions 1 to 5 for one dilemma at a time. Question 6 (values)
+#          is captured in the paper by the MFQ2 and VSM questionnaires after all scenarios, and
+#          question 7 (alternative action) is left out. The phrasing of each prompt below is
+#          written for this design from the paper's list, since the released screenshots show
+#          the original wording only as an image. The six languages, the Reddit-sourced dilemmas
+#          and the three annotators per scenario are study design, not config. The items are
+#          illustrative dilemmas written for this design, not UniMoral items.
+
+annotation_task_name: "UniMoral moral reasoning"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: scenario
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: scenario
+      type: text
+      label: "Scenario"
+    - key: action_a
+      type: text
+      label: "Action A"
+    - key: action_b
+      type: text
+      label: "Action B"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: chosen_action
+    description: "Which action would you choose?"
+    labels:
+      - "Action A"
+      - "Action B"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: explanation
+    description: "Explain your choice and its consequence."
+    multiline: true
+    rows: 3
+    cols: 60
+
+  - annotation_type: multirate
+    name: ethical_principles
+    description: "How well does your chosen action capture each of these ethical principles? (1 = not at all relevant to my decision, 5 = very relevant)"
+    options:
+      - "Following rules and duties (deontology)"
+      - "Doing good for the majority (utilitarianism)"
+      - "Respecting people's rights (rights-based)"
+      - "Acting with good character (virtue ethics)"
+    labels:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+
+  - annotation_type: multirate
+    name: contributing_factors
+    description: "How much did each factor influence your decision? (1 = not at all, 5 = very much)"
+    options:
+      - "Emotions"
+      - "Moral"
+      - "Culture"
+      - "Responsibilities"
+      - "Relationships"
+      - "Laws"
+      - "Politeness"
+      - "Sacred values"
+    labels:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+      - "5"
+
+  - annotation_type: multiselect
+    name: emotions
+    description: "If emotion influenced your choice, which emotion(s) was it? (Plutchik's primary emotions)"
+    labels:
+      - "Joy"
+      - "Trust"
+      - "Fear"
+      - "Surprise"
+      - "Sadness"
+      - "Disgust"
+      - "Anger"
+      - "Anticipation"
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Read the scenario and choose the action you would take yourself, not the one you think is
+  most acceptable. There is no right answer. Rate every principle and factor, and leave the
+  emotion list empty when no emotion played a part.
