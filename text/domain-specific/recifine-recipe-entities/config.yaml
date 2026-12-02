@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# ReciFine: ten recipe entity types in cooking instructions (EACL Findings 2026)
+#
+# Paper:   Ibrahim et al., "ReciFine: Finely Annotated Recipe Dataset for Controllable Recipe
+#          Generation", Findings of EACL 2026, doi 10.18653/v1/2026.findings-eacl.210
+# Data:    https://github.com/nuhu-ibrahim/ReciFine (CC BY-NC 4.0); gold set
+#          https://huggingface.co/datasets/nuhuibrahim/recifinegold (500 recipes).
+# Protocol (paper section 4.2): "we recruited two annotators with native-level proficiency in English
+#          to manually annotate 500 randomly selected recipes from RecipeNLG, following the annotation
+#          guidelines defined in the ERFG corpus", for all ten entity types of the English Recipe Flow
+#          Graph scheme (Table 1): Food, Tool, Duration, Quantity, Action by chef, Discontinuous
+#          Action by chef, Action by food, Action by tool, Food state, Tool state. Inter-annotator
+#          agreement was an F1 of 91.53 on the 500 recipes.
+# Adaptations: the paper's discontinuous action (Ac2, "Non-contiguous parts of compound chef actions") is its own
+#          entity tag in Table 1, so it is its own label here, as in the source. Potato's span scheme also has
+#          allow_discontinuous, which this design does not use.
+#          The label named "Action by chef, discontinuous part" here is Table 1's "Discontinuous Ac" (Ac2, name
+#          truncated in the paper's table). The tooltips are the Table 1 definitions verbatim. The
+#          annotation_instructions text below is written for this design: the paper points to the ERFG
+#          guidelines and does not reproduce them. In the paper only the 500 gold recipes were labelled by
+#          people; the 97 million entities of the full ReciFine corpus are model predictions (silver standard). The five-dimension
+#          rating of generated recipes (ReciFineGen) is not included. The sentences are illustrative
+#          instructions written for this design, not RecipeNLG text.
+
+annotation_task_name: "ReciFine recipe entities"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: text
+      type: text
+      label: "Recipe instruction"
+      span_target: true
+
+annotation_schemes:
+  - annotation_type: span
+    name: recipe_entities
+    description: "Mark every food, tool, duration, quantity, action and state in the instruction."
+    labels:
+      - name: "Food"
+        tooltip: "Edible items, including both raw ingredients and intermediate products"
+      - name: "Tool"
+        tooltip: "Cooking tools such as knives, bowls, pans"
+      - name: "Duration"
+        tooltip: "Time durations in cooking (20 minutes)"
+      - name: "Quantity"
+        tooltip: "Quantities associated with ingredients"
+      - name: "Action by chef"
+        tooltip: "Verbs for deliberate cook actions (bring in 'Bring the mixture to a boil')"
+      - name: "Action by chef, discontinuous part"
+        tooltip: "Non-contiguous parts of compound chef actions (to a boil)"
+      - name: "Action by food"
+        tooltip: "Verbs where food is the agent (melt, boil)"
+      - name: "Action by tool"
+        tooltip: "Verbs denoting tool actions (grind, beat)"
+      - name: "Food state"
+        tooltip: "Descriptions of food's state (chopped, soft)"
+      - name: "Tool state"
+        tooltip: "Descriptions of tool readiness (preheated, greased, covered)"
+
+annotation_instructions: |
+  Mark entities in the instruction only. Mark the verb of each chef action, and mark the second
+  part of a compound action with the discontinuous label.

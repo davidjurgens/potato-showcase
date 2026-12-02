@@ -1,0 +1,67 @@
+{
+  "title": "ReciFine Recipe Entity Spans",
+  "description": "Mark ten recipe entity types in cooking instructions with the span scheme. The ten instructions are illustrative sentences written for this design.",
+  "overview": [
+    "ReciFine is a recipe dataset from Ibrahim, Ravikumar, Stevens, and Batista-Navarro, published in Findings of EACL 2026. The 97 million entities of the full corpus are predictions of a model called RecipeRoBERTa-KA, which makes that part a silver standard. The human labels cover a gold set of 500 recipes drawn at random from RecipeNLG.",
+    "Two annotators with native-level English proficiency labeled the gold set with the entity scheme of the English Recipe Flow Graph corpus. The scheme has ten types, which are Food, Tool, Duration, Quantity, Action by chef, a discontinuous Action by chef, Action by food, Action by tool, Food state, and Tool state. The two annotators reached an F1 of 91.53% on the 500 recipes.",
+    "This design offers the ten types as one span scheme, with the tooltips copied from the definitions in the paper's Table 1. The paper lists the discontinuous action as its own tag, so the design keeps it as its own label and does not use the span scheme's allow_discontinuous option. The instruction text is written for this design, because the paper points to the corpus guidelines without reproducing them. The ten sentences are illustrative and are not RecipeNLG text, since the dataset license is CC BY-NC 4.0. The generated-recipe ratings of the paper are not included, and no model_training block is used."
+  ],
+  "datasetStats": [
+    {
+      "label": "Entity types",
+      "value": "10"
+    },
+    {
+      "label": "Human-labeled gold recipes",
+      "value": "500"
+    },
+    {
+      "label": "Inter-annotator F1",
+      "value": "91.53%"
+    },
+    {
+      "label": "Model-predicted entities in the full corpus",
+      "value": "97 million"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 (illustrative)"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "Food",
+    "Recipes",
+    "Information Extraction"
+  ],
+  "useCase": [
+    "Entity Extraction",
+    "Controllable Text Generation",
+    "Procedural Text"
+  ],
+  "tags": [
+    "recifine",
+    "recipe",
+    "food",
+    "span",
+    "entity extraction",
+    "eacl 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Ibrahim et al., Findings of EACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.findings-eacl.210/",
+  "datasetUrl": "https://github.com/nuhu-ibrahim/ReciFine",
+  "doi": "10.18653/v1/2026.findings-eacl.210",
+  "citation": "@inproceedings{ibrahim-etal-2026-recifine,\n  title = {{R}eci{F}ine: Finely Annotated Recipe Dataset for Controllable Recipe Generation},\n  author = {Ibrahim, Nuhu and Ravikumar, Rishi and Stevens, Robert and Batista-Navarro, Riza},\n  editor = {Demberg, Vera and Inui, Kentaro and Marquez, Llu{\\'i}s},\n  booktitle = {Findings of the {A}ssociation for {C}omputational {L}inguistics: {EACL} 2026},\n  month = mar,\n  year = {2026},\n  address = {Rabat, Morocco},\n  publisher = {Association for Computational Linguistics},\n  url = {https://aclanthology.org/2026.findings-eacl.210/},\n  doi = {10.18653/v1/2026.findings-eacl.210},\n  pages = {4058--4074},\n  isbn = {979-8-89176-386-9}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
