@@ -1,0 +1,65 @@
+{
+  "title": "LitVISTA Narrative Orchestration in Literary Text",
+  "description": "Mark event anchors as Impulse, Resonance, or Pause and link them with span and span_link schemes. Passages are illustrative.",
+  "overview": [
+    "LitVISTA is a benchmark for narrative orchestration in literary text, by Mingzhe Lu, Yiwen Wang, Yanbing Liu, Qi You, Chong Liu, Ruize Qin, Haoyu Dong, Wenyu Zhang, JiaRui Zhang, Yue Hu, and Yunpeng Li. The paper appeared in the ACL 2026 main conference, and the annotation builds on LitBank event triggers. Each event is an Impulse (the story turns the page), a Resonance (the story scans the current page), or a Pause (the story freezes to gaze deeply). Annotation ran in three phases. Phase 1 assigned each trigger one of the three categories, phase 2 linked each Resonance to the Impulse elaborated and each Pause to the Impulse or Resonance anchoring the Pause, and phase 3 adjudicated conflicts. Agreement was 0.49 in phase 1 and 0.76 in phase 2, and six annotators took part.",
+    "The design reproduces phases 1 and 2 in one form and leaves out adjudication. A span scheme marks each anchor with one of the three categories, and a span_link scheme draws the dependency arcs, restricted by allowed source and target labels. Tooltips are paraphrases of the annotator manual. The paper supplied the triggers, so highlighting them is an adaptation, and the added Non-event label stands for triggers removed in phase 1. The ordered Impulse chain is not recorded. The passages are illustrative and were written for the design. Real LitBank passages would need attribution under the CC BY 4.0 license the paper cites."
+  ],
+  "datasetStats": [
+    {
+      "label": "Event categories",
+      "value": "3 (Impulse, Resonance, Pause)"
+    },
+    {
+      "label": "Phase 1 agreement",
+      "value": "0.49"
+    },
+    {
+      "label": "Phase 2 agreement",
+      "value": "0.76"
+    },
+    {
+      "label": "Annotators",
+      "value": "6 (3 Master's and 3 PhD students)"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative passages"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "span_link"
+  ],
+  "domain": [
+    "Literary Text",
+    "Narrative Analysis"
+  ],
+  "useCase": [
+    "Event Annotation",
+    "Discourse Structure"
+  ],
+  "tags": [
+    "litvista",
+    "narrative orchestration",
+    "litbank",
+    "event anchors",
+    "span link",
+    "acl 2026"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Lu et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.1024/",
+  "datasetUrl": "https://huggingface.co/datasets/VivldArc/VISTA",
+  "doi": "10.18653/v1/2026.acl-long.1024",
+  "citation": "@inproceedings{lu-etal-2026-litvista,\n    title = \"{L}it{VISTA}: A Benchmark for Narrative Orchestration in Literary Text\",\n    author = \"Lu, Mingzhe  and\n      Wang, Yiwen  and\n      Liu, Yanbing  and\n      You, Qi  and\n      Liu, Chong  and\n      Qin, Ruize  and\n      Dong, Haoyu  and\n      Zhang, Wenyu  and\n      Zhang, JiaRui  and\n      Hu, Yue  and\n      Li, Yunpeng\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.1024/\",\n    doi = \"10.18653/v1/2026.acl-long.1024\",\n    pages = \"22371--22396\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

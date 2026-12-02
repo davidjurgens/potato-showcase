@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# LitVISTA: narrative orchestration (Impulse, Resonance, Pause) over event triggers in literary text
+#   Paper: Lu et al., ACL 2026 long, pages 22371 onward (https://aclanthology.org/2026.acl-long.1024/)
+#   Dataset: https://huggingface.co/datasets/VivldArc/VISTA (HTTP 200; the dataset card lists licence mit); built on LitBank (Bamman et al., 2020)
+# Protocol (paper section 3.2.2 and Appendix B.1, Annotator Manual):
+#   Phase 1 assigns each LitBank event trigger a topological category, VI (Impulse), VR (Resonance) or VP (Pause); non-eventive triggers are removed.
+#   Impulse: "Transition (tau -> tau + 1). The story turns the page." Necessity Test: "Try deleting the verb. If the preceding event cannot logically lead to the subsequent event ... it is VI."
+#   Resonance: "Micro-shift (tau + epsilon). The story scans the current page." Texture Test: "If deleting the event removes detail but leaves the logical skeleton intact, it is VR."
+#   Pause: "Bullet Time (tau + 0). The story freezes to gaze deeply." Density Test: "If a cluster of verbs decomposes a single split-second moment into high-resolution details, it is VP."
+#   Phase 2 labels dependencies: a Resonance "is anchored to the governing VI it elaborates"; a Pause attaches to an Impulse or Resonance (E is a subset of (VR x VI) union (VP x (VI union VR))).
+# Tooltips are paraphrases of the Annotator Manual (Appendix B.1), not quotes. The "Non-event" tooltip is ours: the paper defines
+#   Non-Events as "Syntactic elements that do not contribute to the topology" (section 2) and removed them in Phase 1.
+# Adaptations: triggers are highlighted by the annotator (the paper pre-supplied LitBank triggers). The ordered VI chain and its indices are not recorded.
+#   The Non-event label stands for triggers dropped in Phase 1. The passage is an illustrative text written for this design, not a LitBank chapter.
+annotation_task_name: LitVISTA Narrative Orchestration
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+annotation_codebook_url: ''
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+alert_time_each_instance: 10000000
+annotation_schemes:
+  - annotation_type: span
+    name: anchors
+    description: "Highlight each event verb (or event noun) and label its structural role in the narrative."
+    labels:
+      - name: "Impulse"
+        tooltip: "Advances the plot to a new stage. Deleting it would leave a causal gap."
+        color: "#2563eb"
+      - name: "Resonance"
+        tooltip: "Adds descriptive texture without advancing the stage. Deleting it keeps the skeleton intact."
+        color: "#16a34a"
+      - name: "Pause"
+        tooltip: "Freezes time to dwell on one moment, often a cluster of verbs or an inner thought."
+        color: "#d97706"
+      - name: "Non-event"
+        tooltip: "Grammatical verb that contributes nothing to the narrative topology."
+        color: "#6b7280"
+  - annotation_type: span_link
+    name: dependencies
+    description: "Link each Resonance to the Impulse it elaborates, and each Pause to the Impulse or Resonance it attaches to."
+    span_schema: anchors
+    link_types:
+      - name: "RESONANCE_OF"
+        directed: true
+        allowed_source_labels: ["Resonance"]
+        allowed_target_labels: ["Impulse"]
+        color: "#16a34a"
+      - name: "PAUSE_ON"
+        directed: true
+        allowed_source_labels: ["Pause"]
+        allowed_target_labels: ["Impulse", "Resonance"]
+        color: "#d97706"
+    visual_display:
+      enabled: true
+      arc_position: "above"
+      show_labels: true
+annotation_instructions: |
+  First mark the anchors. Start with the minimum set of Impulses that sustains the plot, then label the rest as Resonance or Pause.
+  Then draw the dependency links.
+site_dir: default
