@@ -1,0 +1,60 @@
+{
+  "title": "TRACE Creativity Ratings of Team Solutions",
+  "description": "Rate team solutions for novelty and usefulness on 10-point likert scales from the Consensual Assessment Technique. Solutions are illustrative.",
+  "overview": [
+    "TRACE is a corpus of team creative discussions, by Yixuan Jiang, Tiancheng Hu, Jose Hernandez-Orallo, David Stillwell, and Luning Sun. The paper appeared in the ACL 2026 main conference. Teams discussed creative problems and submitted solutions, and five trained human judges evaluated every solution independently on novelty (originality relative to other solutions) and usefulness (practicality and feasibility) using a 10-point scale under the Consensual Assessment Technique (Amabile, 1982). Judges first rated a pilot set of 80 solutions per task, then took part in a calibration session to set shared anchors for each scale point.",
+    "The design shows the problem and one solution, then two likert schemes of size 10. The paper gives the two constructs and the 10-point scale only, so the question wording and scale end captions are written for the design. The pilot and calibration steps are a training phase outside the config. The dataset repository states a CC BY-NC 4.0 license, so no dataset items are redistributed, and the solutions are illustrative ideas written for the design."
+  ],
+  "datasetStats": [
+    {
+      "label": "Judges per solution",
+      "value": "5 trained human judges"
+    },
+    {
+      "label": "Rating scale",
+      "value": "10 points, for novelty and usefulness"
+    },
+    {
+      "label": "Pilot set",
+      "value": "80 solutions per task"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative solutions"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "likert"
+  ],
+  "domain": [
+    "Creativity",
+    "Team Discussion"
+  ],
+  "useCase": [
+    "Creativity Rating",
+    "Consensual Assessment"
+  ],
+  "tags": [
+    "trace",
+    "creativity",
+    "consensual assessment technique",
+    "novelty",
+    "usefulness",
+    "acl 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Jiang et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.2111/",
+  "datasetUrl": "https://github.com/OJ813/CreativeDiscussion",
+  "doi": "10.18653/v1/2026.acl-long.2111",
+  "citation": "@inproceedings{jiang-etal-2026-trace,\n    title = \"{TRACE}: A Corpus of Team Creative Discussions\",\n    author = \"Jiang, Yixuan  and\n      Hu, Tiancheng  and\n      Hernandez-Orallo, Jose  and\n      Stillwell, David  and\n      Sun, Luning\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.2111/\",\n    doi = \"10.18653/v1/2026.acl-long.2111\",\n    pages = \"45535--45552\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
