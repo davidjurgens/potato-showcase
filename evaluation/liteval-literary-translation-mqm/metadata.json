@@ -1,9 +1,9 @@
 {
   "title": "LitEval Literary Translation MQM Error Spans",
-  "description": "Mark MQM error spans with category and severity in a German translation of English literature and give a 0-6 quality rating. Translations are illustrative.",
+  "description": "Mark MQM error spans, rate quality 0-6, and pick the best and worst of three German translations of English literature. Translations are illustrative.",
   "overview": [
     "LitEval is a human and LLM evaluation of literary machine translation, by Ran Zhang, Wei Zhao, and Steffen Eger. The paper appeared at NAACL 2025 and won an Outstanding Paper award. Evaluators read a source and candidate translation pair, mark error spans, and categorize them under six categories, Terminology, Accuracy, Fluency, Style, Locale-convention, and Non-translation. Each error is labeled major or minor, and evaluators also give an overall scale rating from 0 to 6.",
-    "The design reproduces the error-span step with an error_span scheme and the overall rating with a seven-level radio scheme, using the paper's wording for the rating question. The paper's best-worst scaling step is not reproduced, because bws tuples cannot be tied to one item. Tuples are drawn from the whole pool, and no other field of an item travels with a tuple, so the translations of one source paragraph cannot be shown together. The paper's severity weights also differ, since the paper weights non-translations at 25 and normalizes by sentence count, so the displayed score is switched off. The English sources are public-domain passages from Project Gutenberg works. The German candidates were written for the design, some with deliberate errors, and none comes from the corpus, which is released on request for academic use. A native reader of German should check the translations."
+    "The design reproduces the error-span step with an error_span scheme, the overall rating with a seven-level radio scheme using the paper's wording, and the best-worst scaling step with a bws scheme. Each item lists its candidate translations in a field, and the bws scheme reads them through options_field, so the source paragraph stays on the page while the annotator picks the best and worst translation. The design requires Potato 2.15.0 or later. The paper runs best-worst scaling on a separate sample with four or five blind systems, while the design shows three candidates beside the MQM step on every item. The paper's severity weights also differ, since the paper weights non-translations at 25 and normalizes by sentence count, so the displayed score is switched off. The English sources are public-domain passages from Project Gutenberg works. The German candidates were written for the design, some with deliberate errors, and none comes from the corpus, which is released on request for academic use. A native reader of German should check the translations."
   ],
   "datasetStats": [
     {
@@ -26,7 +26,8 @@
   "category": "evaluation",
   "annotationTypes": [
     "error_span",
-    "radio"
+    "radio",
+    "bws"
   ],
   "domain": [
     "Machine Translation",
@@ -57,6 +58,6 @@
   },
   "version": "1.0.0",
   "createdAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "featured": false
 }

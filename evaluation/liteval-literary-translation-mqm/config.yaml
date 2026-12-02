@@ -14,15 +14,20 @@
 #          translation, especially the translation's stylistic and artistic qualities based on the
 #          source". The guideline says "You only need to annotate once if the error is repeated
 #          several times."
-# Adaptations: the paper's best-worst scaling step (section 3.2) is not reproduced, because Potato's
-#          bws tuples cannot be tied to one item. Tuples are drawn at random from the whole pool, and
-#          no other field of an item travels with a tuple, so the translations of one source
-#          paragraph cannot be shown together. Each item therefore holds one candidate. The error_span scheme sums weights of
-#          minor (-1) and major (-5) errors, while the paper also weights non-translations at 25 and
-#          divides by sentences per paragraph, so the displayed score is switched off and Non-translation
-#          is a type, not a severity. The source passages are public-domain English (Project Gutenberg
-#          texts) and the German candidates were written for this design, some with deliberate errors,
-#          not taken from the corpus.
+# Best-worst scaling (paper section 3.2 and Figure 4): the same students "perform BWS on samples,
+#          comparing translations from human translators, GPT-4o, DeepL, and Google Translate ...
+#          blindly", and for each source paragraph pick "which translation is the best and which is the
+#          worst". Here each item lists its candidate translations in `translations` and the bws scheme
+#          reads them with `options_field`, so the source paragraph stays on the page.
+# Requires Potato 2.15.0 or later (bws options_field).
+# Adaptations: the paper runs BWS on a separate sample of paragraphs, and this design shows it beside
+#          the MQM step on every item. Three candidates per paragraph carry blind ids (system_1 is the
+#          translation marked in the error_span scheme), not the four or five systems of the paper.
+#          The error_span scheme sums weights of minor (-1) and major (-5) errors, while the paper also
+#          weights non-translations at 25 and divides by sentences per paragraph, so the displayed score
+#          is switched off and Non-translation is a type, not a severity. The source passages are
+#          public-domain English (Project Gutenberg texts) and the German candidates were written for
+#          this design, some with deliberate errors, not taken from the corpus.
 
 annotation_task_name: "LitEval literary translation MQM"
 
@@ -83,9 +88,17 @@ annotation_schemes:
     label_requirement:
       required: true
 
+  - annotation_type: bws
+    name: bws_best_worst
+    description: "Compare all three candidate translations of the source paragraph."
+    best_description: "Which translation is the best?"
+    worst_description: "Which translation is the worst?"
+    options_field: translations
+    tuple_size: 3
+
 annotation_instructions: |
   Read the source paragraph and the translation. Evaluate in this order, as the guideline does:
   is the sentence comprehensible at all (if not, Non-translation), is anything untranslated, is a
   culture-specific term mistranslated, are there accuracy errors such as addition, omission,
   misnomer or an overly literal rendering, are there style errors, and are there fluency errors.
-  Mark a repeated error once. Major errors seriously distort the meaning, minor errors do not.
+  Then choose the best and the worst of the three candidate translations. Mark a repeated error once. Major errors seriously distort the meaning, minor errors do not.
