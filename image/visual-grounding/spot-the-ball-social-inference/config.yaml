@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (bare media file names load from media_directory).
+# Dataset: Spot The Ball, Balamurugan, Wu, Eyzaguirre and Gerstenberg, CVPR 2026, pp. 30919-30928 (the CVF page lists these four;
+# the arXiv record lists six, adding Chun and Gaw).
+# Open copy: https://openaccess.thecvf.com/content/CVPR2026/html/Balamurugan_Spot_The_Ball_A_Benchmark_for_Visual_Social_Inference_CVPR_2026_paper.html
+# arXiv DOI 10.48550/arXiv.2511.00261 (DataCite OK, CC BY 4.0 preprint). Links in the paper (read from the PDF by the verifier):
+# https://huggingface.co/datasets/nehabalamurugan/spot-the-ball (card licence MIT, not gated; the frames are YouTube broadcast
+# footage, so redistribution rights are not established and nothing is shipped) and
+# https://github.com/nehabalamurugan/spot-the-ball-benchmark (200).
+# Licence of the sample items: ten synthetic stick-figure scenes drawn for this design (no real footage, no ball is drawn, see media/LICENSE-media.txt).
+# The paper's frames are YouTube broadcast footage and are not shipped.
+#
+# Protocol (paper section 4.4, "Human experiment"): 176 Prolific participants, 150 kept ("excluding 26 for failed attention
+# checks"), 50 per sport. "Each participant was assigned to one sport and received instructions and sample images with the ball
+# visible and removed. Then, they were shown the 50 evaluation images from that sport, along with 2 attention checks that
+# featured visible balls, in a randomized order. They submitted three guesses per image by clicking on cells in a grid
+# overlay." Paper-reported human accuracy is a human-baseline result, not a labelling protocol: the ground truth is the
+# recorded location of the removed ball.
+#
+# Adaptations: Potato's landmark tool takes free clicks, not grid cells. The paper (section 3.2) overlays a 6 x 10 alphanumeric
+# grid (rows A-F, columns 1-10) and scores a guess against the ground-truth cells; section 4.4 says only "a grid overlay". The
+# two attention checks and the pre-study examples are not modelled, because the attention-check expected answer for a click
+# was not verified. The three guesses are capped with min_annotations and max_annotations.
+
+annotation_task_name: "Spot the ball"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+media_directory: media
+
+item_properties:
+  id_key: id
+  text_key: image
+
+annotation_instructions: |
+  The ball has been removed from each image. Use the players' positions, gaze and posture to infer where it was.
+  Place three guesses by clicking on the image.
+
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: ball_guesses
+    description: "Where was the ball before it was removed? Place three guesses."
+    source_field: image
+    tools:
+      - landmark
+    labels:
+      - name: ball_guess
+        color: "#F39C12"
+    min_annotations: 3
+    max_annotations: 3
+    zoom_enabled: true
+
+user_config:
+  allow_all_users: true
+  users: []

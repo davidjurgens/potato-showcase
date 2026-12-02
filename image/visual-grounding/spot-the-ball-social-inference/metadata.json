@@ -1,0 +1,62 @@
+{
+  "title": "Spot The Ball Social Inference Guesses",
+  "description": "Three landmark guesses for where a removed ball sat, after Spot The Ball. Sample images are synthetic stick-figure scenes. Needs Potato 2.15.0.",
+  "overview": [
+    "Spot The Ball is a benchmark for visual social inference, built by Neha Balamurugan, Sarah Wu, Cristobal Eyzaguirre, and Tobias Gerstenberg and published at CVPR 2026. The ball is removed from a sports image, and the task is to infer where the ball was from the players' positions, gaze, and posture.",
+    "The paper's human experiment is a baseline rather than a labeling protocol. In section 4.4, 176 Prolific participants took part and 150 remained after 26 were excluded for failed attention checks, with 50 per sport. Each participant submitted three guesses per image by clicking on cells in a grid overlay, and the ground truth is the recorded location of the removed ball. The design uses an image_annotation scheme with the landmark tool and exactly three guesses per image. Potato's landmark tool takes free clicks, where the paper scores cells of a 6 by 10 grid. The attention checks and the pre-study examples are not modeled. Bare file names in the image field load from media_directory, which needs Potato 2.15.0 or later.",
+    "The ten sample images are synthetic stick-figure scenes drawn for the design, and no ball is drawn. The dataset's frames are inpainted YouTube broadcast footage, and the Hugging Face card's MIT tag does not establish redistribution rights for that footage, so no frame is shipped."
+  ],
+  "datasetStats": [
+    {
+      "label": "Participants kept",
+      "value": "150 of 176"
+    },
+    {
+      "label": "Excluded for failed attention checks",
+      "value": "26"
+    },
+    {
+      "label": "Guesses per image",
+      "value": "3"
+    },
+    {
+      "label": "Sample images in this design",
+      "value": "10 (synthetic scenes)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "image_annotation"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Social Cognition",
+    "Sports"
+  ],
+  "useCase": [
+    "Human Baseline Collection",
+    "Visual Inference",
+    "Landmark Annotation"
+  ],
+  "tags": [
+    "spot the ball",
+    "social inference",
+    "landmark",
+    "sports",
+    "cvpr"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Balamurugan et al., CVPR 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Balamurugan_Spot_The_Ball_A_Benchmark_for_Visual_Social_Inference_CVPR_2026_paper.html",
+  "datasetUrl": "https://huggingface.co/datasets/nehabalamurugan/spot-the-ball",
+  "doi": "10.48550/arXiv.2511.00261",
+  "citation": "@InProceedings{Balamurugan_2026_CVPR,\n  author = {Balamurugan, Neha and Wu, Sarah and Eyzaguirre, Cristobal and Gerstenberg, Tobias},\n  title = {Spot The Ball: A Benchmark for Visual Social Inference},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2026},\n  pages = {30919--30928}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
