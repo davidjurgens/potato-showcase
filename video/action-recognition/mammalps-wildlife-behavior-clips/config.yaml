@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (multiselect max_selections).
+# MammAlps: species, activity and actions for wild mammals in camera-trap video (CVPR 2025)
+#
+# Paper:   Gabeff et al., "MammAlps: A multi-view video behavior monitoring dataset of wild mammals
+#          in the Swiss Alps", CVPR 2025, arXiv doi 10.48550/arXiv.2503.18223
+# Data:    https://doi.org/10.5281/zenodo.15040900 (DataCite rights: Creative Commons Attribution Non Commercial 4.0
+#          International) and https://github.com/eceo-epfl/MammAlps (code under MIT). Because the dataset is
+#          non-commercial, no MammAlps footage is redistributed here.
+# Protocol (paper section 3.2 and appendix 8.2, table 7): "Animal tracklets were densely labeled in CVAT for species and
+#          behaviors." Five species. "Behaviors were annotated by two annotators at two levels of complexity: 1) Actions
+#          (e.g. walking, grazing) ... 2) Activities, which generally require longer spatio-temporal context". "Each
+#          frame is labeled with one activity and either one or two non-mutually exclusive actions", with an
+#          unknown class for a behavior that cannot be identified. Table 7 lists 11 activities and 19 actions.
+# Adaptations: the paper labels frames inside tracked bounding boxes in CVAT. This design labels a whole clip
+#          with one species, one activity and up to two actions, which matches the clip-level benchmark B1 (6,135
+#          clips, "up to two actions"). The eight sample clips are public-domain, CC BY 2.0, and CC BY 3.0
+#          wildlife videos from Wikimedia Commons (every CC BY-SA clip was dropped). Seven are hotlinked and the public-domain
+#          fox-cubs clip ships in media/ as an H.264 MP4 converted from the original .ogv, which Safari cannot play. Each item's
+#          "source" field gives file, author, and licence. They are a stand-in for MammAlps footage: none is MammAlps
+#          footage, one is a trail-camera clip, and the rest are wolf, red fox, red deer, and roe deer videos from
+#          Slovakia, Slovenia, Italy, the United States, and London. The four species shown (wolf, red fox, red deer, roe deer) are on
+#          the paper's list of five, which also has mountain hare. Table 7 also lists which actions
+#          go with each activity; this design does not enforce that pairing. The activity tooltips quote Table 7's
+#          definitions and cut their examples. The paper does not say who the two annotators were.
+
+annotation_task_name: "MammAlps clip behavior labeling"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+task_dir: .
+media_directory: media
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: video_url
+      type: video
+      label: "Illustrative wildlife clip (not from MammAlps)"
+      display_options:
+        max_width: 720
+        controls: true
+        loop: true
+    - key: source
+      type: text
+      label: "Source"
+      display_options:
+        collapsible: true
+
+annotation_schemes:
+  - annotation_type: radio
+    name: species
+    description: "Which species is shown?"
+    labels:
+      - "red deer"
+      - "roe deer"
+      - "fox"
+      - "wolf"
+      - "mountain hare"
+
+  - annotation_type: radio
+    name: activity
+    description: "Which activity does the clip show? Activities need longer context and can combine several actions or involve several animals."
+    labels:
+      - name: "camera reaction"
+        tooltip: "Any type of behavior that involves reacting to a camera."
+      - name: "chasing"
+        tooltip: "Whenever a predator chases a prey."
+      - name: "courtship"
+        tooltip: "Behaviors related to breeding, uniquely for red deer at this period of the year."
+      - name: "escaping"
+        tooltip: "Escaping from a predator, or running away from another individual from the same species."
+      - name: "foraging"
+        tooltip: "Large family of behaviors related to energy acquisition, from environment sensing to actual consumption."
+      - name: "grooming"
+        tooltip: "Behaviors involving a single individual that cleans its body and fur, either by scratching in multiple ways or while bathing."
+      - name: "marking"
+        tooltip: "Behaviors related to a single stag that marks specific features from the environment."
+      - name: "playing"
+        tooltip: "Behaviors involving one or multiple individuals, often young ones, characterized by running or jumping in the absence of negative stimuli."
+      - name: "resting"
+        tooltip: "Whenever an animal stays in place for a long time and does not appear to be in vigilance or foraging."
+      - name: "vigilance"
+        tooltip: "Any behavior where an animal or a group of animals are actively sensing the environment either to detect potential predators or other sources of threat, or in reaction to another individual's vocalization."
+      - name: "unknown"
+        tooltip: "The behavior cannot be deduced from the current context, for example because of occlusion or decisive body parts being out of frame."
+
+  - annotation_type: multiselect
+    name: actions
+    description: "Which actions are visible? Choose one or two. Actions are stereotyped combinations of a few basic movements that can usually be identified from a few frames."
+    max_selections: 2
+    labels:
+      - "standing head up"
+      - "standing head down"
+      - "looking at the camera"
+      - "walking"
+      - "running"
+      - "jumping"
+      - "sniffing"
+      - "grazing"
+      - "drinking"
+      - "laying"
+      - "vocalizing"
+      - "bathing"
+      - "shaking fur"
+      - "scratching antlers"
+      - "scratching hoof"
+      - "scratching body"
+      - "urinating"
+      - "defecating"
+      - "unknown"
+    display_config:
+      num_columns: 3
+
+annotation_instructions: |
+  Pick one species and one activity for the whole clip, then one or two actions.
+  Use "unknown" when occlusion or missing context makes the behavior impossible to identify.

@@ -1,0 +1,35 @@
+{
+  "title": "MammAlps Wildlife Behavior Clip Labeling",
+  "description": "Label species, one activity, and up to two actions for wildlife clips with radio and capped multiselect schemes. Sample clips are openly licensed stand-ins.",
+  "overview": [
+    "MammAlps is a multi-view video dataset of wild mammals in the Swiss Alps, recorded by camera traps and described in a CVPR 2025 paper by Gabeff, Qi, Flaherty, Sumbul, Mathis, and Tuia. The paper does not say who annotated the behavior labels, only that they were made by two annotators at two levels of complexity in CVAT. Animal tracklets were labeled for species and for behavior, with each frame carrying one activity (11 classes) and one or two non-mutually exclusive actions (19 classes), each list with an unknown class.",
+    "The design adapts the frame-level protocol to a whole clip, which matches the clip-level benchmark of the paper. One radio scheme asks for the species, a second radio scheme asks for one of 11 activities, and a multiselect scheme asks for up to two of 19 actions through max_selections, a key that needs Potato 2.15.0 or later. Activity tooltips quote the definitions of the paper's Table 7 without their examples. The pairing of actions with activities that Table 7 lists is not enforced.",
+    "MammAlps is licensed CC BY-NC 4.0, so no MammAlps footage is shipped. The eight sample items are stand-ins, wildlife videos from Wikimedia Commons under public-domain, CC BY 2.0, and CC BY 3.0 terms, with the author and license named in each item. Seven are hotlinked, and the public-domain fox-cubs clip ships in the media folder as an H.264 MP4 converted from the original .ogv, which Safari cannot play. Every CC BY-SA clip was left out. The clips show wolves, red foxes, red deer, and roe deer, one of them filmed by a trail camera, and none comes from MammAlps. No model_training block is set."
+  ],
+  "datasetStats": [
+    { "label": "Species classes", "value": "5" },
+    { "label": "Activity classes", "value": "11, including unknown" },
+    { "label": "Action classes", "value": "19, including unknown" },
+    { "label": "Items in this design", "value": "8 openly licensed stand-in clips" }
+  ],
+  "category": "video",
+  "annotationTypes": ["radio", "multiselect"],
+  "domain": ["Wildlife Ecology", "Camera Traps", "Animal Behavior"],
+  "useCase": ["Behavior Annotation", "Species Identification", "Action Labeling"],
+  "tags": ["mammalps", "wildlife", "camera trap", "swiss alps", "cvpr 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Gabeff et al., CVPR 2025",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2025/html/Gabeff_MammAlps_A_Multi-view_Video_Behavior_Monitoring_Dataset_of_Wild_Mammals_CVPR_2025_paper.html",
+  "datasetUrl": "https://doi.org/10.5281/zenodo.15040900",
+  "doi": "10.48550/arXiv.2503.18223",
+  "datasetDoi": "10.5281/zenodo.15040900",
+  "citation": "@misc{gabeff2025mammalps,\n  doi = {10.48550/ARXIV.2503.18223},\n  url = {https://arxiv.org/abs/2503.18223},\n  author = {Gabeff, Valentin and Qi, Haozhe and Flaherty, Brendan and Sumb{\\\"u}l, Gencer and Mathis, Alexander and Tuia, Devis},\n  title = {MammAlps: A multi-view video behavior monitoring dataset of wild mammals in the Swiss Alps},\n  publisher = {arXiv},\n  year = {2025}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
