@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Mental-health stigma attribution in chatbot interview snippets (ACL 2025, SAC Highlight)
+#
+# Paper:   Meng et al., "What is Stigma Attributed to? A Theory-Grounded, Expert-Annotated
+#          Interview Corpus for Demystifying Mental-Health Stigma", ACL 2025, pages 5453-5490,
+#          doi 10.18653/v1/2025.acl-long.272 (aclanthology.org/2025.acl-long.272)
+# Data:    https://github.com/HanMeng2004/Mental-Health-Stigma-Interview-Corpus (GitHub shows
+#          Apache-2.0 for the repository; the repository page does not describe the data fields
+#          or redistribution terms for participant text, so no real snippet is used here).
+# Protocol (paper section 3.3): two research assistants "independently reviewed each snippet and
+#          the accompanying annotation instructions on the POTATO platform, answered a
+#          multiple-choice question (i.e., 'Does this interview snippet contain stigma, and if
+#          identified, which specific attribution type is present?'), and selected one of the
+#          seven attributions described in Section 3.1 or a 'Non-stigmatizing' option. They
+#          could also mark snippets as 'N/A'". The seven attributions are Responsibility, Social
+#          Distance, Anger, Helping, Pity, Coercive Segregation and Fear (Table 3). The unit is the
+#          whole snippet, not a span.
+# Adaptations: the paper's N/A reasons (minimal information, irrelevant content, evident
+#          AI-generated characteristics, incomplete or indecipherable) are listed in the
+#          instructions rather than as extra labels. The label tooltips are the Appendix D.1
+#          descriptions of the attributions, verbatim (checked 2026-12-01). Codebook iteration to
+#          kappa 0.6, two annotators per snippet and discussion of disagreements are study design,
+#          not config. The items are illustrative snippets written for this design in the format of
+#          the paper's Table 2 questions, not corpus items.
+
+annotation_task_name: "Mental-health stigma attribution"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: context
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: context
+      type: text
+      label: "Vignette"
+    - key: conversation
+      type: dialogue
+      label: "Interview snippet"
+      display_options:
+        alternating_shading: true
+        show_turn_numbers: true
+
+annotation_schemes:
+  - annotation_type: radio
+    name: stigma_attribution
+    description: "Does this interview snippet contain stigma, and if identified, which specific attribution type is present?"
+    labels:
+      - name: "Non-stigmatizing"
+        tooltip: "Showing understanding, empathy, and support toward people with mental illness, recognizing mental-health challenges as complex medical conditions influenced by multiple factors."
+      - name: "Responsibility"
+        tooltip: "Stigmatizing (Responsibility): Believing people have control over and are responsible for their mental illness and related symptoms."
+      - name: "Social Distance"
+        tooltip: "Stigmatizing (Social Distance): Staying away from people with mental illness."
+      - name: "Anger"
+        tooltip: "Stigmatizing (Anger): Expressing irritation or annoyance toward people with mental illness."
+      - name: "Helping"
+        tooltip: "Stigmatizing (Helping): Withholding support toward people with mental illness."
+      - name: "Pity"
+        tooltip: "Stigmatizing (Pity): Being unsympathetic toward people with mental illness."
+      - name: "Coercive Segregation"
+        tooltip: "Stigmatizing (Coercive Segregation): Forcing institutionalization and mandatory treatment on people with mental illness."
+      - name: "Fear"
+        tooltip: "Stigmatizing (Fear): Perceiving people with mental illness as dangerous, unpredictable, and unsafe to be around."
+      - name: "N/A"
+        tooltip: "Minimal information, irrelevant, evidently AI-generated, or incomplete"
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Content note: the snippets discuss depression and include stigmatizing statements about people
+  with mental illness. Stop at any time if the material is distressing.
+
+  Each snippet is one interview question about a fictional person with depression, followed by
+  the participant's replies. Label the stigma attribution the participant expresses. Choose
+  "Non-stigmatizing" when the replies show none, and "N/A" when the replies give minimal
+  information (only "yes", "no" or "not sure"), contain irrelevant content, look AI-generated,
+  or are incomplete or indecipherable.

@@ -1,0 +1,63 @@
+{
+  "title": "Mental-Health Stigma Attributions in Interview Snippets",
+  "description": "Label the stigma attribution in a chatbot interview snippet with a radio scheme and dialogue display. Snippets are illustrative, with a content note.",
+  "overview": [
+    "This corpus, built by Meng, Chen, Li, Yang, Lee, Zhang, and Lee, holds chatbot interview snippets in which participants respond to a vignette about a person with depression. The paper is listed under SAC Highlights at ACL 2025. Experts annotated 4,141 snippets for the attribution of stigma, using a theory-grounded codebook of seven attributions.",
+    "The seven attributions are Responsibility, Social Distance, Anger, Helping, Pity, Coercive Segregation, and Fear. In the paper, two research assistants reviewed each snippet and its instructions on Potato, answered a multiple-choice question about whether the snippet contains stigma and which attribution is present, and chose either one attribution or a Non-stigmatizing option. They could also mark snippets as N/A. The design shows one snippet per page with a dialogue display, and the label tooltips are the codebook descriptions from the paper's Appendix D.1.",
+    "The repository states an Apache-2.0 license but no redistribution terms for participant text, so the eight snippets were written for the showcase. Potato has no content-warning feature, and the instructions carry a content note instead. The design has no model_training block, because it shows labeling only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotated snippets",
+      "value": "4,141"
+    },
+    {
+      "label": "Stigma attributions",
+      "value": "7, plus a non-stigmatizing option"
+    },
+    {
+      "label": "Annotators per snippet",
+      "value": "2 research assistants"
+    },
+    {
+      "label": "Agreement",
+      "value": "Kappa 0.71"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "NLP",
+    "Mental Health",
+    "Computational Social Science"
+  ],
+  "useCase": [
+    "Stigma Detection",
+    "Interview Coding",
+    "Codebook Annotation"
+  ],
+  "tags": [
+    "mental-health",
+    "stigma",
+    "interviews",
+    "attribution-theory",
+    "acl-2025",
+    "sac-highlights"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Meng et al., ACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.acl-long.272/",
+  "datasetUrl": "https://github.com/HanMeng2004/Mental-Health-Stigma-Interview-Corpus",
+  "doi": "10.18653/v1/2025.acl-long.272",
+  "citation": "@inproceedings{meng-etal-2025-stigma,\n    title = \"What is Stigma Attributed to? A Theory-Grounded, Expert-Annotated Interview Corpus for Demystifying Mental-Health Stigma\",\n    author = \"Meng, Han  and\n      Chen, Yancan  and\n      Li, Yunan  and\n      Yang, Yitian  and\n      Lee, Jungup  and\n      Zhang, Renwen  and\n      Lee, Yi-Chieh\",\n    editor = \"Che, Wanxiang  and\n      Nabende, Joyce  and\n      Shutova, Ekaterina  and\n      Pilehvar, Mohammad Taher\",\n    booktitle = \"Proceedings of the 63rd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2025\",\n    address = \"Vienna, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.acl-long.272/\",\n    doi = \"10.18653/v1/2025.acl-long.272\",\n    pages = \"5453--5490\",\n    ISBN = \"979-8-89176-251-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
