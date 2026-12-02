@@ -1,0 +1,90 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (cursor_reveal).
+# MoTR for Romanian: mouse tracking while reading short passages
+# Paper: Gheorghe and Nisioi, "A Comparative Study Between Mouse and Eye Tracking
+#   Signals for Long Romanian Texts", Proceedings of the Second International
+#   Workshop on Eye-Tracking Resources and Evaluation for Human-Aligned NLP
+#   (Gaze4NLP), LREC 2026, pages 41-49, ELRA.
+#   https://aclanthology.org/2026.gaze4nlp-1.7/ (CC BY 4.0), DOI 10.63317/35h8hosqt746.
+# Data: the paper links no dataset. Its texts come from the Romanian sub-corpus of the
+#   MultiplEYE project (https://multipleye.eu), and no MultiplEYE text is copied here.
+#   All ten passages and questions are illustrative, written for this design.
+# Protocol (section 3.1): 18 participants, 9 for mouse tracking and 9 for an eye-tracking
+#   baseline. The mouse-tracking group were university students aged 20 to 29 and all
+#   native Romanian speakers. Each reading session was followed by "six comprehension
+#   questions with four response options", designed by the MultiplEYE team. The paper adds
+#   three interface changes to the original MoTR: a Row-Level Gatekeeper (trigger boxes
+#   that unlock and lock each row, so return sweeps are not recorded), a Vertical Axis
+#   Constraint that keeps the spotlight on the line, and click-and-drag snapping to a word
+#   for re-reading. Durations under 160 ms were dropped for MoTR (section 3.2).
+# Adaptations: Potato's cursor_reveal shows the words near the pointer on its line sharp
+#   and the rest blurred, and stores the pointer path with the word under it and the dwell
+#   time per word. It has no gatekeeper, vertical lock, or click-and-drag snapping, so
+#   those three changes are not reproduced and return sweeps are recorded. The 160 ms
+#   filter and the Hertz transformation are analysis on the exported samples. Each item
+#   is one short passage with one four-option question, not a long text with six questions,
+#   and the question is shown with the passage instead of after the session. The correct
+#   option is kept in a private key. A mouse or trackpad is needed.
+# Needs native-reader check: the Romanian passages and questions were written without
+#   a native reader. A native reader has not checked them.
+# DOI: 10.63317/35h8hosqt746
+#
+# No model_training block: no registered Potato trainer consumes cursor_reveal samples.
+#
+# Run: potato start config.yaml -p 8000
+
+port: 8000
+annotation_task_name: "MoTR Romanian Mouse Tracking"
+task_dir: "."
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+  private_keys: [correct_option]
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+require_password: false
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  ## Read with the mouse pointer
+
+  The passage is blurred except near the pointer. Move the pointer along each line
+  to read it, from left to right, and read at your own pace. The question appears
+  above the passage, and the answer choices appear below it. The pointer path and
+  the time spent on each word are recorded.
+  This task needs a mouse or a trackpad.
+
+instance_display:
+  fields:
+    - key: question
+      type: text
+      label: "Question (Romanian)"
+  layout:
+    direction: vertical
+    gap: 12px
+
+annotation_schemes:
+  - annotation_type: cursor_reveal
+    name: reading
+    description: "Move the pointer along the passage to read it."
+    radius: 40
+    blur: 4
+    sample_ms: 20
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: answer
+    description: "Choose the answer to the question."
+    labels: ["A", "B", "C", "D"]
+    label_requirement:
+      required: true

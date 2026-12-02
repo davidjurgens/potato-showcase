@@ -1,0 +1,31 @@
+{
+  "title": "MoTR Mouse Tracking for Romanian Reading",
+  "description": "Read blurred Romanian passages by moving the pointer, with cursor_reveal storing time per word, plus a radio question. All passages are illustrative.",
+  "overview": [
+    "Mouse tracking while reading (MoTR) blurs a text except near the pointer, so the pointer path stands in for gaze when no eye tracker is available. Gheorghe and Nisioi studied MoTR for long Romanian texts and compared it with eye tracking, in a paper at the Gaze4NLP workshop at LREC 2026. The workshop is on eye-tracking resources for human-aligned NLP. The study had 18 participants, 9 for mouse tracking and 9 for an eye-tracking baseline. The mouse-tracking group were university students aged 20 to 29 and all native Romanian speakers. The texts came from the Romanian sub-corpus of the MultiplEYE project, and each session ended with six comprehension questions with four response options.",
+    "The paper adds three interface changes to the original MoTR, which are a Row-Level Gatekeeper that skips return sweeps, a vertical lock that keeps the spotlight on the line, and click-and-drag snapping for re-reading. Potato's cursor_reveal scheme reproduces the spotlight, the pointer path, and the time per word, and has none of those three changes. The paper links no dataset, and no MultiplEYE text is copied, so all ten passages and questions are illustrative. They are short everyday paragraphs written for this design, each with one four-option question shown with the passage, and the correct option is kept in a private key. A native reader has not checked the Romanian text. The design requires Potato 2.15.0 or later and a mouse or trackpad.",
+    "The config has no model_training block, because no registered Potato trainer consumes cursor_reveal samples. The paper's 160 ms filter and its Hertz transformation of durations are analysis steps on the exported samples, which Potato does not run."
+  ],
+  "datasetStats": [
+    {"label": "Participants", "value": "18 (9 mouse tracking, 9 eye tracking)"},
+    {"label": "Mouse-tracking group", "value": "native Romanian speakers aged 20 to 29"},
+    {"label": "Comprehension questions per session", "value": "6, each with 4 options"},
+    {"label": "Items in the design", "value": "10 illustrative passages"}
+  ],
+  "category": "text",
+  "annotationTypes": ["cursor_reveal", "radio"],
+  "domain": ["Psycholinguistics", "Eye Tracking and Reading", "Romanian"],
+  "useCase": ["Mouse Tracking While Reading", "Reading Time Collection", "Language Resource Creation"],
+  "tags": ["motr", "mouse tracking", "reading", "romanian", "multipleye", "gaze4nlp", "eye tracking proxy"],
+  "complexity": "intermediate",
+  "paperReference": "Gheorghe and Nisioi, Gaze4NLP at LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.gaze4nlp-1.7/",
+  "datasetUrl": "https://multipleye.eu",
+  "doi": "10.63317/35h8hosqt746",
+  "citation": "@inproceedings{Gheorghe_2026,\n  series = {LREC},\n  title = {A Comparative Study Between Mouse and Eye Tracking Signals for Long Romanian Texts},\n  ISSN = {2522-2686},\n  url = {http://dx.doi.org/10.63317/35h8hosqt746},\n  DOI = {10.63317/35h8hosqt746},\n  booktitle = {Proceedings of the Second International Workshop on Eye-Tracking Resources and Evaluation for Human-Aligned NLP},\n  publisher = {European Language Resources Association (ELRA)},\n  author = {Gheorghe, Bogdan Alexandru and Nisioi, Sergiu},\n  year = {2026},\n  month = may,\n  pages = {41--49},\n  collection = {LREC}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
