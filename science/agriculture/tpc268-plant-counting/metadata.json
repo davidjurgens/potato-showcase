@@ -1,0 +1,63 @@
+{
+  "title": "TPC-268 Plant Counting by Points and Exemplar Boxes",
+  "description": "Count plants with landmark points and three exemplar boxes per image using image_annotation. Images are CC0 sunflower photographs from Wikimedia Commons.",
+  "overview": [
+    "TPC-268 is a plant counting dataset built by Xu, Hu, Hu, Zhou, Cao, Zhang, and Lu and published in the CVPR 2026 proceedings. Each image shows many instances of one plant organ from a named species, and the dataset links the counts to plant taxonomy.",
+    "The annotation protocol asks for a point at the structural center of each instance and bounding boxes for three instances per image. Partly hidden instances follow a visible-shape dominance principle, so only visible structures are marked. About 80% of the images were annotated from scratch by a professional team over three months, and all labels went through a 3-round human check.",
+    "This design reproduces the point and exemplar-box step with one image_annotation scheme that offers the landmark and bbox tools. The counting target is shown with each item and is not annotated, and the taxonomy vectors of the release are left out. The eight images are real CC0 photographs of a sunflower field in Karnataka, India, from Wikimedia Commons. They are not TPC-268 images, because the dataset license is non-commercial and the sources disagree on share-alike terms. No model_training block is included, because no registered Potato trainer learns from landmark counts."
+  ],
+  "datasetStats": [
+    {
+      "label": "Exemplar boxes per image",
+      "value": "3"
+    },
+    {
+      "label": "Images annotated from scratch by the professional team",
+      "value": "about 80%"
+    },
+    {
+      "label": "Human check rounds",
+      "value": "3"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 (real CC0 sunflower photographs)"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "image_annotation"
+  ],
+  "domain": [
+    "Agriculture",
+    "Plant Science",
+    "Computer Vision"
+  ],
+  "useCase": [
+    "Object Counting",
+    "Point Annotation",
+    "Exemplar Selection"
+  ],
+  "tags": [
+    "tpc-268",
+    "plant counting",
+    "agriculture",
+    "landmark",
+    "exemplar boxes",
+    "cvpr 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Xu et al., CVPR 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Xu_Plant_Taxonomy_Meets_Plant_Counting_A_Fine-Grained_Taxonomic_Dataset_for_CVPR_2026_paper.html",
+  "datasetUrl": "https://github.com/tiny-smart/TPC-268",
+  "doi": "10.48550/arXiv.2603.21229",
+  "citation": "@InProceedings{Xu_2026_CVPR,\n  author = {Xu, Jinyu and Hu, Tianqi and Hu, Xiaonan and Zhou, Letian and Cao, Songliang and Zhang, Meng and Lu, Hao},\n  title = {Plant Taxonomy Meets Plant Counting: A Fine-Grained, Taxonomic Dataset for Counting Hundreds of Plant Species},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2026},\n  pages = {167-177}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
