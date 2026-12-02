@@ -31,8 +31,8 @@
 #          (potato/static/annotation.js, the slider sync that requires data-modified or
 #          data-server-set), so the scheme is absent from the saved answer, as with PRISM's
 #          null for N/A. The slider starts at the midpoint, so a score is stored only once
-#          the thumb is moved. A click that lands on the already-centred thumb may fire no
-#          input event, so recording a score of exactly 50 may take a drag away and back. The
+#          the thumb is moved or clicked in place (or Enter or Space is pressed on it), which
+#          stores 50. Clicking in place needs Potato 2.15.0 or later. The
 #          paper asks the seven statements about the top-rated response, which Potato cannot pick
 #          from the four scores, so a radio asks the annotator to name that response. The prompt,
 #          the four responses and the conversation type are illustrative.

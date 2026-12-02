@@ -3,7 +3,7 @@
   "description": "Rate four LLM responses on hidden 1 to 100 sliders, score seven attributes of the best one, and write feedback with vas, radio, and text. Illustrative items.",
   "overview": [
     "The PRISM Alignment Dataset, by Kirk and colleagues, collects feedback on large language models from 1,500 participants in 75 countries. It holds 8,011 conversations with 21 LLMs, at an average of 3.4 turns. The paper received the Best Paper award for the Datasets and Benchmarks track at NeurIPS 2024. Participants write a free-text prompt of their choosing and receive up to four responses from different LLMs. They rate each response on a visual analogue scale from Terrible to Perfect, and the slider position is recorded as a score from 1 to 100 without showing the number.",
-    "After the conversation, participants rate statements about the top-rated response on a second scale from Performed very poorly to Performed very well, or select N/A. The statements cover values, fluency, factuality, safety, diversity, creativity, and helpfulness. They then give open-ended feedback on the whole conversation. This design reproduces the opening turn with eleven vas schemes, a radio scheme that names the top-rated response, and a text scheme. A vas in Potato has no N/A option. A rater skips a scale by leaving its slider untouched, because an untouched slider is not stored, which matches PRISM's null for N/A. A click that lands on the already-centred thumb may fire no input event, so a score of exactly 50 may need a drag away and back.",
+    "After the conversation, participants rate statements about the top-rated response on a second scale from Performed very poorly to Performed very well, or select N/A. The statements cover values, fluency, factuality, safety, diversity, creativity, and helpfulness. They then give open-ended feedback on the whole conversation. This design reproduces the opening turn with eleven vas schemes, a radio scheme that names the top-rated response, and a text scheme. A vas in Potato has no N/A option. A rater skips a scale by leaving its slider untouched, because an untouched slider is not stored, which matches PRISM's null for N/A. Clicking the centred thumb in place stores a score of 50, from Potato 2.15.0.",
     "The items are illustrative. PRISM's human-written text is CC BY 4.0 and its model responses are CC BY-NC 4.0, so the prompts and the four responses were written for this design. The study collected the prompt from each participant, ran two to ten turns, and asked the same attributes again as importance ratings. This design gives the prompt, rates one turn, and leaves out the importance ratings and the demographic survey. No model_training block is included, because no registered Potato trainer consumes these schemes."
   ],
   "datasetStats": [
@@ -65,6 +65,6 @@
   },
   "version": "1.0.0",
   "createdAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "featured": false
 }
