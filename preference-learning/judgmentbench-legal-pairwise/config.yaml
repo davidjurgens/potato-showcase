@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# JudgmentBench: expert pairwise preference judgments on legal work product.
+#
+# Paper: Yang et al. (2026), "JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment",
+#   NeurIPS 2026 (Evaluations and Datasets track poster, https://neurips.cc/virtual/2026/poster/139683).
+#   DOI 10.48550/arXiv.2605.25240 (arXiv preprint, https://arxiv.org/abs/2605.25240)
+# Data: https://huggingface.co/datasets/judgmentbench/JudgmentBench (MIT).
+# License note: the 30 base tasks come from BigLaw Bench and are used with permission of the rights holder, and
+#   redistribution of the rows is not independently cleared, so every sample item here is an illustrative legal
+#   task written for this design.
+#
+# Protocol (paper): practicing attorneys either score an output against a rubric of "atomistic criteria", or give pairwise
+#   preference judgments between outputs of different constructed quality. Each comparative-judgment evaluation
+#   "yielded three pairwise preference judgments" per task. Ties are only possible in the rubric protocol, so the
+#   comparative protocol offers no tie option (allow_tie is false).
+#
+# Adaptations:
+#  - Only the pairwise arm is shown, as one A-versus-B choice per item plus a free comment. The rubric arm is not built.
+#  - The released data hold a comment for each side (comments_a and comments_b). The design has one comment box.
+#  - The interface wording is in paper figures that could not be quoted, so the question text and the
+#    "junior colleague" framing in the instructions are our own.
+#  - Each item carries one task prompt and two responses. The paper builds three pairs per task from outputs of
+#    different constructed quality, which this file does not reproduce.
+annotation_task_name: "JudgmentBench legal pairwise preference"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: "Read the task prompt, then read both responses. Choose the response you would rather receive from a junior colleague. Add a short comment on what decided it."
+instance_display:
+  fields:
+    - key: task
+      type: text
+      label: "Task prompt"
+annotation_schemes:
+  - annotation_type: pairwise
+    name: preferred_output
+    description: "Which response is the better piece of legal work product?"
+    mode: binary
+    items_key: text
+    show_labels: true
+    labels:
+      - "Response A"
+      - "Response B"
+    allow_tie: false
+    sequential_key_binding: true
+    label_requirement:
+      required: true
+  - annotation_type: text
+    name: comment
+    description: "What decided your choice?"
+    multiline: true
+    rows: 3
+    cols: 60
+site_dir: default

@@ -1,0 +1,67 @@
+{
+  "title": "JudgmentBench Legal Pairwise Preference Judgments",
+  "description": "Choose the better of two responses to a legal task and explain the choice, using the pairwise and text schemes. Sample tasks are illustrative.",
+  "overview": [
+    "JudgmentBench compares rubric scoring with pairwise preference judgments for rating the quality of professional work. Russell Yang and colleagues collected judgments from 51 attorneys on 30 legal tasks, with 1,539 rubric scores and 1,530 pairwise judgments. The paper was accepted to the NeurIPS 2026 Evaluations and Datasets track, and the data are on Hugging Face under an MIT license.",
+    "In the comparative protocol each task yields three pairwise preference judgments between outputs of different constructed quality. Ties are possible only in the rubric protocol, so the design offers no tie option. The design shows the pairwise arm as one A-versus-B choice plus a comment, with question wording written for this design, and does not build the rubric arm. The tasks and responses are illustrative because the base tasks come from BigLaw Bench and are used with permission of the rights holder."
+  ],
+  "datasetStats": [
+    {
+      "label": "Legal tasks",
+      "value": "30"
+    },
+    {
+      "label": "Pairwise judgments",
+      "value": "1,530"
+    },
+    {
+      "label": "Rubric scores",
+      "value": "1,539"
+    },
+    {
+      "label": "Attorney annotators",
+      "value": "51"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative task-response pairs"
+    }
+  ],
+  "category": "preference",
+  "annotationTypes": [
+    "pairwise",
+    "text"
+  ],
+  "domain": [
+    "Legal",
+    "LLM Evaluation",
+    "Professional Work Quality"
+  ],
+  "useCase": [
+    "Pairwise Preference",
+    "Expert Judgment",
+    "Preference Data Collection"
+  ],
+  "tags": [
+    "judgmentbench",
+    "legal",
+    "pairwise",
+    "preference",
+    "biglaw bench",
+    "attorneys"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Yang et al., NeurIPS 2026",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139683",
+  "datasetUrl": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+  "doi": "10.48550/arXiv.2605.25240",
+  "citation": "@misc{yang2026judgmentbench,\n  doi = {10.48550/ARXIV.2605.25240},\n  url = {https://arxiv.org/abs/2605.25240},\n  author = {Yang, Russell and Chen, Ruishi and Kelaita, Pierce and Ranjan, Riya and Ma, Sibo and Dickens, Charles and Guillod, Matthew and Ma, Megan and Nyarko, Julian},\n  title = {JudgmentBench: Comparing Rubric and Preference Evaluation for Quality Assessment},\n  publisher = {arXiv},\n  year = {2026}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
