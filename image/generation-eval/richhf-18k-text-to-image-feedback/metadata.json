@@ -1,0 +1,66 @@
+{
+  "title": "RichHF-18K Rich Feedback on Text-to-Image Output",
+  "description": "Mark implausible regions, misaligned prompt words, and four quality scores for an image using image_annotation, span, and likert. Items are illustrative.",
+  "overview": [
+    "RichHF-18K is a dataset of rich human feedback on text-to-image generations, introduced by Liang and colleagues. The paper received a Best Paper award at CVPR 2024. Annotators read a prompt and examine the generated image, mark points on the image where it is implausible or misaligned with the prompt, mark the prompt words that the image misses, and give four scores on a 5-point Likert scale for plausibility, image-text alignment, aesthetics, and overall quality.",
+    "This design reproduces those steps on one page. Two landmark sets on the image stand for the artifact and misalignment points, a span scheme on the prompt marks misaligned words, and four likert schemes take the scores. The paper does not print the end captions of the scales, so Very low and Very high are written for this design. The study used a custom web interface and kept the marked points as heatmaps with an effective radius of one twentieth of the image height, which this design does not model. The inappropriate-image flag from the supplement is also left out.",
+    "The items are illustrative. The released labels carry no images, which come from Pick-a-Pic, so each item pairs a CC0 photograph from Wikimedia Commons with a prompt written for this design. The photographs are real photos, not generated images. Each prompt was written to fit its photo. Two prompts keep a deliberate mismatch so that the span and alignment fields have something to mark. Item 002 asks for red roses where the vase holds wildflowers, and item 008 asks for a brown dog where the dog is black and white. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotators in the study",
+      "value": "27"
+    },
+    {
+      "label": "Annotation effort",
+      "value": "about 3,000 rater-hours"
+    },
+    {
+      "label": "Scores per image",
+      "value": "4 (5-point Likert)"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 (illustrative)"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "image_annotation",
+    "span",
+    "likert"
+  ],
+  "domain": [
+    "Text-to-Image Generation",
+    "Human Feedback",
+    "Image Quality"
+  ],
+  "useCase": [
+    "Artifact Localization",
+    "Prompt Alignment",
+    "Reward Model Training Data"
+  ],
+  "tags": [
+    "richhf-18k",
+    "text-to-image",
+    "rich human feedback",
+    "artifact localization",
+    "misalignment",
+    "cvpr 2024",
+    "best paper"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Liang et al., CVPR 2024",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2024/html/Liang_Rich_Human_Feedback_for_Text-to-Image_Generation_CVPR_2024_paper.html",
+  "datasetUrl": "https://github.com/google-research-datasets/richhf-18k",
+  "doi": "10.1109/cvpr52733.2024.01835",
+  "citation": "@inproceedings{Liang_2024,\n  title = {Rich Human Feedback for Text-to-Image Generation},\n  url = {http://dx.doi.org/10.1109/cvpr52733.2024.01835},\n  doi = {10.1109/cvpr52733.2024.01835},\n  booktitle = {2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  publisher = {IEEE},\n  author = {Liang, Youwei and He, Junfeng and Li, Gang and Li, Peizhao and Klimovskiy, Arseniy and Carolan, Nicholas and Sun, Jiao and Pont-Tuset, Jordi and Young, Sarah and Yang, Feng and Ke, Junjie and Dvijotham, Krishnamurthy Dj and Collins, Katherine M. and Luo, Yiwen and Li, Yang and Kohlhoff, Kai J and Ramachandran, Deepak and Navalpakkam, Vidhya},\n  year = {2024},\n  month = jun,\n  pages = {19401--19411}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

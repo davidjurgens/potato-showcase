@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# RichHF-18K: rich human feedback on text-to-image generations (CVPR 2024 Best Paper)
+#
+# Paper:   Liang et al., "Rich Human Feedback for Text-to-Image Generation", CVPR 2024,
+#          doi 10.1109/cvpr52733.2024.01835 (arXiv 10.48550/arXiv.2312.10240).
+# Award:   listed under Best Papers at https://cvpr.thecvf.com/Conferences/2024/News/Awards
+# Paper page: https://openaccess.thecvf.com/content/CVPR2024/html/Liang_Rich_Human_Feedback_for_Text-to-Image_Generation_CVPR_2024_paper.html
+# Data:    https://github.com/google-research-datasets/richhf-18k (labels only, no images; the
+#          images come from Pick-a-Pic v1 and are matched by file name; no licence file is
+#          published in the repository).
+# Protocol (paper section 3.1): "For each generated image, the annotators are first asked to
+#          examine the image and read the text prompt used to generate it. Then, they mark points
+#          on the image to indicate the location of any implausibility/artifact or misalignment
+#          w.r.t the text prompt." Each point has an "effective radius" (1/20 of the image
+#          height). "Lastly, annotators label the misaligned keywords and the four types of
+#          scores for plausibility, image-text alignment, aesthetic, and overall quality,
+#          respectively, on a 5-point Likert scale." Definitions are in supplementary sections
+#          8.1 (artifacts and implausibility) and 8.2 (misalignment, with a what-to-do for each
+#          kind, for example "Click on that word of the attribute in the text and click on the
+#          region of the object on the image").
+# Adaptations: the study used a custom web interface, three annotators per pair, and kept the
+#          marked points as heatmaps. Here the points are two labelled landmark sets on the
+#          image, the misaligned keywords are spans on the prompt, and the four scores are
+#          5-point Likert items. The paper does not print the end captions of the scales, so
+#          "Very low" and "Very high" are written for this design. The inappropriate-image flag
+#          from supplementary 8.3 is left out. The items are illustrative. The images are CC0
+#          photographs from Wikimedia Commons, not generated images, and the prompts are
+#          written for this design. Each prompt was rewritten after looking at its photo, so six of the
+#          eight match what the photograph shows. Two keep a deliberate mismatch so that the
+#          misaligned-word and alignment fields have something to mark: item 002 asks for "red
+#          roses" (the vase holds wildflowers) and item 008 asks for a "brown dog" (the dog is
+#          black and white). Replace the photographs with generated images and the prompts with
+#          your own for a real study.
+
+annotation_task_name: "RichHF-18K rich feedback on text-to-image output"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: prompt
+      type: text
+      label: "Text prompt"
+      span_target: true
+
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: image_points
+    description: "Click points on the image. Use red for an implausible region or artifact, and blue for a region that does not match the prompt."
+    source_field: image_url
+    tools:
+      - landmark
+    labels:
+      - name: "Implausible or artifact"
+        color: "#DC2626"
+      - name: "Misaligned with prompt"
+        color: "#2563EB"
+    zoom_enabled: true
+    pan_enabled: true
+
+  - annotation_type: span
+    name: misaligned_words
+    description: "Select the words in the prompt that are missing from the image or shown incorrectly (a missing item, a wrong attribute, action, number or position)."
+    labels:
+      - name: "Misaligned word"
+        tooltip: "A word in the prompt that the image does not represent"
+
+  - annotation_type: likert
+    name: plausibility
+    description: "Plausibility. How free is the image of implausible content and artifacts?"
+    size: 5
+    min_label: "Very low"
+    max_label: "Very high"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: alignment
+    description: "Image-text alignment. How well does the image match the prompt?"
+    size: 5
+    min_label: "Very low"
+    max_label: "Very high"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: aesthetics
+    description: "Aesthetics. How good does the image look?"
+    size: 5
+    min_label: "Very low"
+    max_label: "Very high"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: overall
+    description: "Overall quality of the image for this prompt."
+    size: 5
+    min_label: "Very low"
+    max_label: "Very high"
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Read the prompt, then look at the image. Click a point on each region that looks implausible
+  or distorted (red) and on each region that does not match the prompt (blue). Each point stands
+  for a small disk, so a few points cover a region. Then select the prompt words the image does
+  not represent and give the four 1 to 5 scores.
