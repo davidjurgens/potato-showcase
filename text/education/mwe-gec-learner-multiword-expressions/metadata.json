@@ -1,0 +1,58 @@
+{
+  "title": "MWE-GEC Multiword Expressions in Corrected Learner English",
+  "description": "Highlight multiword expressions, including ones with a gap, in corrected learner sentences using the span scheme. Sentences are illustrative.",
+  "overview": [
+    "Mind the Phrase annotates multiword expressions (MWEs) in learner essays after grammatical error correction. Shiva Taslimipoor and colleagues published it in Findings of EMNLP 2026. The training set has 9,892 MWEs in 1,500 essays and the development set has 2,973 MWEs in 350 essays. The dataset is distributed under a registration license for non-commercial research.",
+    "Two expert annotators highlight sequences of words as MWEs and exclude arbitrary words between the main components, such as it in give it up. The design uses a span scheme with allow_discontinuous, so annotators select give and then Ctrl or Cmd click up. Each item shows the learner sentence for reference and the corrected sentence to annotate. The scheme has one label because the paper predicts MWE types automatically afterward. The definition in the tooltip paraphrases the paper's introduction, and nested MWEs are not supported.",
+    "A reconciliation stage for several annotators could use num_annotators_per_item with the adjudication block. The sentences are illustrative because the dataset license does not allow sharing."
+  ],
+  "datasetStats": [
+    {
+      "label": "Training MWEs",
+      "value": "9,892 in 1,500 essays (Table 5)"
+    },
+    {
+      "label": "Development MWEs",
+      "value": "2,973 in 350 essays"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative sentence pairs"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "Computational Linguistics",
+    "Language Learning",
+    "Phraseology"
+  ],
+  "useCase": [
+    "Multiword Expression Annotation",
+    "Grammatical Error Correction",
+    "Discontinuous Spans"
+  ],
+  "tags": [
+    "mwe-gec",
+    "multiword expressions",
+    "learner english",
+    "grammatical error correction",
+    "discontinuous spans"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Taslimipoor et al., Findings of EMNLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.findings-emnlp.2165/",
+  "datasetUrl": "https://researchdatasets.cambridge.org/datasets/mwe-gec-annotation",
+  "doi": "10.18653/2026.findings-emnlp.2165",
+  "citation": "@inproceedings{taslimipoor-etal-2026-mind,\n    title = \"Mind the Phrase: Annotation and Identification of Multiword Expressions in Grammatical Error Correction\",\n    author = \"Taslimipoor, Shiva  and\n      Bryant, Christopher  and\n      Yuan, Zheng  and\n      Nicholls, Diane  and\n      Caines, Andrew  and\n      Buttery, Paula\",\n    editor = \"Lee, Hung-Yi  and\n      Dev, Sunipa  and\n      Li, Jessy  and\n      Elliott, Desmond\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {EMNLP} 2026\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.findings-emnlp.2165/\",\n    doi = \"10.18653/2026.findings-emnlp.2165\",\n    pages = \"46316--46329\",\n    ISBN = \"979-8-89176-462-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

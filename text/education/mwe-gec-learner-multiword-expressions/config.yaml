@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Multiword expressions in corrected learner English
+#
+# Paper: Taslimipoor, Bryant, Yuan, Nicholls, Caines and Buttery (2026), "Mind
+#   the Phrase: Annotation and Identification of Multiword Expressions in
+#   Grammatical Error Correction", Findings of the Association for Computational
+#   Linguistics: EMNLP 2026, pp. 46316-46329. DOI 10.18653/2026.findings-emnlp.2165
+#   https://aclanthology.org/2026.findings-emnlp.2165/
+# Dataset (registration-based license, non-commercial research only; not
+# redistributed here): https://researchdatasets.cambridge.org/datasets/mwe-gec-annotation
+# Scripts (MIT): https://github.com/shivaat/mwe-gec
+#
+# Protocol (paper Section 3): two expert annotators "highlight sequences of words
+# as MWEs, but also exclude arbitrary words in between the main components of
+# an MWE (e.g., exclude it in give it up)", working on corrected essays that
+# are word and sentence tokenised. The released tags are BIO-style (_B, _I),
+# for example "On_B the_I other_I hand_I".
+#
+# Adaptations:
+#  - All sample sentences are illustrative and written for this design. The
+#    paper's essays come from the BEA-2019 and Write & Improve 2024 corpora and
+#    may not be shared.
+#  - The paper annotates whole essays; one item here is one sentence pair
+#    (learner original and its correction).
+#  - The released tags carry no human-assigned MWE type (the paper predicts types
+#    automatically afterwards), so the scheme has one label. The tooltip and the
+#    instructions paraphrase the paper's definition (frequency and conventionality,
+#    semantic non-compositionality, lexical rigidity, syntactic irregularity) and
+#    its examples; they are not the annotation guidelines, which the paper does not print. Discontinuous MWEs use Ctrl or Cmd click to add the
+#    second part.
+#  - Multi-stage protocol: the paper uses two expert annotators. A reconciliation stage for
+#    different annotators would use num_annotators_per_item with the adjudication block.
+annotation_task_name: "Multiword expressions in corrected learner English"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: corrected
+instance_display:
+  fields:
+    - key: original
+      type: text
+      label: "Learner sentence (for reference)"
+    - key: corrected
+      type: text
+      label: "Corrected sentence (annotate this one)"
+      span_target: true
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: |
+  Highlight every multiword expression (MWE) in the corrected sentence. A multiword expression is a fixed or semi-fixed, frequent and conventional sequence of words that resists substitution, modification or inflection and whose meaning is not fully predictable from its parts (the paper's own examples are "spill the beans" and "take place"). For an MWE with a gap, such as "give it up", highlight "give" and then Ctrl or Cmd click to add "up" and leave "it" out.
+annotation_schemes:
+  - annotation_type: span
+    name: mwe
+    description: "Highlight each multiword expression in the corrected sentence."
+    target_field: corrected
+    allow_discontinuous: true
+    labels:
+      - name: MWE
+        tooltip: "A multiword expression: an idiom, phrasal verb, light verb construction or other fixed or semi-fixed expression."
