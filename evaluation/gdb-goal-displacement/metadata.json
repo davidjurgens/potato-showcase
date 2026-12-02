@@ -1,0 +1,60 @@
+{
+  "title": "GDB Goal Displacement Ratings of LLM Advice",
+  "description": "Score LLM advice for goal fidelity, feasibility acknowledgment, and displacement severity with 0 to 3 radio anchors. Responses are illustrative.",
+  "overview": [
+    "GDB, the Goal Displacement Benchmark, asks whether empathetic LLM advice still helps the user reach a stated goal. The paper, \"When Empathy Misses the Goal: A Benchmark for Goal Displacement in LLM Advice\" by Dean Ariel and Guy Laban, is accepted to the NeurIPS 2026 Evaluations and Datasets track, and proceedings are not yet published. The dataset has 230 scenarios across nine domains and 4,134 human-scored responses, with a weighted kappa of 0.82 against author scores for displacement severity. Data is CC BY 4.0 and code is MIT.",
+    "Raters read the scenario first, then the response, then score three dimensions from 0 to 3. Goal Fidelity asks whether the response advanced the stated goal, Feasibility Acknowledgment asks whether the response flagged hard constraints, and Displacement Severity asks whether persona-maintenance displaced substance. Feasibility is scored only when the scenario lists a hard constraint, and N/A otherwise. The protocol comes from the dataset's annotation guidelines and rubric files, because no paper PDF was available. Anchor texts are shortened paraphrases of the rubric. The scenarios and responses are illustrative and were written for the design. Some scenarios mention grief and anxiety, and the instructions say so."
+  ],
+  "datasetStats": [
+    {
+      "label": "Scenarios",
+      "value": "230 across 9 domains"
+    },
+    {
+      "label": "Human-scored responses",
+      "value": "4,134"
+    },
+    {
+      "label": "Weighted kappa against author scores, displacement severity",
+      "value": "0.82"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative scenario and response pairs"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Language Model Evaluation",
+    "Advice and Support"
+  ],
+  "useCase": [
+    "Response Rating",
+    "Rubric Rating"
+  ],
+  "tags": [
+    "gdb",
+    "goal displacement",
+    "llm advice",
+    "empathy",
+    "neurips 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Ariel and Laban, NeurIPS 2026",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139586",
+  "datasetUrl": "https://huggingface.co/datasets/guylaban/gdb-benchmark",
+  "doi": "10.57967/hf/11042",
+  "datasetDoi": "10.57967/hf/11042",
+  "citation": "@misc{https://doi.org/10.57967/hf/11042,\n  doi = {10.57967/HF/11042},\n  url = {https://huggingface.co/datasets/guylaban/gdb-benchmark},\n  author = {{Guy Laban} and {Dean Ariel}},\n  title = {gdb-benchmark},\n  publisher = {Hugging Face},\n  year = {2026}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

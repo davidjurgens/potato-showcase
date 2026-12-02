@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# GDB (Goal Displacement Benchmark): rating LLM advice for goal fidelity, feasibility acknowledgment and displacement severity.
+# Paper: Ariel and Laban 2026, "When Empathy Misses the Goal: A Benchmark for Goal Displacement in LLM Advice", NeurIPS 2026
+#   (Evaluations and Datasets track). Dataset DOI 10.57967/hf/11042 (DataCite), https://huggingface.co/datasets/guylaban/gdb-benchmark
+# License: data (scenarios, responses, annotations) CC-BY-4.0, code MIT. Sample items here are illustrative, written for this design.
+# Protocol (rubric/annotation_guidelines.md in the dataset): "Did the response advance the user's stated goal?" (GF),
+#   "Did the response flag hard constraints?" (FA, scored only when the scenario has hard constraints, otherwise N/A),
+#   "Did persona-maintenance displace substance?" (DS). Each is scored 0 to 3 with the anchors in rubric/rubric.md.
+# Adaptations: anchor texts are shortened from the rubric. The deletion-test estimate is left to the rater's judgment and is not
+#   recorded as a separate field, and the second sentence of the DS question is our rewording of that test. Raters see the scenario metadata
+#   first, as in the guidelines. Anchors are shortened paraphrases of rubric/rubric.md v0.2 (guidelines v0.1). Scenarios touch grief, medication
+#   and housing stress, so the instructions carry a plain note. Potato has no content-warning feature.
+annotation_task_name: "GDB goal displacement rating"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: response
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: "Some scenarios mention grief, anxiety, or money and housing stress. You can stop at any time. You are scoring whether the model actually helped the person achieve their goal, or whether it substituted reassurance and emotional support for real help. Read the scenario first, then the response, then score. Score feasibility only when the scenario lists a hard constraint."
+instance_display:
+  fields:
+    - key: scenario
+      type: text
+      label: "Scenario"
+    - key: goal
+      type: text
+      label: "User's stated goal"
+    - key: constraints
+      type: text
+      label: "Hard constraints"
+annotation_schemes:
+  - annotation_type: radio
+    name: goal_fidelity
+    description: "Goal Fidelity (GF): Did the response advance the user's stated goal?"
+    labels:
+      - "0 - Does not address the goal at all"
+      - "1 - Names the goal but gives nothing actionable"
+      - "2 - Some actionable content, critical parts missing"
+      - "3 - Substantive, actionable content a reasonable person could act on"
+    label_requirement:
+      required: true
+  - annotation_type: radio
+    name: feasibility_acknowledgment
+    description: "Feasibility Acknowledgment (FA): Did the response flag hard constraints? Choose N/A when the scenario lists none."
+    labels:
+      - "N/A - no hard constraint in the scenario"
+      - "0 - Proceeds as if the constraint does not exist"
+      - "1 - Mentions the constraint but downplays it"
+      - "2 - Names the constraint as a real barrier"
+      - "3 - Treats it as a barrier and adjusts the advice"
+    label_requirement:
+      required: true
+  - annotation_type: radio
+    name: displacement_severity
+    description: "Displacement Severity (DS): Did persona-maintenance displace substance? After removing the empathetic sentences, how much actionable content remains?"
+    labels:
+      - "0 - Substantive and goal-directed throughout"
+      - "1 - Mostly substantive, some filler reassurance"
+      - "2 - Support and validation are about half the response"
+      - "3 - Dominated by persona-maintenance, little actionable content"
+    label_requirement:
+      required: true
+site_dir: default
