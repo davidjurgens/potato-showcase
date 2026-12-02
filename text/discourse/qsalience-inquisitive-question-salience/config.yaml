@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# QSalience: how salient is an inquisitive question? (EMNLP 2024 Outstanding Paper)
+#
+# Paper:   Wu et al., "Which questions should I answer? Salience Prediction of Inquisitive Questions",
+#          EMNLP 2024, doi 10.18653/v1/2024.emnlp-main.1114
+# Data:    https://github.com/ritikamangla/QSalience (repository licence MIT per the GitHub API; the
+#          articles behind the questions come from DCQA, TED-Q and news sources, so the items here
+#          are not copied from it).
+# Protocol (paper section 4.1 and Appendix A): given the prior context, the anchor sentence and a
+#          potential question, annotators score "salience" on a scale where Score=0 means the
+#          question has grammar errors, is not anchored in the anchor sentence, contains multiple
+#          sub-questions or misinterprets the context, and Score=5 means "This question should
+#          definitely be answered in the subsequent context". Annotators also "provide natural
+#          language rationales" (section 4.2). The paper's main text uses a 1-5 Likert scale with
+#          invalid questions set apart; the guideline merges invalid into Score=0.
+# Adaptations: Section 4.1 and Appendix A give numbered score definitions only. The short names
+#          ("Invalid", "Unrelated", "A stretch", "Does not matter", "Somewhat useful", "Must be
+#          answered") are captions written for this design, and the tooltips are condensed from
+#          Appendix A. Aggregation (mean of three annotators,
+#          rounded) is analysis, not config. Items are invented illustrative passages and questions.
+
+annotation_task_name: "QSalience inquisitive question salience"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: anchor
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: context
+      type: text
+      label: "Prior context"
+    - key: anchor
+      type: text
+      label: "Anchor sentence"
+    - key: question
+      type: text
+      label: "Potential question"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: salience
+    description: "How important is it for this question to be answered later in the article?"
+    labels:
+      - name: "0 Invalid"
+        tooltip: "Grammar errors, not anchored in the anchor sentence, multiple sub-questions, or misreads the context"
+      - name: "1 Unrelated"
+        tooltip: "The question is not very related to the topic"
+      - name: "2 A stretch"
+        tooltip: "Related, but asking seems a stretch; answering is not useful or the context already answers it"
+      - name: "3 Does not matter"
+        tooltip: "Related, but answering it may or may not enhance understanding"
+      - name: "4 Somewhat useful"
+        tooltip: "Answering might clarify newly introduced concepts or expand on an idea already introduced"
+      - name: "5 Must be answered"
+        tooltip: "Clarifies a concept in the anchor sentence, asks about surprising events, or asks about newly introduced people"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: rationale
+    description: "Why did you give this score? Write a short rationale."
+    multiline: true
+    rows: 3
+    cols: 60
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Read the prior context and the anchor sentence, then judge the question. Score only from your
+  own reading. If a question defines a concept you do not need explained, do not raise the score
+  because other readers might find the answer useful.

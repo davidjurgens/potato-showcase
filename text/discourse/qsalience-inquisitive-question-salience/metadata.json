@@ -1,0 +1,62 @@
+{
+  "title": "QSalience Salience of Inquisitive Questions",
+  "description": "Score how important it is that an inquisitive question gets answered later in an article, with a six-level radio scheme and a rationale. Items are illustrative.",
+  "overview": [
+    "QSalience is a study of which questions a reader would want answered next, by Yating Wu, Ritika Mangla, Alexandros G. Dimakis, Greg Durrett, and Junyi Jessy Li. The paper appeared at EMNLP 2024 and won an Outstanding Paper award. Annotators score the salience of potential questions given the prior context and an anchor sentence, and the paper then trains and evaluates salience predictors.",
+    "The score runs from 0 to 5. Score 0 marks a question with grammar errors, a question not anchored in the anchor sentence, several sub-questions, or a misread context, and Score 5 marks a question that should definitely be answered in the subsequent context. The paper's annotators are three linguistics undergraduates who also write rationales. The design shows the context, the anchor sentence, and the question, then collects the score with a radio scheme and a free-text rationale. The paper gives numbered definitions only, so the short names on the score labels are captions written for this design and the tooltips are condensed from Appendix A. The passages and questions are illustrative and were written for the design. Averaging the three annotators is analysis and not config."
+  ],
+  "datasetStats": [
+    {
+      "label": "Score scale",
+      "value": "0 to 5"
+    },
+    {
+      "label": "Annotators in the paper",
+      "value": "3 linguistics undergraduates"
+    },
+    {
+      "label": "Question pairs in the released data",
+      "value": "1,766 (context, question) pairs, per the repository README"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative questions over 4 anchor sentences"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Discourse",
+    "Question Generation",
+    "Reading Comprehension"
+  ],
+  "useCase": [
+    "Salience Scoring",
+    "Ordinal Rating",
+    "Rationale Collection"
+  ],
+  "tags": [
+    "qsalience",
+    "inquisitive questions",
+    "salience",
+    "discourse",
+    "emnlp 2024"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Wu et al., EMNLP 2024",
+  "paperUrl": "https://aclanthology.org/2024.emnlp-main.1114/",
+  "datasetUrl": "https://github.com/ritikamangla/QSalience",
+  "doi": "10.18653/v1/2024.emnlp-main.1114",
+  "citation": "@inproceedings{wu-etal-2024-questions,\n    title = \"Which questions should {I} answer? Salience Prediction of Inquisitive Questions\",\n    author = \"Wu, Yating  and\n      Mangla, Ritika  and\n      Dimakis, Alexandros G.  and\n      Durrett, Greg  and\n      Li, Junyi Jessy\",\n    editor = \"Al-Onaizan, Yaser  and\n      Bansal, Mohit  and\n      Chen, Yun-Nung\",\n    booktitle = \"Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing\",\n    month = nov,\n    year = \"2024\",\n    address = \"Miami, Florida, USA\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.emnlp-main.1114/\",\n    doi = \"10.18653/v1/2024.emnlp-main.1114\",\n    pages = \"19969--19987\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
