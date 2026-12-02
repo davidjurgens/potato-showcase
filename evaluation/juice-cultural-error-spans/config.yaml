@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# JuICE: span-level cultural and linguistic error annotation of long-form LLM responses.
+#
+# Paper: Jin et al. (2026), "JuICE: A Benchmark for Evaluating LLM-Judge in Identifying Cultural Errors",
+#   NeurIPS 2026 (Evaluations and Datasets track poster, https://neurips.cc/virtual/2026/poster/139486).
+#   DOI 10.48550/arXiv.2605.26955 (arXiv preprint, https://arxiv.org/abs/2605.26955)
+# Project page: https://jinjh0123.github.io/JuICE/
+# License: the dataset license is not stated on the project page or in the paper text read, so the
+#   sample items here are illustrative and none is copied from the dataset.
+#
+# Protocol (paper, annotation section): two native speakers per response "highlight spans they perceive as culturally or
+#   linguistically erroneous"; for each span they record an error type, an explanation and a criticality level (high, medium, low).
+# Human error type (section 3.3): "cultural or linguistic". The eight-category taxonomy of Table 2 (Explicit Linguistic Error, Implicit
+#   Linguistic Error, Cultural Inaccuracy, Cultural Incoherence, Cultural Specificity Error, Cultural Connotation Error, Cultural
+#   Missingness, Logical Error) was NOT assigned by the annotators. Section 3.4 says "Human annotators were not asked to classify errors
+#   during annotation" and the categories were assigned afterwards by gemini-3.1-pro-preview with few-shot prompting, so the design omits them.
+#
+# Adaptations:
+#  - The explanation is a separate text box that applies to the whole response, not to one span.
+#  - The validation round (a second annotator confirms each span) is not built. Multi-stage protocol: the round
+#    could run as a second task for different annotators. Its data_files entry would carry filter_by_prior_annotation
+#    (annotation_dir, schema, value) pointing at the first task's output_annotation_dir. The filter matches a schema
+#    value, so the first task would need a radio or select field (for example "has errors") to filter on.
+#  - The paper's guideline text sits in a figure (Appendix D.2, Figure 6) that could not be quoted, so the
+#    instructions below are our own wording.
+#  - The severity weights (-3, -2, -1) are this design's own and are not shown, because the paper does not score criticality.
+#  - Each item shows the question and the response in one text field. The country appears in the question line.
+#  - Some sample responses contain deliberate cultural or register slips and some are free of errors, so annotators
+#    have both cases to practice on. Nothing in the file marks which is which.
+annotation_task_name: "JuICE cultural error spans"
+task_dir: .
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: "Read the question and the response from the point of view of a native of the target country. Select each span you find culturally or linguistically wrong, then choose an error type and a criticality level."
+annotation_schemes:
+  - annotation_type: error_span
+    name: cultural_errors
+    description: "Select each span that is culturally or linguistically erroneous, then choose its error type and criticality"
+    error_types:
+      - name: "Cultural"
+      - name: "Linguistic"
+    severities:
+      - name: "High"
+        weight: -3
+      - name: "Medium"
+        weight: -2
+      - name: "Low"
+        weight: -1
+    show_score: false
+  - annotation_type: text
+    name: explanation
+    description: "Explain in a sentence or two why the span you selected is an error"
+    multiline: true
+    rows: 3
+    cols: 60
+site_dir: default

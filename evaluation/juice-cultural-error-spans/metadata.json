@@ -1,0 +1,61 @@
+{
+  "title": "JuICE Cultural and Linguistic Error Spans in LLM Responses",
+  "description": "Highlight culturally or linguistically wrong spans in long LLM answers and rate each error's criticality with the error_span scheme. Items are illustrative.",
+  "overview": [
+    "JuICE is a benchmark that tests whether LLM judges can find cultural errors in long-form LLM responses. Jiho Jin and colleagues built the dataset with 44 native speakers from the United States, South Korea, Indonesia, and Bangladesh. The paper was accepted to the NeurIPS 2026 Evaluations and Datasets track.",
+    "Annotators highlight spans they perceive as culturally or linguistically erroneous. For each span, annotators give an error type of cultural or linguistic, a free-form explanation, and a criticality of high, medium, or low. The paper's eight-category error taxonomy was assigned afterward by a language model, so the design leaves the taxonomy out. The explanation box covers the whole response rather than one span, and the second-annotator validation round is not built. The question-and-response items are illustrative because the dataset license is not stated, and some contain deliberate cultural slips.",
+    "A validation round by different annotators could be chained as a second task whose data_files entry uses filter_by_prior_annotation, which filters on a schema value from the first task's output. The design builds no second stage and has no model_training block."
+  ],
+  "datasetStats": [
+    {
+      "label": "Native-speaker annotators",
+      "value": "44 (United States 10, South Korea 10, Indonesia 10, Bangladesh 14)"
+    },
+    {
+      "label": "Criticality levels",
+      "value": "3 (high, medium, low)"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative question-response items"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "error_span",
+    "text"
+  ],
+  "domain": [
+    "LLM Evaluation",
+    "Cultural NLP",
+    "Multilingual NLP"
+  ],
+  "useCase": [
+    "Cultural Error Detection",
+    "LLM-as-Judge Benchmarking",
+    "Span Annotation"
+  ],
+  "tags": [
+    "juice",
+    "cultural errors",
+    "llm judge",
+    "error span",
+    "south korea",
+    "indonesia",
+    "bangladesh"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Jin et al., NeurIPS 2026",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139486",
+  "datasetUrl": "https://jinjh0123.github.io/JuICE/",
+  "doi": "10.48550/arXiv.2605.26955",
+  "citation": "@misc{jin2026juice,\n  doi = {10.48550/ARXIV.2605.26955},\n  url = {https://arxiv.org/abs/2605.26955},\n  author = {Jin, Jiho and Myung, Junho and Oh, Juhyun and Park, Junyeong and Putri, Rifki Afina and Dev, Sunipa and Prabhakaran, Vinodkumar and Oh, Alice},\n  title = {JuICE: A Benchmark for Evaluating LLM-Judge in Identifying Cultural Errors},\n  publisher = {arXiv},\n  year = {2026}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
