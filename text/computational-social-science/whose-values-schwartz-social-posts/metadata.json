@@ -1,0 +1,66 @@
+{
+  "title": "Whose Values Schwartz Values in Social Media Posts",
+  "description": "Pick which of 19 Schwartz values a social media post expresses, using a hierarchical multiselect over four higher-order groups. Posts are illustrative.",
+  "overview": [
+    "Epstein and colleagues asked 1,079 Prolific participants to rate how strongly social media posts express Schwartz's basic human values, published at ICWSM 2026. Each participant rated 30 posts, for 32,370 ratings in all. The paper frames the expression of values in a post as subjective.",
+    "Raters moved down a value tree and opened a branch only when the parent value was marked as expressed. Appendix Figure A3 shows the question and a short definition for each of the 19 values, with rater-facing wording that differs from the usual Schwartz names. In the study each value was rated on a 1 to 7 scale, from this post does not reflect this concept at all to this post reflects this concept strongly. Here a value is ticked or not, grouped under Openness to Change, Self-Enhancement, Conservation, and Self-Transcendence, and the first split between outcomes for self and for others is dropped. The training, gating, and calibration steps are not reproduced.",
+    "Ten invented posts stand in for the data, which the authors share with researchers case by case. A separate design covers Schwartz values in arguments. This one centers on posts from social media feeds and on how different raters perceive them. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Raters",
+      "value": "1,079 Prolific participants"
+    },
+    {
+      "label": "Posts per rater",
+      "value": "30"
+    },
+    {
+      "label": "Ratings",
+      "value": "32,370"
+    },
+    {
+      "label": "Basic values",
+      "value": "19"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 illustrative posts"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "hierarchical_multiselect"
+  ],
+  "domain": [
+    "Computational Social Science",
+    "Social Media",
+    "Human Values"
+  ],
+  "useCase": [
+    "Value Annotation",
+    "Subjective Judgments",
+    "Hierarchical Labeling"
+  ],
+  "tags": [
+    "whose values",
+    "schwartz values",
+    "social media",
+    "perspectivist",
+    "icwsm 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Epstein et al., ICWSM 2026",
+  "paperUrl": "https://ojs.aaai.org/index.php/ICWSM/article/view/42664",
+  "datasetUrl": "https://github.com/zivepstein/icwsm2026-values",
+  "doi": "10.1609/icwsm.v20i1.42664",
+  "citation": "@article{Epstein_2026,\n  title = {Whose Values? Measuring the (Subjective) Expression of Basic Human Values in Social Media Posts},\n  volume = {20},\n  ISSN = {2162-3449},\n  url = {http://dx.doi.org/10.1609/icwsm.v20i1.42664},\n  DOI = {10.1609/icwsm.v20i1.42664},\n  number = {1},\n  journal = {Proceedings of the International AAAI Conference on Web and Social Media},\n  publisher = {Association for the Advancement of Artificial Intelligence (AAAI)},\n  author = {Epstein, Ziv and Jahanbakhsh, Farnaz and Piccardi, Tiziano and Gallegos, Isabel and Zhao, Dora and Ugander, Johan and Bernstein, Michael S.},\n  year = {2026},\n  month = may,\n  pages = {738--759}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

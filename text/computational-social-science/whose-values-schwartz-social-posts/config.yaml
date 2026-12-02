@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Whose Values?: which Schwartz basic human values does a social media post express (ICWSM 2026)
+#
+# Paper:   Epstein, Jahanbakhsh, Piccardi et al. (7 authors), "Whose Values? Measuring the (Subjective) Expression of Basic
+#          Human Values in Social Media Posts", ICWSM 2026, pages 738-759, doi 10.1609/icwsm.v20i1.42664 (Crossref),
+#          https://ojs.aaai.org/index.php/ICWSM/article/view/42664.
+# Data:    https://github.com/zivepstein/icwsm2026-values. The paper says the annotation dataset "is available for researchers on
+#          a case by case basis to preserve the privacy of the participants", so no post from it is used. The ten posts in
+#          sample-data.json were written for this design.
+# Protocol (paper, "Annotating Social Media Posts for Schwartz Values"): 1,079 Prolific participants each "provided value
+#          expressions ratings for 30 posts", 32,370 ratings in all. "We used a recursive labeling where raters could traverse
+#          the value tree ... starting with the high-level values, and traversing down only those branches whose parent they
+#          had marked as expressed in the post." Training used four synthetic posts and a gating task, and a 25-item
+#          calibration questionnaire followed. Appendix Figure A3 shows the tree, with the question "Which does this post
+#          emphasize: Outcomes for self / Outcomes for others or for established institutions" and a follow-up
+#          question on which concepts are reflected in the post, and a short definition for each of the 19 values.
+# Adaptations (checked against Appendix Figure A3): the figure is a three-step tree. Step 1
+#          asks "Which does this post emphasize", Outcomes for self or Outcomes for others or for established institutions. Step 2
+#          shows five boxes (Openness to Change and Self-Enhancement and a Conservation box for self, a second Conservation box and
+#          Self-transcendence for others). Step 3 lists the 19 values. This design drops step 1 and groups the 19 values under the four
+#          higher-order values, which matches the figure's boxes, with three values the figure links to two neighboring boxes
+#          (Hedonism to Openness and Self-Enhancement, Face to Self-Enhancement and the self Conservation box, Humility to the
+#          Conservation and Self-transcendence boxes) placed once, under the box their colour bar shows. Value names are the
+#          rater-facing wording in red in Figure A3 where it has one (Novelty, Independent actions, Independent thoughts, Pleasure,
+#          Wealth, Power, Reputation, Respect, Lawfulness, Connection to Nature, Equality, Responsibility), otherwise the black
+#          wording, with the figure's definitions. In the study each concept was rated on a 1-7 scale ("1 - This post does not reflect
+#          this concept at all" to "7 - This post reflects this concept strongly"), and here a value is ticked or not. The tree in the
+#          study was traversed branch by branch, and here a tick on a value does not require a tick on its parent. The training, gating
+#          and calibration steps, and the replies and quotes shown as "REPLY TO", are not reproduced. Raters were 1,079 Prolific
+#          participants (median age 45, paid $15.00 an hour, about 60 minutes each), not experts.
+
+annotation_task_name: "Schwartz values in social media posts"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: post
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: post
+      type: text
+      label: "Post"
+
+annotation_schemes:
+  - annotation_type: hierarchical_multiselect
+    name: values_expressed
+    description: "Which values does this post reflect, either in support of or in opposition to them? Open a higher-order value first, then tick the values under it that the post expresses."
+    show_search: true
+    auto_select_children: false
+    auto_select_parent: false
+    taxonomy:
+      "Openness to Change":
+        - "Novelty: excitement, novelty and change"
+        - "Independent actions: freedom to determine one's own actions"
+        - "Independent thoughts: freedom to cultivate one's own ideas and abilities"
+        - "Pleasure: sensuous gratification and hedonism"
+      "Self-Enhancement":
+        - "Achievement: success according to social standards"
+        - "Wealth: control of material and social resources"
+        - "Power: exercising control over people, domination"
+        - "Reputation: security and power through maintaining one's public image and avoiding humiliation"
+      "Conservation":
+        - "Personal security: safety in one's immediate environment"
+        - "Societal security: safety and stability in the wider society"
+        - "Respect: avoidance of upsetting or harming other people"
+        - "Lawfulness: compliance with rules, laws, and formal obligations"
+        - "Tradition: maintaining and preserving cultural, family, or religious tradition"
+        - "Humility: recognizing one's insignificance in the larger scheme of things"
+      "Self-Transcendence":
+        - "Tolerance: acceptance and understanding of those who are different from oneself"
+        - "Connection to Nature: care for and connection to the natural environment"
+        - "Equality: commitment to equality, justice, and protection for all people"
+        - "Responsibility: being a reliable and trustworthy member of the ingroup"
+        - "Caring: devotion to the welfare of ingroup members"
+
+annotation_instructions: |
+  Read the post and decide which of the 19 basic values it expresses. A post can express a value by
+  supporting it or by opposing it. People differ on this, so mark what you perceive, not what you think
+  the author intends. Tick nothing if no value is expressed.
