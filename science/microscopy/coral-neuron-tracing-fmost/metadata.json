@@ -1,0 +1,67 @@
+{
+  "title": "CORAL Neuron Tracing in Light-Microscopy Volumes",
+  "description": "Trace neuron fibers as labeled skeleton nodes in a 3D volume, with SWC export, in the CORAL protocol. Volumes are synthetic placeholders with no CORAL data.",
+  "overview": [
+    "CORAL is a benchmark for automatic neuron reconstruction from light microscopy, presented by Yang and colleagues as a NeurIPS 2026 poster. The images come from a whole-brain fMOST dataset imaged at 0.35 micrometers in-plane and 1 micrometer axially. The benchmark sets a block-level task and a brain-wide task and adds a structure-aware metric based on fiber prediction. The first page of the paper reads Track on Evaluations and Datasets, the NeurIPS poster listing names no track, and the arXiv record is a preprint.",
+    "In the paper's annotation procedure, a first annotator traced the neuronal fibers, a different annotator independently reviewed all reconstructed fibers from scratch, and a third annotator performed global cross-validation. All annotation and verification used Fast Neuron Tracing (FNT) software and were exported as SWC files. The paper does not describe the annotators of the dataset beyond the three roles, and its appendix says five professional annotators each traced five neurons to measure individual human performance. This design reproduces the tracing step with the volume_annotation skeleton tool. Annotators click along each fiber to place nodes labeled soma, axon, or dendrite, and the swc export writes one file per item with the SWC type of each label. The review and cross-validation steps are not modeled, and the design traces fibers inside small volumes instead of whole neurons from the soma.",
+    "The three volumes are synthetic placeholders generated for the showcase, with bright branching fibers and one soma-like blob in noise. They contain no CORAL data. The license is unresolved, since the dataset card says CC BY 4.0 while the arXiv record says CC BY-NC-SA 4.0 and the paper PDF states no license. Under the stricter reading, no CORAL image is shipped. The design requires Potato 2.15.0 or later, and the volume files need the volumes extra (pip install 'potato-annotation[volumes]')."
+  ],
+  "datasetStats": [
+    {
+      "label": "Imaging",
+      "value": "fMOST, 0.35 micrometers in-plane and 1 micrometer axial"
+    },
+    {
+      "label": "Annotation chain",
+      "value": "Three annotators (trace, review from scratch, cross-validate)"
+    },
+    {
+      "label": "Annotation format",
+      "value": "SWC"
+    },
+    {
+      "label": "Sample volumes",
+      "value": "3 synthetic placeholders of 64 x 64 x 64 voxels"
+    },
+    {
+      "label": "License",
+      "value": "Unresolved (dataset card CC BY 4.0, arXiv record CC BY-NC-SA 4.0)"
+    }
+  ],
+  "category": "science",
+  "annotationTypes": [
+    "volume_annotation"
+  ],
+  "domain": [
+    "neuroscience",
+    "microscopy"
+  ],
+  "useCase": [
+    "neuron tracing",
+    "skeleton annotation",
+    "SWC export"
+  ],
+  "tags": [
+    "coral",
+    "fmost",
+    "neuron reconstruction",
+    "swc",
+    "skeleton",
+    "light microscopy",
+    "synthetic placeholder"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Yang et al., NeurIPS 2026 poster",
+  "paperUrl": "https://neurips.cc/virtual/2026/poster/139515",
+  "datasetUrl": "https://huggingface.co/datasets/yangzekang2000/CORAL",
+  "doi": "10.48550/arXiv.2608.30768",
+  "citation": "@misc{yang2026coral,\n  doi = {10.48550/ARXIV.2608.30768},\n  url = {https://arxiv.org/abs/2608.30768},\n  author = {Yang, Zekang and Li, Jiamin and Li, Zhenghua and Fan, Jiaqi and Guo, Zengcai and Hu, Xiaolin},\n  title = {CORAL: A Benchmark for Structure-aware and Brain-wide Neuron Reconstruction in Light Microscopy},\n  publisher = {arXiv},\n  year = {2026}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

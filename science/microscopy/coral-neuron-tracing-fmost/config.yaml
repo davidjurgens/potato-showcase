@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# CORAL: tracing neurons through a light-microscopy volume (NeurIPS 2026 poster)
+# Requires Potato 2.15.0 or later (volume_annotation skeleton tool, swc export).
+#
+# Paper:   Yang, Li, Li, Fan, Guo and Hu, "CORAL: A Benchmark for Structure-aware and Brain-wide Neuron
+#          Reconstruction in Light Microscopy", arXiv 2608.30768, doi 10.48550/arXiv.2608.30768,
+#          NeurIPS 2026 poster https://neurips.cc/virtual/2026/poster/139515 (the paper's first page reads
+#          "Track on Evaluations and Datasets", the poster page names no track, and the arXiv record is
+#          a preprint)
+# Data:    https://huggingface.co/datasets/yangzekang2000/CORAL
+# License: UNRESOLVED. The dataset card says CC BY 4.0, while the arXiv record says CC BY-NC-SA 4.0
+#          and the paper PDF states no license. Under the stricter reading, this design ships no CORAL image. The three volumes
+#          in media/ are SYNTHETIC placeholders generated for this design (bright tubular fibers and one
+#          soma-like blob in noise) and contain no CORAL data.
+# Protocol (paper section 3.1, dataset annotation): "neuronal fibers were annotated by the first
+#          annotator. Next, a different annotator independently reviewed all reconstructed fibers from
+#          scratch ... a third annotator performed global cross-validation. All annotation and
+#          verification were performed using Fast Neuron Tracing (FNT) software and were exported in the
+#          standardized SWC format." Imaging is fMOST with 0.35 micrometer in-plane and 1 micrometer
+#          axial resolution.
+# Adaptations: the paper traces whole neurons from the soma, and this design traces fibers inside small
+#          synthetic volumes. The three-annotator chain (annotate, review from scratch, cross-validate)
+#          is not reproduced. Potato's tracing tool is not FNT. The synthetic volumes have isotropic
+#          1-unit voxels, so the SWC export carries those units, not fMOST micrometers.
+annotation_task_name: "Neuron tracing in a synthetic fMOST-style volume"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: swc
+media_directory: media
+
+user_config:
+  allow_all_users: true
+
+annotation_schemes:
+  - annotation_type: volume_annotation
+    name: neuron_trace
+    description: "Trace each fiber as nodes joined by edges, labeling each node as soma, dendrite or axon. Press Esc to start a new tree."
+    source_field: volume
+    tools: [navigate, skeleton]
+    labels:
+      - name: soma
+        color: "#e6553a"
+        key_value: "1"
+        swc_type: 1
+      - name: axon
+        color: "#3a8ee6"
+        key_value: "2"
+        swc_type: 2
+      - name: dendrite
+        color: "#3fb26b"
+        key_value: "3"
+        swc_type: 3
+
+annotation_instructions: |
+  These volumes are synthetic placeholders, not CORAL data. Scroll through the volume and click along each
+  bright fiber to place nodes. A click on an existing node starts a branch from it. Press Esc to start a
+  new tree. Use the Size slider for the fiber's radius.
