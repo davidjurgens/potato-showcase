@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
-# Requires Potato 2.15.0 or later (cursor_reveal).
+# Requires Potato 2.15.0 or later (cursor_reveal with finish_button, display_logic on an instance_display field).
 # MoTR for Romanian: mouse tracking while reading short passages
 # Paper: Gheorghe and Nisioi, "A Comparative Study Between Mouse and Eye Tracking
 #   Signals for Long Romanian Texts", Proceedings of the Second International
@@ -22,9 +22,11 @@
 #   time per word. It has no gatekeeper, vertical lock, or click-and-drag snapping, so
 #   those three changes are not reproduced and return sweeps are recorded. The 160 ms
 #   filter and the Hertz transformation are analysis on the exported samples. Each item
-#   is one short passage with one four-option question, not a long text with six questions,
-#   and the question is shown with the passage instead of after the session. The correct
-#   option is kept in a private key. A mouse or trackpad is needed.
+#   is one short passage with one four-option question, not a long text with six questions.
+#   The question and its choices stay hidden until the reader presses Finish, which stops the
+#   recording and hides the passage, so the question follows the reading as in the paper.
+#   The question text is hidden but still present in the page source. The correct option is
+#   kept in a private key. A mouse or trackpad is needed.
 # Needs native-reader check: the Romanian passages and questions were written without
 #   a native reader. A native reader has not checked them.
 # DOI: 10.63317/35h8hosqt746
@@ -58,9 +60,10 @@ annotation_instructions: |
   ## Read with the mouse pointer
 
   The passage is blurred except near the pointer. Move the pointer along each line
-  to read it, from left to right, and read at your own pace. The question appears
-  above the passage, and the answer choices appear below it. The pointer path and
-  the time spent on each word are recorded.
+  to read it, from left to right, and read at your own pace. When you have read the
+  whole passage, press "Am terminat de citit" (I've finished reading). The passage
+  is then hidden, and a question about it appears with four answer choices. The
+  pointer path and the time spent on each word are recorded until you press the button.
   This task needs a mouse or a trackpad.
 
 instance_display:
@@ -68,6 +71,9 @@ instance_display:
     - key: question
       type: text
       label: "Question (Romanian)"
+      display_logic:
+        show_when:
+          - {schema: reading, operator: not_empty}
   layout:
     direction: vertical
     gap: 12px
@@ -79,6 +85,7 @@ annotation_schemes:
     radius: 40
     blur: 4
     sample_ms: 20
+    finish_button: "Am terminat de citit"
     label_requirement:
       required: true
 
@@ -86,5 +93,8 @@ annotation_schemes:
     name: answer
     description: "Choose the answer to the question."
     labels: ["A", "B", "C", "D"]
+    display_logic:
+      show_when:
+        - {schema: reading, operator: not_empty}
     label_requirement:
       required: true
