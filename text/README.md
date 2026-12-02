@@ -43,6 +43,7 @@ This category contains annotation task designs for text-based NLP research, incl
 | [moral-stories](https://github.com/davidjurgens/potato-showcase/tree/main/text/commonsense-ethics/moral-stories) | Annotate moral reasoning in situated narratives | Emelin et al., EMNLP 2021 |
 | [power-agency-frames](https://github.com/davidjurgens/potato-showcase/tree/main/text/commonsense-ethics/power-agency-frames) | Annotate verbs for implied power and agency of participants | Sap et al., EMNLP 2017 |
 | [social-chemistry](https://github.com/davidjurgens/potato-showcase/tree/main/text/commonsense-ethics/social-chemistry) | Annotate rules-of-thumb for social and moral norms | Forbes et al., EMNLP 2020 |
+| [unimoral-moral-reasoning](https://github.com/davidjurgens/potato-showcase/tree/main/text/commonsense-ethics/unimoral-moral-reasoning) | Choose an action in a dilemma, explain it, and rate ethical principles and factors with radio, text… | Kumar and Jurgens, ACL 2025 |
 
 ### [Computational Social Science](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science)
 
@@ -58,7 +59,9 @@ This category contains annotation task designs for text-based NLP research, incl
 | [human-values-arguments](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/human-values-arguments) | Identification of human values in arguments, following Kiesel et al. (ACL 2022) | Kiesel et al., ACL 2022 |
 | [list-experiment-sensitive-questions](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/list-experiment-sensitive-questions) | Run a list experiment on vote buying with conditions assigning control or treatment. The interview… | Blair et al., American Political Science Review 2020 |
 | [media-frames-analysis](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/media-frames-analysis) | The Media Frames Corpus labels U.S. news articles on immigration, smoking, and same-sex marriage with 15… | Card et al., ACL 2015 |
+| [mental-health-stigma-interview-attributions](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/mental-health-stigma-interview-attributions) | Label the stigma attribution in a chatbot interview snippet with a radio scheme and dialogue… | Meng et al., ACL 2025 |
 | [moral-foundations-tweets](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/moral-foundations-tweets) | Classification of moral foundations in social media discourse, based on Moral Foundations Theory (Johnson… | Johnson & Goldwasser, ACL 2018 |
+| [oath-frames-homelessness-attitudes](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/oath-frames-homelessness-attitudes) | Filter posts for relevance, then tag each with the nine OATH-Frames attitudes towards homelessness… | Ranjit et al., EMNLP 2024 |
 | [offenseval-target-id](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/offenseval-target-id) | Multi-step offensive language annotation combining offensiveness detection, target type classification,… | Zampieri et al., NAACL 2019 (OLID) |
 | [pandemic-journaling-project-thematic-coding](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/pandemic-journaling-project-thematic-coding) | Qualitative coding of COVID-19 journal entries in the format of the Pandemic Journaling Project (PJP-1), run… | Wurtz et al., SSM - Mental Health 2022 |
 | [politeness-annotation](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/politeness-annotation) | Annotate text for politeness level, speech act type, and optional rewrite suggestions based on the… | Madaan et al., ACL 2020 |
@@ -111,7 +114,10 @@ This category contains annotation task designs for text-based NLP research, incl
 |--------|-------------|-----------|
 | [disrpt-discourse-relations](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/disrpt-discourse-relations) | Discourse segmentation and relation classification | Braud et al., DISRPT@ACL 2023 |
 | [flute-figurative-nli](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/flute-figurative-nli) | Figurative language understanding via NLI. Annotators classify figurative sentences (sarcasm, simile,… | Chakrabarty et al., EMNLP 2022 |
+| [gum-salient-proposition-alignment](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/gum-salient-proposition-alignment) | Highlight propositions that a summary mentions and mark each alignment as a match or approximate… | Zeldes et al., LAW XX 2026 |
+| [litvista-narrative-orchestration](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/litvista-narrative-orchestration) | Mark event anchors as Impulse, Resonance, or Pause and link them with span and span_link schemes.… | Lu et al., ACL 2026 |
 | [pdtb-discourse-relations-tree](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/pdtb-discourse-relations-tree) | Discourse relation annotation with tree structure, based on the Penn Discourse TreeBank 2.0 | Prasad et al., LREC 2008 |
+| [qsalience-inquisitive-question-salience](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/qsalience-inquisitive-question-salience) | Score how important it is that an inquisitive question gets answered later in an article, with a… | Wu et al., EMNLP 2024 |
 | [timeline-temporal-relations](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/timeline-temporal-relations) | Exhaustive temporal relation annotation between events in text | Alsayyahi & Batista-Navarro, EMNLP 2023 |
 
 ### [Domain-specific](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific)
@@ -123,10 +129,12 @@ This category contains annotation task designs for text-based NLP research, incl
 | [clinical-ner-i2b2](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/clinical-ner-i2b2) | Named entity recognition and assertion classification for clinical notes, based on the i2b2/VA 2010 challenge | Uzuner et al., JAMIA 2011 |
 | [lexglue-legal-understanding](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/lexglue-legal-understanding) | LexGLUE is a benchmark of 7 legal NLP datasets in English covering EU and US law | Chalkidis et al., ACL 2022 |
 | [maud-legal-merger-qa](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/maud-legal-merger-qa) | Legal document understanding for merger agreements | Wang et al., EMNLP 2023 |
+| [mederrbench-medical-error-detection](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/mederrbench-medical-error-detection) | Flag medical errors in clinical notes with radio, span, and text schemes plus display logic. Notes… | Ma et al., Findings of ACL 2026 |
 | [mednli-clinical-inference](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/mednli-clinical-inference) | Natural language inference for clinical text | Romanov & Shivade, EMNLP 2018 |
 | [multiconerii-complex-ner](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/multiconerii-complex-ner) | Complex and ambiguous named entity recognition across 12 languages | Fetahu et al., SemEval@ACL 2023 |
 | [n2c2-sdoh-extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/n2c2-sdoh-extraction) | Extract social determinants of health (SDOH) from clinical notes | Lybarger et al., JAMIA 2023 |
 | [radqa-radiology-qa](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/radqa-radiology-qa) | RadQA is an extractive QA dataset of physician questions answered by spans in MIMIC-III radiology reports,… | Soni et al., LREC 2022 |
+| [recifine-recipe-entities](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/recifine-recipe-entities) | Mark ten recipe entity types in cooking instructions with the span scheme. The ten instructions are… | Ibrahim et al., Findings of EACL 2026 |
 
 ### [Education](https://github.com/davidjurgens/potato-showcase/tree/main/text/education)
 
@@ -134,8 +142,10 @@ This category contains annotation task designs for text-based NLP research, incl
 |--------|-------------|-----------|
 | [automated-essay-scoring](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/automated-essay-scoring) | Holistic and analytic scoring of student essays using a deep-neural approach to automated essay scoring… | Uto, Behaviormetrika 2021 |
 | [jfleg-fluency-rewriting](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/jfleg-fluency-rewriting) | Holistic fluency rewriting of learner-English sentences based on the JFLEG corpus (Napoles, Sakaguchi, and… | Napoles et al., EACL 2017 |
+| [laila-arabic-trait-essay-scoring](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/laila-arabic-trait-essay-scoring) | Score Arabic essays on relevance and six writing traits with radio schemes and display logic. Essays… | Massoud et al., LAW XX 2026 |
 | [learner-intent-educational-chatbot-dialogues](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/learner-intent-educational-chatbot-dialogues) | Label a learner's prompt to an educational chatbot through a decision process of branching radio… | Schorr et al., EMNLP 2026 |
 | [mathdial-tutoring-dialogue](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/mathdial-tutoring-dialogue) | MathDial is a dataset of 2,861 one-to-one math tutoring dialogues grounded in GSM8K word problems,… | Macina et al., Findings of EMNLP 2023 |
+| [mwe-gec-learner-multiword-expressions](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/mwe-gec-learner-multiword-expressions) | Highlight multiword expressions, including ones with a gap, in corrected learner sentences using the… | Taslimipoor et al., Findings of EMNLP 2026 |
 | [shiann-japanese-text-difficulty](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/shiann-japanese-text-difficulty) | Mark difficult words, then rate sentence and article difficulty on four levels with span and radio… | Maekawa et al., EMNLP 2026 |
 | [student-essay-discourse](https://github.com/davidjurgens/potato-showcase/tree/main/text/education/student-essay-discourse) | Discourse element annotation of student essays, following Song et al. (EMNLP 2020) | Song et al., EMNLP 2020 |
 
@@ -198,6 +208,7 @@ This category contains annotation task designs for text-based NLP research, incl
 | [financial-phrasebank-sentiment](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial/financial-phrasebank-sentiment) | Financial PhraseBank labels English financial news sentences as positive, negative, or neutral by their… | Malo et al., JASIST 2014 |
 | [finbert-headline-sentiment](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial/finbert-headline-sentiment) | Classify sentiment of financial news headlines as positive, negative, or neutral, based on the FinBERT… | Araci, arXiv 2019 |
 | [flare-financial-ner](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial/flare-financial-ner) | Named entity recognition and document classification for financial texts, based on the FLARE benchmark… | Xie et al., PIXIU (NeurIPS 2023 Datasets & Benchmarks) |
+| [op-fed-fomc-stance](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial/op-fed-fomc-stance) | Label FOMC transcript sentences through five hierarchical stages using radio schemes gated by… | Kanganis and Keith, Findings of ACL 2026 |
 
 ### [Hate Speech & Moderation](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation)
 
@@ -206,6 +217,7 @@ This category contains annotation task designs for text-based NLP research, incl
 | [afrihate-abusive-language](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/afrihate-abusive-language) | Multilingual content-moderation annotation following the AfriHate scheme, a collection of hate speech and… | Muhammad et al., NAACL 2025 |
 | [beyond-the-explicit-dehumanization-detection](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/beyond-the-explicit-dehumanization-detection) | Judge whether a post is offensive, then highlight dehumanizing comparisons, traits, and targets… | Assenmacher et al., Findings of EMNLP 2026 |
 | [dynamic-hate-speech](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/dynamic-hate-speech) | Hate speech classification with fine-grained type labels based on the Dynamically Generated Hate Speech… | Vidgen et al., ACL 2021 |
+| [hateday-tweet-hate-speech](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/hateday-tweet-hate-speech) | Classify tweets as hateful, offensive, or neutral and name the targeted group using radio and text… | Tonneau et al., ACL 2025 |
 | [hatexplain](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/hatexplain) | Multi-task hate speech annotation with classification (hate/offensive/normal), target community… | Mathew et al., AAAI 2021 |
 | [implicit-hate-speech](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/implicit-hate-speech) | Detect and categorize implicit hate speech using a six-category taxonomy | ElSherief et al., EMNLP 2021 |
 | [social-bias-frames](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation/social-bias-frames) | Annotate social media posts for bias using structured frames | Sap et al., ACL 2020 |
@@ -242,9 +254,13 @@ This category contains annotation task designs for text-based NLP research, incl
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [chilean-spanish-attitude-appraisal-corpus](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/chilean-spanish-attitude-appraisal-corpus) | Mark attitudinal groups, then label them Affect, Judgment, or Appreciation subtypes using two span… | Ortiz-Fuentes et al., Findings of EMNLP 2026 |
 | [codedlang-coded-language-reviews](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/codedlang-coded-language-reviews) | Judge whether Chinese restaurant reviews contain coded language and highlight each coded span… | Wan et al., ACL 2026 |
 | [dublin-language-garden-perceptual-dialectology](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/dublin-language-garden-perceptual-dialectology) | Complete five draw-a-map tasks for perceptual dialectology, built with Potato's geo_annotation pin… | Garnett and Lucek, Zenodo 2020 |
+| [explicitation-implicit-meaning-revisions](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/explicitation-implicit-meaning-revisions) | Judge whether an added phrase makes implicit meaning explicit or adds new information, using radio… | Zeidler and Roth, *SEM 2026 |
+| [multipico-irony-post-reply](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/multipico-irony-post-reply) | Judge whether a reply to a message is ironic with a radio scheme and a two-field pair display. Pairs… | Casola et al., ACL 2024 |
 | [sigmorphon-lezgi-interlinear-glossing](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/sigmorphon-lezgi-interlinear-glossing) | Segment words into morphemes and write Leipzig glosses with the interlinear_gloss scheme and… | Ginn et al., SIGMORPHON 2023 |
+| [vuamc-metaphor-intentions](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/vuamc-metaphor-intentions) | Decide whether a metaphor is avoidable, then pick up to three intentions behind it with radio… | Michelli et al., *SEM 2026 |
 
 ### [Named Entity Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition)
 
@@ -266,6 +282,8 @@ This category contains annotation task designs for text-based NLP research, incl
 | [chaosnli-label-distributions](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference/chaosnli-label-distributions) | Distributional annotation of Natural Language Inference judgments, based on ChaosNLI (Nie, Zhou, and… | Nie et al., EMNLP 2020 |
 | [multinli-genre-nli](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference/multinli-genre-nli) | Natural language inference across multiple genres of text, based on the Multi-Genre NLI corpus | Williams et al., NAACL 2018 |
 | [snli-textual-entailment](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference/snli-textual-entailment) | SNLI is a corpus of 570k human-written English sentence pairs labeled entailment, contradiction, or neutral | Bowman et al., EMNLP 2015 |
+| [varierr-nli-label-explanations](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference/varierr-nli-label-explanations) | Choose one or more NLI labels and write one explanation per label with multiselect and conditional… | Weber-Genzel et al., ACL 2024 |
+| [varierr-nli-validity-judgments](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference/varierr-nli-validity-judgments) | Judge whether an explanation makes sense for its NLI label with a radio scheme, beside the item's… | Weber-Genzel et al., ACL 2024 |
 
 ### [Parsing](https://github.com/davidjurgens/potato-showcase/tree/main/text/parsing)
 
@@ -297,6 +315,7 @@ This category contains annotation task designs for text-based NLP research, incl
 |--------|-------------|-----------|
 | [natural-questions-qa](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering/natural-questions-qa) | Open-domain question answering over Wikipedia passages, based on Google's Natural Questions dataset | Kwiatkowski et al., TACL 2019 |
 | [patient-forum-qa](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering/patient-forum-qa) | Question answering and response classification for patient health forum posts: annotators write or assess… | N/A (generic showcase design) |
+| [peerqa-author-answer-evidence](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering/peerqa-author-answer-evidence) | Answer a reviewer's question on a paper with highlighted evidence and a written answer, or mark it… | Baumgartner et al., NAACL 2025 |
 | [triviaqa-reading-comprehension](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering/triviaqa-reading-comprehension) | Trivia question answering with evidence passages, based on the TriviaQA dataset | Joshi et al., ACL 2017 |
 
 ### [Reading Comprehension](https://github.com/davidjurgens/potato-showcase/tree/main/text/reading-comprehension)
@@ -357,4 +376,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 174 text annotation tasks** across 33 subcategories
+**Total: 193 text annotation tasks** across 33 subcategories

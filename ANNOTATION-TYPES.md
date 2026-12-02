@@ -105,6 +105,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - [RadGraph-XL](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction/radgraph-radiology-relations) -- Radiology entity and relation extraction
 - See also [CEDAR Argument Mining in Chinese Debates](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) -- Mark claims with a stance attribute, evidence, and rhetorical figures in Chinese debate speeches…
 - See also [DocRED Document-Level Relation Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-extraction/docred-document-relation-extraction) -- Mark entities and link them with relations using span and span_link, plus an hf-relation model_training block. Sample documents are original and illustrative.
+- See also [LitVISTA Narrative Orchestration in Literary Text](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/litvista-narrative-orchestration) -- Mark event anchors as Impulse, Resonance, or Pause and link them with span and span_link schemes.…
 
 ---
 
@@ -179,6 +180,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - [DPO Preference Data](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/dpo-preference-data) -- Pairwise preference collection for Direct Preference Optimization
 - [WildBench LLM Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/wildbench-llm-eval) -- Pairwise LLM output comparison on real-world tasks
 - [MT-Bench](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mtbench-llm-evaluation) -- Multi-turn LLM response quality comparison
+- See also [JudgmentBench Legal Pairwise Preference Judgments](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/judgmentbench-legal-pairwise) -- Choose the better of two responses to a legal task and explain the choice, using the pairwise and…
 
 ---
 
@@ -208,6 +210,11 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - [ViTPose Keypoint Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/image/human-pose/vitpose-keypoint-annotation) -- Human body keypoint and pose annotation
 - [CHART-Infographics Analysis](https://github.com/davidjurgens/potato-showcase/tree/main/multimodal/chartinfo-chart-analysis) -- Chart element detection with bounding boxes
 - See also [MIST Multilingual Scene Text Regions](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/mist-multilingual-scene-text) -- Image polygon annotation with script, legibility, and transcription attributes for scene text in 11 scripts. Sample photos are CC BY street scenes.
+- See also [RichHF-18K Rich Feedback on Text-to-Image Output](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval/richhf-18k-text-to-image-feedback) -- Mark implausible regions, misaligned prompt words, and four quality scores for an image using…
+- See also [EgoSurgHands Hand Skeleton Review](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/egosurghands-hand-pose-review) -- Judge whether a projected hand skeleton matches the real hand and mark the true wrist with radio…
+- See also [Latin in Historical Books Page Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents/latin-in-historical-books) -- Box every Latin fragment on a printed page and pick its categories with image_annotation. Pages are…
+- See also [Spot The Ball Social Inference Guesses](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/spot-the-ball-social-inference) -- Three landmark guesses for where a removed ball sat, after Spot The Ball. Sample images are…
+- See also [TPC-268 Plant Counting by Points and Exemplar Boxes](https://github.com/davidjurgens/potato-showcase/tree/main/science/agriculture/tpc268-plant-counting) -- Count plants with landmark points and three exemplar boxes per image using image_annotation. Images…
 
 ---
 
@@ -246,8 +253,9 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - [Ego4D Episodic Memory](https://github.com/davidjurgens/potato-showcase/tree/main/video/ego4d-episodic-memory) -- Egocentric video activity segmentation and narration
 - See also [GeneVA Artifact Tracks in AI-Generated Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/geneva-ai-video-artifacts) -- Video tracking and Likert ratings for artifacts in AI-generated video from the GeneVA protocol. Sample clips and prompts are illustrative.
 - See also [InteractTrack Interactive Single-Object Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking) -- Box tracks with absent flags and timed instructions for single-object tracking, with a video-track model_training loop. Sample clips are illustrative.
-- See also [{em['title']}]({B}{ex}) -- {trunc(em['description'])}
+- See also [ExDDV Deepfake Artifact Clicks and Explanations](https://github.com/davidjurgens/potato-showcase/tree/main/video/exddv-explainable-deepfake-detection) -- Points on video frames, text explanations, and difficulty ratings for deepfake artifacts, after…
 - See also [Long-RVOS Referring Descriptions for Video Objects](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/long-rvos-referring-descriptions) -- Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the Long-RVOS protocol. Sample clips are illustrative.
+- See also [SHands Surgical Gesture and Error Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/shands-surgical-gestures-errors) -- Gesture segments with per-segment error tags on surgical video, after SHands. Sample clips are CC BY…
 
 ---
 
@@ -353,6 +361,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [Godspeed Agent Perception](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/godspeed-agent-perception) -- The Godspeed questionnaire's anthropomorphism, animacy, likeability, perceived intelligence, and perceived safety series
+- See also [LibriTTS-VI Voice Impression Ratings](https://github.com/davidjurgens/potato-showcase/tree/main/audio/libritts-vi-voice-impression) -- Rate a voice on ten bipolar scales from 1 to 7 using a semantic differential scheme. Clips are real…
 
 ---
 
@@ -409,6 +418,9 @@ A guide to the 67 annotation types used in this showcase, with example configura
 **Example tasks:**
 - [MQM MT Error Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mqm-mt-error-annotation) -- Full MQM error hierarchy with major/minor/neutral severities
 - See also [ESA MT Error Spans](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/esa-mt-error-spans) for the lighter Error Span Annotation protocol
+- See also [Contrastive ESA Error Spans for Competing Translations](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/cesa-contrastive-translation-evaluation) -- Mark minor and major error spans in three German translations of one English sentence and score each…
+- See also [JuICE Cultural and Linguistic Error Spans in LLM Responses](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/juice-cultural-error-spans) -- Highlight culturally or linguistically wrong spans in long LLM answers and rate each error's…
+- See also [LitEval Literary Translation MQM Error Spans](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/liteval-literary-translation-mqm) -- Mark MQM error spans with category and severity in a German translation of English literature and…
 
 ---
 
@@ -904,6 +916,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [MLQE-PE Direct Assessment of Translation Quality](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual/mlqe-pe-direct-assessment-vas) -- Rate English to German translations from 0 to 100 on a continuous vas scale with the paper's score bands. All ten sentence pairs are illustrative.
+- See also [PRISM Response Ratings and Fine-Grained Feedback](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/prism-alignment-conversation-feedback) -- Rate four LLM responses on hidden 1 to 100 sliders, score seven attributes of the best one, and…
 
 ---
 

@@ -18,6 +18,7 @@ This category contains annotation task designs for video understanding research,
 | [finediving-procedure-aqa](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/finediving-procedure-aqa) | Fine-grained diving action quality assessment | Xu et al., CVPR 2022 |
 | [finegym-action-segments](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/finegym-action-segments) | FineGym is a hierarchical video dataset (CVPR 2020) for fine-grained gymnastics action recognition:… | Shao et al., CVPR 2020 |
 | [fisv-figure-skating-scoring](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/fisv-figure-skating-scoring) | Automatic figure skating scoring as video regression | Xu et al., IEEE TCSVT 2020 |
+| [shands-surgical-gestures-errors](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/shands-surgical-gestures-errors) | Gesture segments with per-segment error tags on surgical video, after SHands. Sample clips are CC BY… | Ma et al., CVPR 2026 |
 | [soccernet-action-spotting](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/soccernet-action-spotting) | SoccerNet-v2 defines 17 action spotting classes (goal, corner, card, foul, substitution, and more) with… | Giancola et al., CVPR 2018 |
 | [thumos14-action-localization](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/thumos14-action-localization) | Temporal action localization in untrimmed sports videos | Jiang et al., ECCV 2014 Workshop |
 
@@ -100,6 +101,7 @@ This category contains annotation task designs for video understanding research,
 | Design | Description | Reference |
 |--------|-------------|-----------|
 | [howto100m-instructional](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/howto100m-instructional) | Annotate instructional video clips with step descriptions and visual grounding | Miech et al., ICCV 2019 |
+| [spacewalk-18-step-labeling](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/spacewalk-18-step-labeling) | Clip-level step labeling with a training gate, after Spacewalk-18. Sample clips are public-domain… | Tang et al., WACV 2026 |
 | [youcook2-instructional](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/youcook2-instructional) | YouCook2 contains 2,000 cooking videos across 89 recipes (176 hours), each segmented into recipe steps… | Zhou et al., AAAI 2018 |
 
 ### [InteractTrack Interactive Single-Object Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking)
@@ -139,6 +141,12 @@ This category contains annotation task designs for video understanding research,
 | [davis-video-object-segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/davis-video-object-segmentation) | Semi-supervised video object segmentation on DAVIS (Pont-Tuset et al., 2017): mask each object on… | Pont-Tuset et al., 2017 |
 | [long-rvos-referring-descriptions](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/long-rvos-referring-descriptions) | Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the… | Liang et al., CVPR 2026 |
 
+### [Sign Language](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [isharah-selfie-sign-gloss](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language/isharah-selfie-sign-gloss) | Write a gloss sequence and a spoken-language sentence for a signed video clip with the video display… | Hasanaath et al., arXiv 2026 |
+
 ### [Summarization](https://github.com/davidjurgens/potato-showcase/tree/main/video/summarization)
 
 | Design | Description | Reference |
@@ -173,8 +181,15 @@ This category contains annotation task designs for video understanding research,
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [ego-extra-qa-validation](https://github.com/davidjurgens/potato-showcase/tree/main/video/video-qa/ego-extra-qa-validation) | Two radio judgments on question-answer sets from expert-trainee dialogue, after Ego-EXTRA. Clips are… | Ragusa et al., WACV 2026 |
 | [mvbench-video-understanding](https://github.com/davidjurgens/potato-showcase/tree/main/video/video-qa/mvbench-video-understanding) | Comprehensive video understanding benchmark with multiple-choice questions, video segment annotation, and… | Li et al., CVPR 2024 |
 | [nextqa-temporal](https://github.com/davidjurgens/potato-showcase/tree/main/video/video-qa/nextqa-temporal) | NExT-QA is a video QA benchmark for causal and temporal action reasoning over 5,440 videos and ~52K questions | Xiao et al., CVPR 2021 |
+
+### [VideoRealBench Realism Scoring of Generated Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/videorealbench-realism-scoring)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [videorealbench-realism-scoring](https://github.com/davidjurgens/potato-showcase/tree/main/video/videorealbench-realism-scoring) | Realism error descriptions and a 5-point score for generated human-centric video, from… | Yang et al., CVPR 2026 |
 
 ### [VSTAR Video-grounded Dialogue](https://github.com/davidjurgens/potato-showcase/tree/main/video/vstar-video-dialogue)
 
@@ -198,4 +213,4 @@ The `video_annotation` scheme takes a `mode` setting. In `segment` mode annotato
 
 ## Task Count
 
-**Total: 46 video annotation tasks** across 25 subcategories
+**Total: 51 video annotation tasks** across 27 subcategories

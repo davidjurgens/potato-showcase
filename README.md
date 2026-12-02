@@ -6,7 +6,7 @@
 
 [Website](https://www.potatoannotator.com) · [Docs](https://www.potatoannotator.com/docs) · [Quick Start](https://www.potatoannotator.com/docs/getting-started/quick-start) · [Showcase](https://www.potatoannotator.com/showcase) · [Blog](https://www.potatoannotator.com/blog) · [Community](https://www.potatoannotator.com/community)
 
-![Designs](https://img.shields.io/badge/designs-524-ff6b35?style=flat-square)
+![Designs](https://img.shields.io/badge/designs-569-ff6b35?style=flat-square)
 ![Annotation types](https://img.shields.io/badge/annotation_types-67-555?style=flat-square)
 ![SemEval tasks](https://img.shields.io/badge/SemEval_tasks-100-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-4c9a2a?style=flat-square)
@@ -15,7 +15,7 @@
 
 </div>
 
-These **524** [text and multimodal annotation](https://www.potatoannotator.com/why-potato) designs cover 67 Potato annotation types, 100 SemEval shared tasks (2013-2026), 33 agentic evaluation tasks, 18 science designs, and benchmarks from ACL, EMNLP, NeurIPS, ICML, ICLR, and CVPR.
+These **569** [text and multimodal annotation](https://www.potatoannotator.com/why-potato) designs cover 67 Potato annotation types, 100 SemEval shared tasks (2013-2026), 33 agentic evaluation tasks, 19 science designs, and benchmarks from ACL, EMNLP, NeurIPS, ICML, ICLR, and CVPR.
 
 The point is to save you from starting an annotation project at a blank config file. Find a task close to what you need, copy the folder, and change the labels and instructions. Most are built from a real dataset or paper, so they show how a published annotation scheme turns into a working Potato setup.
 
@@ -27,63 +27,63 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 
 | Category | Description | Tasks |
 |----------|-------------|-------|
-| [**text/**](./text/) | Text-based NLP tasks (emotion, NER, IE, QA, parsing, etc.) | 174 |
-| [**image/**](./image/) | Image annotation (classification, VQA, grounding, medical) | 41 |
-| [**video/**](./video/) | Video annotation (action recognition, QA, summarization) | 46 |
-| [**audio/**](./audio/) | Audio annotation (transcription, commands, captioning) | 31 |
-| [**evaluation/**](./evaluation/) | AI output evaluation (LLM judging, code, benchmarks) | 30 |
-| [**preference-learning/**](./preference-learning/) | RLHF, DPO, and preference annotation tasks | 19 |
+| [**text/**](./text/) | Text-based NLP tasks (emotion, NER, IE, QA, parsing, etc.) | 193 |
+| [**image/**](./image/) | Image annotation (classification, VQA, grounding, medical) | 47 |
+| [**video/**](./video/) | Video annotation (action recognition, QA, summarization) | 51 |
+| [**audio/**](./audio/) | Audio annotation (transcription, commands, captioning) | 35 |
+| [**evaluation/**](./evaluation/) | AI output evaluation (LLM judging, code, benchmarks) | 37 |
+| [**preference-learning/**](./preference-learning/) | RLHF, DPO, and preference annotation tasks | 22 |
 | [**multimodal/**](./multimodal/) | Cross-modal tasks (robotics, chart analysis, science QA) | 12 |
 | [**agentic/**](./agentic/) | Agent evaluation (traces, coding agents, PRM, safety) | 33 |
-| [**science/**](./science/) | Science annotation (microscopy, pathology, medical volumes, physiology, genomics) | 18 |
+| [**science/**](./science/) | Science annotation (microscopy, pathology, medical volumes, physiology, genomics) | 19 |
 | [**semeval/**](./semeval/) | SemEval shared tasks (2013-2026, 100 tasks) | 100 |
 | [**templates/**](./templates/) | Generic reusable annotation templates | 20 |
 
 ---
 
-## Text Annotation (174 tasks)
+## Text Annotation (193 tasks)
 
 *Guides: [Creating a sentiment task](https://www.potatoannotator.com/blog/sentiment-analysis-tutorial) · [Building an NER task](https://www.potatoannotator.com/blog/building-ner-task) · [Content moderation setup](https://www.potatoannotator.com/blog/content-moderation-annotation) · [Finding hallucinations with span annotation](https://www.potatoannotator.com/blog/finding-hallucinations-with-span-annotation)*
 
 | Subcategory | Tasks | Examples |
 |-------------|-------|----------|
 | [Emotion & Sentiment](https://github.com/davidjurgens/potato-showcase/tree/main/text/emotion-sentiment) | 16 | GoEmotions, NRC-VAD & Affect Intensity (Best-Worst Scaling), Words of Warmth, WorryWords, Word-Colour |
-| [Hate Speech & Moderation](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation) | 7 | HateXplain, Implicit Hate, Social Bias Frames, Toxic Spans, AfriHate |
+| [Hate Speech & Moderation](https://github.com/davidjurgens/potato-showcase/tree/main/text/hate-speech-moderation) | 8 | HateXplain, Implicit Hate, Social Bias Frames, Toxic Spans, AfriHate |
 | [Named Entity Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/text/named-entity-recognition) | 8 | CoNLL-2003, WNUT-2017, Biomedical NER, Complex NER, MasakhaNER 2.0, Few-NERD |
 | [Information Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-extraction) | 9 | KG-BERT, Event Arguments, Dialogue Relations, MASSIVE (intent + slot filling) |
 | [Argumentation & Stance](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance) | 6 | Argument Quality, Stance Detection, Rumor Stance |
 | [Fact Verification](https://github.com/davidjurgens/potato-showcase/tree/main/text/fact-verification) | 10 | FActScore, FAVA, Scientific Claims, Propaganda |
-| [Commonsense & Ethics](https://github.com/davidjurgens/potato-showcase/tree/main/text/commonsense-ethics) | 6 | Social Chemistry, Moral Stories, Commonsense Inference |
+| [Commonsense & Ethics](https://github.com/davidjurgens/potato-showcase/tree/main/text/commonsense-ethics) | 7 | Social Chemistry, Moral Stories, Commonsense Inference |
 | [Explainability](https://github.com/davidjurgens/potato-showcase/tree/main/text/explainability) | 2 | Rationale Annotation, NLI Explanation |
 | [Dialogue](https://github.com/davidjurgens/potato-showcase/tree/main/text/dialogue) | 7 | SWBD-DAMSL Dialogue Acts, Conversation Quality |
 | [Political & Media](https://github.com/davidjurgens/potato-showcase/tree/main/text/political-media) | 2 | Political Discourse |
-| [Discourse](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse) | 4 | PDTB Discourse Trees, DISRPT, Timeline Relations |
+| [Discourse](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse) | 7 | PDTB Discourse Trees, DISRPT, Timeline Relations |
 | [Coreference](https://github.com/davidjurgens/potato-showcase/tree/main/text/coreference) | 5 | OntoNotes, CorefUD, MAVEN-ERE, ECB+ cross-document events |
 | [Cross-lingual](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual) | 10 | XNLI, Belebele, FLORES MT Quality, IndicNLP, MasakhaNEWS, NusaX, Aya instruction writing |
-| [Domain-specific](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific) | 9 | BioNLP, ChemProt, Clinical NER, Legal, Medical |
-| [Computational Social Science](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science) | 19 | OffensEval, Moral Foundations, Ruddit (best-worst scaling), conjoint profiles, QDA Mode designs (Pandemic Journaling Project, FTC non-compete comments, Senate Oversight of A.I. hearings), Gallup Most Important Problem, belief elicitation, free listing, list experiment |
+| [Domain-specific](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific) | 11 | BioNLP, ChemProt, Clinical NER, Legal, Medical |
+| [Computational Social Science](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science) | 21 | OffensEval, Moral Foundations, Ruddit (best-worst scaling), conjoint profiles, QDA Mode designs (Pandemic Journaling Project, FTC non-compete comments, Senate Oversight of A.I. hearings), Gallup Most Important Problem, belief elicitation, free listing, list experiment |
 | [Relation Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction) | 5 | MultiTACRED, CrossRE, RadGraph, SciER |
 | [Entity Linking](https://github.com/davidjurgens/potato-showcase/tree/main/text/entity-linking) | 4 | AIDA-CoNLL, MedMentions, DWIE document-level linking |
 | [Code Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/text/code-annotation) | 3 | CodeXGLUE Defect Detection |
 | [Tabular](https://github.com/davidjurgens/potato-showcase/tree/main/text/tabular) | 2 | Tabular Data Annotation |
 | [Reading Comprehension](https://github.com/davidjurgens/potato-showcase/tree/main/text/reading-comprehension) | 4 | SQuAD Extractive QA |
-| [Natural Language Inference](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference) | 3 | SNLI, MultiNLI, ChaosNLI label distributions |
-| [Question Answering](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering) | 3 | Natural Questions, TriviaQA |
+| [Natural Language Inference](https://github.com/davidjurgens/potato-showcase/tree/main/text/natural-language-inference) | 5 | SNLI, MultiNLI, ChaosNLI label distributions |
+| [Question Answering](https://github.com/davidjurgens/potato-showcase/tree/main/text/question-answering) | 4 | Natural Questions, TriviaQA |
 | [Information Retrieval](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-retrieval) | 2 | MS MARCO, TREC-DL |
 | [Semantic Similarity](https://github.com/davidjurgens/potato-showcase/tree/main/text/semantic-similarity) | 1 | STS Benchmark |
 | [Word Sense](https://github.com/davidjurgens/potato-showcase/tree/main/text/word-sense) | 2 | SemEval-2007 WSD |
 | [Parsing](https://github.com/davidjurgens/potato-showcase/tree/main/text/parsing) | 3 | Universal Dependencies, MasakhaPOS, Interlinear Glossing |
-| [Education](https://github.com/davidjurgens/potato-showcase/tree/main/text/education) | 6 | Essay Scoring, MathDial Tutoring, JFLEG fluency rewriting |
-| [Financial](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial) | 3 | FinBERT, FLARE NER, Financial PhraseBank |
+| [Education](https://github.com/davidjurgens/potato-showcase/tree/main/text/education) | 8 | Essay Scoring, MathDial Tutoring, JFLEG fluency rewriting |
+| [Financial](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial) | 4 | FinBERT, FLARE NER, Financial PhraseBank |
 | [Bias & Toxicity](https://github.com/davidjurgens/potato-showcase/tree/main/text/bias-toxicity) | 3 | Bias and toxicity annotation designs |
 | [Topic Classification](https://github.com/davidjurgens/potato-showcase/tree/main/text/topic-classification) | 2 | RCV1 hierarchical topic coding, RAFT few-shot text classification |
 | [Legal](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal) | 1 | CUAD contract clause extraction |
-| [Linguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics) | 3 | Dublin Language Garden perceptual dialectology, SIGMORPHON Lezgi interlinear glossing |
+| [Linguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics) | 7 | Dublin Language Garden perceptual dialectology, SIGMORPHON Lezgi interlinear glossing |
 | [Psycholinguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics) | 4 | Natural Stories self-paced reading |
 
 ---
 
-## Image Annotation (41 tasks)
+## Image Annotation (47 tasks)
 
 *Guides: [Image classification](https://www.potatoannotator.com/blog/image-classification-tutorial) · [Bounding boxes for object detection](https://www.potatoannotator.com/blog/bounding-box-annotation) · [Polygon annotation for segmentation](https://www.potatoannotator.com/blog/polygon-annotation-guide) · [Medical image annotation](https://www.potatoannotator.com/blog/medical-imaging-annotation)*
 
@@ -91,39 +91,41 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 |-------------|-------|----------|
 | [Classification](https://github.com/davidjurgens/potato-showcase/tree/main/image/classification) | 6 | MS-COCO, ImageNet, Places365, CUB-200 |
 | [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/image/segmentation) | 3 | Cityscapes, ADE20K, LIP Human Parsing |
-| [Visual QA](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa) | 2 | VQAv2, TextVQA |
-| [Visual Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding) | 3 | RefCOCO, PixMo-Points, Visual Genome region descriptions |
-| [Medical Imaging](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical) | 3 | CheXpert, MIMIC-CXR, Camelyon Pathology |
+| [Visual QA](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa) | 3 | VQAv2, TextVQA |
+| [Visual Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding) | 4 | RefCOCO, PixMo-Points, Visual Genome region descriptions |
+| [Medical Imaging](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical) | 4 | CheXpert, MIMIC-CXR, Camelyon Pathology |
 | [Human Pose](https://github.com/davidjurgens/potato-showcase/tree/main/image/human-pose) | 1 | ViTPose Keypoint Annotation |
-| [Generation Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval) | 2 | T2I-CompBench |
+| [Generation Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval) | 3 | T2I-CompBench |
 | [Autonomous Driving](https://github.com/davidjurgens/potato-showcase/tree/main/image/driving) | 2 | KITTI, BDD100K |
 | [Point Clouds](https://github.com/davidjurgens/potato-showcase/tree/main/image/point-clouds) | 1 | nuScenes 3D cuboids |
 | [Aerial & Remote Sensing](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial) | 4 | BigEarthNet, xView, DOTA, SpaceNet building footprints |
-| [Specialized Domains](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized) | 8 | MVTec-AD, DeepFashion, CelebA, iWildCam |
+| [Specialized Domains](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized) | 9 | MVTec-AD, DeepFashion, CelebA, iWildCam |
+| [Historical Documents](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents) | 1 | Latin in Historical Books page annotation |
 | [Document & Table Analysis](./image/) | 3 | DocLayNet, OmniDocBench, WTW wired tables |
 | [Other Image Tasks](./image/) | 3 | SA-1B, FLAIR land use, xBD building damage |
 
 ---
 
-## Video Annotation (46 tasks)
+## Video Annotation (51 tasks)
 
 *Guides: [Frame-by-frame video annotation](https://www.potatoannotator.com/blog/video-frame-annotation) · [Multi-object tracking](https://www.potatoannotator.com/blog/multi-object-tracking)*
 
 | Subcategory | Tasks | Examples |
 |-------------|-------|----------|
-| [Action Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition) | 10 | AVA, Charades, THUMOS14, EPIC-KITCHENS |
+| [Action Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition) | 11 | AVA, Charades, THUMOS14, EPIC-KITCHENS |
 | [Temporal Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/video/temporal-grounding) | 4 | ActivityNet Captions, DiDeMo, Charades-STA, QVHighlights |
 | [Video Summarization](https://github.com/davidjurgens/potato-showcase/tree/main/video/summarization) | 4 | TVSum, SumMe, YouTube Highlights, LSMDC |
 | [Boundary Detection](https://github.com/davidjurgens/potato-showcase/tree/main/video/boundary-detection) | 3 | Scene/Shot Boundary, MovieScenes |
-| [Video QA](https://github.com/davidjurgens/potato-showcase/tree/main/video/video-qa) | 2 | NExT-QA, MVBench |
+| [Video QA](https://github.com/davidjurgens/potato-showcase/tree/main/video/video-qa) | 3 | NExT-QA, MVBench |
 | [Scene Understanding](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding) | 1 | MovieNet Scene Classification |
-| [Instructional Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional) | 2 | HowTo100M, YouCook2 |
+| [Instructional Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional) | 3 | HowTo100M, YouCook2 |
+| [Sign Language](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language) | 1 | Isharah-Selfie gloss annotation |
 | [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation) | 2 | DAVIS, Long-RVOS |
-| [Other Video Tasks](./video/) | 18 | Video-ChatGPT, Sign Language, Child Language, etc. |
+| [Other Video Tasks](./video/) | 19 | Video-ChatGPT, Sign Language, Child Language, etc. |
 
 ---
 
-## Audio Annotation (31 tasks)
+## Audio Annotation (35 tasks)
 
 *Guides: [Audio transcription review](https://www.potatoannotator.com/blog/audio-transcription-task) · [Speaker diarization](https://www.potatoannotator.com/blog/speaker-diarization-annotation) · [Speech emotion classification](https://www.potatoannotator.com/blog/audio-emotion-classification) · [Music genre classification](https://www.potatoannotator.com/blog/music-genre-classification)*
 
@@ -144,11 +146,11 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [powdermill-bird-soundscape-boxes](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/powdermill-bird-soundscape-boxes) | Bird sound boxes on a spectrogram (spectrogram_annotation) |
 | [crema-d-speech-emotion](https://github.com/davidjurgens/potato-showcase/tree/main/audio/crema-d-speech-emotion) | Speech emotion and intensity rating (radio, slider) |
 | [odaq-mushra-audio-quality](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/odaq-mushra-audio-quality) | MUSHRA listening test of audio quality (listening_test) |
-| + 16 more | DiSPLACE, DoReCo, EmoBox, VoiceMOS, BeatlesFC, CASTELLA, TurnBench, SingMOS-Pro, etc. |
+| + 20 more | DiSPLACE, DoReCo, EmoBox, VoiceMOS, BeatlesFC, CASTELLA, TurnBench, SingMOS-Pro, etc. |
 
 ---
 
-## Evaluation Tasks (30 tasks)
+## Evaluation Tasks (37 tasks)
 
 *Guides: [Calibrating LLM-as-judge against humans](https://www.potatoannotator.com/blog/trust-your-llm-judge-calibration) · [MT-Bench-style rubric evaluation](https://www.potatoannotator.com/blog/rubric-evaluation-mt-bench-style) · [Evaluating RAG systems](https://www.potatoannotator.com/blog/rag-evaluation-with-human-annotation)*
 
@@ -169,11 +171,11 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [flask-skill-rubric-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/flask-skill-rubric-evaluation) | FLASK (ICLR 2024) | rubric_eval, radio |
 | [godspeed-agent-perception](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/godspeed-agent-perception) | Godspeed (Int J Soc Robotics 2009) | semantic_differential |
 | [multichallenge-multi-turn-context-use](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/multichallenge-multi-turn-context-use) | MultiChallenge (Findings of ACL 2025) | radio, context_attribution, likert |
-| + 15 more | AlpacaEval, DoNotAnswer, ESA-MT, IFEval, PARETO, Ideation Arena, etc. |
+| + 22 more | AlpacaEval, DoNotAnswer, ESA-MT, IFEval, PARETO, Ideation Arena, etc. |
 
 ---
 
-## Preference Learning & RLHF (19 tasks)
+## Preference Learning & RLHF (22 tasks)
 
 *Guides: [Pairwise comparison modes](https://www.potatoannotator.com/blog/pairwise-agent-comparison-guide) · [Trajectory editing for SFT & DPO](https://www.potatoannotator.com/blog/trajectory-editing-sft-dpo-training-data) · [Collecting process-reward data](https://www.potatoannotator.com/blog/process-reward-models-annotation-guide)*
 
@@ -185,7 +187,7 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [constitutional-ai-harmlessness](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/constitutional-ai-harmlessness) | Constitutional AI (2022) | radio, likert, text |
 | [mmlu-pro-tiered-eval](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/mmlu-pro-tiered-eval) | MMLU-Pro (NeurIPS 2024) | tiered_annotation, radio |
 | [helpsteer2-preference-reward-model](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/helpsteer2-preference-reward-model) | HelpSteer2-Preference (arXiv 2024) | pairwise, radio, text |
-| + 13 more | HH-RLHF, SafeRLHF, BeaverTails, WebGPT, etc. |
+| + 16 more | HH-RLHF, SafeRLHF, BeaverTails, WebGPT, etc. |
 
 ---
 
@@ -208,10 +210,11 @@ Tasks showcasing Potato's [agentic annotation](https://www.potatoannotator.com/d
 
 ---
 
-## Science Annotation (18 tasks)
+## Science Annotation (19 tasks)
 
 | Subcategory | Tasks | Examples |
 |-------------|-------|----------|
+| [Agriculture](https://github.com/davidjurgens/potato-showcase/tree/main/science/agriculture) | 1 | TPC-268 plant counting |
 | [Microscopy](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy) | 3 | DSB2018 nucleus outlines, HPA protein localization, NuInsSeg |
 | [Pathology](https://github.com/davidjurgens/potato-showcase/tree/main/science/pathology) | 2 | BRACS breast ROI subtyping, PANDA prostate Gleason grading |
 | [Medical Volumes](https://github.com/davidjurgens/potato-showcase/tree/main/science/medical-volumes) | 2 | LIDC-IDRI lung nodules, MSD spleen CT |

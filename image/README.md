@@ -49,8 +49,15 @@ This category contains annotation task designs for computer vision research, inc
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [richhf-18k-text-to-image-feedback](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval/richhf-18k-text-to-image-feedback) | Mark implausible regions, misaligned prompt words, and four quality scores for an image using… | Liang et al., CVPR 2024 |
 | [sr-prominence-artifact-noticeability](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval/sr-prominence-artifact-noticeability) | Judge whether a highlighted region of an upscaled image shows a distorted texture with… | Molodetskikh et al., NeurIPS 2026 Evaluations & Datasets Track |
 | [t2i-compbench](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval/t2i-compbench) | T2I-CompBench is a 6,000-prompt benchmark for compositional text-to-image generation | Huang et al., NeurIPS 2023 |
+
+### [Historical Documents](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [latin-in-historical-books](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents/latin-in-historical-books) | Box every Latin fragment on a printed page and pick its categories with image_annotation. Pages are… | Wu et al., EACL 2026 |
 
 ### [Human Pose](https://github.com/davidjurgens/potato-showcase/tree/main/image/human-pose)
 
@@ -64,6 +71,7 @@ This category contains annotation task designs for computer vision research, inc
 |--------|-------------|-----------|
 | [camelyon-pathology](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/camelyon-pathology) | Pathology slide annotation for breast cancer metastasis detection | Ehteshami Bejnordi et al., JAMA 2017 |
 | [chexpert](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/chexpert) | Multi-label classification of chest radiographs for 14 observations | Irvin et al., AAAI 2019 |
+| [egosurghands-hand-pose-review](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/egosurghands-hand-pose-review) | Judge whether a projected hand skeleton matches the real hand and mark the true wrist with radio… | Pal et al., arXiv 2026 |
 | [mimic-cxr](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/mimic-cxr) | Large-scale chest radiograph classification based on MIMIC-CXR. Multi-label classification with 14… | Johnson et al., Scientific Data 2019 |
 
 ### [OmniDocBench Comprehensive Document Parsing](https://github.com/davidjurgens/potato-showcase/tree/main/image/omnidocbench-document-parsing)
@@ -96,6 +104,7 @@ This category contains annotation task designs for computer vision research, inc
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [absvis-abstract-concept-attributions](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/absvis-abstract-concept-attributions) | Write abstract concepts with explanations for a photo and rate how well it represents a candidate… | Tater et al., EMNLP 2025 |
 | [celeba](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/celeba) | CelebA is a face dataset of 202,599 celebrity images, each labeled with 40 binary attributes, identity,… | Liu et al., ICCV 2015 |
 | [deepfashion](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/deepfashion) | DeepFashion is a clothes recognition and retrieval dataset of 800,000+ images labeled with 50 categories,… | Liu et al., CVPR 2016 |
 | [detection-reannotation-soft-labels](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/detection-reannotation-soft-labels) | Vote on the class of a boxed object, with a can't-solve option, using image_region and radio. Stage… | Penquitt et al., NeurIPS 2026 Evaluations & Datasets Track |
@@ -111,12 +120,14 @@ This category contains annotation task designs for computer vision research, inc
 |--------|-------------|-----------|
 | [pixmo-points-pointing](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/pixmo-points-pointing) | Collect the pointing supervision behind Molmo: place a point on what each referring expression… | Deitke et al., 2024 |
 | [refcoco-expression](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/refcoco-expression) | Visual grounding task where annotators draw bounding boxes around objects referred to by natural language… | Yu et al., ECCV 2016 |
+| [spot-the-ball-social-inference](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/spot-the-ball-social-inference) | Three landmark guesses for where a removed ball sat, after Spot The Ball. Sample images are… | Balamurugan et al., CVPR 2026 |
 | [visual-genome-region-descriptions](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/visual-genome-region-descriptions) | Draw bounding boxes on photographs and describe each boxed region, using region_caption and the… | Krishna et al., IJCV 2017 |
 
 ### [Visual QA](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa)
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [drawedumath-student-math-images](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa/drawedumath-student-math-images) | Describe a student's hand-drawn math response and answer teacher questions on errors and strategy… | Baral et al., NAACL 2025 |
 | [textvqa-reading-in-images](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa/textvqa-reading-in-images) | TextVQA is a visual question answering dataset where reading scene text in the image is needed to answer | Singh et al., CVPR 2019 |
 | [vqav2-visual-question-answering](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa/vqav2-visual-question-answering) | VQA v2.0 is a balanced visual question answering benchmark of open-ended questions over COCO images, with… | Goyal et al., CVPR 2017 |
 
@@ -144,4 +155,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 41 image annotation tasks** across 17 subcategories
+**Total: 47 image annotation tasks** across 18 subcategories

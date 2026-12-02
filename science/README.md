@@ -1,10 +1,16 @@
 # Science Annotation Tasks
 
-This category contains annotation task designs for scientific data, including microscopy and pathology images, medical volumes, physiological signals, chemistry and spectra, astronomy, and genomics. Each design follows a published dataset or protocol and states where it adapts it.
+This category contains annotation task designs for scientific data, including microscopy and pathology images, medical volumes, physiological signals, agriculture, chemistry and spectra, astronomy, and genomics. Each design follows a published dataset or protocol and states where it adapts it.
 
 > Run these designs in [Potato](https://www.potatoannotator.com). See the [documentation](https://www.potatoannotator.com/docs) for the annotation types these designs use.
 
 ## Subcategories
+
+### [Agriculture](https://github.com/davidjurgens/potato-showcase/tree/main/science/agriculture)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [tpc268-plant-counting](https://github.com/davidjurgens/potato-showcase/tree/main/science/agriculture/tpc268-plant-counting) | Count plants with landmark points and three exemplar boxes per image using image_annotation. Images… | Xu et al., CVPR 2026 |
 
 ### [Astronomy](https://github.com/davidjurgens/potato-showcase/tree/main/science/astronomy)
 
@@ -76,4 +82,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 18 science annotation tasks** across 8 subcategories
+**Total: 19 science annotation tasks** across 9 subcategories

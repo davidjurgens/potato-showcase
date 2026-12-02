@@ -8,6 +8,7 @@ This category contains annotation task designs for audio and speech processing r
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [animescore-anime-likeness-ab](https://github.com/davidjurgens/potato-showcase/tree/main/audio/animescore-anime-likeness-ab) | A/B preference judgments for anime-like speech style from AnimeScore, using radio and text schemes.… | Park and Li, Interspeech 2026 |
 | [anuraset-frog-calls](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/anuraset-frog-calls) | Check species-labeled call segments and rate each species' calling activity from 0 to 3 on ten real… | Cañas et al., Scientific Data 2023 |
 | [audio-transcription](https://github.com/davidjurgens/potato-showcase/tree/main/audio/audio-transcription) | Review and correct automatic speech recognition transcriptions with waveform visualization | Template |
 | [audiohate-speech-detection](https://github.com/davidjurgens/potato-showcase/tree/main/audio/audiohate-speech-detection) | Audio hate speech detection with explanations | An et al., SIGDIAL 2024 |
@@ -21,8 +22,10 @@ This category contains annotation task designs for audio and speech processing r
 | [doreco-language-documentation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/doreco-language-documentation) | DoReCo is a cross-linguistic corpus of 53 spoken languages with over 100 hours of narrative speech… | Paschen et al., LREC 2020 |
 | [emobox-multilingual-speech-emotion](https://github.com/davidjurgens/potato-showcase/tree/main/audio/emobox-multilingual-speech-emotion) | Multilingual speech emotion recognition across multiple languages and corpora | Ma et al., INTERSPEECH 2024 |
 | [emotion-recognition](https://github.com/davidjurgens/potato-showcase/tree/main/audio/emotion-recognition) | Classify emotional states from speech audio including happiness, sadness, anger, fear, and more | Template |
+| [halas-asr-hallucination-spans](https://github.com/davidjurgens/potato-showcase/tree/main/audio/halas-asr-hallucination-spans) | Listen, then mark hallucinated and looping words in ASR output with span and radio schemes. Audio is… | Barański et al., Interspeech 2026 |
 | [indic-diarbench-joint-diarization-asr](https://github.com/davidjurgens/potato-showcase/tree/main/audio/indic-diarbench-joint-diarization-asr) | Correct speaker turns and draft transcripts with tiered_annotation and speech_transcript. Items are… | Mehendale et al., Interspeech 2026 |
 | [librispeech-transcription](https://github.com/davidjurgens/potato-showcase/tree/main/audio/librispeech-transcription) | Audio transcription quality assessment based on the LibriSpeech corpus | Panayotov et al., ICASSP 2015 |
+| [libritts-vi-voice-impression](https://github.com/davidjurgens/potato-showcase/tree/main/audio/libritts-vi-voice-impression) | Rate a voice on ten bipolar scales from 1 to 7 using a semantic differential scheme. Clips are real… | Ohmura et al., Interspeech 2026 |
 | [memo2496-music-emotion-valence-arousal](https://github.com/davidjurgens/potato-showcase/tree/main/audio/memo2496-music-emotion-valence-arousal) | Rate the valence and arousal of instrumental music on a circular affect grid traced during… | Li et al., IEEE TAFFC 2026 |
 | [miami-code-switching](https://github.com/davidjurgens/potato-showcase/tree/main/audio/miami-code-switching) | Multi-tier annotation of Spanish-English bilingual speech for code-switching analysis | Deuchar & Parafita Couto, TalkBank 2011 |
 | [music-genre-classification](https://github.com/davidjurgens/potato-showcase/tree/main/audio/music-genre-classification) | Classify music clips into genres and subgenres with mood and instrumentation tags | Template |
@@ -33,6 +36,7 @@ This category contains annotation task designs for audio and speech processing r
 | [speaker-diarization](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speaker-diarization) | Identify and label different speakers in audio recordings with timestamp-based segment annotation | Template |
 | [speech-accent-classification](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speech-accent-classification) | Classify speaker accents from audio recordings and assess speech quality | Ardila et al., LREC 2020 |
 | [speech-commands-recognition](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speech-commands-recognition) | Google Speech Commands is a corpus of one-second spoken-word audio clips for training keyword spotting… | Warden, arXiv 2018 |
+| [speecharenabench-tts-pairwise](https://github.com/davidjurgens/potato-showcase/tree/main/audio/speecharenabench-tts-pairwise) | Choose an overall preference between two speech samples, then judge six perceptual axes using radio… | Anand et al., Interspeech 2026 |
 | [sporc-podcast-turn-annotation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/sporc-podcast-turn-annotation) | Speaker-role labeling and diarization validation for podcast episodes, based on the Structured Podcast… | Litterer et al., ACL 2025 |
 | [tobi-prosody-annotation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/tobi-prosody-annotation) | Multi-tier prosodic annotation following the Tones and Break Indices (ToBI) framework | Silverman et al., ICSLP 1992 |
 | [turnbench-interruption-backchannel](https://github.com/davidjurgens/potato-showcase/tree/main/audio/turnbench-interruption-backchannel) | Label overlaps between two speakers as interruptions or backchannels with voice_interaction.… | Jiang et al., arXiv preprint 2026 |
@@ -56,4 +60,4 @@ Potato draws the waveform so annotators can see amplitude over time, and gives t
 
 ## Task Count
 
-**Total: 31 audio annotation tasks**
+**Total: 35 audio annotation tasks**

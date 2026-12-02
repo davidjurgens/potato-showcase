@@ -1,18 +1,18 @@
 {
  "schema": "potato-showcase-manifest/1",
- "count": 524,
+ "count": 569,
  "categories": {
   "agentic": 33,
-  "audio": 31,
-  "evaluation": 30,
-  "image": 41,
+  "audio": 35,
+  "evaluation": 37,
+  "image": 47,
   "multimodal": 12,
-  "preference-learning": 19,
-  "science": 18,
+  "preference-learning": 22,
+  "science": 19,
   "semeval": 100,
   "templates": 20,
-  "text": 174,
-  "video": 46
+  "text": 193,
+  "video": 51
  },
  "annotation_types": {
   "affect_grid": [
@@ -61,6 +61,9 @@
    "multimodal/robotics/robomind-episode-failure-review"
   ],
   "error_span": [
+   "evaluation/cesa-contrastive-translation-evaluation",
+   "evaluation/juice-cultural-error-spans",
+   "evaluation/liteval-literary-translation-mqm",
    "evaluation/mqm-mt-error-annotation"
   ],
   "event_annotation": [
@@ -93,13 +96,18 @@
    "text/topic-classification/rcv1-hierarchical-topic-coding"
   ],
   "image_annotation": [
+   "image/generation-eval/richhf-18k-text-to-image-feedback",
+   "image/historical-documents/latin-in-historical-books",
    "image/human-pose/vitpose-keypoint-annotation",
    "image/medical/camelyon-pathology",
+   "image/medical/egosurghands-hand-pose-review",
    "image/specialized/mist-multilingual-scene-text",
    "image/visual-grounding/pixmo-points-pointing",
    "image/visual-grounding/refcoco-expression",
+   "image/visual-grounding/spot-the-ball-social-inference",
    "image/visual-grounding/visual-genome-region-descriptions",
    "multimodal/chartinfo-chart-analysis",
+   "science/agriculture/tpc268-plant-counting",
    "science/microscopy/dsb2018-nucleus-outlines",
    "science/microscopy/nuinsseg-nuclei-ambiguous-areas",
    "science/pathology/bracs-breast-roi-subtyping",
@@ -141,8 +149,11 @@
    "evaluation/mtbench-llm-evaluation",
    "evaluation/multichallenge-multi-turn-context-use",
    "evaluation/prometheus-rubric-evaluation",
+   "evaluation/psychdepth-story-ratings",
    "evaluation/text-summarization-eval",
+   "evaluation/trace-team-creativity-ratings",
    "evaluation/wildbench-llm-eval",
+   "image/generation-eval/richhf-18k-text-to-image-feedback",
    "image/generation-eval/t2i-compbench",
    "multimodal/robotics/videophy2-rollout-evaluation",
    "multimodal/rt2-robotic-action-annotation",
@@ -150,6 +161,7 @@
    "preference-learning/alpacafarm-simulation",
    "preference-learning/constitutional-ai-harmlessness",
    "preference-learning/helpsteer-multiattribute-rating",
+   "preference-learning/infinity-chat-open-ended-preference",
    "preference-learning/instructgpt-preference",
    "preference-learning/oasst-conversation-quality",
    "preference-learning/saferlhf-dual-preference",
@@ -234,8 +246,10 @@
    "agentic/devbench-repo-eval",
    "agentic/trajeval-staged-evaluation",
    "evaluation/pareto-ai-response-approval",
+   "evaluation/psychdepth-story-ratings",
    "evaluation/rewardbench-reward-eval",
    "preference-learning/ultrafeedback-multiaspect",
+   "text/commonsense-ethics/unimoral-moral-reasoning",
    "text/emotion-sentiment/semeval-sentiment-multirate",
    "video/mtg-ad-inline-audio-description-rating"
   ],
@@ -315,9 +329,11 @@
    "templates/text/toxicity-detection",
    "text/argumentation-stance/argument-quality",
    "text/bias-toxicity/aya-multilingual-redteaming",
+   "text/commonsense-ethics/unimoral-moral-reasoning",
    "text/computational-social-science/human-values-arguments",
    "text/computational-social-science/media-frames-analysis",
    "text/computational-social-science/moral-foundations-tweets",
+   "text/computational-social-science/oath-frames-homelessness-attitudes",
    "text/computational-social-science/offenseval-target-id",
    "text/computational-social-science/pandemic-journaling-project-thematic-coding",
    "text/dialogue/annomi-counseling-dialogue",
@@ -341,6 +357,9 @@
    "text/hate-speech-moderation/social-bias-frames",
    "text/hate-speech-moderation/toxic-spans",
    "text/information-extraction/sdoh-extraction",
+   "text/linguistics/explicitation-implicit-meaning-revisions",
+   "text/linguistics/vuamc-metaphor-intentions",
+   "text/natural-language-inference/varierr-nli-label-explanations",
    "text/political-media/political-discourse",
    "video/action-recognition/ava-atomic-actions",
    "video/harmony4d-interaction-tracking",
@@ -370,6 +389,7 @@
    "image/generation-eval/t2i-compbench",
    "preference-learning/dpo-preference-data",
    "preference-learning/helpsteer2-preference-reward-model",
+   "preference-learning/judgmentbench-legal-pairwise",
    "preference-learning/rewardbench-reward-model-eval",
    "preference-learning/spin-self-play",
    "templates/comparison/pairwise-preference",
@@ -412,6 +432,7 @@
    "agentic/visualwebarena-visual-agent-eval",
    "agentic/webarena-web-agent-eval",
    "agentic/whowhen-failure-attribution",
+   "audio/animescore-anime-likeness-ab",
    "audio/audio-transcription",
    "audio/audiohate-speech-detection",
    "audio/bioacoustics/anuraset-frog-calls",
@@ -422,12 +443,14 @@
    "audio/doreco-language-documentation",
    "audio/emobox-multilingual-speech-emotion",
    "audio/emotion-recognition",
+   "audio/halas-asr-hallucination-spans",
    "audio/miami-code-switching",
    "audio/music-genre-classification",
    "audio/podcastfillers-disfluency-tagging",
    "audio/speaker-diarization",
    "audio/speech-accent-classification",
    "audio/speech-commands-recognition",
+   "audio/speecharenabench-tts-pairwise",
    "audio/sporc-podcast-turn-annotation",
    "audio/tobi-prosody-annotation",
    "evaluation/alpacaeval-instruction-eval",
@@ -435,16 +458,19 @@
    "evaluation/donotanswer-safety-eval",
    "evaluation/esa-mt-error-spans",
    "evaluation/flask-skill-rubric-evaluation",
+   "evaluation/gdb-goal-displacement",
    "evaluation/gpqa-expert-qa",
    "evaluation/humaneval-code-correctness",
    "evaluation/ideation-arena-research-idea-battles",
    "evaluation/ifeval-instruction-following",
    "evaluation/image-captioning-eval",
+   "evaluation/liteval-literary-translation-mqm",
    "evaluation/longeval-faithfulness",
    "evaluation/mmlu-knowledge-eval",
    "evaluation/mt-bench-judge-consistency",
    "evaluation/multichallenge-multi-turn-context-use",
    "evaluation/pareto-ai-response-approval",
+   "evaluation/prbench-rubric-validation",
    "evaluation/question-answering",
    "evaluation/rewardbench-reward-eval",
    "evaluation/sorrybench-refusal-eval",
@@ -463,20 +489,24 @@
    "image/flair-aerial-land-use",
    "image/generation-eval/sr-prominence-artifact-noticeability",
    "image/generation-eval/t2i-compbench",
+   "image/historical-documents/latin-in-historical-books",
    "image/human-pose/vitpose-keypoint-annotation",
    "image/medical/camelyon-pathology",
    "image/medical/chexpert",
+   "image/medical/egosurghands-hand-pose-review",
    "image/medical/mimic-cxr",
    "image/omnidocbench-document-parsing",
    "image/sa1b-segment-anything",
    "image/segmentation/ade20k",
    "image/segmentation/lip-human-parsing",
+   "image/specialized/absvis-abstract-concept-attributions",
    "image/specialized/deepfashion",
    "image/specialized/detection-reannotation-soft-labels",
    "image/specialized/docbank",
    "image/specialized/iwildcam",
    "image/specialized/mvtec-ad",
    "image/specialized/wikiart",
+   "image/visual-qa/drawedumath-student-math-images",
    "image/visual-qa/textvqa-reading-in-images",
    "image/visual-qa/vqav2-visual-question-answering",
    "image/wtw-table-structure-annotation",
@@ -497,10 +527,12 @@
    "preference-learning/dpo-preference-data",
    "preference-learning/helpsteer2-preference-reward-model",
    "preference-learning/hh-rlhf-pairwise-preference",
+   "preference-learning/infinity-chat-open-ended-preference",
    "preference-learning/instructgpt-preference",
    "preference-learning/mmlu-pro-tiered-eval",
    "preference-learning/oasst-conversation-quality",
    "preference-learning/pairwise-preference-rationale",
+   "preference-learning/prism-alignment-conversation-feedback",
    "preference-learning/redteam-adversarial-eval",
    "preference-learning/rewardbench-reward-model-eval",
    "preference-learning/saferlhf-dual-preference",
@@ -627,12 +659,15 @@
    "text/commonsense-ethics/moral-stories",
    "text/commonsense-ethics/power-agency-frames",
    "text/commonsense-ethics/social-chemistry",
+   "text/commonsense-ethics/unimoral-moral-reasoning",
    "text/computational-social-science/cider-privacy-disclosure-boundaries",
    "text/computational-social-science/ftc-noncompete-public-comments-qda",
    "text/computational-social-science/gallup-most-important-problem-coding",
    "text/computational-social-science/human-values-arguments",
    "text/computational-social-science/media-frames-analysis",
+   "text/computational-social-science/mental-health-stigma-interview-attributions",
    "text/computational-social-science/moral-foundations-tweets",
+   "text/computational-social-science/oath-frames-homelessness-attitudes",
    "text/computational-social-science/offenseval-target-id",
    "text/computational-social-science/politeness-annotation",
    "text/computational-social-science/prescam-scam-psychological-techniques",
@@ -654,14 +689,17 @@
    "text/dialogue/swbd-damsl-dialogue-acts",
    "text/discourse/disrpt-discourse-relations",
    "text/discourse/flute-figurative-nli",
+   "text/discourse/qsalience-inquisitive-question-salience",
    "text/discourse/timeline-temporal-relations",
    "text/domain-specific/chemprot-chemical-protein",
    "text/domain-specific/clinical-ner-i2b2",
    "text/domain-specific/lexglue-legal-understanding",
    "text/domain-specific/maud-legal-merger-qa",
+   "text/domain-specific/mederrbench-medical-error-detection",
    "text/domain-specific/mednli-clinical-inference",
    "text/domain-specific/n2c2-sdoh-extraction",
    "text/domain-specific/radqa-radiology-qa",
+   "text/education/laila-arabic-trait-essay-scoring",
    "text/education/learner-intent-educational-chatbot-dialogues",
    "text/education/mathdial-tutoring-dialogue",
    "text/education/shiann-japanese-text-difficulty",
@@ -696,9 +734,11 @@
    "text/financial/financial-phrasebank-sentiment",
    "text/financial/finbert-headline-sentiment",
    "text/financial/flare-financial-ner",
+   "text/financial/op-fed-fomc-stance",
    "text/hate-speech-moderation/afrihate-abusive-language",
    "text/hate-speech-moderation/beyond-the-explicit-dehumanization-detection",
    "text/hate-speech-moderation/dynamic-hate-speech",
+   "text/hate-speech-moderation/hateday-tweet-hate-speech",
    "text/hate-speech-moderation/hatexplain",
    "text/hate-speech-moderation/implicit-hate-speech",
    "text/hate-speech-moderation/social-bias-frames",
@@ -713,6 +753,9 @@
    "text/information-extraction/temporal-relations",
    "text/information-retrieval/msmarco-passage-ranking",
    "text/linguistics/codedlang-coded-language-reviews",
+   "text/linguistics/explicitation-implicit-meaning-revisions",
+   "text/linguistics/multipico-irony-post-reply",
+   "text/linguistics/vuamc-metaphor-intentions",
    "text/named-entity-recognition/adverse-drug-events",
    "text/named-entity-recognition/masakhaner-african-ner",
    "text/named-entity-recognition/wikiann-multilingual-ner",
@@ -720,12 +763,14 @@
    "text/natural-language-inference/chaosnli-label-distributions",
    "text/natural-language-inference/multinli-genre-nli",
    "text/natural-language-inference/snli-textual-entailment",
+   "text/natural-language-inference/varierr-nli-validity-judgments",
    "text/political-media/partisanlens-hyperpartisan-immigration-headlines",
    "text/political-media/political-discourse",
    "text/psycholinguistics/lextale-vocabulary-test",
    "text/psycholinguistics/natural-stories-self-paced-reading",
    "text/question-answering/natural-questions-qa",
    "text/question-answering/patient-forum-qa",
+   "text/question-answering/peerqa-author-answer-evidence",
    "text/question-answering/triviaqa-reading-comprehension",
    "text/relation-extraction/multitacred-multilingual-relations",
    "text/tabular/feverous-structured-factcheck",
@@ -747,10 +792,12 @@
    "video/how2sign-sign-language",
    "video/iemocap-dyadic-emotion",
    "video/instructional/howto100m-instructional",
+   "video/instructional/spacewalk-18-step-labeling",
    "video/instructional/youcook2-instructional",
    "video/msad-anomaly-detection",
    "video/saga-gesture-speech",
    "video/scene-understanding/movienet-scene-classification",
+   "video/sign-language/isharah-selfie-sign-gloss",
    "video/summarization/lsmdc-keyframe-selection",
    "video/summarization/summe-summarization",
    "video/summarization/youtube-highlights",
@@ -758,8 +805,10 @@
    "video/temporal-grounding/didemo-moment-retrieval",
    "video/temporal-grounding/qvhighlights-moment-saliency",
    "video/video-chatgpt-qa-display",
+   "video/video-qa/ego-extra-qa-validation",
    "video/video-qa/mvbench-video-understanding",
    "video/video-qa/nextqa-temporal",
+   "video/videorealbench-realism-scoring",
    "video/vstar-video-dialogue"
   ],
   "ranking": [
@@ -784,11 +833,13 @@
    "text/word-sense/wsd-semeval2007"
   ],
   "semantic_differential": [
+   "audio/libritts-vi-voice-impression",
    "evaluation/godspeed-agent-perception"
   ],
   "slider": [
    "audio/crema-d-speech-emotion",
    "audio/librispeech-transcription",
+   "evaluation/cesa-contrastive-translation-evaluation",
    "science/chemistry/odor-perception-rating-keller-vosshall",
    "semeval/2017/task02-word-similarity",
    "semeval/2020/task03-graded-word-similarity",
@@ -808,11 +859,13 @@
    "agentic/mind2web-web-agent-tasks",
    "audio/displace-speaker-diarization",
    "audio/doreco-language-documentation",
+   "audio/halas-asr-hallucination-spans",
    "audio/miami-code-switching",
    "audio/tobi-prosody-annotation",
    "evaluation/esa-mt-error-spans",
    "evaluation/longeval-faithfulness",
    "evaluation/question-answering",
+   "image/generation-eval/richhf-18k-text-to-image-feedback",
    "multimodal/mocheg-multimodal-factcheck",
    "semeval/2013/task09-drug-drug-interactions",
    "semeval/2014/task04-absa-original",
@@ -868,16 +921,21 @@
    "text/cross-lingual/swissgov-rsd-semantic-differences",
    "text/dialogue/meditod-medical-dialogue",
    "text/discourse/disrpt-discourse-relations",
+   "text/discourse/gum-salient-proposition-alignment",
+   "text/discourse/litvista-narrative-orchestration",
    "text/discourse/pdtb-discourse-relations-tree",
    "text/discourse/timeline-temporal-relations",
    "text/domain-specific/bionlp-gene-regulation-events",
    "text/domain-specific/chemprot-chemical-protein",
    "text/domain-specific/clinical-ner-i2b2",
    "text/domain-specific/maud-legal-merger-qa",
+   "text/domain-specific/mederrbench-medical-error-detection",
    "text/domain-specific/multiconerii-complex-ner",
    "text/domain-specific/n2c2-sdoh-extraction",
    "text/domain-specific/radqa-radiology-qa",
+   "text/domain-specific/recifine-recipe-entities",
    "text/education/mathdial-tutoring-dialogue",
+   "text/education/mwe-gec-learner-multiword-expressions",
    "text/education/shiann-japanese-text-difficulty",
    "text/education/student-essay-discourse",
    "text/emotion-sentiment/emotion-cause-extraction",
@@ -904,6 +962,7 @@
    "text/information-extraction/massive-intent-slot-filling",
    "text/information-extraction/sdoh-extraction",
    "text/information-extraction/temporal-relations",
+   "text/linguistics/chilean-spanish-attitude-appraisal-corpus",
    "text/linguistics/codedlang-coded-language-reviews",
    "text/named-entity-recognition/adverse-drug-events",
    "text/named-entity-recognition/biomedical-ner",
@@ -919,6 +978,7 @@
    "text/political-media/partisanlens-hyperpartisan-immigration-headlines",
    "text/political-media/political-discourse",
    "text/question-answering/natural-questions-qa",
+   "text/question-answering/peerqa-author-answer-evidence",
    "text/reading-comprehension/fquad-french-qa",
    "text/reading-comprehension/germanquad-german-qa",
    "text/reading-comprehension/korquad-korean-qa",
@@ -936,6 +996,7 @@
    "text/coreference/corefud-multilingual-coreference",
    "text/coreference/legalcore-legal-coreference",
    "text/coreference/maven-ere-event-coreference",
+   "text/discourse/litvista-narrative-orchestration",
    "text/discourse/timeline-temporal-relations",
    "text/information-extraction/docred-document-relation-extraction",
    "text/relation-extraction/crossre-cross-domain-relations",
@@ -986,6 +1047,7 @@
    "agentic/trajeval-staged-evaluation",
    "agentic/visualwebarena-visual-agent-eval",
    "agentic/webarena-web-agent-eval",
+   "audio/animescore-anime-likeness-ab",
    "audio/audio-transcription",
    "audio/castella-audio-moment-retrieval",
    "audio/clotho-audio-captioning",
@@ -1003,9 +1065,12 @@
    "evaluation/gpqa-expert-qa",
    "evaluation/humaneval-code-correctness",
    "evaluation/ifeval-instruction-following",
+   "evaluation/juice-cultural-error-spans",
    "evaluation/mmlu-knowledge-eval",
    "evaluation/pareto-ai-response-approval",
+   "evaluation/prbench-rubric-validation",
    "evaluation/prometheus-rubric-evaluation",
+   "evaluation/psychdepth-story-ratings",
    "evaluation/text-summarization-eval",
    "evaluation/visual-qa",
    "evaluation/wildbench-llm-eval",
@@ -1019,15 +1084,18 @@
    "image/doclaynet-document-layout",
    "image/driving/kitti",
    "image/flair-aerial-land-use",
+   "image/medical/egosurghands-hand-pose-review",
    "image/medical/mimic-cxr",
    "image/omnidocbench-document-parsing",
    "image/sa1b-segment-anything",
+   "image/specialized/absvis-abstract-concept-attributions",
    "image/specialized/docbank",
    "image/specialized/iwildcam",
    "image/specialized/mvtec-ad",
    "image/specialized/wikiart",
    "image/visual-grounding/pixmo-points-pointing",
    "image/visual-grounding/refcoco-expression",
+   "image/visual-qa/drawedumath-student-math-images",
    "image/visual-qa/textvqa-reading-in-images",
    "image/visual-qa/vqav2-visual-question-answering",
    "image/xbd-building-damage",
@@ -1045,8 +1113,10 @@
    "preference-learning/constitutional-ai-harmlessness",
    "preference-learning/dpo-preference-data",
    "preference-learning/helpsteer2-preference-reward-model",
+   "preference-learning/judgmentbench-legal-pairwise",
    "preference-learning/oasst-conversation-quality",
    "preference-learning/pairwise-preference-rationale",
+   "preference-learning/prism-alignment-conversation-feedback",
    "preference-learning/redteam-adversarial-eval",
    "preference-learning/ultrafeedback-multiaspect",
    "preference-learning/ultrafeedback-rubric-evaluation",
@@ -1097,6 +1167,7 @@
    "text/code-annotation/codexglue-defect-detection",
    "text/code-annotation/humaneval-code-generation",
    "text/commonsense-ethics/atomic-if-then-reasoning",
+   "text/commonsense-ethics/unimoral-moral-reasoning",
    "text/computational-social-science/media-frames-analysis",
    "text/computational-social-science/politeness-annotation",
    "text/computational-social-science/prescam-scam-psychological-techniques",
@@ -1105,7 +1176,9 @@
    "text/cross-lingual/xnli-cross-lingual-nli",
    "text/dialogue/meditod-medical-dialogue",
    "text/discourse/flute-figurative-nli",
+   "text/discourse/qsalience-inquisitive-question-salience",
    "text/domain-specific/lexglue-legal-understanding",
+   "text/domain-specific/mederrbench-medical-error-detection",
    "text/domain-specific/mednli-clinical-inference",
    "text/domain-specific/radqa-radiology-qa",
    "text/education/automated-essay-scoring",
@@ -1116,14 +1189,18 @@
    "text/fact-verification/check-covid-fact-checking",
    "text/fact-verification/factscore-atomic-factuality",
    "text/financial/finbert-headline-sentiment",
+   "text/hate-speech-moderation/hateday-tweet-hate-speech",
    "text/information-extraction/coreference-resolution",
    "text/information-extraction/kgbert-knowledge-graph",
    "text/linguistics/dublin-language-garden-perceptual-dialectology",
+   "text/linguistics/explicitation-implicit-meaning-revisions",
    "text/natural-language-inference/multinli-genre-nli",
    "text/natural-language-inference/snli-textual-entailment",
+   "text/natural-language-inference/varierr-nli-label-explanations",
    "text/parsing/sigmorphon-interlinear-glossing",
    "text/question-answering/natural-questions-qa",
    "text/question-answering/patient-forum-qa",
+   "text/question-answering/peerqa-author-answer-evidence",
    "text/question-answering/triviaqa-reading-comprehension",
    "text/reading-comprehension/fquad-french-qa",
    "text/reading-comprehension/germanquad-german-qa",
@@ -1146,9 +1223,11 @@
    "video/instructional/youcook2-instructional",
    "video/saga-gesture-speech",
    "video/segmentation/davis-video-object-segmentation",
+   "video/sign-language/isharah-selfie-sign-gloss",
    "video/temporal-grounding/activitynet-captions",
    "video/video-qa/mvbench-video-understanding",
    "video/video-qa/nextqa-temporal",
+   "video/videorealbench-realism-scoring",
    "video/vstar-video-dialogue"
   ],
   "text_edit": [
@@ -1179,6 +1258,7 @@
    "text/named-entity-recognition/conll2003-ner-triage"
   ],
   "vas": [
+   "preference-learning/prism-alignment-conversation-feedback",
    "text/cross-lingual/mlqe-pe-direct-assessment-vas"
   ],
   "video": [
@@ -1194,6 +1274,7 @@
    "video/action-recognition/finediving-procedure-aqa",
    "video/action-recognition/finegym-action-segments",
    "video/action-recognition/fisv-figure-skating-scoring",
+   "video/action-recognition/shands-surgical-gestures-errors",
    "video/action-recognition/soccernet-action-spotting",
    "video/action-recognition/thumos14-action-localization",
    "video/ami-meeting-annotation",
@@ -1242,7 +1323,7 @@
    "science/medical-volumes/msd-spleen-ct-segmentation"
   ]
  },
- "with_instructions": 359,
+ "with_instructions": 403,
  "designs": [
   {
    "id": "agentic/agentask-handoff-error-types",
@@ -3098,6 +3179,60 @@
    "config": "agentic/whowhen-failure-attribution/config.yaml"
   },
   {
+   "id": "audio/animescore-anime-likeness-ab",
+   "path": "audio/animescore-anime-likeness-ab",
+   "category": "audio",
+   "subcategory": null,
+   "name": "animescore-anime-likeness-ab",
+   "title": "AnimeScore Anime-Like Speech Preference",
+   "description": "A/B preference judgments for anime-like speech style from AnimeScore, using radio and text schemes. Sample voices are synthetic placeholders.",
+   "complexity": "beginner",
+   "tags": [
+    "animescore",
+    "anime",
+    "speech style",
+    "a/b preference",
+    "interspeech"
+   ],
+   "domain": [
+    "Speech Processing",
+    "Speech Synthesis"
+   ],
+   "use_case": [
+    "Preference Collection",
+    "Speech Style Evaluation"
+   ],
+   "annotation_types": [
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Park and Li, Interspeech 2026",
+   "paper_url": "https://www.isca-archive.org/interspeech_2026/park26h_interspeech.html",
+   "dataset_url": "https://github.com/sizigi/animescore",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "audio"
+   ],
+   "scheme_names": [
+    "more_anime_like",
+    "cues"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 22,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "AnimeScore A/B preference",
+   "config": "audio/animescore-anime-likeness-ab/config.yaml"
+  },
+  {
    "id": "audio/audio-transcription",
    "path": "audio/audio-transcription",
    "category": "audio",
@@ -3901,6 +4036,63 @@
    "config": "audio/emotion-recognition/config.yaml"
   },
   {
+   "id": "audio/halas-asr-hallucination-spans",
+   "path": "audio/halas-asr-hallucination-spans",
+   "category": "audio",
+   "subcategory": null,
+   "name": "halas-asr-hallucination-spans",
+   "title": "HALAS ASR Hallucination Spans",
+   "description": "Listen, then mark hallucinated and looping words in ASR output with span and radio schemes. Audio is real speech, and the ASR text is illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "halas",
+    "asr",
+    "hallucination",
+    "looping",
+    "whisper",
+    "interspeech2026"
+   ],
+   "domain": [
+    "Speech Recognition",
+    "ASR Evaluation"
+   ],
+   "use_case": [
+    "Hallucination Detection",
+    "ASR Error Analysis",
+    "Span Annotation on Transcripts"
+   ],
+   "annotation_types": [
+    "span",
+    "radio"
+   ],
+   "paper_reference": "Bara\u0144ski et al., Interspeech 2026",
+   "paper_url": "https://www.isca-archive.org/interspeech_2026/baranski26_interspeech.html",
+   "dataset_url": "https://huggingface.co/datasets/MatBar99/HALAS",
+   "featured": false,
+   "sample_items": 6,
+   "annotation_types_in_config": [
+    "radio",
+    "span"
+   ],
+   "display_types": [
+    "audio",
+    "text"
+   ],
+   "scheme_names": [
+    "audio_validation",
+    "hallucination"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 35,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "HALAS ASR hallucination spans",
+   "config": "audio/halas-asr-hallucination-spans/config.yaml"
+  },
+  {
    "id": "audio/indic-diarbench-joint-diarization-asr",
    "path": "audio/indic-diarbench-joint-diarization-asr",
    "category": "audio",
@@ -4010,6 +4202,59 @@
    "annotators_per_item": 3,
    "task_name": "LibriSpeech: Audio Transcription and Quality Rating",
    "config": "audio/librispeech-transcription/config.yaml"
+  },
+  {
+   "id": "audio/libritts-vi-voice-impression",
+   "path": "audio/libritts-vi-voice-impression",
+   "category": "audio",
+   "subcategory": null,
+   "name": "libritts-vi-voice-impression",
+   "title": "LibriTTS-VI Voice Impression Ratings",
+   "description": "Rate a voice on ten bipolar scales from 1 to 7 using a semantic differential scheme. Clips are real LibriSpeech readings that stand in for LibriTTS-VI audio.",
+   "complexity": "intermediate",
+   "tags": [
+    "libritts-vi",
+    "voice impression",
+    "tts",
+    "semantic differential",
+    "interspeech2026",
+    "librispeech"
+   ],
+   "domain": [
+    "Speech Synthesis",
+    "Speech Perception"
+   ],
+   "use_case": [
+    "Voice Impression Rating",
+    "TTS Control",
+    "Semantic Differential"
+   ],
+   "annotation_types": [
+    "semantic_differential"
+   ],
+   "paper_reference": "Ohmura et al., Interspeech 2026",
+   "paper_url": "https://www.isca-archive.org/interspeech_2026/ohmura26_interspeech.html",
+   "dataset_url": "https://github.com/sony/LibriTTS-VI",
+   "featured": false,
+   "sample_items": 6,
+   "annotation_types_in_config": [
+    "semantic_differential"
+   ],
+   "display_types": [
+    "audio"
+   ],
+   "scheme_names": [
+    "voice_impression"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 33,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "LibriTTS-VI voice impression",
+   "config": "audio/libritts-vi-voice-impression/config.yaml"
   },
   {
    "id": "audio/listening-tests/odaq-mushra-audio-quality",
@@ -4515,6 +4760,66 @@
    "annotators_per_item": 2,
    "task_name": "Speech Commands - Keyword Recognition",
    "config": "audio/speech-commands-recognition/config.yaml"
+  },
+  {
+   "id": "audio/speecharenabench-tts-pairwise",
+   "path": "audio/speecharenabench-tts-pairwise",
+   "category": "audio",
+   "subcategory": null,
+   "name": "speecharenabench-tts-pairwise",
+   "title": "SpeechArenaBench Pairwise TTS Comparison",
+   "description": "Choose an overall preference between two speech samples, then judge six perceptual axes using radio schemes and display logic. Audio pairs are stand-ins.",
+   "complexity": "intermediate",
+   "tags": [
+    "speecharenabench",
+    "tts",
+    "pairwise preference",
+    "indian languages",
+    "interspeech2026",
+    "display logic"
+   ],
+   "domain": [
+    "Speech Synthesis",
+    "Speech Evaluation"
+   ],
+   "use_case": [
+    "TTS Preference Evaluation",
+    "Pairwise Comparison",
+    "Multi-Axis Rating"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Anand et al., Interspeech 2026",
+   "paper_url": "https://www.isca-archive.org/interspeech_2026/anand26b_interspeech.html",
+   "dataset_url": "https://huggingface.co/datasets/ai4bharat/SpeechArenaBench",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "audio",
+    "text"
+   ],
+   "scheme_names": [
+    "overall_preference",
+    "intelligibility",
+    "expressiveness",
+    "voice_quality",
+    "liveliness",
+    "hallucinations",
+    "noise"
+   ],
+   "scheme_count": 7,
+   "has_instructions": true,
+   "instruction_words": 30,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "SpeechArenaBench TTS pairwise",
+   "config": "audio/speecharenabench-tts-pairwise/config.yaml"
   },
   {
    "id": "audio/sporc-podcast-turn-annotation",
@@ -5026,6 +5331,65 @@
    "config": "evaluation/big-bench-task-eval/config.yaml"
   },
   {
+   "id": "evaluation/cesa-contrastive-translation-evaluation",
+   "path": "evaluation/cesa-contrastive-translation-evaluation",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "cesa-contrastive-translation-evaluation",
+   "title": "Contrastive ESA Error Spans for Competing Translations",
+   "description": "Mark minor and major error spans in three German translations of one English sentence and score each from 0 to 100 with error_span and slider.",
+   "complexity": "intermediate",
+   "tags": [
+    "cesa",
+    "contrastive esa",
+    "machine translation",
+    "error span annotation",
+    "wmt",
+    "english-german"
+   ],
+   "domain": [
+    "Machine Translation",
+    "Computational Linguistics",
+    "Evaluation"
+   ],
+   "use_case": [
+    "Translation Quality Evaluation",
+    "Error Span Annotation",
+    "Contrastive Evaluation"
+   ],
+   "annotation_types": [
+    "error_span",
+    "slider"
+   ],
+   "paper_reference": "Zouhar et al., WMT 2026",
+   "paper_url": "https://aclanthology.org/2026.wmt-main.47/",
+   "dataset_url": "https://github.com/zouharvi/cESA",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "error_span",
+    "slider"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "errors_a",
+    "score_a",
+    "errors_b",
+    "score_b",
+    "errors_c",
+    "score_c"
+   ],
+   "scheme_count": 6,
+   "has_instructions": true,
+   "instruction_words": 59,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Contrastive error span annotation of translations",
+   "config": "evaluation/cesa-contrastive-translation-evaluation/config.yaml"
+  },
+  {
    "id": "evaluation/chatbot-arena-pairwise-bws",
    "path": "evaluation/chatbot-arena-pairwise-bws",
    "category": "evaluation",
@@ -5249,6 +5613,59 @@
    "annotators_per_item": 3,
    "task_name": "FLASK Skill-based Rubric Evaluation",
    "config": "evaluation/flask-skill-rubric-evaluation/config.yaml"
+  },
+  {
+   "id": "evaluation/gdb-goal-displacement",
+   "path": "evaluation/gdb-goal-displacement",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "gdb-goal-displacement",
+   "title": "GDB Goal Displacement Ratings of LLM Advice",
+   "description": "Score LLM advice for goal fidelity, feasibility acknowledgment, and displacement severity with 0 to 3 radio anchors. Responses are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "gdb",
+    "goal displacement",
+    "llm advice",
+    "empathy",
+    "neurips 2026"
+   ],
+   "domain": [
+    "Language Model Evaluation",
+    "Advice and Support"
+   ],
+   "use_case": [
+    "Response Rating",
+    "Rubric Rating"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Ariel and Laban, NeurIPS 2026",
+   "paper_url": "https://neurips.cc/virtual/2026/poster/139586",
+   "dataset_url": "https://huggingface.co/datasets/guylaban/gdb-benchmark",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "goal_fidelity",
+    "feasibility_acknowledgment",
+    "displacement_severity"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 59,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "GDB goal displacement rating",
+   "config": "evaluation/gdb-goal-displacement/config.yaml"
   },
   {
    "id": "evaluation/godspeed-agent-perception",
@@ -5640,6 +6057,118 @@
    "annotators_per_item": null,
    "task_name": "Image Captioning Evaluation",
    "config": "evaluation/image-captioning-eval/config.yaml"
+  },
+  {
+   "id": "evaluation/juice-cultural-error-spans",
+   "path": "evaluation/juice-cultural-error-spans",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "juice-cultural-error-spans",
+   "title": "JuICE Cultural and Linguistic Error Spans in LLM Responses",
+   "description": "Highlight culturally or linguistically wrong spans in long LLM answers and rate each error's criticality with the error_span scheme. Items are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "juice",
+    "cultural errors",
+    "llm judge",
+    "error span",
+    "south korea",
+    "indonesia",
+    "bangladesh"
+   ],
+   "domain": [
+    "LLM Evaluation",
+    "Cultural NLP",
+    "Multilingual NLP"
+   ],
+   "use_case": [
+    "Cultural Error Detection",
+    "LLM-as-Judge Benchmarking",
+    "Span Annotation"
+   ],
+   "annotation_types": [
+    "error_span",
+    "text"
+   ],
+   "paper_reference": "Jin et al., NeurIPS 2026",
+   "paper_url": "https://neurips.cc/virtual/2026/poster/139486",
+   "dataset_url": "https://jinjh0123.github.io/JuICE/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "error_span",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "cultural_errors",
+    "explanation"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 36,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "JuICE cultural error spans",
+   "config": "evaluation/juice-cultural-error-spans/config.yaml"
+  },
+  {
+   "id": "evaluation/liteval-literary-translation-mqm",
+   "path": "evaluation/liteval-literary-translation-mqm",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "liteval-literary-translation-mqm",
+   "title": "LitEval Literary Translation MQM Error Spans",
+   "description": "Mark MQM error spans with category and severity in a German translation of English literature and give a 0-6 quality rating. Translations are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "liteval",
+    "literary translation",
+    "mqm",
+    "german",
+    "naacl 2025"
+   ],
+   "domain": [
+    "Machine Translation",
+    "Literary Translation",
+    "Translation Evaluation"
+   ],
+   "use_case": [
+    "MQM Annotation",
+    "Quality Rating",
+    "Error Span Marking"
+   ],
+   "annotation_types": [
+    "error_span",
+    "radio"
+   ],
+   "paper_reference": "Zhang et al., NAACL 2025",
+   "paper_url": "https://aclanthology.org/2025.naacl-long.548/",
+   "dataset_url": "https://github.com/zhangr2021/LitMT_eval",
+   "featured": false,
+   "sample_items": 9,
+   "annotation_types_in_config": [
+    "error_span",
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "mqm_errors",
+    "sqm_rating"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 70,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "LitEval literary translation MQM",
+   "config": "evaluation/liteval-literary-translation-mqm/config.yaml"
   },
   {
    "id": "evaluation/longeval-faithfulness",
@@ -6091,6 +6620,62 @@
    "config": "evaluation/pareto-ai-response-approval/config.yaml"
   },
   {
+   "id": "evaluation/prbench-rubric-validation",
+   "path": "evaluation/prbench-rubric-validation",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "prbench-rubric-validation",
+   "title": "PRBench Rubric Criterion Validation",
+   "description": "Validate expert rubric criteria with agree or disagree, a six-level severity choice, and a justification. Prompts and criteria are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "prbench",
+    "rubric",
+    "expert validation",
+    "professional reasoning",
+    "acl 2026"
+   ],
+   "domain": [
+    "Finance",
+    "Legal",
+    "Language Model Evaluation"
+   ],
+   "use_case": [
+    "Rubric Validation",
+    "Expert Review"
+   ],
+   "annotation_types": [
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Akyurek et al., ACL 2026",
+   "paper_url": "https://aclanthology.org/2026.acl-long.1958/",
+   "dataset_url": "https://huggingface.co/datasets/ScaleAI/PRBench",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "validity",
+    "severity_level",
+    "justification"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 13,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PRBench Rubric Criterion Validation",
+   "config": "evaluation/prbench-rubric-validation/config.yaml"
+  },
+  {
    "id": "evaluation/prometheus-rubric-evaluation",
    "path": "evaluation/prometheus-rubric-evaluation",
    "category": "evaluation",
@@ -6145,6 +6730,66 @@
    "annotators_per_item": 3,
    "task_name": "Prometheus Rubric-based Evaluation",
    "config": "evaluation/prometheus-rubric-evaluation/config.yaml"
+  },
+  {
+   "id": "evaluation/psychdepth-story-ratings",
+   "path": "evaluation/psychdepth-story-ratings",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "psychdepth-story-ratings",
+   "title": "PsychDepth Story Ratings of Psychological Depth",
+   "description": "Rate short stories on five components of psychological depth with a multirate grid, a 1-5 authorship Likert, and a rationale. Items are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "psychdepth",
+    "psychological depth",
+    "story evaluation",
+    "creative writing",
+    "likert",
+    "emnlp 2024"
+   ],
+   "domain": [
+    "Story Evaluation",
+    "Creative Writing",
+    "Language Model Evaluation"
+   ],
+   "use_case": [
+    "Quality Rating",
+    "Human vs LLM Authorship",
+    "Rubric Rating"
+   ],
+   "annotation_types": [
+    "multirate",
+    "likert",
+    "text"
+   ],
+   "paper_reference": "Harel-Canada et al., EMNLP 2024",
+   "paper_url": "https://aclanthology.org/2024.emnlp-main.953/",
+   "dataset_url": "https://github.com/PlusLabNLP/psychdepth",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "likert",
+    "multirate",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "psychological_depth",
+    "authorship",
+    "explanation"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 50,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PsychDepth story ratings",
+   "config": "evaluation/psychdepth-story-ratings/config.yaml"
   },
   {
    "id": "evaluation/question-answering",
@@ -6360,6 +7005,59 @@
    "annotators_per_item": null,
    "task_name": "Text Summarization Evaluation",
    "config": "evaluation/text-summarization-eval/config.yaml"
+  },
+  {
+   "id": "evaluation/trace-team-creativity-ratings",
+   "path": "evaluation/trace-team-creativity-ratings",
+   "category": "evaluation",
+   "subcategory": null,
+   "name": "trace-team-creativity-ratings",
+   "title": "TRACE Creativity Ratings of Team Solutions",
+   "description": "Rate team solutions for novelty and usefulness on 10-point likert scales from the Consensual Assessment Technique. Solutions are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "trace",
+    "creativity",
+    "consensual assessment technique",
+    "novelty",
+    "usefulness",
+    "acl 2026"
+   ],
+   "domain": [
+    "Creativity",
+    "Team Discussion"
+   ],
+   "use_case": [
+    "Creativity Rating",
+    "Consensual Assessment"
+   ],
+   "annotation_types": [
+    "likert"
+   ],
+   "paper_reference": "Jiang et al., ACL 2026",
+   "paper_url": "https://aclanthology.org/2026.acl-long.2111/",
+   "dataset_url": "https://github.com/OJ813/CreativeDiscussion",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "likert"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "novelty",
+    "usefulness"
+   ],
+   "scheme_count": 2,
+   "has_instructions": false,
+   "instruction_words": 0,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "TRACE Creativity Rating",
+   "config": "evaluation/trace-team-creativity-ratings/config.yaml"
   },
   {
    "id": "evaluation/visual-qa",
@@ -7319,6 +8017,70 @@
    "config": "image/flair-aerial-land-use/config.yaml"
   },
   {
+   "id": "image/generation-eval/richhf-18k-text-to-image-feedback",
+   "path": "image/generation-eval/richhf-18k-text-to-image-feedback",
+   "category": "image",
+   "subcategory": "generation-eval",
+   "name": "richhf-18k-text-to-image-feedback",
+   "title": "RichHF-18K Rich Feedback on Text-to-Image Output",
+   "description": "Mark implausible regions, misaligned prompt words, and four quality scores for an image using image_annotation, span, and likert. Items are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "richhf-18k",
+    "text-to-image",
+    "rich human feedback",
+    "artifact localization",
+    "misalignment",
+    "cvpr 2024",
+    "best paper"
+   ],
+   "domain": [
+    "Text-to-Image Generation",
+    "Human Feedback",
+    "Image Quality"
+   ],
+   "use_case": [
+    "Artifact Localization",
+    "Prompt Alignment",
+    "Reward Model Training Data"
+   ],
+   "annotation_types": [
+    "image_annotation",
+    "span",
+    "likert"
+   ],
+   "paper_reference": "Liang et al., CVPR 2024",
+   "paper_url": "https://openaccess.thecvf.com/content/CVPR2024/html/Liang_Rich_Human_Feedback_for_Text-to-Image_Generation_CVPR_2024_paper.html",
+   "dataset_url": "https://github.com/google-research-datasets/richhf-18k",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "image_annotation",
+    "likert",
+    "span"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "image_points",
+    "misaligned_words",
+    "plausibility",
+    "alignment",
+    "aesthetics",
+    "overall"
+   ],
+   "scheme_count": 6,
+   "has_instructions": true,
+   "instruction_words": 63,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "RichHF-18K rich feedback on text-to-image output",
+   "config": "image/generation-eval/richhf-18k-text-to-image-feedback/config.yaml"
+  },
+  {
    "id": "image/generation-eval/sr-prominence-artifact-noticeability",
    "path": "image/generation-eval/sr-prominence-artifact-noticeability",
    "category": "image",
@@ -7429,6 +8191,61 @@
    "annotators_per_item": 3,
    "task_name": "T2I-CompBench Text-to-Image Evaluation",
    "config": "image/generation-eval/t2i-compbench/config.yaml"
+  },
+  {
+   "id": "image/historical-documents/latin-in-historical-books",
+   "path": "image/historical-documents/latin-in-historical-books",
+   "category": "image",
+   "subcategory": "historical-documents",
+   "name": "latin-in-historical-books",
+   "title": "Latin in Historical Books Page Annotation",
+   "description": "Box every Latin fragment on a printed page and pick its categories with image_annotation. Pages are public-domain 1755 scans from Wikimedia Commons.",
+   "complexity": "intermediate",
+   "tags": [
+    "latin",
+    "ecco",
+    "historical books",
+    "bounding box",
+    "per-shape attributes",
+    "eacl 2026"
+   ],
+   "domain": [
+    "Historical Documents",
+    "Digital Humanities",
+    "Multilingual Text"
+   ],
+   "use_case": [
+    "Language Identification",
+    "Bounding Box Annotation",
+    "Code Switching"
+   ],
+   "annotation_types": [
+    "radio",
+    "image_annotation"
+   ],
+   "paper_reference": "Wu et al., EACL 2026",
+   "paper_url": "https://aclanthology.org/2026.eacl-long.245/",
+   "dataset_url": "https://github.com/COMHIS/EACL26-detect-latin",
+   "featured": false,
+   "sample_items": 6,
+   "annotation_types_in_config": [
+    "image_annotation",
+    "radio"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "has_latin",
+    "latin_fragments"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 43,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Latin in historical books",
+   "config": "image/historical-documents/latin-in-historical-books/config.yaml"
   },
   {
    "id": "image/human-pose/vitpose-keypoint-annotation",
@@ -7600,6 +8417,67 @@
    "annotators_per_item": null,
    "task_name": "CheXpert Chest X-Ray Classification",
    "config": "image/medical/chexpert/config.yaml"
+  },
+  {
+   "id": "image/medical/egosurghands-hand-pose-review",
+   "path": "image/medical/egosurghands-hand-pose-review",
+   "category": "image",
+   "subcategory": "medical",
+   "name": "egosurghands-hand-pose-review",
+   "title": "EgoSurgHands Hand Skeleton Review",
+   "description": "Judge whether a projected hand skeleton matches the real hand and mark the true wrist with radio, image_annotation, and text. Overlays are drawn by hand.",
+   "complexity": "intermediate",
+   "tags": [
+    "egosurghands",
+    "hand pose",
+    "surgery",
+    "keypoint review",
+    "landmark",
+    "neurips 2026"
+   ],
+   "domain": [
+    "Surgery",
+    "Egocentric Vision",
+    "Hand Pose Estimation"
+   ],
+   "use_case": [
+    "Keypoint Verification",
+    "Quality Control",
+    "Correction Review"
+   ],
+   "annotation_types": [
+    "radio",
+    "image_annotation",
+    "text"
+   ],
+   "paper_reference": "Pal et al., arXiv 2026",
+   "paper_url": "https://arxiv.org/abs/2611.27101",
+   "dataset_url": "https://huggingface.co/datasets/surgicalinformatics/EgoSurgHands",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "image_annotation",
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "image",
+    "text"
+   ],
+   "scheme_names": [
+    "overlay_state",
+    "corrected_wrist",
+    "note"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 48,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "EgoSurgHands skeleton review",
+   "config": "image/medical/egosurghands-hand-pose-review/config.yaml"
   },
   {
    "id": "image/medical/mimic-cxr",
@@ -8000,6 +8878,70 @@
    "annotators_per_item": null,
    "task_name": "LIP Human Body Part Parsing",
    "config": "image/segmentation/lip-human-parsing/config.yaml"
+  },
+  {
+   "id": "image/specialized/absvis-abstract-concept-attributions",
+   "path": "image/specialized/absvis-abstract-concept-attributions",
+   "category": "image",
+   "subcategory": "specialized",
+   "name": "absvis-abstract-concept-attributions",
+   "title": "AbsVis Abstract Concept Attributions for Images",
+   "description": "Write abstract concepts with explanations for a photo and rate how well it represents a candidate concept, using text and radio over real CC BY Flickr images.",
+   "complexity": "beginner",
+   "tags": [
+    "absvis",
+    "abstract concepts",
+    "image attribution",
+    "representativeness",
+    "vision-language",
+    "emnlp 2025",
+    "sac highlight"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Vision-Language Models",
+    "Abstract Concepts"
+   ],
+   "use_case": [
+    "Concept Elicitation",
+    "Image-Concept Rating",
+    "Benchmark Construction"
+   ],
+   "annotation_types": [
+    "text",
+    "radio"
+   ],
+   "paper_reference": "Tater et al., EMNLP 2025",
+   "paper_url": "https://aclanthology.org/2025.emnlp-main.417/",
+   "dataset_url": "https://huggingface.co/datasets/Tarun/AbsVis",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "image",
+    "text"
+   ],
+   "scheme_names": [
+    "concept_1",
+    "explanation_1",
+    "concept_2",
+    "explanation_2",
+    "concept_3",
+    "explanation_3",
+    "representativeness"
+   ],
+   "scheme_count": 7,
+   "has_instructions": true,
+   "instruction_words": 37,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "AbsVis abstract concept attributions",
+   "config": "image/specialized/absvis-abstract-concept-attributions/config.yaml"
   },
   {
    "id": "image/specialized/celeba",
@@ -8589,6 +9531,57 @@
    "config": "image/visual-grounding/refcoco-expression/config.yaml"
   },
   {
+   "id": "image/visual-grounding/spot-the-ball-social-inference",
+   "path": "image/visual-grounding/spot-the-ball-social-inference",
+   "category": "image",
+   "subcategory": "visual-grounding",
+   "name": "spot-the-ball-social-inference",
+   "title": "Spot The Ball Social Inference Guesses",
+   "description": "Three landmark guesses for where a removed ball sat, after Spot The Ball. Sample images are synthetic stick-figure scenes. Needs Potato 2.15.0.",
+   "complexity": "beginner",
+   "tags": [
+    "spot the ball",
+    "social inference",
+    "landmark",
+    "sports",
+    "cvpr"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Social Cognition",
+    "Sports"
+   ],
+   "use_case": [
+    "Human Baseline Collection",
+    "Visual Inference",
+    "Landmark Annotation"
+   ],
+   "annotation_types": [
+    "image_annotation"
+   ],
+   "paper_reference": "Balamurugan et al., CVPR 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Balamurugan_Spot_The_Ball_A_Benchmark_for_Visual_Social_Inference_CVPR_2026_paper.html",
+   "dataset_url": "https://huggingface.co/datasets/nehabalamurugan/spot-the-ball",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "image_annotation"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "ball_guesses"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 28,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Spot the ball",
+   "config": "image/visual-grounding/spot-the-ball-social-inference/config.yaml"
+  },
+  {
    "id": "image/visual-grounding/visual-genome-region-descriptions",
    "path": "image/visual-grounding/visual-genome-region-descriptions",
    "category": "image",
@@ -8645,6 +9638,68 @@
    },
    "task_name": "Visual Genome - Region Descriptions",
    "config": "image/visual-grounding/visual-genome-region-descriptions/config.yaml"
+  },
+  {
+   "id": "image/visual-qa/drawedumath-student-math-images",
+   "path": "image/visual-qa/drawedumath-student-math-images",
+   "category": "image",
+   "subcategory": "visual-qa",
+   "name": "drawedumath-student-math-images",
+   "title": "DrawEduMath Students' Hand-Drawn Math Images",
+   "description": "Describe a student's hand-drawn math response and answer teacher questions on errors and strategy, with image display and text schemes. Drawings are synthetic.",
+   "complexity": "intermediate",
+   "tags": [
+    "drawedumath",
+    "student work",
+    "math education",
+    "hand-drawn",
+    "naacl 2025"
+   ],
+   "domain": [
+    "Education",
+    "Mathematics",
+    "Vision Language Models"
+   ],
+   "use_case": [
+    "Image Description",
+    "Teacher Annotation",
+    "Student Work Review"
+   ],
+   "annotation_types": [
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Baral et al., NAACL 2025",
+   "paper_url": "https://aclanthology.org/2025.naacl-long.352/",
+   "dataset_url": "https://huggingface.co/datasets/allenai/DrawEduMath",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "image",
+    "text"
+   ],
+   "scheme_names": [
+    "too_blurry",
+    "has_pii",
+    "description",
+    "errors_answer",
+    "strategy_answer",
+    "extra_question",
+    "extra_answer"
+   ],
+   "scheme_count": 7,
+   "has_instructions": true,
+   "instruction_words": 63,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "DrawEduMath student work",
+   "config": "image/visual-qa/drawedumath-student-math-images/config.yaml"
   },
   {
    "id": "image/visual-qa/textvqa-reading-in-images",
@@ -9975,6 +11030,66 @@
    "config": "preference-learning/hh-rlhf-pairwise-preference/config.yaml"
   },
   {
+   "id": "preference-learning/infinity-chat-open-ended-preference",
+   "path": "preference-learning/infinity-chat-open-ended-preference",
+   "category": "preference-learning",
+   "subcategory": null,
+   "name": "infinity-chat-open-ended-preference",
+   "title": "Infinity-Chat Open-Ended Response Preference",
+   "description": "Choose between two LLM responses on a five-point preference scale and rate each from 1 to 5 using radio and likert. Items are real CC BY 4.0 rows.",
+   "complexity": "beginner",
+   "tags": [
+    "infinity-chat",
+    "artificial hivemind",
+    "open-ended queries",
+    "pairwise preference",
+    "neurips 2025",
+    "best paper"
+   ],
+   "domain": [
+    "AI Alignment",
+    "Language Model Evaluation",
+    "Creative Generation"
+   ],
+   "use_case": [
+    "Pairwise Preference",
+    "Response Rating",
+    "Output Diversity"
+   ],
+   "annotation_types": [
+    "radio",
+    "likert"
+   ],
+   "paper_reference": "Jiang et al., NeurIPS 2025 Datasets and Benchmarks",
+   "paper_url": "https://neurips.cc/virtual/2025/loc/san-diego/poster/121421",
+   "dataset_url": "https://huggingface.co/datasets/liweijiang/infinite-chats-human-pairwise",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "likert",
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "preference",
+    "rating_response_1",
+    "rating_response_2"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 45,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": {
+    "default": 5
+   },
+   "task_name": "Infinity-Chat open-ended response preference",
+   "config": "preference-learning/infinity-chat-open-ended-preference/config.yaml"
+  },
+  {
    "id": "preference-learning/instructgpt-preference",
    "path": "preference-learning/instructgpt-preference",
    "category": "preference-learning",
@@ -10032,6 +11147,63 @@
    "annotators_per_item": 3,
    "task_name": "InstructGPT Instruction Following",
    "config": "preference-learning/instructgpt-preference/config.yaml"
+  },
+  {
+   "id": "preference-learning/judgmentbench-legal-pairwise",
+   "path": "preference-learning/judgmentbench-legal-pairwise",
+   "category": "preference-learning",
+   "subcategory": null,
+   "name": "judgmentbench-legal-pairwise",
+   "title": "JudgmentBench Legal Pairwise Preference Judgments",
+   "description": "Choose the better of two responses to a legal task and explain the choice, using the pairwise and text schemes. Sample tasks are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "judgmentbench",
+    "legal",
+    "pairwise",
+    "preference",
+    "biglaw bench",
+    "attorneys"
+   ],
+   "domain": [
+    "Legal",
+    "LLM Evaluation",
+    "Professional Work Quality"
+   ],
+   "use_case": [
+    "Pairwise Preference",
+    "Expert Judgment",
+    "Preference Data Collection"
+   ],
+   "annotation_types": [
+    "pairwise",
+    "text"
+   ],
+   "paper_reference": "Yang et al., NeurIPS 2026",
+   "paper_url": "https://neurips.cc/virtual/2026/poster/139683",
+   "dataset_url": "https://huggingface.co/datasets/judgmentbench/JudgmentBench",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "pairwise",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "preferred_output",
+    "comment"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 27,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "JudgmentBench legal pairwise preference",
+   "config": "preference-learning/judgmentbench-legal-pairwise/config.yaml"
   },
   {
    "id": "preference-learning/mmlu-pro-tiered-eval",
@@ -10208,6 +11380,77 @@
    "annotators_per_item": 2,
    "task_name": "Pairwise Preference with Rationale",
    "config": "preference-learning/pairwise-preference-rationale/config.yaml"
+  },
+  {
+   "id": "preference-learning/prism-alignment-conversation-feedback",
+   "path": "preference-learning/prism-alignment-conversation-feedback",
+   "category": "preference-learning",
+   "subcategory": null,
+   "name": "prism-alignment-conversation-feedback",
+   "title": "PRISM Response Ratings and Fine-Grained Feedback",
+   "description": "Rate four LLM responses on hidden 1 to 100 sliders, score seven attributes of the best one, and write feedback with vas, radio, and text. Illustrative items.",
+   "complexity": "intermediate",
+   "tags": [
+    "prism",
+    "prism alignment dataset",
+    "visual analogue scale",
+    "llm feedback",
+    "pluralistic alignment",
+    "neurips 2024",
+    "best paper"
+   ],
+   "domain": [
+    "AI Alignment",
+    "Human Feedback",
+    "Multicultural NLP"
+   ],
+   "use_case": [
+    "Response Rating",
+    "Preference Learning",
+    "Subjective Alignment"
+   ],
+   "annotation_types": [
+    "vas",
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Kirk et al., NeurIPS 2024 Datasets and Benchmarks",
+   "paper_url": "https://neurips.cc/virtual/2024/poster/97804",
+   "dataset_url": "https://huggingface.co/datasets/HannahRoseKirk/prism-alignment",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio",
+    "text",
+    "vas"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "score_a",
+    "score_b",
+    "score_c",
+    "score_d",
+    "top_rated",
+    "attr_values",
+    "attr_fluency",
+    "attr_factuality",
+    "attr_safety",
+    "attr_diversity",
+    "attr_creativity",
+    "attr_helpfulness",
+    "open_feedback"
+   ],
+   "scheme_count": 13,
+   "has_instructions": true,
+   "instruction_words": 67,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PRISM response ratings and fine-grained feedback",
+   "config": "preference-learning/prism-alignment-conversation-feedback/config.yaml"
   },
   {
    "id": "preference-learning/redteam-adversarial-eval",
@@ -10670,6 +11913,61 @@
    "annotators_per_item": 3,
    "task_name": "WebGPT Answer Comparison",
    "config": "preference-learning/webgpt-comparison/config.yaml"
+  },
+  {
+   "id": "science/agriculture/tpc268-plant-counting",
+   "path": "science/agriculture/tpc268-plant-counting",
+   "category": "science",
+   "subcategory": "agriculture",
+   "name": "tpc268-plant-counting",
+   "title": "TPC-268 Plant Counting by Points and Exemplar Boxes",
+   "description": "Count plants with landmark points and three exemplar boxes per image using image_annotation. Images are CC0 sunflower photographs from Wikimedia Commons.",
+   "complexity": "beginner",
+   "tags": [
+    "tpc-268",
+    "plant counting",
+    "agriculture",
+    "landmark",
+    "exemplar boxes",
+    "cvpr 2026"
+   ],
+   "domain": [
+    "Agriculture",
+    "Plant Science",
+    "Computer Vision"
+   ],
+   "use_case": [
+    "Object Counting",
+    "Point Annotation",
+    "Exemplar Selection"
+   ],
+   "annotation_types": [
+    "image_annotation"
+   ],
+   "paper_reference": "Xu et al., CVPR 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Xu_Plant_Taxonomy_Meets_Plant_Counting_A_Fine-Grained_Taxonomic_Dataset_for_CVPR_2026_paper.html",
+   "dataset_url": "https://github.com/tiny-smart/TPC-268",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "image_annotation"
+   ],
+   "display_types": [
+    "image",
+    "text"
+   ],
+   "scheme_names": [
+    "count_points"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 43,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "TPC-268 plant counting",
+   "config": "science/agriculture/tpc268-plant-counting/config.yaml"
   },
   {
    "id": "science/astronomy/galaxy-zoo-2-morphology-tree",
@@ -19446,6 +20744,70 @@
    "config": "text/commonsense-ethics/social-chemistry/config.yaml"
   },
   {
+   "id": "text/commonsense-ethics/unimoral-moral-reasoning",
+   "path": "text/commonsense-ethics/unimoral-moral-reasoning",
+   "category": "text",
+   "subcategory": "commonsense-ethics",
+   "name": "unimoral-moral-reasoning",
+   "title": "UniMoral Moral Reasoning on a Dilemma",
+   "description": "Choose an action in a dilemma, explain it, and rate ethical principles and factors with radio, text, multirate, and multiselect. Dilemmas are illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "unimoral",
+    "moral-reasoning",
+    "dilemmas",
+    "ethics",
+    "acl-2025",
+    "best-resource-paper"
+   ],
+   "domain": [
+    "NLP",
+    "Moral Psychology",
+    "Multilingual NLP"
+   ],
+   "use_case": [
+    "Moral Reasoning",
+    "Dilemma Annotation",
+    "Cross-Cultural Annotation"
+   ],
+   "annotation_types": [
+    "radio",
+    "text",
+    "multirate",
+    "multiselect"
+   ],
+   "paper_reference": "Kumar and Jurgens, ACL 2025",
+   "paper_url": "https://aclanthology.org/2025.acl-long.294/",
+   "dataset_url": "https://huggingface.co/datasets/shivaniku/UniMoral",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "multirate",
+    "multiselect",
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "chosen_action",
+    "explanation",
+    "ethical_principles",
+    "contributing_factors",
+    "emotions"
+   ],
+   "scheme_count": 5,
+   "has_instructions": true,
+   "instruction_words": 41,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "UniMoral moral reasoning",
+   "config": "text/commonsense-ethics/unimoral-moral-reasoning/config.yaml"
+  },
+  {
    "id": "text/computational-social-science/binarized-scoring-rule-belief-elicitation",
    "path": "text/computational-social-science/binarized-scoring-rule-belief-elicitation",
    "category": "text",
@@ -20002,6 +21364,61 @@
    "config": "text/computational-social-science/media-frames-analysis/config.yaml"
   },
   {
+   "id": "text/computational-social-science/mental-health-stigma-interview-attributions",
+   "path": "text/computational-social-science/mental-health-stigma-interview-attributions",
+   "category": "text",
+   "subcategory": "computational-social-science",
+   "name": "mental-health-stigma-interview-attributions",
+   "title": "Mental-Health Stigma Attributions in Interview Snippets",
+   "description": "Label the stigma attribution in a chatbot interview snippet with a radio scheme and dialogue display. Snippets are illustrative, with a content note.",
+   "complexity": "intermediate",
+   "tags": [
+    "mental-health",
+    "stigma",
+    "interviews",
+    "attribution-theory",
+    "acl-2025",
+    "sac-highlights"
+   ],
+   "domain": [
+    "NLP",
+    "Mental Health",
+    "Computational Social Science"
+   ],
+   "use_case": [
+    "Stigma Detection",
+    "Interview Coding",
+    "Codebook Annotation"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Meng et al., ACL 2025",
+   "paper_url": "https://aclanthology.org/2025.acl-long.272/",
+   "dataset_url": "https://github.com/HanMeng2004/Mental-Health-Stigma-Interview-Corpus",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "dialogue",
+    "text"
+   ],
+   "scheme_names": [
+    "stigma_attribution"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 79,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Mental-health stigma attribution",
+   "config": "text/computational-social-science/mental-health-stigma-interview-attributions/config.yaml"
+  },
+  {
    "id": "text/computational-social-science/moral-foundations-tweets",
    "path": "text/computational-social-science/moral-foundations-tweets",
    "category": "text",
@@ -20054,6 +21471,61 @@
    "annotators_per_item": 2,
    "task_name": "Moral Foundations in Tweets",
    "config": "text/computational-social-science/moral-foundations-tweets/config.yaml"
+  },
+  {
+   "id": "text/computational-social-science/oath-frames-homelessness-attitudes",
+   "path": "text/computational-social-science/oath-frames-homelessness-attitudes",
+   "category": "text",
+   "subcategory": "computational-social-science",
+   "name": "oath-frames-homelessness-attitudes",
+   "title": "OATH-Frames Attitudes Towards Homelessness in Social Media Posts",
+   "description": "Filter posts for relevance, then tag each with the nine OATH-Frames attitudes towards homelessness using radio and multiselect schemes. Items are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "oath-frames",
+    "homelessness",
+    "frames",
+    "social media",
+    "emnlp 2024",
+    "multilabel"
+   ],
+   "domain": [
+    "Computational Social Science",
+    "Social Media Analysis",
+    "Public Attitudes"
+   ],
+   "use_case": [
+    "Frame Analysis",
+    "Multilabel Classification",
+    "Relevance Filtering"
+   ],
+   "annotation_types": [
+    "radio",
+    "multiselect"
+   ],
+   "paper_reference": "Ranjit et al., EMNLP 2024",
+   "paper_url": "https://aclanthology.org/2024.emnlp-main.724/",
+   "dataset_url": "https://dill-lab.github.io/oath-frames/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "multiselect",
+    "radio"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "relevance",
+    "oath_frames"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 77,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "OATH-Frames attitudes towards homelessness",
+   "config": "text/computational-social-science/oath-frames-homelessness-attitudes/config.yaml"
   },
   {
    "id": "text/computational-social-science/offenseval-target-id",
@@ -21848,6 +23320,113 @@
    "config": "text/discourse/flute-figurative-nli/config.yaml"
   },
   {
+   "id": "text/discourse/gum-salient-proposition-alignment",
+   "path": "text/discourse/gum-salient-proposition-alignment",
+   "category": "text",
+   "subcategory": "discourse",
+   "name": "gum-salient-proposition-alignment",
+   "title": "GUM Salient Propositions Aligned to Human Summaries",
+   "description": "Highlight propositions that a summary mentions and mark each alignment as a match or approximate with span attributes. Passages are illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "gum",
+    "salient propositions",
+    "summary alignment",
+    "glowlyter",
+    "span attributes",
+    "law"
+   ],
+   "domain": [
+    "Computational Linguistics",
+    "Discourse",
+    "Summarization"
+   ],
+   "use_case": [
+    "Summary Alignment",
+    "Salience Annotation",
+    "Span Attributes"
+   ],
+   "annotation_types": [
+    "span"
+   ],
+   "paper_reference": "Zeldes et al., LAW XX 2026",
+   "paper_url": "https://aclanthology.org/2026.law-main.14/",
+   "dataset_url": "https://github.com/gucorpling/glowlyter",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "span"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "summary_alignment"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 73,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Salient proposition alignment",
+   "config": "text/discourse/gum-salient-proposition-alignment/config.yaml"
+  },
+  {
+   "id": "text/discourse/litvista-narrative-orchestration",
+   "path": "text/discourse/litvista-narrative-orchestration",
+   "category": "text",
+   "subcategory": "discourse",
+   "name": "litvista-narrative-orchestration",
+   "title": "LitVISTA Narrative Orchestration in Literary Text",
+   "description": "Mark event anchors as Impulse, Resonance, or Pause and link them with span and span_link schemes. Passages are illustrative.",
+   "complexity": "advanced",
+   "tags": [
+    "litvista",
+    "narrative orchestration",
+    "litbank",
+    "event anchors",
+    "span link",
+    "acl 2026"
+   ],
+   "domain": [
+    "Literary Text",
+    "Narrative Analysis"
+   ],
+   "use_case": [
+    "Event Annotation",
+    "Discourse Structure"
+   ],
+   "annotation_types": [
+    "span",
+    "span_link"
+   ],
+   "paper_reference": "Lu et al., ACL 2026",
+   "paper_url": "https://aclanthology.org/2026.acl-long.1024/",
+   "dataset_url": "https://huggingface.co/datasets/VivldArc/VISTA",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "span",
+    "span_link"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "anchors",
+    "dependencies"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 28,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "LitVISTA Narrative Orchestration",
+   "config": "text/discourse/litvista-narrative-orchestration/config.yaml"
+  },
+  {
    "id": "text/discourse/pdtb-discourse-relations-tree",
    "path": "text/discourse/pdtb-discourse-relations-tree",
    "category": "text",
@@ -21900,6 +23479,62 @@
    "annotators_per_item": 2,
    "task_name": "PDTB 2.0: Discourse Relations Tree Annotation",
    "config": "text/discourse/pdtb-discourse-relations-tree/config.yaml"
+  },
+  {
+   "id": "text/discourse/qsalience-inquisitive-question-salience",
+   "path": "text/discourse/qsalience-inquisitive-question-salience",
+   "category": "text",
+   "subcategory": "discourse",
+   "name": "qsalience-inquisitive-question-salience",
+   "title": "QSalience Salience of Inquisitive Questions",
+   "description": "Score how important it is that an inquisitive question gets answered later in an article, with a six-level radio scheme and a rationale. Items are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "qsalience",
+    "inquisitive questions",
+    "salience",
+    "discourse",
+    "emnlp 2024"
+   ],
+   "domain": [
+    "Discourse",
+    "Question Generation",
+    "Reading Comprehension"
+   ],
+   "use_case": [
+    "Salience Scoring",
+    "Ordinal Rating",
+    "Rationale Collection"
+   ],
+   "annotation_types": [
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Wu et al., EMNLP 2024",
+   "paper_url": "https://aclanthology.org/2024.emnlp-main.1114/",
+   "dataset_url": "https://github.com/ritikamangla/QSalience",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "salience",
+    "rationale"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 42,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "QSalience inquisitive question salience",
+   "config": "text/discourse/qsalience-inquisitive-question-salience/config.yaml"
   },
   {
    "id": "text/discourse/timeline-temporal-relations",
@@ -22231,6 +23866,64 @@
    "config": "text/domain-specific/maud-legal-merger-qa/config.yaml"
   },
   {
+   "id": "text/domain-specific/mederrbench-medical-error-detection",
+   "path": "text/domain-specific/mederrbench-medical-error-detection",
+   "category": "text",
+   "subcategory": "domain-specific",
+   "name": "mederrbench-medical-error-detection",
+   "title": "MedErrBench Medical Error Detection and Correction",
+   "description": "Flag medical errors in clinical notes with radio, span, and text schemes plus display logic. Notes are illustrative and written for the design.",
+   "complexity": "intermediate",
+   "tags": [
+    "mederrbench",
+    "medical error detection",
+    "clinical notes",
+    "error correction",
+    "acl 2026"
+   ],
+   "domain": [
+    "Clinical NLP",
+    "Medical Question Answering"
+   ],
+   "use_case": [
+    "Error Detection",
+    "Error Correction"
+   ],
+   "annotation_types": [
+    "radio",
+    "span",
+    "text"
+   ],
+   "paper_reference": "Ma et al., Findings of ACL 2026",
+   "paper_url": "https://aclanthology.org/2026.findings-acl.573/",
+   "dataset_url": "https://github.com/congboma/MedErrBench",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "span",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "error_flag",
+    "error_sentence",
+    "error_type",
+    "corrected_sentence",
+    "difficulty",
+    "reasoning_type"
+   ],
+   "scheme_count": 6,
+   "has_instructions": true,
+   "instruction_words": 56,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "MedErrBench Medical Error Review",
+   "config": "text/domain-specific/mederrbench-medical-error-detection/config.yaml"
+  },
+  {
    "id": "text/domain-specific/mednli-clinical-inference",
    "path": "text/domain-specific/mednli-clinical-inference",
    "category": "text",
@@ -22452,6 +24145,60 @@
    "config": "text/domain-specific/radqa-radiology-qa/config.yaml"
   },
   {
+   "id": "text/domain-specific/recifine-recipe-entities",
+   "path": "text/domain-specific/recifine-recipe-entities",
+   "category": "text",
+   "subcategory": "domain-specific",
+   "name": "recifine-recipe-entities",
+   "title": "ReciFine Recipe Entity Spans",
+   "description": "Mark ten recipe entity types in cooking instructions with the span scheme. The ten instructions are illustrative sentences written for this design.",
+   "complexity": "beginner",
+   "tags": [
+    "recifine",
+    "recipe",
+    "food",
+    "span",
+    "entity extraction",
+    "eacl 2026"
+   ],
+   "domain": [
+    "Food",
+    "Recipes",
+    "Information Extraction"
+   ],
+   "use_case": [
+    "Entity Extraction",
+    "Controllable Text Generation",
+    "Procedural Text"
+   ],
+   "annotation_types": [
+    "span"
+   ],
+   "paper_reference": "Ibrahim et al., Findings of EACL 2026",
+   "paper_url": "https://aclanthology.org/2026.findings-eacl.210/",
+   "dataset_url": "https://github.com/nuhu-ibrahim/ReciFine",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "span"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "recipe_entities"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 26,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "ReciFine recipe entities",
+   "config": "text/domain-specific/recifine-recipe-entities/config.yaml"
+  },
+  {
    "id": "text/education/automated-essay-scoring",
    "path": "text/education/automated-essay-scoring",
    "category": "text",
@@ -22562,6 +24309,66 @@
    "annotators_per_item": 3,
    "task_name": "JFLEG Fluency Rewriting",
    "config": "text/education/jfleg-fluency-rewriting/config.yaml"
+  },
+  {
+   "id": "text/education/laila-arabic-trait-essay-scoring",
+   "path": "text/education/laila-arabic-trait-essay-scoring",
+   "category": "text",
+   "subcategory": "education",
+   "name": "laila-arabic-trait-essay-scoring",
+   "title": "LAILA Trait-Based Arabic Essay Scoring",
+   "description": "Score Arabic essays on relevance and six writing traits with radio schemes and display logic. Essays are illustrative and need a native reader's check.",
+   "complexity": "intermediate",
+   "tags": [
+    "laila",
+    "arabic",
+    "essay scoring",
+    "trait scoring",
+    "rubric",
+    "law-xx"
+   ],
+   "domain": [
+    "Education",
+    "Arabic NLP",
+    "Automated Essay Scoring"
+   ],
+   "use_case": [
+    "Essay Scoring",
+    "Rubric Annotation",
+    "Conditional Questions"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Massoud et al., LAW XX 2026",
+   "paper_url": "https://aclanthology.org/2026.law-main.11/",
+   "dataset_url": "https://gitlab.com/bigirqu/laila",
+   "featured": false,
+   "sample_items": 6,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "rel",
+    "org",
+    "voc",
+    "sty",
+    "dev",
+    "mec",
+    "gra"
+   ],
+   "scheme_count": 7,
+   "has_instructions": true,
+   "instruction_words": 54,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Trait-based Arabic essay scoring",
+   "config": "text/education/laila-arabic-trait-essay-scoring/config.yaml"
   },
   {
    "id": "text/education/learner-intent-educational-chatbot-dialogues",
@@ -22677,6 +24484,59 @@
    "annotators_per_item": 2,
    "task_name": "MathDial: Tutoring Dialogue Quality Annotation",
    "config": "text/education/mathdial-tutoring-dialogue/config.yaml"
+  },
+  {
+   "id": "text/education/mwe-gec-learner-multiword-expressions",
+   "path": "text/education/mwe-gec-learner-multiword-expressions",
+   "category": "text",
+   "subcategory": "education",
+   "name": "mwe-gec-learner-multiword-expressions",
+   "title": "MWE-GEC Multiword Expressions in Corrected Learner English",
+   "description": "Highlight multiword expressions, including ones with a gap, in corrected learner sentences using the span scheme. Sentences are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "mwe-gec",
+    "multiword expressions",
+    "learner english",
+    "grammatical error correction",
+    "discontinuous spans"
+   ],
+   "domain": [
+    "Computational Linguistics",
+    "Language Learning",
+    "Phraseology"
+   ],
+   "use_case": [
+    "Multiword Expression Annotation",
+    "Grammatical Error Correction",
+    "Discontinuous Spans"
+   ],
+   "annotation_types": [
+    "span"
+   ],
+   "paper_reference": "Taslimipoor et al., Findings of EMNLP 2026",
+   "paper_url": "https://aclanthology.org/2026.findings-emnlp.2165/",
+   "dataset_url": "https://researchdatasets.cambridge.org/datasets/mwe-gec-annotation",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "span"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "mwe"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 76,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Multiword expressions in corrected learner English",
+   "config": "text/education/mwe-gec-learner-multiword-expressions/config.yaml"
   },
   {
    "id": "text/education/shiann-japanese-text-difficulty",
@@ -24770,6 +26630,63 @@
    "config": "text/financial/flare-financial-ner/config.yaml"
   },
   {
+   "id": "text/financial/op-fed-fomc-stance",
+   "path": "text/financial/op-fed-fomc-stance",
+   "category": "text",
+   "subcategory": "financial",
+   "name": "op-fed-fomc-stance",
+   "title": "Op-Fed Opinion and Stance on FOMC Transcripts",
+   "description": "Label FOMC transcript sentences through five hierarchical stages using radio schemes gated by display logic. Sentences are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "op-fed",
+    "fomc",
+    "monetary policy",
+    "stance detection",
+    "opinion",
+    "acl 2026"
+   ],
+   "domain": [
+    "Finance",
+    "Economics",
+    "Political Text"
+   ],
+   "use_case": [
+    "Stance Detection",
+    "Hierarchical Annotation"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Kanganis and Keith, Findings of ACL 2026",
+   "paper_url": "https://aclanthology.org/2026.findings-acl.32/",
+   "dataset_url": "https://huggingface.co/datasets/kakeith406/op-fed",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "opinion",
+    "monetary_policy",
+    "mp_context",
+    "stance_nli",
+    "stance_context"
+   ],
+   "scheme_count": 5,
+   "has_instructions": true,
+   "instruction_words": 17,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Op-Fed FOMC Stance Annotation",
+   "config": "text/financial/op-fed-fomc-stance/config.yaml"
+  },
+  {
    "id": "text/hate-speech-moderation/afrihate-abusive-language",
    "path": "text/hate-speech-moderation/afrihate-abusive-language",
    "category": "text",
@@ -24939,6 +26856,61 @@
    "annotators_per_item": 3,
    "task_name": "Hate Speech Detection",
    "config": "text/hate-speech-moderation/dynamic-hate-speech/config.yaml"
+  },
+  {
+   "id": "text/hate-speech-moderation/hateday-tweet-hate-speech",
+   "path": "text/hate-speech-moderation/hateday-tweet-hate-speech",
+   "category": "text",
+   "subcategory": "hate-speech-moderation",
+   "name": "hateday-tweet-hate-speech",
+   "title": "HateDay Hate Speech Classes and Targets in Tweets",
+   "description": "Classify tweets as hateful, offensive, or neutral and name the targeted group using radio and text schemes and a content warning page. Tweets are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "hateday",
+    "hate-speech",
+    "twitter",
+    "content-warning",
+    "acl-2025",
+    "outstanding-paper"
+   ],
+   "domain": [
+    "NLP",
+    "Hate Speech Detection",
+    "Computational Social Science"
+   ],
+   "use_case": [
+    "Hate Speech Detection",
+    "Content Moderation",
+    "Target Identification"
+   ],
+   "annotation_types": [
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Tonneau et al., ACL 2025",
+   "paper_url": "https://aclanthology.org/2025.acl-long.115/",
+   "dataset_url": "https://huggingface.co/datasets/manueltonneau/hateday",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "harm_class",
+    "hate_target"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 62,
+   "has_codebook_url": false,
+   "has_phases": true,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "HateDay tweet annotation",
+   "config": "text/hate-speech-moderation/hateday-tweet-hate-speech/config.yaml"
   },
   {
    "id": "text/hate-speech-moderation/hatexplain",
@@ -25838,6 +27810,59 @@
    "config": "text/legal/cuad-contract-clause-extraction/config.yaml"
   },
   {
+   "id": "text/linguistics/chilean-spanish-attitude-appraisal-corpus",
+   "path": "text/linguistics/chilean-spanish-attitude-appraisal-corpus",
+   "category": "text",
+   "subcategory": "linguistics",
+   "name": "chilean-spanish-attitude-appraisal-corpus",
+   "title": "Attitude Annotation in a Chilean Spanish Corpus",
+   "description": "Mark attitudinal groups, then label them Affect, Judgment, or Appreciation subtypes using two span schemes. Sentences are illustrative Chilean Spanish.",
+   "complexity": "intermediate",
+   "tags": [
+    "chilean spanish attitude corpus",
+    "appraisal",
+    "attitude",
+    "judgment",
+    "spanish",
+    "sfl"
+   ],
+   "domain": [
+    "Computational Linguistics",
+    "Systemic Functional Linguistics",
+    "Spanish NLP"
+   ],
+   "use_case": [
+    "Appraisal Analysis",
+    "Attitude Annotation",
+    "Two-Stage Span Annotation"
+   ],
+   "annotation_types": [
+    "span"
+   ],
+   "paper_reference": "Ortiz-Fuentes et al., Findings of EMNLP 2026",
+   "paper_url": "https://aclanthology.org/2026.findings-emnlp.1321/",
+   "dataset_url": "https://huggingface.co/datasets/jorgeortizfuentes/chilean-spanish-attitude-corpus",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "span"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "groups",
+    "attitude"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 60,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Attitude annotation in Chilean Spanish",
+   "config": "text/linguistics/chilean-spanish-attitude-appraisal-corpus/config.yaml"
+  },
+  {
    "id": "text/linguistics/codedlang-coded-language-reviews",
    "path": "text/linguistics/codedlang-coded-language-reviews",
    "category": "text",
@@ -25954,6 +27979,121 @@
    "config": "text/linguistics/dublin-language-garden-perceptual-dialectology/config.yaml"
   },
   {
+   "id": "text/linguistics/explicitation-implicit-meaning-revisions",
+   "path": "text/linguistics/explicitation-implicit-meaning-revisions",
+   "category": "text",
+   "subcategory": "linguistics",
+   "name": "explicitation-implicit-meaning-revisions",
+   "title": "Explicitations of Implicit Meaning in wikiHow Revisions",
+   "description": "Judge whether an added phrase makes implicit meaning explicit or adds new information, using radio, multiselect, and display logic. Items are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "explicitation",
+    "implicit meaning",
+    "wikihow",
+    "revisions",
+    "star-sem",
+    "display logic"
+   ],
+   "domain": [
+    "Computational Linguistics",
+    "Semantics",
+    "Pragmatics"
+   ],
+   "use_case": [
+    "Implicit Meaning",
+    "Revision Analysis",
+    "Conditional Questions"
+   ],
+   "annotation_types": [
+    "radio",
+    "multiselect",
+    "text"
+   ],
+   "paper_reference": "Zeidler and Roth, *SEM 2026",
+   "paper_url": "https://aclanthology.org/2026.starsem-conference.12/",
+   "dataset_url": "https://github.com/lurr98/classifying_implicit_meaning",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "multiselect",
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "affects_understanding",
+    "implicit_reason",
+    "own_reason",
+    "confidence"
+   ],
+   "scheme_count": 4,
+   "has_instructions": true,
+   "instruction_words": 104,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Explicitation or new information",
+   "config": "text/linguistics/explicitation-implicit-meaning-revisions/config.yaml"
+  },
+  {
+   "id": "text/linguistics/multipico-irony-post-reply",
+   "path": "text/linguistics/multipico-irony-post-reply",
+   "category": "text",
+   "subcategory": "linguistics",
+   "name": "multipico-irony-post-reply",
+   "title": "MultiPICo Irony in Post and Reply Pairs",
+   "description": "Judge whether a reply to a message is ironic with a radio scheme and a two-field pair display. Pairs are illustrative except one example from the paper.",
+   "complexity": "beginner",
+   "tags": [
+    "multipico",
+    "irony",
+    "perspectivism",
+    "multilingual",
+    "acl-2024",
+    "outstanding-paper"
+   ],
+   "domain": [
+    "NLP",
+    "Computational Linguistics",
+    "Pragmatics"
+   ],
+   "use_case": [
+    "Irony Detection",
+    "Perspectivist Annotation",
+    "Disagreement Analysis"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Casola et al., ACL 2024",
+   "paper_url": "https://aclanthology.org/2024.acl-long.849/",
+   "dataset_url": "https://huggingface.co/datasets/Multilingual-Perspectivist-NLU/MultiPICo",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "irony"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 42,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "MultiPICo irony in post-reply pairs",
+   "config": "text/linguistics/multipico-irony-post-reply/config.yaml"
+  },
+  {
    "id": "text/linguistics/sigmorphon-lezgi-interlinear-glossing",
    "path": "text/linguistics/sigmorphon-lezgi-interlinear-glossing",
    "category": "text",
@@ -26006,6 +28146,61 @@
    "annotators_per_item": null,
    "task_name": "Lezgi Interlinear Glossing (placeholder items)",
    "config": "text/linguistics/sigmorphon-lezgi-interlinear-glossing/config.yaml"
+  },
+  {
+   "id": "text/linguistics/vuamc-metaphor-intentions",
+   "path": "text/linguistics/vuamc-metaphor-intentions",
+   "category": "text",
+   "subcategory": "linguistics",
+   "name": "vuamc-metaphor-intentions",
+   "title": "Intentions Behind Metaphor Use in the VU Amsterdam Metaphor Corpus",
+   "description": "Decide whether a metaphor is avoidable, then pick up to three intentions behind it with radio, multiselect, and display logic. Sentences are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "vuamc",
+    "metaphor",
+    "intentions",
+    "figurative language",
+    "lexicalized metaphor",
+    "star-sem"
+   ],
+   "domain": [
+    "Computational Linguistics",
+    "Figurative Language",
+    "Pragmatics"
+   ],
+   "use_case": [
+    "Metaphor Analysis",
+    "Intention Annotation",
+    "Conditional Questions"
+   ],
+   "annotation_types": [
+    "radio",
+    "multiselect"
+   ],
+   "paper_reference": "Michelli et al., *SEM 2026",
+   "paper_url": "https://aclanthology.org/2026.starsem-conference.4/",
+   "dataset_url": "https://github.com/GMichelli/intentions-behind-metaphor",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "multiselect",
+    "radio"
+   ],
+   "display_types": [],
+   "scheme_names": [
+    "avoidable",
+    "intentions"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 137,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Intentions behind metaphor use",
+   "config": "text/linguistics/vuamc-metaphor-intentions/config.yaml"
   },
   {
    "id": "text/named-entity-recognition/adverse-drug-events",
@@ -26603,6 +28798,119 @@
    "annotators_per_item": 2,
    "task_name": "SNLI - Textual Entailment",
    "config": "text/natural-language-inference/snli-textual-entailment/config.yaml"
+  },
+  {
+   "id": "text/natural-language-inference/varierr-nli-label-explanations",
+   "path": "text/natural-language-inference/varierr-nli-label-explanations",
+   "category": "text",
+   "subcategory": "natural-language-inference",
+   "name": "varierr-nli-label-explanations",
+   "title": "VariErr NLI Round 1 Labels and Explanations",
+   "description": "Choose one or more NLI labels and write one explanation per label with multiselect and conditional text schemes. The premise-hypothesis pairs are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "varierr",
+    "nli",
+    "label-variation",
+    "annotation-error",
+    "acl-2024",
+    "sac-award"
+   ],
+   "domain": [
+    "NLP",
+    "Natural Language Inference",
+    "Annotation Quality"
+   ],
+   "use_case": [
+    "Label Variation",
+    "Annotation Error Detection",
+    "Explanation Collection"
+   ],
+   "annotation_types": [
+    "multiselect",
+    "text"
+   ],
+   "paper_reference": "Weber-Genzel et al., ACL 2024",
+   "paper_url": "https://aclanthology.org/2024.acl-long.123/",
+   "dataset_url": "https://github.com/mainlp/VariErr-NLI",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "multiselect",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "nli_labels",
+    "explanation_entailment",
+    "explanation_neutral",
+    "explanation_contradiction"
+   ],
+   "scheme_count": 4,
+   "has_instructions": true,
+   "instruction_words": 49,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "VariErr NLI round 1: labels and explanations",
+   "config": "text/natural-language-inference/varierr-nli-label-explanations/config.yaml"
+  },
+  {
+   "id": "text/natural-language-inference/varierr-nli-validity-judgments",
+   "path": "text/natural-language-inference/varierr-nli-validity-judgments",
+   "category": "text",
+   "subcategory": "natural-language-inference",
+   "name": "varierr-nli-validity-judgments",
+   "title": "VariErr NLI Round 2 Validity Judgments",
+   "description": "Judge whether an explanation makes sense for its NLI label with a radio scheme, beside the item's other explanations. The ten pairs are illustrative.",
+   "complexity": "beginner",
+   "tags": [
+    "varierr",
+    "nli",
+    "label-variation",
+    "annotation-error",
+    "acl-2024",
+    "sac-award"
+   ],
+   "domain": [
+    "NLP",
+    "Natural Language Inference",
+    "Annotation Quality"
+   ],
+   "use_case": [
+    "Label Variation",
+    "Annotation Error Detection",
+    "Explanation Validation"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Weber-Genzel et al., ACL 2024",
+   "paper_url": "https://aclanthology.org/2024.acl-long.123/",
+   "dataset_url": "https://github.com/mainlp/VariErr-NLI",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "validity"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 31,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "VariErr NLI round 2: validity judgments",
+   "config": "text/natural-language-inference/varierr-nli-validity-judgments/config.yaml"
   },
   {
    "id": "text/parsing/masakhapos-african-pos",
@@ -27221,6 +29529,67 @@
    "annotators_per_item": 2,
    "task_name": "Patient Forum Question Answering",
    "config": "text/question-answering/patient-forum-qa/config.yaml"
+  },
+  {
+   "id": "text/question-answering/peerqa-author-answer-evidence",
+   "path": "text/question-answering/peerqa-author-answer-evidence",
+   "category": "text",
+   "subcategory": "question-answering",
+   "name": "peerqa-author-answer-evidence",
+   "title": "PeerQA Author Answers with Evidence Passages",
+   "description": "Answer a reviewer's question on a paper with highlighted evidence and a written answer, or mark it unanswerable. Items are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "peerqa",
+    "peer review",
+    "scientific qa",
+    "evidence",
+    "naacl 2025"
+   ],
+   "domain": [
+    "Scientific Question Answering",
+    "Peer Review",
+    "Scholarly Documents"
+   ],
+   "use_case": [
+    "Answer Evidence Highlighting",
+    "Free-Text Answers",
+    "Answerability Judgment"
+   ],
+   "annotation_types": [
+    "text",
+    "span",
+    "radio"
+   ],
+   "paper_reference": "Baumgartner et al., NAACL 2025",
+   "paper_url": "https://aclanthology.org/2025.naacl-long.22/",
+   "dataset_url": "https://huggingface.co/datasets/UKPLab/PeerQA",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio",
+    "span",
+    "text"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "question_feedback",
+    "answer_evidence",
+    "answer_free_text",
+    "answerability",
+    "no_answer_reason"
+   ],
+   "scheme_count": 5,
+   "has_instructions": true,
+   "instruction_words": 46,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "PeerQA author answers with evidence",
+   "config": "text/question-answering/peerqa-author-answer-evidence/config.yaml"
   },
   {
    "id": "text/question-answering/triviaqa-reading-comprehension",
@@ -28609,6 +30978,60 @@
    "config": "video/action-recognition/fisv-figure-skating-scoring/config.yaml"
   },
   {
+   "id": "video/action-recognition/shands-surgical-gestures-errors",
+   "path": "video/action-recognition/shands-surgical-gestures-errors",
+   "category": "video",
+   "subcategory": "action-recognition",
+   "name": "shands-surgical-gestures-errors",
+   "title": "SHands Surgical Gesture and Error Segmentation",
+   "description": "Gesture segments with per-segment error tags on surgical video, after SHands. Sample clips are CC BY 3.0 suturing demonstrations.",
+   "complexity": "advanced",
+   "tags": [
+    "shands",
+    "surgical gestures",
+    "suturing",
+    "error recognition",
+    "cvpr"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Surgical Training",
+    "Medical Education"
+   ],
+   "use_case": [
+    "Gesture Segmentation",
+    "Error Annotation",
+    "Skill Assessment"
+   ],
+   "annotation_types": [
+    "video_annotation",
+    "multiselect"
+   ],
+   "paper_reference": "Ma et al., CVPR 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Ma_SHands_A_Multi-View_Dataset_and_Benchmark_for_Surgical_Hand-Gesture_and_CVPR_2026_paper.html",
+   "dataset_url": "https://lm-collab.github.io/Shands-project-page/",
+   "featured": false,
+   "sample_items": 9,
+   "annotation_types_in_config": [
+    "video_annotation"
+   ],
+   "display_types": [
+    "text"
+   ],
+   "scheme_names": [
+    "gestures"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 48,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Surgical gesture and error segmentation",
+   "config": "video/action-recognition/shands-surgical-gestures-errors/config.yaml"
+  },
+  {
    "id": "video/action-recognition/soccernet-action-spotting",
    "path": "video/action-recognition/soccernet-action-spotting",
    "category": "video",
@@ -29592,6 +32015,61 @@
    "config": "video/instructional/howto100m-instructional/config.yaml"
   },
   {
+   "id": "video/instructional/spacewalk-18-step-labeling",
+   "path": "video/instructional/spacewalk-18-step-labeling",
+   "category": "video",
+   "subcategory": "instructional",
+   "name": "spacewalk-18-step-labeling",
+   "title": "Spacewalk-18 Step Labeling in Spacewalk Video",
+   "description": "Clip-level step labeling with a training gate, after Spacewalk-18. Sample clips are public-domain NASA video, and steps and training items are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "spacewalk-18",
+    "spacewalk",
+    "procedural video",
+    "step labeling",
+    "training gate",
+    "wacv"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Procedural Video Understanding",
+    "Spaceflight"
+   ],
+   "use_case": [
+    "Step Labeling",
+    "Annotator Training",
+    "Video Segmentation"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Tang et al., WACV 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/WACV2026/html/Tang_Spacewalk-18_A_Benchmark_for_Multimodal_and_Long-form_Procedural_Video_Understanding_WACV_2026_paper.html",
+   "dataset_url": "https://brown-palm.github.io/Spacewalk-18/",
+   "featured": false,
+   "sample_items": 10,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text",
+    "video"
+   ],
+   "scheme_names": [
+    "step"
+   ],
+   "scheme_count": 1,
+   "has_instructions": true,
+   "instruction_words": 35,
+   "has_codebook_url": false,
+   "has_phases": true,
+   "has_training": true,
+   "annotators_per_item": 3,
+   "task_name": "Spacewalk step labeling",
+   "config": "video/instructional/spacewalk-18-step-labeling/config.yaml"
+  },
+  {
    "id": "video/instructional/youcook2-instructional",
    "path": "video/instructional/youcook2-instructional",
    "category": "video",
@@ -30049,6 +32527,65 @@
    "annotators_per_item": null,
    "task_name": "Referring descriptions for objects in long videos",
    "config": "video/segmentation/long-rvos-referring-descriptions/config.yaml"
+  },
+  {
+   "id": "video/sign-language/isharah-selfie-sign-gloss",
+   "path": "video/sign-language/isharah-selfie-sign-gloss",
+   "category": "video",
+   "subcategory": "sign-language",
+   "name": "isharah-selfie-sign-gloss",
+   "title": "Isharah-Selfie Sign Language Gloss Annotation",
+   "description": "Write a gloss sequence and a spoken-language sentence for a signed video clip with the video display and text schemes. Clips are CC0 Ghanaian Sign Language.",
+   "complexity": "beginner",
+   "tags": [
+    "isharah-selfie",
+    "saudi sign language",
+    "gloss",
+    "sign language",
+    "video",
+    "arabic"
+   ],
+   "domain": [
+    "Sign Language",
+    "Accessibility",
+    "Computer Vision"
+   ],
+   "use_case": [
+    "Gloss Annotation",
+    "Continuous Sign Language Recognition",
+    "Translation"
+   ],
+   "annotation_types": [
+    "radio",
+    "text"
+   ],
+   "paper_reference": "Hasanaath et al., arXiv 2026",
+   "paper_url": "https://arxiv.org/abs/2610.33200",
+   "dataset_url": "https://isharah-selfie.github.io/",
+   "featured": false,
+   "sample_items": 6,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "text",
+    "video"
+   ],
+   "scheme_names": [
+    "framing_check",
+    "gloss_sequence",
+    "spoken_sentence"
+   ],
+   "scheme_count": 3,
+   "has_instructions": true,
+   "instruction_words": 36,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": null,
+   "task_name": "Isharah-Selfie gloss annotation",
+   "config": "video/sign-language/isharah-selfie-sign-gloss/config.yaml"
   },
   {
    "id": "video/summarization/lsmdc-keyframe-selection",
@@ -30613,6 +33150,61 @@
    "config": "video/video-chatgpt-qa-display/config.yaml"
   },
   {
+   "id": "video/video-qa/ego-extra-qa-validation",
+   "path": "video/video-qa/ego-extra-qa-validation",
+   "category": "video",
+   "subcategory": "video-qa",
+   "name": "ego-extra-qa-validation",
+   "title": "Ego-EXTRA Validation of Expert-Trainee QA Sets",
+   "description": "Two radio judgments on question-answer sets from expert-trainee dialogue, after Ego-EXTRA. Clips are CC0 and conversations are illustrative.",
+   "complexity": "intermediate",
+   "tags": [
+    "ego-extra",
+    "egocentric",
+    "expert-trainee",
+    "video qa",
+    "wacv"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Egocentric Video",
+    "Assistive Systems"
+   ],
+   "use_case": [
+    "Question-Answer Validation",
+    "Video Grounding Check",
+    "Benchmark Construction"
+   ],
+   "annotation_types": [
+    "radio"
+   ],
+   "paper_reference": "Ragusa et al., WACV 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/WACV2026/html/Ragusa_Ego-EXTRA_video-language_Egocentric_Dataset_for_EXpert-TRAinee_assistance_WACV_2026_paper.html",
+   "dataset_url": "https://fpv-iplab.github.io/Ego-EXTRA/",
+   "featured": false,
+   "sample_items": 8,
+   "annotation_types_in_config": [
+    "radio"
+   ],
+   "display_types": [
+    "text",
+    "video"
+   ],
+   "scheme_names": [
+    "qa_validity",
+    "video_grounding"
+   ],
+   "scheme_count": 2,
+   "has_instructions": true,
+   "instruction_words": 24,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 5,
+   "task_name": "Validating expert-trainee QA sets",
+   "config": "video/video-qa/ego-extra-qa-validation/config.yaml"
+  },
+  {
    "id": "video/video-qa/mvbench-video-understanding",
    "path": "video/video-qa/mvbench-video-understanding",
    "category": "video",
@@ -30724,6 +33316,65 @@
    "annotators_per_item": 3,
    "task_name": "NExT-QA - Temporal Video QA",
    "config": "video/video-qa/nextqa-temporal/config.yaml"
+  },
+  {
+   "id": "video/videorealbench-realism-scoring",
+   "path": "video/videorealbench-realism-scoring",
+   "category": "video",
+   "subcategory": null,
+   "name": "videorealbench-realism-scoring",
+   "title": "VideoRealBench Realism Scoring of Generated Video",
+   "description": "Realism error descriptions and a 5-point score for generated human-centric video, from VideoRealBench. Sample clips are real CC0 footage.",
+   "complexity": "intermediate",
+   "tags": [
+    "videorealbench",
+    "generated video",
+    "realism",
+    "human-centric",
+    "cvpr"
+   ],
+   "domain": [
+    "Computer Vision",
+    "Video Generation",
+    "Evaluation"
+   ],
+   "use_case": [
+    "Realism Evaluation",
+    "Generative Model Evaluation"
+   ],
+   "annotation_types": [
+    "text",
+    "radio"
+   ],
+   "paper_reference": "Yang et al., CVPR 2026",
+   "paper_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_VideoRealBench_A_Chain-of-Thought_Realism_Evaluation_Benchmark_for_Generated_Human-Centric_Videos_CVPR_2026_paper.html",
+   "dataset_url": "https://github.com/MCG-NJU/VideoRealBench",
+   "featured": false,
+   "sample_items": 9,
+   "annotation_types_in_config": [
+    "radio",
+    "text"
+   ],
+   "display_types": [
+    "text",
+    "video"
+   ],
+   "scheme_names": [
+    "human_states",
+    "object_states",
+    "human_object_interactions",
+    "realism_score",
+    "standard_adherence"
+   ],
+   "scheme_count": 5,
+   "has_instructions": true,
+   "instruction_words": 36,
+   "has_codebook_url": false,
+   "has_phases": false,
+   "has_training": false,
+   "annotators_per_item": 3,
+   "task_name": "Realism of generated human-centric video",
+   "config": "video/videorealbench-realism-scoring/config.yaml"
   },
   {
    "id": "video/vstar-video-dialogue",
