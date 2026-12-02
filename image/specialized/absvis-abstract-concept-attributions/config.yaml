@@ -20,12 +20,20 @@
 #          four-point scale as the human evaluation. They are not a screenshot of the human form.
 #          The paper's text gives 220 participants in section 3.2 and the repository README gives
 #          240, so this design states no participant count.
-# Adaptations: the paper collects the two tasks from different annotators and uses best-worst
-#          scaling over four candidates for the preference judgments. Potato's bws type builds its
-#          tuples from a global item pool and cannot show a context image, so the preference task is
-#          not reproduced (see the gap record). Write your own three pairs before you rate the
-#          concept shown, because the shown concept primes the pairs. The task uses one form per
-#          image, not the paper's 18-image Google Forms.
+# Preference task (paper section 4): "In each BWS tuple, annotators are shown an image and a set of
+#          four candidate attributions (either concepts or explanations) and asked to select the most
+#          and least representative options", and for concepts they assess "which concept best and
+#          least represents the core idea of the image". Here each item lists four candidate concepts
+#          in "candidate_concepts", and the bws scheme reads them with options_field while the image
+#          stays on the page.
+# Requires Potato 2.15.0 or later (bws options_field).
+# Adaptations: the paper collects the tasks from different annotators, and builds its tuples from
+#          human-exclusive, VLM-exclusive and overlapping concepts. Here the four candidates per image
+#          are the "candidate_concept" and three other concepts that human annotators wrote for that
+#          image in the release, and only the concept-level tuples are reproduced, not the explanation
+#          tuples. Write your own three pairs before you rate or rank the concepts shown, because the
+#          shown concepts prime the pairs. The task uses one form per image, not the paper's 18-image
+#          Google Forms.
 
 annotation_task_name: "AbsVis abstract concept attributions"
 
@@ -102,7 +110,15 @@ annotation_schemes:
     label_requirement:
       required: true
 
+  - annotation_type: bws
+    name: concept_preference
+    description: "Compare the four candidate concepts for this image."
+    best_description: "Which concept best represents the core idea of the image?"
+    worst_description: "Which concept least represents the core idea of the image?"
+    options_field: candidate_concepts
+    tuple_size: 4
+
 annotation_instructions: |
   Write three abstract concepts the image conveys, each with a short explanation. Then rate how
-  representative the image is of the candidate concept stored with the item. Raters often
-  differ on this rating, and that is expected.
+  representative the image is of the candidate concept stored with the item. Then pick the best and the worst of the four candidate concepts. Raters often
+  differ on these judgments, and that is expected.
