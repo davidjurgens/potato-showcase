@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# Reading miscue annotation of Dutch children's read-aloud speech (Jasmin protocol)
+# Paper: Gao, Tejedor Garcia, Cucchiarini and Strik, "Rethinking Reading Miscue Annotation
+#   Protocol: Insights from Re-examining Dutch Child Reading Annotation", 10th Workshop on Speech
+#   and Language Technology in Education (SLaTE 2025), Nijmegen, pp. 116-117.
+#   ISCA Archive: https://www.isca-archive.org/slate_2025/gao25_slate.html (no DOI was found in
+#   Crossref or on the page).
+# Data: the paper re-examines annotations of the CGN-Jasmin corpus (71 Dutch primary school
+#   pupils aged 6 to 13 reading three stories aloud) made under Limonard et al. (Interspeech
+#   2020). That corpus is distributed under a license and is not copied. Items here are the
+#   paper's own Table 3 example and nine sentences written for this design.
+#
+# Protocol quoted from the paper:
+#   - The extended protocol "annotat[es] not only the final reading attempt but every incorrect
+#     attempt throughout the reading process", with "10 word-level miscues, 38 grapheme-phoneme
+#     level miscues" (Table 1).
+#   - Table 1 summary: J "Unmatched: No suitable label"; A-C "Word read by decoding
+#     letter-by-letter or syllable-by-syllable"; E-M "Word replaced by a pseudoword, unrelated
+#     word or a real word (semantically or orthographically alike)"; L, K "Extra word insertion
+#     that is semantically fitting or not relevant"; 1-3 "Grapheme Sequence miscues"; 4-38
+#     "Grapheme, vowel, consonant, or syllable is replaced, omitted or added".
+#   - Table 3: for the prompt "Jan gaat naar zijn huis" read as "Jan gaat n naar zijn hut huit",
+#     the earlier protocol marks only the final attempt "hut huit"; the extended protocol labels
+#     "n", "hut" and "huit" each as a miscue, because each is a failed attempt or an insertion.
+#   - Reliability: percentage agreement between the original annotations and two checkers was
+#     74.8 percent, and 85.7 percent between the two checkers. The paper reports that the
+#     checkers flagged unclear guidelines for disfluent attempts, overlapping labels, reduced
+#     pronunciations and over-detailed grapheme and phoneme labels.
+#
+# Adaptations:
+#   - The paper does not list the letter codes for each of the 10 word-level labels in the text
+#     available here, so the groups of Table 1 are used as labels, and the 38 grapheme-phoneme
+#     labels are folded into one label.
+#   - The annotators of the original corpus worked from audio and a prompt. Here the observed
+#     reading is given as text, with each attempt written out as the child said it.
+#   - Every sample reading is written for this design, apart from the Table 3 example.
+
+annotation_task_name: "Reading miscues in Dutch children's read-aloud speech"
+
+task_dir: .
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Compare the observed reading with the prompt. Highlight every incorrect attempt, including
+  the early ones before the final word, and give each the label that fits. Words read
+  correctly are left unmarked.
+
+annotation_schemes:
+  - annotation_type: span
+    name: miscues
+    description: "Highlight each incorrect attempt and label it"
+    labels:
+      - name: decoding_attempt
+        tooltip: "A-C: word read by decoding letter-by-letter or syllable-by-syllable"
+        color: "#f59e0b"
+      - name: word_replacement
+        tooltip: "E-M: word replaced by a pseudoword, an unrelated word, or a real word that is semantically or orthographically alike"
+        color: "#dc2626"
+      - name: insertion_fitting
+        tooltip: "L: extra word insertion that is semantically fitting"
+        color: "#0891b2"
+      - name: insertion_unrelated
+        tooltip: "K: extra word insertion that is not relevant"
+        color: "#6E56CF"
+      - name: grapheme_phoneme_miscue
+        tooltip: "1-38: a grapheme sequence, grapheme, vowel, consonant or syllable is replaced, omitted or added"
+        color: "#16a34a"
+      - name: unmatched
+        tooltip: "J: no suitable label"
+        color: "#64748b"

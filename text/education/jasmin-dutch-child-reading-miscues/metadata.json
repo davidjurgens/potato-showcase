@@ -1,0 +1,62 @@
+{
+  "title": "Jasmin Dutch Child Reading Miscues",
+  "description": "Highlight each incorrect attempt in a Dutch child's read-aloud text and label the miscue type with a span scheme. Items are illustrative.",
+  "overview": [
+    "CGN-Jasmin is a Dutch speech corpus that includes 71 primary school pupils aged 6 to 13 reading three stories aloud. Lingyun Gao, Cristian Tejedor Garcia, Catia Cucchiarini, and Helmer Strik re-examined the reading miscue annotations of that corpus in a two-page paper at the SLaTE 2025 workshop in Nijmegen. The paper has no DOI.",
+    "The paper's extended protocol annotates every incorrect attempt, not only the final one, with 10 word-level miscue labels and 38 grapheme-phoneme labels. Two native Dutch annotators with a speech therapy background checked the existing annotations and agreed with the originals on 74.8 percent of them and with each other on 85.7 percent. They found the guidelines unclear for disfluent attempts, overlapping labels, reduced pronunciations, and over-detailed grapheme and phoneme labels.",
+    "This design is a reduced version of the protocol, not the Jasmin protocol itself. The paper's text does not list the individual label letters, so the span scheme uses six groups from the paper's Table 1 and folds the 38 grapheme-phoneme labels into one. Annotators of the corpus worked from audio, while this design shows the observed reading as text with every attempt written out. The corpus is licensed through the Dutch Language Institute and is not copied. One item is the paper's Table 3 example and nine are sentences written for this design. The Dutch items need a check by a native reader."
+  ],
+  "datasetStats": [
+    {
+      "label": "Pupils in the corpus",
+      "value": "71 Dutch primary school pupils aged 6 to 13"
+    },
+    {
+      "label": "Labels in the extended protocol",
+      "value": "10 word-level and 38 grapheme-phoneme level"
+    },
+    {
+      "label": "Agreement",
+      "value": "74.8 percent (original vs checkers), 85.7 percent (between checkers)"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative items, 1 from the paper's Table 3"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span"
+  ],
+  "domain": [
+    "Reading Assessment",
+    "Child Speech Technology",
+    "Education"
+  ],
+  "useCase": [
+    "Miscue Annotation",
+    "Linguistic Resource Creation"
+  ],
+  "tags": [
+    "jasmin",
+    "cgn-jasmin",
+    "reading miscues",
+    "dutch",
+    "child speech",
+    "read aloud",
+    "span annotation"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Gao et al., SLaTE 2025",
+  "paperUrl": "https://www.isca-archive.org/slate_2025/gao25_slate.html",
+  "datasetUrl": "https://www.isca-archive.org/slate_2025/gao25_slate.html",
+  "citation": "@inproceedings{gao25_slate,\n  title = {{Rethinking Reading Miscue Annotation Protocol: Insights from Re-examining Dutch Child Reading Annotation}},\n  author = {Lingyun Gao and Cristian {Tejedor Garcia} and Catia Cucchiarini and Helmer Strik},\n  year = {2025},\n  booktitle = {{10th Workshop on Speech and Language Technology in Education (SLaTE)}},\n  pages = {116--117},\n  issn = {2311-4975}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
