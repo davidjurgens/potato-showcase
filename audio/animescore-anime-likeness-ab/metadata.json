@@ -1,0 +1,57 @@
+{
+  "title": "AnimeScore Anime-Like Speech Preference",
+  "description": "A/B preference judgments for anime-like speech style from AnimeScore, using radio and text schemes. Sample voices are synthetic placeholders.",
+  "overview": [
+    "AnimeScore is a preference-based dataset and framework for evaluating anime-like speech style, built by Joonyong Park and Jerry Li and published at Interspeech 2026. Raters hear two utterances and choose the one that sounds more anime-like.",
+    "In the protocol, raters judge each pair by intuition, focusing on voice style rather than content, and write a short free-form description of the cues each rater personally associates with an anime-like voice. A session holds 25 A/B trials, and the paper analyzes 187 descriptions from 187 evaluators. The design shows each pair as two audio fields with a radio scheme for the choice and an optional text scheme for the cues. Potato asks for the description on every pair, where the study collected one per rater. The study's demographics page and session structure are not modeled.",
+    "The ten pairs reuse six synthetic placeholder voices that were generated for the design, so the sample audio is not speech and not study data. The AnimeScore repository ships no audio and has no license file."
+  ],
+  "datasetStats": [
+    {
+      "label": "A/B trials per session",
+      "value": "25"
+    },
+    {
+      "label": "Descriptions analyzed",
+      "value": "187, one per evaluator"
+    },
+    {
+      "label": "Sample pairs in this design",
+      "value": "10 (synthetic placeholder voices)"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Speech Processing",
+    "Speech Synthesis"
+  ],
+  "useCase": [
+    "Preference Collection",
+    "Speech Style Evaluation"
+  ],
+  "tags": [
+    "animescore",
+    "anime",
+    "speech style",
+    "a/b preference",
+    "interspeech"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Park and Li, Interspeech 2026",
+  "paperUrl": "https://www.isca-archive.org/interspeech_2026/park26h_interspeech.html",
+  "datasetUrl": "https://github.com/sizigi/animescore",
+  "doi": "10.21437/Interspeech.2026-3025",
+  "citation": "@inproceedings{Park_2026,\n  title = {AnimeScore: A Preference-Based Dataset and Framework for Evaluating Anime-Like Speech Style},\n  doi = {10.21437/interspeech.2026-3025},\n  booktitle = {Interspeech 2026},\n  publisher = {ISCA},\n  author = {Park, Joonyong and Li, Jerry},\n  year = {2026},\n  month = sep,\n  pages = {180--184}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
