@@ -1,0 +1,62 @@
+{
+  "title": "Caption Latency and Deaf and Hard of Hearing Ratings",
+  "description": "Rate caption quality and understanding on 7-point likert scales, as in an ASSETS caption-latency study. Clips are a CC BY recording with shifted captions.",
+  "overview": [
+    "Thompson, Waller, Calderon Torres, Ming, Arroyo Chavez, Conway, Kushalnagar, and Vogler examined caption latency, caption technology, and ratings from Deaf and hard of hearing viewers in an ASSETS '26 paper. In the study, 216 validated Deaf and hard of hearing participants each watched 16 clips, four for each condition of a 2x2 design that crossed TV or ASR captions with and without delay.",
+    "After each clip the participants answered two questions on a 7-point Likert scale, how they would rate the quality of the captions and how much of the content of the videos they understood. The questions were also offered in ASL. The design reproduces the two questions with two likert schemes and a video display. The ASL versions of the questions and the TV-versus-ASR factor are not reproduced. The scale endpoints are not quoted in the paper text read, so the end labels are neutral.",
+    "The stimulus is a 41-second excerpt of a Wikidata workshop recording on Wikimedia Commons (CC BY 4.0, Olaf Janssen). The English human-made caption track of that file is burned into the picture, and four versions shift every caption by 0, 2, 5, and 9 seconds. The delays are this design's own values, not the paper's, and the clips are not from the study, so every item is illustrative. The study's broadcast clips are not distributed. No model_training block is included, because no registered Potato trainer consumes a likert rating of this kind."
+  ],
+  "datasetStats": [
+    {
+      "label": "Deaf and hard of hearing participants",
+      "value": "216"
+    },
+    {
+      "label": "Clips per participant",
+      "value": "16 (four per condition)"
+    },
+    {
+      "label": "Rating scale",
+      "value": "7-point Likert, two questions"
+    },
+    {
+      "label": "Items in this design",
+      "value": "4 versions of one CC BY clip (illustrative)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "likert"
+  ],
+  "domain": [
+    "Accessibility",
+    "Captioning",
+    "Deaf and Hard of Hearing Users"
+  ],
+  "useCase": [
+    "Caption Quality Rating",
+    "Latency Evaluation",
+    "Likert Rating"
+  ],
+  "tags": [
+    "caption latency",
+    "dhh",
+    "deaf and hard of hearing",
+    "closed captions",
+    "assets 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Thompson et al., ASSETS '26",
+  "paperUrl": "https://arxiv.org/abs/2609.11408",
+  "datasetUrl": "https://github.com/Gallaudet-University/assets2026-cc",
+  "doi": "10.1145/3797867.3829032",
+  "citation": "@inproceedings{Thompson_2026,\n  series = {ASSETS '26},\n  title = {Are Caption Metrics Broken? Latency, Deaf and Hard of Hearing User Ratings, and Cross-Technology Bias},\n  url = {http://dx.doi.org/10.1145/3797867.3829032},\n  doi = {10.1145/3797867.3829032},\n  booktitle = {Proceedings of the 28th International ACM SIGACCESS Conference on Computers and Accessibility},\n  publisher = {ACM},\n  author = {Thompson, Bernard and Waller, James and Calderon Torres, Luz Fanny and Ming, Lu and Arroyo Chavez, Mariana and Conway, Dante and Kushalnagar, Raja and Vogler, Christian},\n  year = {2026},\n  month = oct,\n  pages = {1--22}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

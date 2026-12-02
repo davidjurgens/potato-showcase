@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Are Caption Metrics Broken? Latency, Deaf and Hard of Hearing User Ratings, and Cross-Technology Bias
+# Thompson, Waller, Calderon Torres and 5 co-authors (8 in Crossref), ASSETS '26 (Proceedings of the 28th International ACM SIGACCESS Conference on Computers and Accessibility), pp. 1-22.
+# DOI: https://doi.org/10.1145/3797867.3829032 (Crossref; the ACM page answers 403 to scripts). Open copy: arXiv 10.48550/arXiv.2609.11408.
+# Data: https://github.com/Gallaudet-University/assets2026-cc (data/ CC BY 4.0, src/ MIT). The broadcast clips are not distributed.
+# Protocol (paper sections 3.1, 3.2): 216 validated DHH participants each saw 16 clips, four per condition of a 2x2 design (TV or ASR
+# captions, each with or without delay). After each video they answered two questions on a 7-point Likert scale: "How would you rate
+# the quality of captions" and "How much of the content of the videos did you understand?". Questions were also offered in ASL.
+# Adaptations: the paper's ASL versions of the questions are outside this config. The stimulus is one 41-second excerpt of a CC BY 4.0
+# Wikimedia Commons workshop recording ("Wikidata Workshop - Theoretical part - Maastricht University - 15 October 2024.webm",
+# Olaf Janssen, https://commons.wikimedia.org/wiki/File:Wikidata_Workshop_-_Theoretical_part_-_Maastricht_University_-_15_October_2024.webm),
+# with the English human-made caption track from the file page burned into the picture. Four versions differ only in caption delay
+# (0, 2, 5 and 9 seconds behind the speech), made by shifting every caption cue. The TV-versus-ASR factor of the paper is not
+# reproduced, because the captions are one human-made track, and the delays are this design's own values and not the paper's. The
+# clips are not from the study, and the ratings collected here are for practising the tool only. Delayed versions end before the
+# last caption has been shown. See media/LICENSE-media.txt for the modification record.
+# Endpoint wording of the 7-point scale is not quoted in the paper text read, so the end labels are neutral.
+
+annotation_task_name: "Caption quality and understanding"
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+instance_display:
+  fields:
+    - key: video_url
+      type: video
+      label: "Captioned clip"
+      display_options:
+        max_width: 720
+        controls: true
+
+annotation_instructions: |
+  Watch the clip with its captions, then answer both questions on the 7-point scale. Rate the captions you saw, including how well
+  they kept up with the speaker.
+
+annotation_schemes:
+  - annotation_type: likert
+    name: caption_quality
+    description: "How would you rate the quality of captions?"
+    size: 7
+    min_label: "Lowest"
+    max_label: "Highest"
+    label_requirement:
+      required: true
+
+  - annotation_type: likert
+    name: understanding
+    description: "How much of the content of the videos did you understand?"
+    size: 7
+    min_label: "Least"
+    max_label: "Most"
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+  users: []
