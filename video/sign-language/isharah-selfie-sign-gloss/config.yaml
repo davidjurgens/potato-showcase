@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Isharah-Selfie: gloss sequence and sentence for one-handed Saudi Sign Language clips (arXiv 2026)
+#
+# Paper:   Hasanaath et al., "Isharah-Selfie: Continuous Sign Language Recognition Dataset for One-handed
+#          Signing", arXiv preprint (the NeurIPS 2026 site lists a poster at
+#          https://neurips.cc/virtual/2026/poster/139100), https://arxiv.org/abs/2610.33200, doi 10.48550/arXiv.2610.33200
+# Data:    https://isharah-selfie.github.io/ (the page states no licence; the paper conclusion says the dataset "will be
+#          released exclusively for non-commercial research use under a signed usage agreement", so no real clips
+#          can be redistributed; the paper itself is CC BY 4.0)
+# Protocol (arXiv paper section 3.3): "The dataset was annotated by two sign language experts at two
+#          linguistic levels: the sign level through gloss sequences and the natural language level
+#          through Arabic sentences." Verification: each segmented sentence "was checked against its
+#          intended reference sentence to ensure consistency in sign order and semantic content", and
+#          deviations ("signers changed the order of signs, repeated certain gestures, or produced modified
+#          variants of the reference sentence") "were flagged for re-recording or re-verification".
+#          Samples were re-recorded when the upper body or hands were not fully in frame.
+# Adaptations: the paper gives no gloss guideline or label inventory in the text read, so the gloss
+#          field is free text with comma-separated glosses, which is this design's convention. The
+#          framing question is written from the section 3.3 description. The paper's comparison of each
+#          clip with an intended reference sentence is left out, because the sample clips have no
+#          reference sentence. The sentence field is described as spoken-language meaning and takes
+#          Arabic or any other language. The six clips are excerpts of CC0 Ghanaian Sign Language videos
+#          from Wikimedia Commons (see media/LICENSE-media.txt), not Saudi Sign Language and not
+#          Isharah-Selfie. No Arabic or Saudi sign language video with an open license was found.
+
+annotation_task_name: "Isharah-Selfie gloss annotation"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: video_url
+      type: video
+      label: "Signed sentence"
+      display_options:
+        controls: true
+        max_width: 360
+    - key: source_title
+      type: text
+      label: "Video title on Commons"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: framing_check
+    description: "Are the signer's upper body and both hands fully visible in the clip?"
+    labels:
+      - "Yes"
+      - "No, flag for re-recording"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: gloss_sequence
+    description: "Gloss sequence: write each sign as a gloss, in the order signed, separated by commas."
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: spoken_sentence
+    description: "Sentence: write the spoken-language meaning of the signed content. Arabic is the language of the original dataset, and any language works here."
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Annotate at two levels, the signs as glosses and the meaning as a spoken-language sentence. Flag
+  a clip where the upper body or the hands are not fully in frame, so that it can be re-recorded.

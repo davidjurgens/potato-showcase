@@ -1,0 +1,68 @@
+{
+  "title": "Isharah-Selfie Sign Language Gloss Annotation",
+  "description": "Write a gloss sequence and a spoken-language sentence for a signed video clip with the video display and text schemes. Clips are CC0 Ghanaian Sign Language.",
+  "overview": [
+    "Isharah-Selfie is a dataset of Saudi Sign Language recorded with front-facing smartphone cameras, from Hasanaath, Aljubran, Alyami, Khan, and Luqman. Signers hold the phone in one hand, so all signing is one-handed. The project page lists 8,997 sentence-level clips, 1,493 unique sentences, and 16 signers. The paper is an arXiv preprint, and the NeurIPS 2026 site lists a poster for it.",
+    "Two sign language experts annotated each clip at two levels, the sign level through gloss sequences and the natural language level through Arabic sentences. Each segmented sentence was also checked against its intended reference sentence for sign order and meaning, and deviating clips were flagged for re-recording or re-verification. Clips were re-recorded when the upper body or hands were not fully in frame.",
+    "This design shows each clip with the video display and asks a framing question, a free-text gloss sequence, and a free-text sentence. The paper gives no gloss guideline in the text, so the comma-separated gloss format is this design's convention. The comparison with a reference sentence is left out, because the sample clips have none. The dataset is released only under a signed usage agreement, so the six clips are real, CC0 excerpts of Ghanaian Sign Language videos from Wikimedia Commons. No open Arabic or Saudi sign language video was found. The sentence field accepts Arabic and any other language, and no model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Sentence-level clips",
+      "value": "8,997"
+    },
+    {
+      "label": "Unique sentences",
+      "value": "1,493"
+    },
+    {
+      "label": "Signers",
+      "value": "16"
+    },
+    {
+      "label": "Annotation levels",
+      "value": "2 (gloss sequence and Arabic sentence)"
+    },
+    {
+      "label": "Items in this design",
+      "value": "6 (CC0 Ghanaian Sign Language clips)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Sign Language",
+    "Accessibility",
+    "Computer Vision"
+  ],
+  "useCase": [
+    "Gloss Annotation",
+    "Continuous Sign Language Recognition",
+    "Translation"
+  ],
+  "tags": [
+    "isharah-selfie",
+    "saudi sign language",
+    "gloss",
+    "sign language",
+    "video",
+    "arabic"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Hasanaath et al., arXiv 2026",
+  "paperUrl": "https://arxiv.org/abs/2610.33200",
+  "datasetUrl": "https://isharah-selfie.github.io/",
+  "doi": "10.48550/arXiv.2610.33200",
+  "citation": "@misc{hasanaath2026isharahselfie,\n  doi = {10.48550/ARXIV.2610.33200},\n  url = {https://arxiv.org/abs/2610.33200},\n  author = {Hasanaath, Ahmed Abul and Aljubran, Murtadha and Alyami, Sarah and Khan, Muhammad Haris and Luqman, Hamzah},\n  keywords = {Artificial Intelligence (cs.AI), FOS: Computer and information sciences},\n  title = {Isharah-Selfie: Continuous Sign Language Recognition Dataset for One-handed Signing},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
