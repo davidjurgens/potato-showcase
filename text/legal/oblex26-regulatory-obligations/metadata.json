@@ -1,0 +1,60 @@
+{
+  "title": "OblEx26 Obligations in Anti-Money Laundering Regulations",
+  "description": "Highlight each obligation's parts in anti-money laundering rules and group them into events, using span and event_annotation. Passages are illustrative.",
+  "overview": [
+    "OblEx26 is a benchmark for extracting structured obligations from anti-money laundering regulations across several jurisdictions, published by Philip Moore, Giovanni Bandi, Tim Luka Horstmann, Russell Moore, Robert H. Wardrop, and Paula Buttery at the Natural Legal Language Processing Workshop 2026. Two legal experts, regulatory analysts at the Regulatory Genome Project at Cambridge Judge Business School, annotated the benchmark, and the project's executive director reviewed their work. They highlighted spans in PDFs with the free tool Zotero and tied related spans together with a shared identifier such as ob1 or ob2.",
+    "The design reproduces that protocol with six component types (Holder, Type, Beneficiary, Antecedent, Consequent, and Source) as a span scheme and an event_annotation scheme that groups the spans into obligation objects. The paper's Source component is named Source / Legal Channel, and the design shortens it to Source. The Type span, the deontic modality, is the event trigger, since the paper's Table 3 reports a Type in 99.05% of obligations. An obligation with no Type span therefore cannot be created here.",
+    "Every argument role takes several spans, as the paper allows several spans of one category in an obligation, so the Holder of one obligation can be written in two clauses. The Type span is the trigger, so one obligation holds one Type span. That option needs Potato 2.15.0 or later. The ten passages were written for this design in the style of anti-money laundering rules, because the OblEx26 repository states no license."
+  ],
+  "datasetStats": [
+    {
+      "label": "Component types",
+      "value": "6"
+    },
+    {
+      "label": "Obligations with a Type span (paper Table 3)",
+      "value": "99.05%"
+    },
+    {
+      "label": "Sample passages in this design",
+      "value": "10 illustrative passages"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "span",
+    "event_annotation"
+  ],
+  "domain": [
+    "Law",
+    "Regulatory Compliance",
+    "Anti-Money Laundering"
+  ],
+  "useCase": [
+    "Obligation Extraction",
+    "Event Annotation",
+    "Span Annotation"
+  ],
+  "tags": [
+    "oblex26",
+    "obligation extraction",
+    "anti-money laundering",
+    "regulation",
+    "deontic",
+    "nllp"
+  ],
+  "complexity": "advanced",
+  "paperReference": "Moore et al., NLLP 2026",
+  "paperUrl": "https://aclanthology.org/2026.nllp-1.4/",
+  "datasetUrl": "https://github.com/pjm56/oblex26",
+  "doi": "10.18653/2026.nllp-1.4",
+  "citation": "@inproceedings{moore-etal-2026-oblex26,\n    title = \"{O}bl{E}x26: A Multi-Jurisdictional Benchmark for Structured Obligation Extraction from Anti-Money Laundering Regulations\",\n    author = \"Moore, Philip  and\n      Bandi, Giovanni  and\n      Horstmann, Tim Luka  and\n      Moore, Russell  and\n      Wardrop, Robert H.  and\n      Buttery, Paula\",\n    editor = \"Aletras, Nikolaos  and\n      Chalkidis, Ilias  and\n      Barrett, Leslie  and\n      Goanț{\\u{a}}, C{\\u{a}}t{\\u{a}}lina  and\n      Preoțiuc-Pietro, Daniel  and\n      Spanakis, Gerasimos  and\n      Xu, Shanshan\",\n    booktitle = \"Proceedings of the Natural Legal Language Processing Workshop 2026\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.nllp-1.4/\",\n    doi = \"10.18653/2026.nllp-1.4\",\n    pages = \"14--28\",\n    ISBN = \"979-8-89176-494-1\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
