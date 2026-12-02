@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# TutorTrace: A Dataset and Taxonomy for Classifying Learner Behavioral States during AI-Assisted Programming Education
+# Barron, Tang, Dwisantika, Kim, Smith, Cui and Chen, UIST '26 (Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology), pp. 1-19.
+# DOI: https://doi.org/10.1145/3830398.3830712 (Crossref). Open copy: https://doi.org/10.48550/arXiv.2608.26184
+# Data: https://github.com/divadbaroon/TutorTrace_dataset_and_benchmark (no LICENSE file on the repo page; the repo's croissant.json names CC BY 4.0).
+# The release holds telemetry, CSV features and labels, not session replays, so no TutorTrace data is shipped.
+# Protocol (paper section 4): four "domain-expert annotators, each with teaching and research experience in CS education"
+# "independently coded replays of learner sessions and met weekly to reconcile disagreements". Annotators put behavioral segment
+# boundaries on a timeline (mean boundary discrepancy 2.3 s, section 4.2). Taxonomy (Table 3): Implementing "Writing new code";
+# Debugging "Fixing an error"; Testing "Executing tests" (inserted automatically, not annotated by hand); Thinking-Task "Reading the
+# task"; Thinking-Code "Reviewing code"; Thinking-Error "Reading an error"; Thinking-Pre-query "Formulating query"; Thinking-Response
+# "Reading AI reply"; Seeking Help "Typing query to AI"; Idle "No activity"; Off-Topic "Unrelated activity"; Unknown "Cannot classify".
+# Adaptations: Testing is left out because the paper inserts it automatically. Learner session replays are not public, so the sample
+# items are one CC0 screen recording from Wikimedia Commons ("A box game written in Python.ogv", user Gotocan, CC0) reused for
+# three item ids. The recording is not a TutorTrace session and the labels are for practising the tool only.
+# Media: media/box_game.mp4 is an H.264 MP4 transcoded from the Ogg Theora original (which Safari cannot play) with the audio
+# track dropped; see media/LICENSE-media.txt. Local clips are served at /media/<file>.
+
+annotation_task_name: "Learner behavioral states"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+media_directory: media
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+instance_display:
+  fields:
+    - key: task
+      type: text
+      label: Session
+
+annotation_instructions: |
+  Watch the recorded programming session and cut it into consecutive behavioral segments with [ and ] and Enter. Give
+  every segment the one state that describes what the learner is doing. Use Unknown when you cannot classify a stretch.
+
+annotation_schemes:
+  - annotation_type: video_annotation
+    name: behavioral_states
+    description: "Mark each behavioral segment with its start and end, then choose its state."
+    source_field: video_url
+    mode: segment
+    min_segments: 1
+    labels:
+      - name: Implementing
+        tooltip: "Writing new code"
+      - name: Debugging
+        tooltip: "Fixing an error"
+      - name: Thinking, Task
+        tooltip: "Reading the task"
+      - name: Thinking, Code
+        tooltip: "Reviewing code"
+      - name: Thinking, Error
+        tooltip: "Reading an error"
+      - name: Thinking, Pre-query
+        tooltip: "Formulating query"
+      - name: Thinking, Response
+        tooltip: "Reading AI reply"
+      - name: Seeking Help
+        tooltip: "Typing query to AI"
+      - name: Idle
+        tooltip: "No activity"
+      - name: Off-Topic
+        tooltip: "Unrelated activity"
+      - name: Unknown
+        tooltip: "Cannot classify"
+    timeline_height: 70
+    zoom_enabled: true
+    playback_rate_control: true
+    frame_stepping: true
+    show_timecode: true
+
+user_config:
+  allow_all_users: true
+  users: []

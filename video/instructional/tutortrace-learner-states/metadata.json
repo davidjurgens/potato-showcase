@@ -1,0 +1,62 @@
+{
+  "title": "TutorTrace Learner Behavioral States in Programming Sessions",
+  "description": "Segment a screen recording into learner behavioral states with video_annotation, after TutorTrace. The sample is one CC0 recording, so items are illustrative.",
+  "overview": [
+    "TutorTrace is a dataset and taxonomy of learner behavioral states during AI-assisted programming education. Barron, Tang, Dwisantika, Kim, Smith, Cui, and Chen presented it at UIST '26. The public release holds telemetry, features, and labels, and holds no session replays.",
+    "In the protocol, four domain-expert annotators with teaching and research experience in CS education independently coded replays of learner sessions and met weekly to reconcile disagreements. The annotators were experts, not crowd workers. The design reproduces the coding step with a video_annotation scheme in segment mode, where each segment takes one of the taxonomy states from Table 3. The Testing state is left out because the paper inserts it automatically. The paper reports a mean boundary discrepancy of 2.3 seconds between coders, which the design neither checks nor enforces.",
+    "The sample is one 62-second screen recording of a Python box game from Wikimedia Commons (CC0, user Gotocan), reused for three items. The recording is not a TutorTrace session, so every item is illustrative. The source file is Ogg Theora, which Safari cannot play, so the design ships an H.264 MP4 transcoded from it with the audio dropped. No model_training block is included, because no registered Potato trainer consumes a video_annotation segment scheme."
+  ],
+  "datasetStats": [
+    {
+      "label": "Expert annotators",
+      "value": "4 (CS-education researchers and teachers)"
+    },
+    {
+      "label": "Behavioral states annotated by hand",
+      "value": "11 (Testing is inserted automatically)"
+    },
+    {
+      "label": "Mean boundary discrepancy",
+      "value": "2.3 seconds"
+    },
+    {
+      "label": "Items in this design",
+      "value": "3 (one CC0 recording, illustrative)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "video_annotation"
+  ],
+  "domain": [
+    "Computer Science Education",
+    "Human-Computer Interaction",
+    "Learning Analytics"
+  ],
+  "useCase": [
+    "Behavioral Coding",
+    "Temporal Segmentation",
+    "Screen Recording Analysis"
+  ],
+  "tags": [
+    "tutortrace",
+    "learner behavior",
+    "programming education",
+    "screen recording",
+    "uist 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Barron et al., UIST '26",
+  "paperUrl": "https://arxiv.org/abs/2608.26184",
+  "datasetUrl": "https://github.com/divadbaroon/TutorTrace_dataset_and_benchmark",
+  "doi": "10.1145/3830398.3830712",
+  "citation": "@inproceedings{Barron_2026,\n  series = {UIST '26},\n  title = {TutorTrace: A Dataset and Taxonomy for Classifying Learner Behavioral States during AI-Assisted Programming Education},\n  url = {http://dx.doi.org/10.1145/3830398.3830712},\n  doi = {10.1145/3830398.3830712},\n  booktitle = {Proceedings of the 39th Annual ACM Symposium on User Interface Software and Technology},\n  publisher = {ACM},\n  author = {Barron, David and Tang, Xiaohang and Dwisantika, Rezky and Kim, Minsun and Smith, David H. and Cui, Jiaming and Chen, Yan},\n  year = {2026},\n  month = nov,\n  pages = {1--19}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
