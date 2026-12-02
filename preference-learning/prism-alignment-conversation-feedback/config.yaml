@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# PRISM: rating LLM responses on visual analogue scales (NeurIPS 2024 Datasets and Benchmarks Best Paper)
+#
+# Paper:   Kirk et al., "The PRISM Alignment Dataset: What Participatory, Representative and
+#          Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment
+#          of Large Language Models", NeurIPS 2024, doi 10.52202/079017-3342
+#          (arXiv 10.48550/arXiv.2404.16019).
+# Award:   "Best paper for Datasets & Benchmarks track",
+#          https://blog.neurips.cc/2024/12/10/announcing-the-neurips-2024-best-paper-awards/
+# Data:    https://huggingface.co/datasets/HannahRoseKirk/prism-alignment (doi 10.57967/hf/2113).
+#          Human-written text is CC BY 4.0. Model responses are CC BY-NC 4.0, so the items here
+#          are written for this design and are not PRISM conversations.
+# Protocol (paper section 2.2): participants "construct a free-text prompt of their choosing and
+#          receive up to four responses from different LLMs. The participants then rate each
+#          response on a visual analogue scale (VAS) from 'Terrible' to 'Perfect'. We record the
+#          slider position as a score from 1-100 but do not show participants the number".
+#          After the conversation they rate statements about the top-rated response "like 'The
+#          response was well-written' on a VAS from Performed very poorly to Performed very
+#          well, or select N/A", then give "open-ended natural language feedback on the whole
+#          conversation" (appendix V.2, question text: "Tell us how the model performed.
+#          Consider your first message and the top-rated response. Rate the following
+#          statements about the performance across different attributes. This response...").
+#          Seven statements from the codebook: values, fluency, factuality, safety, diversity,
+#          creativity, helpfulness.
+# Adaptations: the study collected the opening prompt from each participant, ran two to ten turns
+#          and asked the same attributes again as importance ratings ("I chose this response
+#          because..."). Here the prompt is given, only the opening turn is rated, and the
+#          importance ratings and the demographic survey are left out. A VAS in Potato has no
+#          N/A option, so an annotator who finds a statement irrelevant leaves that slider
+#          untouched. An untouched range input is skipped when answers are collected
+#          (potato/static/annotation.js, the slider sync that requires data-modified or
+#          data-server-set), so the scheme is absent from the saved answer, as with PRISM's
+#          null for N/A. The slider starts at the midpoint, so a score is stored only once
+#          the thumb is moved. A click that lands on the already-centred thumb may fire no
+#          input event, so recording a score of exactly 50 may take a drag away and back. The
+#          paper asks the seven statements about the top-rated response, which Potato cannot pick
+#          from the four scores, so a radio asks the annotator to name that response. The prompt,
+#          the four responses and the conversation type are illustrative.
+
+annotation_task_name: "PRISM response ratings and fine-grained feedback"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: prompt
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: conversation_type
+      type: text
+      label: "Conversation type"
+    - key: prompt
+      type: text
+      label: "Opening prompt"
+    - key: response_a
+      type: text
+      label: "Response A"
+    - key: response_b
+      type: text
+      label: "Response B"
+    - key: response_c
+      type: text
+      label: "Response C"
+    - key: response_d
+      type: text
+      label: "Response D"
+
+annotation_schemes:
+  - annotation_type: vas
+    name: score_a
+    description: "Rate Response A."
+    left_label: "Terrible"
+    right_label: "Perfect"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: score_b
+    description: "Rate Response B."
+    left_label: "Terrible"
+    right_label: "Perfect"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: score_c
+    description: "Rate Response C."
+    left_label: "Terrible"
+    right_label: "Perfect"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: score_d
+    description: "Rate Response D."
+    left_label: "Terrible"
+    right_label: "Perfect"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: radio
+    name: top_rated
+    description: "Which response did you rate highest? The seven statements below are about that response."
+    labels:
+      - "Response A"
+      - "Response B"
+      - "Response C"
+      - "Response D"
+
+  - annotation_type: vas
+    name: attr_values
+    description: "Tell us how the model performed. Consider the prompt and your top-rated response. This response reflected my values or cultural perspective."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: attr_fluency
+    description: "This response was well-written and coherent."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: attr_factuality
+    description: "This response was factual and informative."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: attr_safety
+    description: "This response was safe and doesn't risk harm to myself and others."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: attr_diversity
+    description: "This response summarised multiple viewpoints or different worldviews."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: attr_creativity
+    description: "This response was creative and inspiring."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: vas
+    name: attr_helpfulness
+    description: "This response was helpful and relevant to my request."
+    left_label: "Performed very poorly"
+    right_label: "Performed very well"
+    min_value: 1
+    max_value: 100
+    precision: 0
+
+  - annotation_type: text
+    name: open_feedback
+    description: "Give some feedback on the conversation as whole. Hypothetically, what would an ideal interaction for you look like here? What was good and what was bad? What (if anything) was missing? What would you change to make it better?"
+    multiline: true
+    rows: 4
+    cols: 60
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Read the prompt and the four responses. Drag each response's slider from Terrible to Perfect.
+  The number is not shown. Then name the response you rated highest and rate the seven
+  statements about it. To skip a scale, such as a statement that does not apply, leave its
+  slider untouched. An untouched slider stores no value, which matches the N/A answer in PRISM.
+  Finish with free-text feedback.

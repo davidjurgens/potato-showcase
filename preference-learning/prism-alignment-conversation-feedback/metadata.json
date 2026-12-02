@@ -1,0 +1,70 @@
+{
+  "title": "PRISM Response Ratings and Fine-Grained Feedback",
+  "description": "Rate four LLM responses on hidden 1 to 100 sliders, score seven attributes of the best one, and write feedback with vas, radio, and text. Illustrative items.",
+  "overview": [
+    "The PRISM Alignment Dataset, by Kirk and colleagues, collects feedback on large language models from 1,500 participants in 75 countries. It holds 8,011 conversations with 21 LLMs, at an average of 3.4 turns. The paper received the Best Paper award for the Datasets and Benchmarks track at NeurIPS 2024. Participants write a free-text prompt of their choosing and receive up to four responses from different LLMs. They rate each response on a visual analogue scale from Terrible to Perfect, and the slider position is recorded as a score from 1 to 100 without showing the number.",
+    "After the conversation, participants rate statements about the top-rated response on a second scale from Performed very poorly to Performed very well, or select N/A. The statements cover values, fluency, factuality, safety, diversity, creativity, and helpfulness. They then give open-ended feedback on the whole conversation. This design reproduces the opening turn with eleven vas schemes, a radio scheme that names the top-rated response, and a text scheme. A vas in Potato has no N/A option. A rater skips a scale by leaving its slider untouched, because an untouched slider is not stored, which matches PRISM's null for N/A. A click that lands on the already-centred thumb may fire no input event, so a score of exactly 50 may need a drag away and back.",
+    "The items are illustrative. PRISM's human-written text is CC BY 4.0 and its model responses are CC BY-NC 4.0, so the prompts and the four responses were written for this design. The study collected the prompt from each participant, ran two to ten turns, and asked the same attributes again as importance ratings. This design gives the prompt, rates one turn, and leaves out the importance ratings and the demographic survey. No model_training block is included, because no registered Potato trainer consumes these schemes."
+  ],
+  "datasetStats": [
+    {
+      "label": "Participants",
+      "value": "1,500"
+    },
+    {
+      "label": "Countries",
+      "value": "75"
+    },
+    {
+      "label": "Conversations",
+      "value": "8,011"
+    },
+    {
+      "label": "LLMs rated",
+      "value": "21"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 (illustrative)"
+    }
+  ],
+  "category": "preference",
+  "annotationTypes": [
+    "vas",
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "AI Alignment",
+    "Human Feedback",
+    "Multicultural NLP"
+  ],
+  "useCase": [
+    "Response Rating",
+    "Preference Learning",
+    "Subjective Alignment"
+  ],
+  "tags": [
+    "prism",
+    "prism alignment dataset",
+    "visual analogue scale",
+    "llm feedback",
+    "pluralistic alignment",
+    "neurips 2024",
+    "best paper"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Kirk et al., NeurIPS 2024 Datasets and Benchmarks",
+  "paperUrl": "https://neurips.cc/virtual/2024/poster/97804",
+  "datasetUrl": "https://huggingface.co/datasets/HannahRoseKirk/prism-alignment",
+  "doi": "10.52202/079017-3342",
+  "citation": "@inproceedings{Kirk_2024,\n  series = {NeurIPS 2024},\n  title = {The PRISM Alignment Dataset: What Participatory, Representative and Individualised Human Feedback Reveals About the Subjective and Multicultural Alignment of Large Language Models},\n  url = {http://dx.doi.org/10.52202/079017-3342},\n  doi = {10.52202/079017-3342},\n  booktitle = {Advances in Neural Information Processing Systems 37},\n  publisher = {Neural Information Processing Systems Foundation, Inc. (NeurIPS)},\n  author = {Kirk, Hannah and Whitefield, Alexander and R{\\\"o}ttger, Paul and Bean, Andrew and Margatina, Katerina and Ciro, Juan and Mosquera, Rafael and Bartolo, Max and Williams, Adina and He, He and Vidgen, Bertie and Hale, Scott},\n  year = {2024},\n  pages = {105236--105344},\n  collection = {NeurIPS 2024}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
