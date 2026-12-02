@@ -1,0 +1,58 @@
+{
+  "title": "DrawEduMath Students' Hand-Drawn Math Images",
+  "description": "Describe a student's hand-drawn math response and answer teacher questions on errors and strategy, with image display and text schemes. Drawings are synthetic.",
+  "overview": [
+    "DrawEduMath is a benchmark of students' hand-drawn math responses with teacher annotations, by Sami Baral, Li Lucy, Ryan Knight, Alice Ng, Luca Soldaini, Neil Heffernan, and Kyle Lo. The paper appeared at NAACL 2025 and won an Outstanding Paper award. The dataset has 2,030 student images that belong to ASSISTments, and the Hugging Face card lists a CC BY-NC 4.0 license.",
+    "In round one of the protocol, teachers describe each image as thoroughly as possible so that another teacher could recreate it without viewing it, and answer two yes-no questions about blur and personally identifiable information. In round two, teachers answer in full sentences what errors the student makes and what strategy the student uses, and may add image-specific questions and answers. The design shows the problem and the image with an instance display and collects the answers with radio and text schemes. The paper's separate question-writing pass, with up to five questions per problem, is left out, and the single optional question and answer is a compressed stand-in. The images are simple drawings generated for this design and released as CC0, and the problems are invented. None of the images is student work."
+  ],
+  "datasetStats": [
+    {
+      "label": "Student images in the dataset",
+      "value": "2,030"
+    },
+    {
+      "label": "Teacher questions in the protocol",
+      "value": "2 yes-no checks, a description, errors, strategy, and optional extra questions"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "8 synthetic drawings"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Education",
+    "Mathematics",
+    "Vision Language Models"
+  ],
+  "useCase": [
+    "Image Description",
+    "Teacher Annotation",
+    "Student Work Review"
+  ],
+  "tags": [
+    "drawedumath",
+    "student work",
+    "math education",
+    "hand-drawn",
+    "naacl 2025"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Baral et al., NAACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.naacl-long.352/",
+  "datasetUrl": "https://huggingface.co/datasets/allenai/DrawEduMath",
+  "doi": "10.18653/v1/2025.naacl-long.352",
+  "citation": "@inproceedings{baral-etal-2025-drawedumath,\n    title = \"{D}raw{E}du{M}ath: Evaluating Vision Language Models with Expert-Annotated Students' Hand-Drawn Math Images\",\n    author = \"Baral, Sami  and\n      Lucy, Li  and\n      Knight, Ryan  and\n      Ng, Alice  and\n      Soldaini, Luca  and\n      Heffernan, Neil  and\n      Lo, Kyle\",\n    editor = \"Chiruzzo, Luis  and\n      Ritter, Alan  and\n      Wang, Lu\",\n    booktitle = \"Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)\",\n    month = apr,\n    year = \"2025\",\n    address = \"Albuquerque, New Mexico\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.naacl-long.352/\",\n    doi = \"10.18653/v1/2025.naacl-long.352\",\n    pages = \"6902--6920\",\n    ISBN = \"979-8-89176-189-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

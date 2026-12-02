@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# DrawEduMath: teachers describe and question students' hand-drawn math (NAACL 2025 Outstanding Paper)
+#
+# Paper:   Baral et al., "DrawEduMath: Evaluating Vision Language Models with Expert-Annotated
+#          Students' Hand-Drawn Math Images", NAACL 2025, doi 10.18653/v1/2025.naacl-long.352
+# Data:    https://huggingface.co/datasets/allenai/DrawEduMath (cc-by-nc-4.0 on the Hugging Face
+#          card), project site drawedumath.org. The 2,030 student images belong to ASSISTments, so
+#          none are redistributed here.
+# Protocol (paper section 3 and Appendix A): round one, "describe an image as thoroughly as possible
+#          so that another teacher could recreate it without viewing it", plus two yes-no questions,
+#          "Is the Student Response too blurry or unreadable?" and "Does the Student Response include
+#          sensitive or personally identifiable information?". Round two, teachers answer "in full
+#          sentences" about each response, "What errors does the student make in their response?" and
+#          "What strategy does the student use to solve the problem?", and may add "two image-specific
+#          questions and answers".
+# Adaptations: the paper's teachers recorded or typed their description, here it is typed. The round
+#          two question-writing step (up to five questions per problem) is a separate pass and is left
+#          out. Each answer asks teachers to restate the question, as the paper's instructions do. The
+#          eight images are simple drawings generated for this design (CC0), with invented problems,
+#          not student work.
+
+annotation_task_name: "DrawEduMath student work"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: problem
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: problem
+      type: text
+      label: "Problem"
+    - key: image
+      type: image
+      label: "Student response"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: too_blurry
+    description: "Is the student response too blurry or unreadable?"
+    labels:
+      - "Yes"
+      - "No"
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: has_pii
+    description: "Does the student response include sensitive or personally identifiable information?"
+    labels:
+      - "Yes"
+      - "No"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: description
+    description: "Describe the student response as thoroughly as possible, so that another teacher could recreate it without viewing it."
+    multiline: true
+    rows: 5
+    cols: 60
+
+  - annotation_type: text
+    name: errors_answer
+    description: "What errors does the student make in their response? Answer in a full sentence that restates the question."
+    multiline: true
+    rows: 2
+    cols: 60
+
+  - annotation_type: text
+    name: strategy_answer
+    description: "What strategy does the student use to solve the problem? Answer in a full sentence that restates the question."
+    multiline: true
+    rows: 2
+    cols: 60
+
+  - annotation_type: text
+    name: extra_question
+    description: "Optional. Write one question about this image that you would ask when examining the response."
+    multiline: false
+
+  - annotation_type: text
+    name: extra_answer
+    description: "Optional. Answer your question in a full sentence that restates it."
+    multiline: true
+    rows: 2
+    cols: 60
+
+annotation_instructions: |
+  Look at the problem and the student's drawing. Describe what the student drew and wrote, including
+  labels, shading and numbers, without judging it. Then answer the two standard questions and, if you
+  wish, add one question of your own. Words and numbers in the image, lines and shapes, mathematical
+  concepts, the student's approach and common errors are all fair topics for a question.
