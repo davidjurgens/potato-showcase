@@ -1,0 +1,63 @@
+{
+  "title": "Actor's Challenge Prosody Audition",
+  "description": "Record a target phrase in an assigned context with record_audio, as in a prosody game's Auditioner role. Items are illustrative and no recordings ship.",
+  "overview": [
+    "Actor's Challenge is a game for collecting emotional and prosodic speech, described by Sepanta, Zamparelli, and Brutti at Interspeech 2026. In the Auditioner role, participants read a randomly assigned context or stage cue and record a target phrase accordingly. They may re-record and review the performance before submitting it. Each phrase appears in two to four contexts. In the Casting Director role, participants listen to other players' recordings, match each one to its intended context, rate it from 1 to 5, and flag recordings with technical problems.",
+    "This design reproduces the Auditioner role only. Each item shows one of the paper's two example phrases, \"It's a cappuccino\" and \"Kevin isn't drinking because he is unhappy\", with a context written for this design, and the annotator records the phrase with record_audio. The paper says the anonymized recordings will be released under CC BY-SA 4.0 and links no dataset yet, so no recording or item is copied and the contexts are illustrative. Potato does not switch one participant between the two roles, award points, or keep a leaderboard, and the seven emotion classes of the paper are not asked for.",
+    "The Casting Director role can be run as a second task. The command potato recordings export copies the recordings into another task's directory and writes one item per recording, and that task can use a radio scheme over the contexts, a likert scale from 1 to 5, and a flag question. Recordings are personal data, stored per participant and played back only to that participant and to admins, so the consent text must say that voices are recorded. The microphone works on https pages and on localhost only, and the design needs Potato 2.15.0 or later."
+  ],
+  "datasetStats": [
+    {
+      "label": "Target phrases in this design",
+      "value": "2 (the paper's examples)"
+    },
+    {
+      "label": "Contexts per phrase in the paper",
+      "value": "2 to 4"
+    },
+    {
+      "label": "Items in this design",
+      "value": "8 (illustrative, no recordings)"
+    },
+    {
+      "label": "Recording length in this design",
+      "value": "0.5 to 15 seconds"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "record_audio"
+  ],
+  "domain": [
+    "Speech",
+    "Emotional Prosody",
+    "Speech Elicitation"
+  ],
+  "useCase": [
+    "Speech Elicitation",
+    "Prosody Data Collection",
+    "Game-Based Annotation"
+  ],
+  "tags": [
+    "actor's challenge",
+    "record audio",
+    "prosody",
+    "speech elicitation",
+    "interspeech 2026",
+    "requires potato 2.15.0"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Sepanta et al., Interspeech 2026",
+  "paperUrl": "https://www.isca-archive.org/interspeech_2026/sepanta26_interspeech.html",
+  "datasetUrl": "https://www.actorschallenge.eu",
+  "doi": "10.21437/Interspeech.2026-2459",
+  "citation": "@inproceedings{Sepanta_2026, series={interspeech_2026}, title={From Game-Based Annotation to Representation Probing: Cross-Validated Prosodic Speech and Privacy Implications}, url={http://dx.doi.org/10.21437/Interspeech.2026-2459}, DOI={10.21437/interspeech.2026-2459}, booktitle={Interspeech 2026}, publisher={ISCA}, author={Sepanta, Sia Vosh and Zamparelli, Roberto and Brutti, Alessio}, year={2026}, month=Sept, pages={4438–4442}, collection={interspeech_2026} }",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

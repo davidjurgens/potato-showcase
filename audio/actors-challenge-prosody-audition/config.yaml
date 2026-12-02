@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Actor's Challenge: players record a target phrase in an assigned context (Interspeech 2026)
+# Requires Potato 2.15.0 or later (record_audio).
+#
+# Paper:   Sepanta, Zamparelli and Brutti, "From Game-Based Annotation to Representation Probing:
+#          Cross-Validated Prosodic Speech and Privacy Implications", Interspeech 2026, pp. 4438-4442,
+#          doi 10.21437/Interspeech.2026-2459
+#          https://www.isca-archive.org/interspeech_2026/sepanta26_interspeech.html
+# Data:    the paper says the anonymized recordings "will be released under a Creative Commons
+#          Attribution-ShareAlike 4.0 license" and gives www.actorschallenge.eu for the game. No dataset
+#          link appears on the ISCA page. No recording is used here, and the phrases are the two examples
+#          the paper names ("It's a cappuccino" and "Kevin isn't drinking because he is unhappy") with
+#          contexts written for this design, one of them paraphrasing the paper's cappuccino scenario.
+# Protocol (paper section 2.1): "In the Auditioner role, participants read a randomly assigned context or
+#          stage cue and record the target phrase accordingly. They may re-record and review their
+#          performance until satisfied before submitting it. Each phrase appears in two to four
+#          different contexts." In the Casting Director role, participants "listen to recordings produced
+#          by other players and attempt to match each utterance to its intended context", then "rate the
+#          performance on a 1-5 Likert scale, assessing its quality and naturalness", and flag recordings
+#          with "technical issues, incorrect wording, inappropriate content, or cues that make the task
+#          trivial".
+# Adaptations: this design is the Auditioner role. The Casting Director role is a second task that
+#          reads the recordings that `potato recordings export CONFIG --to DIR` writes to DIR/recordings.jsonl
+#          (radio over the contexts, likert 1-5, and flags). Potato does not switch one participant
+#          between the roles, award points or keep a leaderboard. The paper's seven emotion classes
+#          come from the intended contexts and are not asked for here. Recordings are personal data, so
+#          the consent text must say that voices are recorded.
+annotation_task_name: "Actor's Challenge audition"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+annotation_schemes:
+  - annotation_type: record_audio
+    name: production
+    description: "Record the phrase as you would say it in this context. You can listen back and record again before moving on."
+    max_seconds: 15
+    min_seconds: 0.5
+    allow_rerecord: true
+    label_requirement:
+      required: true
+
+annotation_instructions: |
+  Read the context, then record the phrase so that a listener could tell which situation you had in
+  mind. Your voice is recorded and stored under the study's output folder. Only you and the study
+  administrators can play it back.
