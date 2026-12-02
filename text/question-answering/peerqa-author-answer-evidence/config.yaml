@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# PeerQA: paper authors answer reviewers' questions about their own paper (NAACL 2025 Outstanding Paper)
+#
+# Paper:   Baumgartner, Briscoe and Gurevych, "PeerQA: A Scientific Question Answering Dataset from
+#          Peer Reviews", NAACL 2025, doi 10.18653/v1/2025.naacl-long.22
+# Data:    https://github.com/UKPLab/peerqa and https://huggingface.co/datasets/UKPLab/PeerQA
+#          (all questions and answers CC-BY-NC-SA 4.0 per paper section 3.1, so the items here are
+#          invented illustrations and are not copied from it).
+# Protocol (paper section 3.1 and Appendix K.2): "The annotation task comprises 4 steps: First, authors
+#          can provide feedback on a question, e.g., to remove or update it. Second, the authors
+#          highlight any text in the PDF of the final paper that is relevant to answering the
+#          question, which we refer to as Answer Evidence. Third, the authors provide free-form text
+#          that directly answers the question. Alternatively, questions can also be flagged as
+#          unanswerable." The interface offers "1.2 Question Feedback", "2.1 Answer Evidence",
+#          "2.2 Answer Free Text" and "3.1" unanswerable, with a "No Answer Reason Free Text".
+#
+# Adaptations: the paper has only an "unanswerable" flag (section 3.1) and a No Answer Reason text
+#          box (Appendix K.2). The explicit "Answerable" label and the radio scheme are written for
+#          this design. The paper's annotators are the authors of each paper, so a faithful run needs
+#          those authors. The original interface highlights text in the camera-ready PDF. This design shows
+#          the paper passage as text and highlights spans in it. Several spans can be added, as in
+#          the original. Contacting authors by email and the guideline video are study design.
+
+annotation_task_name: "PeerQA author answers with evidence"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: paper_text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: question
+      type: text
+      label: "Reviewer question"
+    - key: paper_text
+      type: text
+      label: "Your paper (final version)"
+      span_target: true
+
+annotation_schemes:
+  - annotation_type: text
+    name: question_feedback
+    description: "1.2 Question Feedback. Should the question be removed or changed? Leave empty if it is fine."
+    multiline: true
+    rows: 2
+    cols: 60
+
+  - annotation_type: span
+    name: answer_evidence
+    description: "2.1 Answer Evidence. Highlight every passage of the paper that helps answer the question."
+    labels:
+      - name: "Answer Evidence"
+        tooltip: "Text in the final paper that is relevant to answering the question"
+
+  - annotation_type: text
+    name: answer_free_text
+    description: "2.2 Answer Free Text. Write an answer that directly addresses the question."
+    multiline: true
+    rows: 4
+    cols: 60
+
+  - annotation_type: radio
+    name: answerability
+    description: "3.1 Can the question be answered from the final paper?"
+    labels:
+      - "Answerable"
+      - "Unanswerable"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: no_answer_reason
+    description: "No Answer Reason Free Text. If unanswerable, say why (for example, the answer was only given in the rebuttal)."
+    multiline: true
+    rows: 2
+    cols: 60
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  The question was written by a reviewer of an earlier version of your paper. Answer it from the
+  final version. Highlight the evidence first, then write the answer in your own words. Mark the
+  question unanswerable only if the final paper does not contain the answer.

@@ -1,0 +1,59 @@
+{
+  "title": "PeerQA Author Answers with Evidence Passages",
+  "description": "Answer a reviewer's question on a paper with highlighted evidence and a written answer, or mark it unanswerable. Items are illustrative.",
+  "overview": [
+    "PeerQA is a scientific question answering dataset built from peer reviews, by Tim Baumgartner, Ted Briscoe, and Iryna Gurevych. The paper appeared at NAACL 2025 and won an Outstanding Paper award. Questions come from reviews of a paper, and the authors of that paper answer them against the final version.",
+    "The paper's annotation task has four steps. Authors give feedback on a question, highlight the answer evidence in the final paper, write a free-form answer, or flag the question as unanswerable with a reason. The design reproduces the steps with a feedback text box, a span scheme over the paper text, an answer text box, an answerability radio, and a reason text box. The paper has only an unanswerable flag, so the explicit Answerable label is written for this design. The original interface highlights text in the PDF, and the design highlights spans in plain text. The paper's annotators are the authors of each paper, so a faithful run needs those authors. The questions and passages are illustrative and were written for the design, because the dataset questions and answers carry a CC BY-NC-SA 4.0 license."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotation steps",
+      "value": "4 (question feedback, answer evidence, free-text answer, unanswerable flag)"
+    },
+    {
+      "label": "Dataset license",
+      "value": "CC BY-NC-SA 4.0 for questions and answers"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative questions with short passages"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "text",
+    "span",
+    "radio"
+  ],
+  "domain": [
+    "Scientific Question Answering",
+    "Peer Review",
+    "Scholarly Documents"
+  ],
+  "useCase": [
+    "Answer Evidence Highlighting",
+    "Free-Text Answers",
+    "Answerability Judgment"
+  ],
+  "tags": [
+    "peerqa",
+    "peer review",
+    "scientific qa",
+    "evidence",
+    "naacl 2025"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Baumgartner et al., NAACL 2025",
+  "paperUrl": "https://aclanthology.org/2025.naacl-long.22/",
+  "datasetUrl": "https://huggingface.co/datasets/UKPLab/PeerQA",
+  "doi": "10.18653/v1/2025.naacl-long.22",
+  "citation": "@inproceedings{baumgartner-etal-2025-peerqa,\n    title = \"{P}eer{QA}: A Scientific Question Answering Dataset from Peer Reviews\",\n    author = {Baumg{\\\"a}rtner, Tim  and\n      Briscoe, Ted  and\n      Gurevych, Iryna},\n    editor = \"Chiruzzo, Luis  and\n      Ritter, Alan  and\n      Wang, Lu\",\n    booktitle = \"Proceedings of the 2025 Conference of the Nations of the {A}mericas Chapter of the {A}ssociation for {C}omputational {L}inguistics: Human Language Technologies (Volume 1: Long Papers)\",\n    month = apr,\n    year = \"2025\",\n    address = \"Albuquerque, New Mexico\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.naacl-long.22/\",\n    doi = \"10.18653/v1/2025.naacl-long.22\",\n    pages = \"508--544\",\n    ISBN = \"979-8-89176-189-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

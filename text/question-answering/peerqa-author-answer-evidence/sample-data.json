@@ -1,0 +1,12 @@
+[
+  {"id": "pq_001", "question": "Which datasets were used to evaluate the retriever?", "paper_text": "We evaluate the retriever on two benchmarks, NewsQA and a held-out split of our own forum corpus. Both are described in Section 3. Training uses only the forum corpus."},
+  {"id": "pq_002", "question": "How many annotators labeled each example?", "paper_text": "Each example was labeled by three annotators recruited through a university mailing list. Disagreements were resolved by majority vote, and ties by a fourth annotator."},
+  {"id": "pq_003", "question": "Does the method work without the pretraining stage?", "paper_text": "Table 4 reports an ablation that removes the pretraining stage. Accuracy drops from 81.2 to 74.9, and the drop is larger on rare classes."},
+  {"id": "pq_004", "question": "What is the computational cost of training?", "paper_text": "Training takes about nine hours on a single GPU. Inference runs at 40 examples per second with a batch size of 32."},
+  {"id": "pq_005", "question": "Are the results statistically significant?", "paper_text": "All numbers are means over five random seeds. We report standard deviations in the appendix but do not run significance tests."},
+  {"id": "pq_006", "question": "Why was the learning rate set to 3e-4?", "paper_text": "We trained with a learning rate of 3e-4 and a linear warmup over the first 500 steps."},
+  {"id": "pq_007", "question": "Is the code publicly available?", "paper_text": "Code and trained models are released under the MIT license at the project repository linked on the first page."},
+  {"id": "pq_008", "question": "How does the approach handle out-of-vocabulary words?", "paper_text": "Words are split into subword units with a vocabulary of 32,000 pieces, so no input token is ever out of vocabulary."},
+  {"id": "pq_009", "question": "Did you compare against human performance?", "paper_text": "Two authors answered a random sample of 100 test questions without access to the retrieved passages, reaching 88% accuracy."},
+  {"id": "pq_010", "question": "What languages does the dataset cover?", "paper_text": "The corpus contains English reviews only. We leave other languages to future work."}
+]
