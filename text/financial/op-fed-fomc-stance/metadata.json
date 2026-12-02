@@ -1,0 +1,61 @@
+{
+  "title": "Op-Fed Opinion and Stance on FOMC Transcripts",
+  "description": "Label FOMC transcript sentences through five hierarchical stages using radio schemes gated by display logic. Sentences are illustrative.",
+  "overview": [
+    "Op-Fed is a set of opinion, stance, and monetary policy annotations on transcripts of Federal Open Market Committee meetings, built with active learning by Alisa Kanganis and Katherine A. Keith. The paper appeared in Findings of ACL 2026, and the dataset card on Hugging Face lists a CC BY 4.0 license. Annotators work through five stages in order. The stages cover opinion, monetary policy, the context needed for the monetary policy label, stance toward the hypothesis \"We should tighten monetary policy.\", and the context needed for the stance label. Later stages are completed only when the preceding stage received a positive label.",
+    "The design enforces the hierarchy with display logic on five radio schemes. The stance stage uses the paper's four labels, entails, contradicts, neutral, and ambiguous, shown here as Entailment, Contradiction, Neutral, and Ambiguous. Question wording is paraphrased from the paper's stage descriptions, because the annotator codebook named in the appendix is not in the dataset repository. Context labels are shortened. The sentences and transcript context are illustrative and were written for the design. None are dataset rows."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotation stages",
+      "value": "5 hierarchical stages"
+    },
+    {
+      "label": "Stance labels",
+      "value": "4 (entails, contradicts, neutral, ambiguous)"
+    },
+    {
+      "label": "Stance hypothesis",
+      "value": "\"We should tighten monetary policy.\""
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative sentences"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Finance",
+    "Economics",
+    "Political Text"
+  ],
+  "useCase": [
+    "Stance Detection",
+    "Hierarchical Annotation"
+  ],
+  "tags": [
+    "op-fed",
+    "fomc",
+    "monetary policy",
+    "stance detection",
+    "opinion",
+    "acl 2026"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Kanganis and Keith, Findings of ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.findings-acl.32/",
+  "datasetUrl": "https://huggingface.co/datasets/kakeith406/op-fed",
+  "doi": "10.18653/v1/2026.findings-acl.32",
+  "citation": "@inproceedings{kanganis-keith-2026-op,\n    title = \"Op-Fed: Opinion, Stance, and Monetary Policy Annotations on {FOMC} Transcripts Using Active Learning\",\n    author = \"Kanganis, Alisa  and\n      Keith, Katherine A.\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2026\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.findings-acl.32/\",\n    doi = \"10.18653/v1/2026.findings-acl.32\",\n    pages = \"676--699\",\n    ISBN = \"979-8-89176-395-1\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Op-Fed: opinion, monetary policy and stance annotation on FOMC transcript sentences
+#   Paper: Kanganis and Keith, Findings of ACL 2026, pages 676-699 (https://aclanthology.org/2026.findings-acl.32/)
+#   Dataset: https://huggingface.co/datasets/kakeith406/op-fed (CC BY 4.0 per the dataset card, HTTP 200); code https://github.com/kakeith/op-fed (MIT, per its LICENSE file)
+# Protocol (paper section 3.2, "Five-Stage Hierarchical Schema"): annotators "proceed hierarchically through the following five stages"
+#   1. Opinion: "yes, no, and ambiguous".
+#   2. Monetary Policy (MP): "yes, no, and ambiguous", only if an opinion is present.
+#   3. MP Context: "sentence, utterance, -5 sentences (previous five sentences), and -200 tokens (previous two hundred tokens...)".
+#   4. StanceNLI: "entails, contradicts, is neutral, or is ambiguous" against the hypothesis "We should tighten monetary policy."
+#   5. StanceNLI Context: same four labels as stage 3.
+#   "Each instance was labeled beginning at Stage 1 (opinion), with later stages completed only if the relevant preceding stage received a positive label."
+# Unresolved: question wording is paraphrased from the section 3.2 stage descriptions. The paper's Appendix H says the annotator codebook is
+#   released with the repository, but the repository (README, code, data) holds no codebook file, so the original wording could not be quoted.
+#   the stage 4 tooltips are paraphrases of section 3.2 ("A contradiction label would capture a stance toward loosening monetary policy").
+#   Context labels are shortened ("-5 sentences" becomes "Previous 5 sentences", "-200 tokens" becomes "Previous 200+ tokens").
+# Adaptations: the hierarchy is enforced with display_logic. The paper selected sentences by active learning; this design shows
+#   ten illustrative sentences written for the design (the FOMC transcripts themselves are public, the sample rows are not dataset rows).
+annotation_task_name: Op-Fed FOMC Stance Annotation
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+annotation_codebook_url: ''
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: sentence
+user_config:
+  allow_all_users: true
+  users: []
+alert_time_each_instance: 10000000
+instance_display:
+  layout:
+    direction: vertical
+    gap: 16px
+  fields:
+    - key: context
+      type: text
+      label: "Preceding transcript (speaker turns, oldest first)"
+      display_options:
+        collapsible: true
+    - key: sentence
+      type: text
+      label: "Target sentence"
+annotation_schemes:
+  - annotation_type: radio
+    name: opinion
+    description: "Stage 1, Opinion. Does the speaker express an opinion (a subjective perspective, recommendation, or position) toward any subject?"
+    labels:
+      - name: "Yes"
+      - name: "No"
+      - name: "Ambiguous"
+  - annotation_type: radio
+    name: monetary_policy
+    description: "Stage 2, Monetary Policy. Does the sentence refer to monetary policy tools or actions (for example the federal funds rate or the money supply)?"
+    labels:
+      - name: "Yes"
+      - name: "No"
+      - name: "Ambiguous"
+    display_logic:
+      show_when:
+        - schema: opinion
+          operator: equals
+          value: "Yes"
+  - annotation_type: radio
+    name: mp_context
+    description: "Stage 3, MP Context. How much context do you need to decide the monetary policy label?"
+    labels:
+      - name: "Sentence"
+      - name: "Utterance"
+      - name: "Previous 5 sentences"
+      - name: "Previous 200+ tokens"
+    display_logic:
+      show_when:
+        - schema: monetary_policy
+          operator: equals
+          value: "Yes"
+  - annotation_type: radio
+    name: stance_nli
+    description: "Stage 4, StanceNLI. Taking the sentence as the premise, how does it relate to the hypothesis \"We should tighten monetary policy.\"?"
+    labels:
+      - name: "Entailment"
+        tooltip: "Supports tightening monetary policy"
+      - name: "Contradiction"
+        tooltip: "Supports loosening monetary policy"
+      - name: "Neutral"
+      - name: "Ambiguous"
+    display_logic:
+      show_when:
+        - schema: monetary_policy
+          operator: equals
+          value: "Yes"
+  - annotation_type: radio
+    name: stance_context
+    description: "Stage 5, StanceNLI Context. How much context do you need to decide the stance label?"
+    labels:
+      - name: "Sentence"
+      - name: "Utterance"
+      - name: "Previous 5 sentences"
+      - name: "Previous 200+ tokens"
+    display_logic:
+      show_when:
+        - schema: monetary_policy
+          operator: equals
+          value: "Yes"
+annotation_instructions: |
+  Work through the stages in order. Later stages appear only when the earlier answer calls for them.
+site_dir: default
