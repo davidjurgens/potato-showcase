@@ -1,0 +1,31 @@
+{
+  "title": "PetEVAL Veterinary Health Record Annotation",
+  "description": "Mark identifiers and diseases in veterinary consult notes and choose ICD-11 chapters with span and multiselect schemes. Notes are illustrative.",
+  "overview": [
+    "PetEVAL is a benchmark of free-text veterinary electronic health records from the SAVSNET network of UK first-opinion practices, built by Sean Farrell, Alan Radford, Noura Al Moubayed and Peter-John Noble and presented at the BioNLP 2025 workshop. Two expert veterinary clinicians double-annotated 1,000 test records for syndromic classification, with a Cohen's kappa of 0.722.",
+    "The benchmark has three tasks over the same note. Anonymization marks names, places, organizations, dates and unique identifiers, disease extraction marks each named condition that is not negated, and syndromic classification assigns ICD-11 chapters. This design runs the three in one pass with two span schemes and one multiselect. The paper describes the identifier tags in two ways, with PER and MISC as unique identifiers in the main text but NAME and a broader MISC in the prompt appendix, and the design follows the identifier definition.",
+    "The dataset on Hugging Face is gated and tagged HIPAA, so no record is copied. The ten notes are illustrative, with invented names, places and numbers. The multiselect lists the 19 chapters of the paper's Table 2 plus None."
+  ],
+  "datasetStats": [
+    {"label": "Records", "value": "17,600 from SAVSNET practices"},
+    {"label": "Tasks", "value": "3 (anonymization, syndromic classification, disease extraction)"},
+    {"label": "Agreement", "value": "Cohen's kappa 0.722 on 1,000 test records"},
+    {"label": "Sample items in this design", "value": "10 illustrative notes"}
+  ],
+  "category": "text",
+  "annotationTypes": ["span", "multiselect"],
+  "domain": ["Veterinary Medicine", "Clinical NLP"],
+  "useCase": ["De-identification", "Disease Extraction", "Syndromic Surveillance"],
+  "tags": ["peteval", "veterinary", "electronic health records", "ICD-11", "savsnet", "bionlp 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Farrell et al., BioNLP 2025",
+  "paperUrl": "https://aclanthology.org/2025.bionlp-1.29/",
+  "datasetUrl": "https://huggingface.co/datasets/SAVSNET/PetEVAL",
+  "doi": "10.18653/v1/2025.bionlp-1.29",
+  "citation": "@inproceedings{farrell-etal-2025-peteval,\n    title = \"{P}et{EVAL}: A veterinary free text electronic health records benchmark\",\n    author = \"Farrell, Sean  and\n      Radford, Alan  and\n      Al Moubayed, Noura  and\n      Noble, Peter-John\",\n    editor = \"Demner-Fushman, Dina  and\n      Ananiadou, Sophia  and\n      Miwa, Makoto  and\n      Tsujii, Junichi\",\n    booktitle = \"Proceedings of the 24th Workshop on Biomedical Language Processing\",\n    month = aug,\n    year = \"2025\",\n    address = \"Viena, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.bionlp-1.29/\",\n    doi = \"10.18653/v1/2025.bionlp-1.29\",\n    pages = \"341--353\",\n    ISBN = \"979-8-89176-275-6\"\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

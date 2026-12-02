@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# PetEVAL: veterinary electronic health records
+#
+# Paper: Farrell, Radford, Al Moubayed and Noble (2025), "PetEVAL: A veterinary free text electronic
+#   health records benchmark", Proceedings of the 24th Workshop on Biomedical Language Processing
+#   (BioNLP 2025), pp. 341-353. DOI 10.18653/v1/2025.bionlp-1.29
+#   https://aclanthology.org/2025.bionlp-1.29/
+# Dataset: https://huggingface.co/datasets/SAVSNET/PetEVAL (gated: users agree to share contact details;
+#   17,600 records from the SAVSNET network of UK first-opinion practices). Because the data is gated,
+#   the ten notes in sample-data.json are illustrative notes written for this design, with invented
+#   names, places and numbers. They are not PetEVAL records.
+#
+# Protocol (paper Sections 3.2 and 4.1), three tasks over the same free-text record:
+#  Task 1, anonymization: "The dataset is labelled with NER entities and spans applied to pseudo-anonymised
+#   contextual placeholders", with identifiers mapped to "'LOC' (cities, towns, countries), 'PER'
+#   (pet/owner/vet names), 'TIME' (specific dates/times), 'ORG' (veterinary practices, rescue shelters,
+#   labs, groomers), and 'MISC' (unique identifiers like microchips, insurance codes, contact information)".
+#   The prompt appendix names the person tag NAME. Here the five tags are NAME, LOC, ORG, TIME and MISC.
+#  Task 2, syndromic classification: multi-label ICD-11 chapter labels. "Assign at least one ICD-11 chapter
+#   name that best represents the condition(s) described. If no condition is present then return 'None'."
+#  Task 3, disease extraction: "any named condition mentioned in a record was annotated as a diagnosis
+#   unless explicitly negated", including confirmed and differential diagnoses, syndromic descriptions
+#   and pathogens, linked to its span. Symptoms, treatments and general findings are not extracted.
+#   Two expert veterinary clinicians double-annotated 1,000 test records for Task 2 (Cohen's kappa 0.722).
+#
+# Adaptations:
+#  - The three tasks run in one pass on one note. The authors ran them as separate benchmark tasks and
+#    pre-labeled Task 2 with PetBERT-ICD. There is no pre-annotation here.
+#  - Table 2 of the paper lists 19 ICD-11 chapters although the text says 20 chapter codes were selected.
+#    The multiselect carries the 19 listed.
+#  - The paper's own tag descriptions disagree. Section 3.2.1 and 4.1.1 describe MISC as unique identifiers and
+#    the person tag as PER; the Task 1 prompt in Appendix 10.1 calls the tag NAME and lists animal names,
+#    medications and procedures under MISC. The identifier definition is used here.
+#  - Annotators: the manual review was done by the dataset team, and two expert veterinary clinicians
+#    double-annotated 1,000 test records (Section 5.2). The Hugging Face card gives Apache-2.0 but the data
+#    is gated and flagged HIPAA, so no record is copied.
+#  - Models and baselines in the paper (BERT, PetBERT, LLaMA 3.1 8B) are not part of the design.
+annotation_task_name: "PetEVAL veterinary EHR"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 2
+annotation_instructions: |
+  Read the consultation note and do three things.
+  First, mark every piece of identifying information with its tag so the note can be anonymized: names of pets, owners and vets (NAME), places (LOC), practices, hospitals, shelters and labs (ORG), specific dates and times (TIME), and unique identifiers such as microchip numbers, insurance codes and phone numbers (MISC).
+  Second, mark every named disease or condition that is mentioned and not explicitly negated. Include differential diagnoses and pathogens. Leave symptoms, treatments and general findings unmarked.
+  Third, choose every ICD-11 chapter that fits the conditions in the note. Choose None if the note has no condition.
+annotation_schemes:
+  - annotation_type: span
+    name: identifiers
+    description: "Task 1, anonymization: mark each identifier with its tag."
+    labels:
+      - name: NAME
+        tooltip: "Pet names, owner names, clinician names"
+      - name: LOC
+        tooltip: "Cities, towns, countries, addresses"
+      - name: ORG
+        tooltip: "Veterinary practices, referral hospitals, rescue shelters, laboratories, groomers"
+      - name: TIME
+        tooltip: "Specific dates and times"
+      - name: MISC
+        tooltip: "Microchip numbers, insurance policy numbers, MRCVS codes, passport numbers, phone numbers, email addresses"
+  - annotation_type: span
+    name: diseases
+    description: "Task 3, disease extraction: mark each named disease or condition that is not negated."
+    labels:
+      - name: disease
+        tooltip: "A named condition, confirmed or differential, or a pathogen. Not a symptom, treatment or general finding."
+  - annotation_type: multiselect
+    name: syndromes
+    description: "Task 2, syndromic classification: choose every ICD-11 chapter that fits the conditions described."
+    labels:
+      - None
+      - Certain infectious or parasitic diseases
+      - Neoplasms
+      - Diseases of the blood or blood-forming organs
+      - Diseases of the immune system
+      - Endocrine, nutritional or metabolic diseases
+      - Mental, behavioral or neurodevelopmental disorders
+      - Diseases of the nervous system
+      - Diseases of the visual system
+      - Diseases of the ear or mastoid process
+      - Diseases of the circulatory system
+      - Diseases of the respiratory system
+      - Diseases of the digestive system
+      - Diseases of the skin
+      - Diseases of the musculoskeletal system or connective tissue
+      - Diseases of the genitourinary system
+      - Pregnancy, childbirth or the puerperium
+      - Certain conditions originating in the perinatal period
+      - Developmental anomalies
+      - Injury, poisoning or certain other consequences of external causes
