@@ -1,0 +1,62 @@
+{
+  "title": "LibriTTS-VI Voice Impression Ratings",
+  "description": "Rate a voice on ten bipolar scales from 1 to 7 using a semantic differential scheme. Clips are real LibriSpeech readings that stand in for LibriTTS-VI audio.",
+  "overview": [
+    "LibriTTS-VI, by Junki Ohmura, Yuki Ito, Emiru Tsunoo, Toshiyuki Sekiya, and Toshiyuki Kumakura, is a public corpus of voice impression ratings for controlling the impression of synthesized speech. Four experienced annotators rated 130 utterances on a seven-point scale. The paper appeared at Interspeech 2026, and the annotations and guideline are released under CC BY 4.0.",
+    "Each utterance is rated on ten bipolar scales, namely Low-High pitch, Masculine-Feminine, Clear-Hoarse, Calm-Restless, Powerful-Weak, Young-Aged, Thick-Thin, Firm-Relaxed, Dark-Bright, and Cold-Warm. An eleventh scale, Slow-Fast, comes from ASR word timings and is not rated. The design shows all ten as one semantic_differential scheme with 7 points. Annotators judge the impression of the voice and ignore the speaker's actual gender or age.",
+    "The six clips are real read speech from LibriSpeech dev-clean, which is CC BY 4.0 and made from LibriVox volunteer readings, so the audio is not LibriTTS-R. The guideline's neutral reference audio per scale is not reproduced. Sources are listed in media/LICENSE-media.txt."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotators",
+      "value": "4 experienced annotators"
+    },
+    {
+      "label": "Utterances rated in the paper",
+      "value": "130"
+    },
+    {
+      "label": "Rating scales",
+      "value": "10 bipolar scales, 7 points"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "6 LibriSpeech clips"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "semantic_differential"
+  ],
+  "domain": [
+    "Speech Synthesis",
+    "Speech Perception"
+  ],
+  "useCase": [
+    "Voice Impression Rating",
+    "TTS Control",
+    "Semantic Differential"
+  ],
+  "tags": [
+    "libritts-vi",
+    "voice impression",
+    "tts",
+    "semantic differential",
+    "interspeech2026",
+    "librispeech"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Ohmura et al., Interspeech 2026",
+  "paperUrl": "https://www.isca-archive.org/interspeech_2026/ohmura26_interspeech.html",
+  "datasetUrl": "https://github.com/sony/LibriTTS-VI",
+  "doi": "10.21437/Interspeech.2026-2231",
+  "citation": "@inproceedings{Ohmura_2026, title={LibriTTS-VI: A Public Corpus and Novel Methods for Efficient Voice Impression Control}, DOI={10.21437/interspeech.2026-2231}, booktitle={Interspeech 2026}, publisher={ISCA}, author={Ohmura, Junki and Ito, Yuki and Tsunoo, Emiru and Sekiya, Toshiyuki and Kumakura, Toshiyuki}, year={2026}, month=Sept, pages={1991--1996}}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

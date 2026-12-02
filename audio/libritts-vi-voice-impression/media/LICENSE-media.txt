@@ -1,0 +1,22 @@
+Media sources and licences
+==========================
+
+Dataset:  LibriSpeech (dev-clean), Panayotov, Chen, Povey and Khudanpur,
+          "Librispeech: An ASR corpus based on public domain audio books",
+          ICASSP 2015, DOI 10.1109/ICASSP.2015.7178964.
+Licence:  CC BY 4.0 (license field of https://huggingface.co/datasets/openslr/librispeech_asr,
+          read 2026-12-01). The recordings are LibriVox volunteer readings, which LibriVox
+          dedicates to the public domain.
+Source:   https://huggingface.co/datasets/openslr/librispeech_asr (config clean, split validation).
+Attribution: LibriSpeech corpus, CC BY 4.0, derived from LibriVox public domain recordings.
+Conversion: the original FLAC was converted to 16 kHz mono WAV with ffmpeg and otherwise unchanged,
+          except where a processing note appears below. File names carry the LibriSpeech utterance
+          id (speaker-chapter-utterance).
+
+Files:
+  ls_174-168635-0017.wav
+  ls_2035-147960-0001.wav
+  ls_2277-149896-0002.wav
+  ls_2412-153954-0022.wav
+  ls_2803-161169-0001.wav
+  ls_422-122949-0016.wav

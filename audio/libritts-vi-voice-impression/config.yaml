@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# LibriTTS-VI voice impression ratings (Interspeech 2026)
+#
+# Paper:   Ohmura, Ito, Tsunoo, Sekiya and Kumakura (2026), "LibriTTS-VI: A Public Corpus and Novel
+#          Methods for Efficient Voice Impression Control", Interspeech 2026, pp. 1991-1996.
+#          DOI 10.21437/Interspeech.2026-2231
+#          https://www.isca-archive.org/interspeech_2026/ohmura26_interspeech.html
+# Data:    https://github.com/sony/LibriTTS-VI (annotations and guideline CC BY 4.0 per its README;
+#          the audio is LibriTTS-R, CC BY 4.0).
+# Task:    four experienced annotators rated each utterance on ten bipolar voice impression
+#          scales, 1-7 ("rated the 130 utterances on a seven-point Likert scale").
+# Scales (annotation_guidelines_en.md): Pitch Low-High, Gender Masculine-Feminine, Clarity
+#          Clear-Hoarse, Composure Calm-Restless, Power Powerful-Weak, Perceived age Young-Aged,
+#          Thickness Thick-Thin, Vibrancy Firm-Relaxed, Tone Dark-Bright, Warmth Cold-Warm.
+# Adaptations:
+#   - The paper's eleventh scale (Slow-Fast) is computed from ASR word timings, not rated, so it
+#     is left out as in the original guideline. The guideline's neutral reference audio per scale
+#     is not reproduced.
+#   - The six clips are real speech from LibriSpeech dev-clean (CC BY 4.0, read by LibriVox
+#     volunteers), not LibriTTS-R. Sources are listed in media/LICENSE-media.txt.
+
+annotation_task_name: "LibriTTS-VI voice impression"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+instance_display:
+  fields:
+    - key: audio
+      type: audio
+      label: "Utterance"
+      display_options:
+        controls: true
+
+annotation_schemes:
+  - annotation_type: semantic_differential
+    name: voice_impression
+    description: "Rate the voice on each scale from 1 to 7. Judge the impression of the voice, not the speaker's actual gender or age."
+    scale_points: 7
+    pairs:
+      - ["Low pitched", "High pitched"]
+      - ["Masculine", "Feminine"]
+      - ["Clear", "Hoarse"]
+      - ["Calm", "Restless"]
+      - ["Powerful", "Weak"]
+      - ["Young", "Aged"]
+      - ["Thick", "Thin"]
+      - ["Firm", "Relaxed"]
+      - ["Dark", "Bright"]
+      - ["Cold", "Warm"]
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Listen to the utterance, then rate your first impression of the voice on each of the ten scales.
+  The middle point (4) is a voice of average pitch, power, age and so on.
