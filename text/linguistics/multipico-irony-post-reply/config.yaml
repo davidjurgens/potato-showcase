@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# MultiPICo: is the reply ironic, given the post? (ACL 2024 Outstanding Paper)
+#
+# Paper:   Casola et al., "MultiPICo: Multilingual Perspectivist Irony Corpus", ACL 2024,
+#          doi 10.18653/v1/2024.acl-long.849
+# Data:    https://huggingface.co/datasets/Multilingual-Perspectivist-NLU/MultiPICo (CC BY 4.0, paper footnote 1)
+# Protocol (paper section 3 and Appendix A.1): "The interface mimicked a message conversation, having
+#          the Post as context and asking whether the Reply was Ironic or Not ironic." Annotators were
+#          native speakers on Prolific; instructions: "In this study, we ask the participants to read a
+#          message and a reply, and judge if the reply is ironic." The example task reads "Is the reply
+#          ironic? Ironic or Not ironic".
+# Adaptations: one language shown (English). The corpus keeps every annotator's individual label with
+#          their sociodemographic metadata (about 5 annotations per text); that is a data-export
+#          matter, not a config block, and the per-user output in annotation_output keeps each
+#          annotator's label separate. The items are illustrative, written for this design, not rows
+#          of the corpus, except mp_001, which follows the instruction example in Appendix A.1
+#          (message and reply both quoted from the paper's example; ironic there).
+
+annotation_task_name: "MultiPICo irony in post-reply pairs"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: reply
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: post
+      type: text
+      label: "Message"
+    - key: reply
+      type: text
+      label: "Reply"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: irony
+    description: "Is the reply ironic?"
+    labels:
+      - "Ironic"
+      - "Not ironic"
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Read the message and the reply, and judge whether the reply is ironic. Irony is a figurative
+  language device that conveys the opposite of literal meaning, profiling intentionally a secondary
+  or extended meaning. Annotate the presence of irony as you perceive it.

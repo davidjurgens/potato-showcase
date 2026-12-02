@@ -1,0 +1,63 @@
+{
+  "title": "MultiPICo Irony in Post and Reply Pairs",
+  "description": "Judge whether a reply to a message is ironic with a radio scheme and a two-field pair display. Pairs are illustrative except one example from the paper.",
+  "overview": [
+    "MultiPICo is a multilingual corpus of short conversations in which a reply follows a post, built by Casola, Frenda, Lo, Sezerer, Uva, Basile, Bosco, Pedrani, Rubagotti, Patti, and Bernardi. The paper received an Outstanding Paper award at ACL 2024. The corpus keeps each annotator's own label together with sociodemographic information, so that disagreement about irony can be studied rather than averaged away.",
+    "In the paper, annotators who were native speakers on Prolific saw an interface that mimicked a message conversation, with the post as context, and answered whether the reply was Ironic or Not ironic. The design reproduces that question for English. The Message and Reply fields are shown as two labeled text fields, and the radio scheme requires one answer. Potato writes one output file per annotator, so each person's label stays separate, as the corpus keeps it.",
+    "The dataset is released under CC BY 4.0, but the ten pairs were written for the showcase so that no corpus rows are copied. The first pair follows the example in the paper's Appendix A.1. The design has no model_training block, because it shows labeling only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Annotation question",
+      "value": "Is the reply ironic? Ironic or Not ironic"
+    },
+    {
+      "label": "Annotations per text",
+      "value": "About 5"
+    },
+    {
+      "label": "Annotators",
+      "value": "Native speakers recruited on Prolific"
+    },
+    {
+      "label": "Dataset license",
+      "value": "CC BY 4.0"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "NLP",
+    "Computational Linguistics",
+    "Pragmatics"
+  ],
+  "useCase": [
+    "Irony Detection",
+    "Perspectivist Annotation",
+    "Disagreement Analysis"
+  ],
+  "tags": [
+    "multipico",
+    "irony",
+    "perspectivism",
+    "multilingual",
+    "acl-2024",
+    "outstanding-paper"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Casola et al., ACL 2024",
+  "paperUrl": "https://aclanthology.org/2024.acl-long.849/",
+  "datasetUrl": "https://huggingface.co/datasets/Multilingual-Perspectivist-NLU/MultiPICo",
+  "doi": "10.18653/v1/2024.acl-long.849",
+  "citation": "@inproceedings{casola-etal-2024-multipico,\n    title = \"{M}ulti{PIC}o: Multilingual Perspectivist Irony Corpus\",\n    author = \"Casola, Silvia  and\n      Frenda, Simona  and\n      Lo, Soda Marem  and\n      Sezerer, Erhan  and\n      Uva, Antonio  and\n      Basile, Valerio  and\n      Bosco, Cristina  and\n      Pedrani, Alessandro  and\n      Rubagotti, Chiara  and\n      Patti, Viviana  and\n      Bernardi, Davide\",\n    editor = \"Ku, Lun-Wei  and\n      Martins, Andre  and\n      Srikumar, Vivek\",\n    booktitle = \"Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = aug,\n    year = \"2024\",\n    address = \"Bangkok, Thailand\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.acl-long.849/\",\n    doi = \"10.18653/v1/2024.acl-long.849\",\n    pages = \"16008--16021\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
