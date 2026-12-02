@@ -1,0 +1,12 @@
+SocialNav-SUB sample frames (101_Spot_1_155, 114_Spot_3_507, 123_Spot_0_310, 123_Spot_0_394; frames _0 and _9 of each)
+
+Source:      SocialNav-SUB dataset, https://huggingface.co/datasets/michaelmunje/SocialNav-SUB
+             (prompt images named sample_with_bev_0 and sample_with_bev_9 for each scene).
+Licence:     Dataset card license: mit. The frames come from SCAND (Socially CompliAnt Navigation Dataset),
+             https://doi.org/10.18738/T8/0PRYRH, rights identifier cc0-1.0 (Creative Commons Zero v1.0, read
+             through the DataCite API because the Dataverse page answers 403 to scripts).
+Attribution: Munje et al., "SocialNav-SUB: Benchmarking VLMs for Scene Understanding in Social Robot Navigation",
+             CoRL 2025 (PMLR 305:1120-1143), doi 10.48550/arXiv.2509.08757.
+Changes:     Re-encoded as JPEG at 704 by 1100 px. Each image stacks the camera view above a bird's-eye view
+             with numbered people, as released. No other edits.
+Content:     Real pedestrians seen at a distance or from behind in a public setting. No faces are resolved.

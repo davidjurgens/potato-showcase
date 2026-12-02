@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# SocialNav-SUB: scene-understanding questions about a robot walking through a crowd (CoRL 2025)
+#
+# Paper:   Munje et al., "SocialNav-SUB: Benchmarking VLMs for Scene Understanding in Social Robot Navigation",
+#          CoRL 2025 (PMLR v305), arXiv doi 10.48550/arXiv.2509.08757
+# Data:    https://huggingface.co/datasets/michaelmunje/SocialNav-SUB (card: license mit; project page
+#          https://larg.github.io/socialnav-sub). The frames come from SCAND (doi 10.18738/T8/0PRYRH,
+#          Creative Commons Zero v1.0 per DataCite). The eight images here are the first and last prompt frames
+#          (camera view above, bird's-eye view below, people as numbered circles, goal G, robot R) of four
+#          scenarios, re-encoded as JPEG at 704 by 1100 px.
+# Protocol (paper section 3.4 and appendix 7.4, tables 7-9): "we collected responses from at least five human
+#          participants for each scenario", recruited on Prolific under an IRB-approved protocol (153
+#          participants). Every question is multiple choice. The option lists below are the paper's.
+# Adaptations: the paper words each question with a person placeholder (for example "{PERSON} is ___ the robot")
+#          that is filled with a numbered person. Here each item names one person above the images and the questions
+#          say "the person". The "future" questions of table 9 and the "select all that apply" power-set
+#          conversion are left out. num_annotators_per_item: 5 matches the study's five or more responses per
+#          scenario and keeps each item open until five annotators have answered. /admin/iaa scores only items that
+#          have reached that cap (admin API key required), and it does not report the paper's Probability of
+#          Agreement under that name.
+
+annotation_task_name: "SocialNav-SUB scene questions"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: person
+
+task_dir: .
+num_annotators_per_item: 5
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: person
+      type: text
+      label: "Answer the questions about"
+    - key: first_frame
+      type: image
+      label: "First frame of the 2.5 s clip"
+      display_options:
+        max_width: 560
+        zoomable: true
+        alt_text: "First frame of a robot navigation clip with numbered people, the goal G and the robot R"
+    - key: last_frame
+      type: image
+      label: "Last frame of the clip"
+      display_options:
+        max_width: 560
+        zoomable: true
+        alt_text: "Last frame of the same clip"
+  layout:
+    direction: horizontal
+    gap: 16px
+
+media_directory: media
+
+annotation_schemes:
+  - annotation_type: radio
+    name: person_start_position
+    description: "In the beginning, the person is ___ the robot."
+    labels:
+      - "ahead of"
+      - "to the left of"
+      - "to the right of"
+      - "behind"
+  - annotation_type: radio
+    name: person_end_position
+    description: "At the end, the person is ___ the robot."
+    labels:
+      - "ahead of"
+      - "to the left of"
+      - "to the right of"
+      - "behind"
+  - annotation_type: radio
+    name: goal_start_position
+    description: "In the beginning frame, the goal (G) is ___ of the robot."
+    labels:
+      - "ahead"
+      - "to the left"
+      - "to the right"
+  - annotation_type: radio
+    name: goal_end_position
+    description: "At the end frame, the goal (G) is ___ of the robot."
+    labels:
+      - "ahead"
+      - "to the left"
+      - "to the right"
+  - annotation_type: radio
+    name: end_in_way
+    description: "At the end frame, is the person's position in the way of the robot's path to the goal?"
+    labels:
+      - "yes"
+      - "no"
+  - annotation_type: multiselect
+    name: robot_motion
+    description: "The robot is (select all that apply)."
+    labels:
+      - "moving ahead"
+      - "turning left"
+      - "turning right"
+  - annotation_type: radio
+    name: distance_change
+    description: "At the end, the person ends up ___ the robot compared to the beginning."
+    labels:
+      - "closer to"
+      - "further away from"
+      - "about the same distance to"
+  - annotation_type: radio
+    name: path_in_way
+    description: "Is the person's path in the way of the robot's path to the goal?"
+    labels:
+      - "yes"
+      - "no"
+  - annotation_type: radio
+    name: robot_affected
+    description: "Is the robot's movement affected by the person?"
+    labels:
+      - "yes"
+      - "no"
+  - annotation_type: radio
+    name: robot_action
+    description: "The robot is most likely ___ the person."
+    labels:
+      - "avoiding"
+      - "overtaking"
+      - "not considering"
+      - "following"
+      - "yielding to"
+  - annotation_type: radio
+    name: person_affected
+    description: "Is the person's movement affected by the robot?"
+    labels:
+      - "yes"
+      - "no"
+  - annotation_type: radio
+    name: person_action
+    description: "The person is most likely ___ the robot."
+    labels:
+      - "avoiding"
+      - "overtaking"
+      - "not considering"
+      - "following"
+      - "yielding to"
+
+annotation_instructions: |
+  Each clip is 2.5 seconds long and was sampled at 4 frames per second from a robot driving through a crowd.
+  The robot is R and its goal is G in the bird's-eye view. People carry the numbers drawn on the camera view.
+  Answer every question for the person named above the images.

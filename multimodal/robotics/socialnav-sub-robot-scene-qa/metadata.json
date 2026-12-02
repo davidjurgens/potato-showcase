@@ -1,0 +1,34 @@
+{
+  "title": "SocialNav-SUB Robot Scene Understanding Questions",
+  "description": "Answer 12 multiple-choice scene questions about a person near a navigating robot, with radio and multiselect schemes. The eight frames are real SCAND images.",
+  "overview": [
+    "SocialNav-SUB is a benchmark for vision-language models that must understand the scene around a robot driving through a crowd, from a CoRL 2025 paper by Munje and eight co-authors. Each scenario is a 2.5 second clip sampled at 4 Hz, shown as a camera view stacked above a bird's-eye view with numbered people, a goal G, and the robot R. The frames come from SCAND, a public robot navigation dataset.",
+    "The human baseline came from a Prolific crowd. The paper reports at least five participants per scenario and 153 participants in total under an IRB-approved protocol, and every question is multiple choice. The design reproduces the paper's option lists for 12 questions about one numbered person, covering positions at the start and end of the clip, whether the person is in the robot's way, the robot's motion, and the likely action of the robot and the person. The paper fills a person placeholder in each question, while here each item names one person above the images and the questions say \"the person\". The future-action questions and the paper's conversion of select-all answers into a power set are left out. One annotator is enough to work through the items here.",
+    "The eight sample frames are the first and last prompt images of four SCAND scenarios, shipped in the media folder with the CC0 license of SCAND and the MIT license of the benchmark. The config sets num_annotators_per_item to 5, the paper's minimum, and Potato's /admin/iaa page reports agreement over items that have reached that many annotators, although the page does not compute the paper's Probability of Agreement under that name. No model_training block is set."
+  ],
+  "datasetStats": [
+    { "label": "Human participants", "value": "153 on Prolific" },
+    { "label": "Responses per scenario", "value": "at least 5" },
+    { "label": "Clip length", "value": "2.5 s at 4 Hz, 10 frames" },
+    { "label": "Items in this design", "value": "10 items over 4 real scenarios" }
+  ],
+  "category": "multimodal",
+  "annotationTypes": ["radio", "multiselect"],
+  "domain": ["Robotics", "Social Robot Navigation", "Scene Understanding"],
+  "useCase": ["Visual Question Answering", "Human Baseline Collection", "Benchmark Evaluation"],
+  "tags": ["socialnav-sub", "social navigation", "scand", "corl 2025", "vlm benchmark"],
+  "complexity": "intermediate",
+  "paperReference": "Munje et al., CoRL 2025",
+  "paperUrl": "https://proceedings.mlr.press/v305/munje25a.html",
+  "datasetUrl": "https://huggingface.co/datasets/michaelmunje/SocialNav-SUB",
+  "doi": "10.48550/arXiv.2509.08757",
+  "citation": "@inproceedings{munje2025socialnavsub,\n  title = {SocialNav-SUB: Benchmarking VLMs for Scene Understanding in Social Robot Navigation},\n  author = {Munje, Michael Joseph and Tang, Chen and Liu, Shuijing and Hu, Zichao and Zhu, Yifeng and Cui, Jiaxun and Warnell, Garrett and Biswas, Joydeep and Stone, Peter},\n  booktitle = {Proceedings of The 9th Conference on Robot Learning},\n  pages = {1120--1143},\n  year = {2025},\n  series = {Proceedings of Machine Learning Research},\n  volume = {305},\n  publisher = {PMLR},\n  doi = {10.48550/ARXIV.2509.08757},\n  url = {https://proceedings.mlr.press/v305/munje25a.html}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
