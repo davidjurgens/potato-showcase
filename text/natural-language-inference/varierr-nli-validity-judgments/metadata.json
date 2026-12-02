@@ -1,0 +1,63 @@
+{
+  "title": "VariErr NLI Round 2 Validity Judgments",
+  "description": "Judge whether an explanation makes sense for its NLI label with a radio scheme, beside the item's other explanations. The ten pairs are illustrative.",
+  "overview": [
+    "VariErr NLI is a dataset from Weber-Genzel, Peng, de Marneffe, and Plank that separates annotation errors from legitimate human label variation in natural language inference. The paper is listed under SAC Awards, Resources and Evaluation at ACL 2024. Four annotators labeled 500 MNLI items taken from ChaosNLI.",
+    "The protocol has two rounds. Round 1 is the sibling design varierr-nli-label-explanations, in which annotators choose NLI labels and write an explanation for each. In Round 2, which this design reproduces, the label-explanation pairs are shown anonymously, and the annotator answers yes, no, or I don't know to whether the explanation makes sense for the label. In the paper, each judge sees all pairs for an item and the study collects 7,732 judgments. A label counts as an error only when none of its explanations is validated, which is computed after collection.",
+    "Each page here shows one pair, with the other label-explanation pairs of the item listed as context. The GitHub repository states no license, so the ten pairs were written for the showcase. A deployment could chain the rounds by writing Round 1 output into this design's data file. The design has no model_training block, because it shows labeling only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Items",
+      "value": "500 MNLI items from ChaosNLI"
+    },
+    {
+      "label": "Annotators",
+      "value": "4"
+    },
+    {
+      "label": "Label-explanation pairs",
+      "value": "1,933"
+    },
+    {
+      "label": "Round 2 judgments",
+      "value": "7,732, including 158 I don't know"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "NLP",
+    "Natural Language Inference",
+    "Annotation Quality"
+  ],
+  "useCase": [
+    "Label Variation",
+    "Annotation Error Detection",
+    "Explanation Validation"
+  ],
+  "tags": [
+    "varierr",
+    "nli",
+    "label-variation",
+    "annotation-error",
+    "acl-2024",
+    "sac-award"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Weber-Genzel et al., ACL 2024",
+  "paperUrl": "https://aclanthology.org/2024.acl-long.123/",
+  "datasetUrl": "https://github.com/mainlp/VariErr-NLI",
+  "doi": "10.18653/v1/2024.acl-long.123",
+  "citation": "@inproceedings{weber-genzel-etal-2024-varierr,\n    title = \"{V}ari{E}rr {NLI}: Separating Annotation Error from Human Label Variation\",\n    author = \"Weber-Genzel, Leon  and\n      Peng, Siyao  and\n      De Marneffe, Marie-Catherine  and\n      Plank, Barbara\",\n    editor = \"Ku, Lun-Wei  and\n      Martins, Andre  and\n      Srikumar, Vivek\",\n    booktitle = \"Proceedings of the 62nd Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = aug,\n    year = \"2024\",\n    address = \"Bangkok, Thailand\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2024.acl-long.123/\",\n    doi = \"10.18653/v1/2024.acl-long.123\",\n    pages = \"2256--2269\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

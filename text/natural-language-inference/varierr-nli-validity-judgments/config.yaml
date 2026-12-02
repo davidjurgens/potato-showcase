@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# VariErr NLI, Round 2: does the explanation make sense for the label? (ACL 2024 SAC award, Resources and Evaluation)
+#
+# Paper:   Weber-Genzel, Peng, de Marneffe and Plank, "VariErr NLI: Separating Annotation Error from
+#          Human Label Variation", ACL 2024, doi 10.18653/v1/2024.acl-long.123
+# Data:    https://github.com/mainlp/VariErr-NLI (no licence file or licence field found on the repository)
+# Protocol (paper section 3.2): "For each label-explanation pair, the annotator judges whether the
+#          explanation makes sense for the NLI label, answering 'yes', 'no' or 'IDK' (I don't know)."
+#          The 1,933 pairs from Round 1 are "distributed anonymously to the same four annotators",
+#          and each judge sees "all label-explanation pairs annotated in Round 1" for an item.
+# Multi-stage protocol: this is Round 2. Round 1, in which annotators choose NLI labels and write one
+#          explanation per label, is the sibling design varierr-nli-label-explanations. In the study the
+#          same four annotators do both rounds, with Round 2 pairs shown anonymously. A deployment could
+#          chain the rounds by writing Round 1 output into this design's data file.
+# Adaptations: one pair per item here, with the other explanations of the item listed beside it as
+#          context. Anonymity and the 1,933 pairs are study design. A label counts as an error only
+#          when none of its explanations is self-validated (section 4.3), which is computed after
+#          collection. The items are illustrative pairs and explanations written for this design,
+#          not rows of VariErr.
+# Pairs with the label "I don't know" are dropped before this round (section 3.1), so none appear.
+
+annotation_task_name: "VariErr NLI round 2: validity judgments"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: explanation
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: premise
+      type: text
+      label: "Premise"
+    - key: hypothesis
+      type: text
+      label: "Hypothesis"
+    - key: label
+      type: text
+      label: "NLI label"
+    - key: explanation
+      type: text
+      label: "Explanation"
+    - key: other_pairs
+      type: text
+      label: "Other label-explanation pairs for this item"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: validity
+    description: "Does the explanation make sense for the NLI label?"
+    labels:
+      - "Yes"
+      - "No"
+      - "I don't know"
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Judge each label-explanation pair independently. You do not have to agree with the label. Answer
+  "Yes" when the explanation is a sensible reason for that label on this premise and hypothesis.
