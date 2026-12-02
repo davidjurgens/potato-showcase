@@ -1,0 +1,12 @@
+CAFOSat sample patches (cafosat_001.jpg to cafosat_006.jpg, cafosat_009.jpg, cafosat_010.jpg)
+
+Source:      CAFOSat dataset, https://huggingface.co/datasets/oishee3003/CAFOSat (RGB patches from the CA, FL, ID,
+             LA, and WA archives; the original file for each is named in sample-data.json as "source_file").
+Licence:     CC BY 4.0 (dataset card, license: cc-by-4.0; the arXiv paper is also CC BY 4.0). The imagery is NAIP
+             aerial imagery of the USDA, a US government work.
+Attribution: Hoque, Mandal, Wilson, Swarup, Marathe, and Adiga, "CAFOSat: A Strongly Annotated Dataset for
+             Infrastructure-Aware CAFO Mapping Using High-Resolution Imagery", CVPR 2026 Workshops (EarthVision),
+             doi 10.48550/arXiv.2606.00548.
+Changes:     Original 833 x 833 px GeoTIFF patches resized to 800 px and re-encoded as JPEG. No other edits.
+Note:        The dataset's labels are not shipped. Per the CSV, patch resolution is 0.3 m for seven of these eight
+             patches, while the paper states 0.6 m for the dataset.

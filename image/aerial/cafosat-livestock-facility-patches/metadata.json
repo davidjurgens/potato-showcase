@@ -1,0 +1,34 @@
+{
+  "title": "CAFOSat Livestock Facility Patch Annotation",
+  "description": "Label the facility type and count barns and manure ponds on aerial patches with radio and number schemes. The eight patches are real CAFOSat images.",
+  "overview": [
+    "CAFOSat is a dataset of high-resolution aerial patches centered on concentrated animal feeding operations in the United States, with labels at the facility and the infrastructure level. The paper by Hoque, Mandal, Wilson, Swarup, Marathe, and Adiga appeared at the EarthVision workshop at CVPR 2026. The paper does not say who verified and annotated the patches.",
+    "Each verified patch carries a facility label (Swine, Poultry, Dairy, Beef, Horses, Sheep/Goats, or Negative) and infrastructure annotations, namely the counts of visible barns and manure ponds and the presence or absence of grazing areas and other non-barn structures. The design reproduces those five questions with a radio scheme, two number schemes, and two further radio schemes. The paper also verified each patch first with a binary CAFO or non-CAFO label, and the design folds that step into the Negative option. The question wording is written for this design, because the paper gives no guideline.",
+    "The eight sample patches are real RGB patches from five state archives, shipped under the dataset's CC BY 4.0 license, and their labels are not included. The CSV that comes with the dataset marks five of the eight as verified CAFO, one as Not CAFO, and two without a verification flag. The paper gives 0.6 m per pixel for the dataset, while the CSV records 0.3 m for seven of these eight patches, so the interface states no resolution. No model_training block is set."
+  ],
+  "datasetStats": [
+    { "label": "Facility labels", "value": "7, including Negative" },
+    { "label": "Manually verified patches", "value": "4,513" },
+    { "label": "Infrastructure labels", "value": "barn count, manure pond count, grazing area, other structures" },
+    { "label": "Items in this design", "value": "8 real patches" }
+  ],
+  "category": "image",
+  "annotationTypes": ["radio", "number"],
+  "domain": ["Remote Sensing", "Agriculture", "Livestock Facilities"],
+  "useCase": ["Facility Mapping", "Object Counting", "Patch Verification"],
+  "tags": ["cafosat", "cafo", "naip", "earthvision", "livestock"],
+  "complexity": "beginner",
+  "paperReference": "Hoque et al., CVPR 2026 Workshops (EarthVision)",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026W/EarthVision/html/Hoque_CAFOSat_A_Strongly_Annotated_Dataset_for_Infrastructure-Aware_CAFO_Mapping_Using_CVPRW_2026_paper.html",
+  "datasetUrl": "https://huggingface.co/datasets/oishee3003/CAFOSat",
+  "doi": "10.48550/arXiv.2606.00548",
+  "citation": "@misc{hoque2026cafosat,\n  doi = {10.48550/ARXIV.2606.00548},\n  url = {https://arxiv.org/abs/2606.00548},\n  author = {Hoque, Oishee Bintey and Mandal, Nibir Chandra and Wilson, Mandy L and Swarup, Samarth and Marathe, Madhav and Adiga, Abhijin},\n  title = {CAFOSat: A Strongly Annotated Dataset for Infrastructure-Aware CAFO Mapping Using High-Resolution Imagery},\n  publisher = {arXiv},\n  year = {2026},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

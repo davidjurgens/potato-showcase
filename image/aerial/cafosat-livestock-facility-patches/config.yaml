@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# CAFOSat: livestock facility type and infrastructure counts on aerial patches (EarthVision workshop at CVPR 2026)
+#
+# Paper:   Hoque et al., "CAFOSat: A Strongly Annotated Dataset for Infrastructure-Aware CAFO Mapping Using
+#          High-Resolution Imagery", CVPR 2026 Workshops (EarthVision: Large Scale Computer Vision for Remote Sensing Imagery workshop), arXiv doi 10.48550/arXiv.2606.00548
+# Data:    https://huggingface.co/datasets/oishee3003/CAFOSat (card: license cc-by-4.0) and
+#          https://github.com/oishee-hoque/CAFOSat. The eight patches are NAIP aerial imagery (833 x 833 px) taken from
+#          the dataset's state archives (CA, FL, ID, LA, WA), RGB only, resized to 800 px and re-encoded as JPEG.
+#          The paper gives 0.6 m per pixel for the dataset, but the patch_res column of CAFOSat.csv says 0.3 for
+#          seven of the eight sample patches, so the interface does not state a resolution. Sample patches are not
+#          all verified positives: in the CSV, five carry verified_label "CAFO", one (crop_13_patch_12_dairy_FL,
+#          cafosat_010) carries "Not CAFO", and two (cafosat_004 and _005) have no verification flag. Two further
+#          patches in the original draft (WA, crop_9_patch_9 and crop_11_patch_2) match no row of the CSV and were removed.
+# Protocol (paper section 3 and supplement C): each verified sample carries "a facility-level classification label
+#          (Swine, Poultry, Dairy, Beef, Horses, Sheep/Goats, or Negative)" and "infrastructure-level annotations:
+#          we manually count the number of visible barns and manure ponds, and record the presence or absence of
+#          grazing areas and other non-barn structures." 4,513 patches were manually verified; the supplement's
+#          Figure S2 shows the verification setup.
+# Adaptations: the paper does not give question wording or a guideline, so the questions are written for this design.
+#          The released dataset also has bounding boxes for the inpainted synthetic patches; this design leaves them out.
+#          The paper also verified each patch first with a binary CAFO / non-CAFO label ("manually verified and annotated
+#          using binary labels (CAFO or non-CAFO)"); this design folds that into the "Negative" option. The paper does not say
+#          who the annotators were. Curated negative patches from non-CAFO land are in the dataset but not in the sample.
+
+annotation_task_name: "CAFOSat patch verification"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+  # The file names carry a weak livestock label from the source archive, and several disagree with the
+  # refined category (some "beef" files are poultry), so they stay out of the annotator's page data.
+  private_keys: [source_file]
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: image_url
+      type: image
+      label: "Aerial patch (NAIP imagery)"
+      display_options:
+        max_width: 760
+        zoomable: true
+        alt_text: "Aerial patch centered on a possible concentrated animal feeding operation"
+
+annotation_schemes:
+  - annotation_type: radio
+    name: facility_type
+    description: "Which kind of facility does the patch show?"
+    labels:
+      - Swine
+      - Poultry
+      - Dairy
+      - Beef
+      - Horses
+      - Sheep/Goats
+      - Negative
+
+  - annotation_type: number
+    name: barn_count
+    description: "How many barns are visible?"
+    min_value: 0
+    max_value: 100
+
+  - annotation_type: number
+    name: manure_pond_count
+    description: "How many manure ponds are visible?"
+    min_value: 0
+    max_value: 50
+
+  - annotation_type: radio
+    name: grazing_area
+    description: "Is a grazing area present?"
+    labels:
+      - present
+      - absent
+
+  - annotation_type: radio
+    name: other_structures
+    description: "Are other non-barn structures present?"
+    labels:
+      - present
+      - absent
+
+annotation_instructions: |
+  Each patch is centered on a location from a state inventory of concentrated animal feeding operations (CAFOs).
+  Mark "Negative" when the patch shows no such facility. Count barns and manure ponds one by one.
