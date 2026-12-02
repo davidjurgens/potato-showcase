@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Ego-EXTRA: video-language Egocentric Dataset for EXpert-TRAinee assistance
+# Ragusa, Mazzamuto, Forte, D'Ambra, Fort, Engel, Furnari, and Farinella. WACV 2026, pp. 4438-4450.
+# DOI: 10.1109/wacv61042.2026.00432    arXiv preprint: https://doi.org/10.48550/arXiv.2512.13238
+# Open copy: https://openaccess.thecvf.com/content/WACV2026/html/Ragusa_Ego-EXTRA_video-language_Egocentric_Dataset_for_EXpert-TRAinee_assistance_WACV_2026_paper.html
+# Dataset page: https://fpv-iplab.github.io/Ego-EXTRA/ . The page states no licence and says to contact the research team to request
+# access, so no Ego-EXTRA video or question set is shipped and the design links no download.
+# Licence of the sample items: four CC0 clips from Wikimedia Commons (cats, football training), with eight conversations and question
+# sets written for this design. The clips are not first-person footage and the conversations are illustrative.
+#
+# Protocol (paper section 4, "Step 2" and "Step 3"): question-answer sets are extracted from expert-trainee transcripts by a
+# language model, then validated by people. Step 2 shows "the question, the correct answer, and a set of negative examples"
+# plus the conversation turn with "the two preceding and two following turns"; validators "could indicate if the current QA set
+# is Acceptable, To be Discarded, Transcription Error or Requires Manual Revision". Step 3 shows the video clip in which the
+# trainee asked, and "annotators were asked to select one of the following labels: Grounded, Not Grounded, or Video Contains
+# the Answer". Each QA pair was validated by "five independent workers" in the crowd phase, after "a perfect score on the
+# qualification test".
+#
+# Adaptations: the paper runs Step 2 and Step 3 as two passes in separate dashboards; here both questions sit on one page.
+# Qualification and crowd recruitment are not modelled. Five annotators per item is set with num_annotators_per_item.
+
+annotation_task_name: "Validating expert-trainee QA sets"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+num_annotators_per_item: 5
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 10px
+  fields:
+    - key: video_url
+      type: video
+      label: "Clip in which the question was asked"
+      display_options:
+        max_width: 640
+        controls: true
+    - key: context
+      type: text
+      label: "Conversation (two turns before, the question turn, two turns after)"
+    - key: question
+      type: text
+      label: "Question"
+    - key: correct_answer
+      type: text
+      label: "Correct answer"
+    - key: distractors
+      type: text
+      label: "Negative answers"
+
+annotation_instructions: |
+  First judge the question-answer set against the conversation. Then watch the clip and judge whether the question is
+  grounded in what the video shows.
+
+annotation_schemes:
+  - annotation_type: radio
+    name: qa_validity
+    description: "Is this question-answer set usable as written?"
+    labels:
+      - Acceptable
+      - To be Discarded
+      - Transcription Error
+      - Requires Manual Revision
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: video_grounding
+    description: "Is the question grounded in the video?"
+    labels:
+      - Grounded
+      - Not Grounded
+      - Video Contains the Answer
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+  users: []

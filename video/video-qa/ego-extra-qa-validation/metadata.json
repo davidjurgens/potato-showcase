@@ -1,0 +1,66 @@
+{
+  "title": "Ego-EXTRA Validation of Expert-Trainee QA Sets",
+  "description": "Two radio judgments on question-answer sets from expert-trainee dialogue, after Ego-EXTRA. Clips are CC0 and conversations are illustrative.",
+  "overview": [
+    "Ego-EXTRA is a video-language egocentric dataset for expert-trainee assistance, built by Francesco Ragusa, Michele Mazzamuto, Rosario Forte, Irene D'Ambra, James Fort, Jakob Engel, Antonino Furnari, and Giovanni Maria Farinella and published at WACV 2026. Question-answer sets are extracted from expert-trainee transcripts by a language model, and people then validate the sets.",
+    "In step 2 of the protocol, human validators see the question, the correct answer, a set of negative examples, and the conversation turn with the two preceding and two following turns, and mark the set Acceptable, To be Discarded, Transcription Error, or Requires Manual Revision. In step 3, annotators watch the clip in which the trainee asked and choose Grounded, Not Grounded, or Video Contains the Answer. The crowd phase used five independent workers per question-answer pair after a perfect qualification score. The design puts both questions on one page as two radio schemes, with num_annotators_per_item set to 5, where the paper ran the steps as two passes in separate dashboards. Qualification and crowd recruitment are not modeled.",
+    "Access to Ego-EXTRA runs through a request to the research team, so no dataset video or question set is shipped and the design links no download. The sample clips are four CC0 videos from Wikimedia Commons, and the eight conversations and question sets are written for the demo. The clips are not first-person footage."
+  ],
+  "datasetStats": [
+    {
+      "label": "Human validators",
+      "value": "6"
+    },
+    {
+      "label": "Step 2 labels",
+      "value": "4"
+    },
+    {
+      "label": "Step 3 labels",
+      "value": "3"
+    },
+    {
+      "label": "Workers per question-answer pair in the crowd phase",
+      "value": "5"
+    },
+    {
+      "label": "Sample question-answer sets in this design",
+      "value": "8 (illustrative)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Egocentric Video",
+    "Assistive Systems"
+  ],
+  "useCase": [
+    "Question-Answer Validation",
+    "Video Grounding Check",
+    "Benchmark Construction"
+  ],
+  "tags": [
+    "ego-extra",
+    "egocentric",
+    "expert-trainee",
+    "video qa",
+    "wacv"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Ragusa et al., WACV 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/WACV2026/html/Ragusa_Ego-EXTRA_video-language_Egocentric_Dataset_for_EXpert-TRAinee_assistance_WACV_2026_paper.html",
+  "datasetUrl": "https://fpv-iplab.github.io/Ego-EXTRA/",
+  "doi": "10.1109/wacv61042.2026.00432",
+  "citation": "@inproceedings{Ragusa_2026,\n  title = {Ego-EXTRA: video-language Egocentric Dataset for EXpert-TRAinee assistance},\n  doi = {10.1109/wacv61042.2026.00432},\n  booktitle = {2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},\n  publisher = {IEEE},\n  author = {Ragusa, Francesco and Mazzamuto, Michele and Forte, Rosario and D'Ambra, Irene and Fort, James and Engel, Jakob and Furnari, Antonino and Farinella, Giovanni Maria},\n  year = {2026},\n  month = mar,\n  pages = {4438--4450}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
