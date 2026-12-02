@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (span attributes).
+#
+# QoLAS: quality-of-life aspects in posts about mental disorders
+#
+# Paper: Greschner, Wührl and Klinger (2025), "QoLAS: A Reddit Corpus of Health-Related Quality of Life
+#   Aspects of Mental Disorders", Proceedings of the 24th Workshop on Biomedical Language Processing
+#   (BioNLP 2025), pp. 201-216. DOI 10.18653/v1/2025.bionlp-1.18
+#   https://aclanthology.org/2025.bionlp-1.18/
+# Resource page: https://www.uni-bamberg.de/en/nlproc/resources/qolas/ (a zip with the annotations and a
+#   script that combines them with Reddit data, obtained by contacting the authors; no license is stated).
+#   The corpus does not include post texts, so the eight chunks in sample-data.json are illustrative
+#   posts written for this design.
+#
+# Protocol (paper Section 3.2): annotators label at sentence level, in chunks of up to seven sentences.
+#   "Annotators first decide if it contains a QoL assessment. If yes, the annotator extracts the
+#   relevant sentences and labels the aspects and their sentiment polarities. Annotators can reject
+#   chunks if they find them upsetting." Aspects: "annotators label each instance with one or more of
+#   the QoL aspects described in Table 1": self-image, independence, mood, relationships, daily
+#   activities, physical health, future, support, sense of belonging, validation, and other.
+#   "Annotators label each aspect with its sentiment, i.e., one out of the labels POSITIVE, NEGATIVE,
+#   NEUTRAL or MIXED."
+#
+#   Diagnosis rating (Appendix C, step 3): annotators "decide if you think that the person who wrote the post
+#   is officially (medically) diagnosed with the condition that is displayed. Give a rating from 1-5 (1 means
+#   the person is most likely not diagnosed, and 5 means the person is most likely diagnosed)", with 5 or 1 for
+#   an explicit statement and 3 when there is no justified assumption. The appendix gives "4 or 1" for a strong
+#   intuition without a statement, which reads as a typo for 4 or 2; the radio offers all five values.
+#
+# Adaptations:
+#  - The paper's steps 1 and 2 (discard an upsetting post, then decide whether it mentions a QoL aspect) are one
+#    radio scheme here, with the reject option as its third label.
+#  - The authors worked in a Google Sheets environment. Here the annotator highlights the relevant
+#    sentences, picks the aspect, and sets the sentiment in the span panel.
+#  - A highlighted sentence can carry more than one aspect by marking it more than once.
+#  - The data is available from the authors on request (resource page: "To obtain the data, please contact"),
+#    and the Reddit text is fetched with their script. Nothing from the corpus is copied here.
+#  - Who annotated: three annotators aged 25-30 with a computational-linguistics background and no medical
+#    training; a medical expert checked the aspect annotation approach (Section 3.2.2, Limitations).
+#  - The paper's workflow asks for sentence numbers typed in a list; here the annotator highlights the sentences
+#    directly, so that step is replaced by the span scheme. The 1-5 diagnosis rating is kept as a radio scheme.
+#  - Content note: the paper warns annotators about disturbing content and lets them skip a chunk. The
+#    instructions here carry that note. Potato has no wellbeing feature and none is claimed.
+#  - The aspect definitions in Table 1 are shortened into tooltips. The authors' full annotation
+#    guidelines are in Appendix C of the paper.
+annotation_task_name: "QoLAS quality-of-life aspects"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 3
+annotation_instructions: |
+  Content note: these passages are about mental health conditions and can be upsetting. Annotate only what you are comfortable reading, take breaks when you need to, and choose the reject option for any passage you would rather skip.
+
+  Posts about mental health can describe how a condition affects the writer's quality of life. First decide whether the passage contains such an assessment. If it does, highlight each sentence that states one, choose the aspect it concerns, and set the sentiment toward that aspect. Also rate how likely it is that the writer has an official diagnosis. If a passage is upsetting, you may reject it.
+annotation_schemes:
+  - annotation_type: radio
+    name: has_qol
+    description: "Does this passage contain an assessment of quality of life?"
+    labels:
+      - "Yes, it contains a quality-of-life assessment"
+      - "No quality-of-life assessment"
+      - "Reject: this passage is upsetting"
+  - annotation_type: radio
+    name: diagnosed
+    description: "How likely is it that the writer is officially (medically) diagnosed with the condition of the subreddit? 1 means most likely not diagnosed, 5 means most likely diagnosed."
+    labels:
+      - "1 (most likely not diagnosed)"
+      - "2"
+      - "3 (no justified assumption either way)"
+      - "4"
+      - "5 (most likely diagnosed)"
+    display_logic:
+      show_when:
+        - schema: has_qol
+          operator: equals
+          value: ["Yes, it contains a quality-of-life assessment"]
+  - annotation_type: span
+    name: qol_aspects
+    description: "Highlight each sentence that states a quality-of-life aspect, then set its sentiment."
+    labels:
+      - name: Self-image
+        tooltip: "How a person thinks about themselves (positively or negatively)"
+      - name: Independence
+        tooltip: "How satisfied a person is with their independence: freedom of choice, financial aspects, decision-making"
+      - name: Mood
+        tooltip: "The extent to which a person feels anxious, gloomy or depressed"
+      - name: Relationships
+        tooltip: "How satisfied a person is with their relationships with partners, children, family or friends"
+      - name: Daily activities
+        tooltip: "How satisfied a person is with work, study, household or leisure activities"
+      - name: Physical health
+        tooltip: "Any aspect related to a physical health problem"
+      - name: Future
+        tooltip: "How optimistic or gloomy a person is about their future"
+      - name: Support
+        tooltip: "Any aspect that does or does not make a person feel supported by friends, family, co-workers, people online, or people around them"
+      - name: Sense of belonging
+        tooltip: "Any aspect that makes the person feel they belong to a specific group, or not"
+      - name: Validation
+        tooltip: "Any aspect that makes a person feel their feelings or emotions are validated, or invalidated, by others"
+      - name: Other
+        tooltip: "Any aspect that is a quality-of-life aspect but does not fit the other aspects"
+    attributes:
+      - name: sentiment
+        type: select
+        options: [POSITIVE, NEGATIVE, NEUTRAL, MIXED]
+        required: true
+        description: "Sentiment toward this aspect"
+    display_logic:
+      show_when:
+        - schema: has_qol
+          operator: equals
+          value: ["Yes, it contains a quality-of-life assessment"]

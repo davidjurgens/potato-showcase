@@ -1,0 +1,31 @@
+{
+  "title": "QoLAS Patient-Reported Quality of Life Aspects",
+  "description": "Mark quality-of-life aspects and sentiment in mental health posts, with a diagnosis rating and a reject option. Posts are illustrative. Needs Potato 2.15.0.",
+  "overview": [
+    "QoLAS is a Reddit corpus of patient-reported, health-related quality of life in posts from eight mental health subreddits, built by Lynn Greschner, Amelie Wührl and Roman Klinger and presented at the BioNLP 2025 workshop. Three annotators aged 25 to 30 with a computational linguistics background and no medical training did the labeling, and a medical expert checked the approach.",
+    "Annotators first decide whether a chunk of up to seven sentences assesses quality of life and can reject chunks they find upsetting. Annotators then rate on a scale from 1 to 5 how likely it is that the writer has an official diagnosis, mark the relevant sentences, and label each with one or more of 11 aspects and a sentiment of positive, negative, neutral, or mixed. This design reproduces those steps with two radio schemes and a span scheme whose sentiment is a span attribute, which needs Potato 2.15.0 or later. The paper's step of typing sentence numbers is replaced by highlighting. The instructions open with a content note, and Potato has no wellbeing feature.",
+    "The authors share the annotations on request, and the data does not include post text, so the eight chunks are illustrative posts written for this design."
+  ],
+  "datasetStats": [
+    {"label": "QoL aspects", "value": "11"},
+    {"label": "Sentiment labels", "value": "4 (positive, negative, neutral, mixed)"},
+    {"label": "Chunk length", "value": "Up to 7 sentences"},
+    {"label": "Sample items in this design", "value": "8 illustrative posts"}
+  ],
+  "category": "text",
+  "annotationTypes": ["radio", "span"],
+  "domain": ["Mental Health", "Quality of Life", "Social Media"],
+  "useCase": ["Aspect-Based Sentiment", "Patient-Reported Outcomes"],
+  "tags": ["qolas", "quality of life", "reddit", "mental health", "span attributes", "bionlp 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Greschner et al., BioNLP 2025",
+  "paperUrl": "https://aclanthology.org/2025.bionlp-1.18/",
+  "datasetUrl": "https://www.uni-bamberg.de/en/nlproc/resources/qolas/",
+  "doi": "10.18653/v1/2025.bionlp-1.18",
+  "citation": "@inproceedings{greschner-etal-2025-qolas,\n    title = \"{Q}o{LAS}: A {R}eddit Corpus of Health-Related Quality of Life Aspects of Mental Disorders\",\n    author = {Greschner, Lynn  and\n      W{\\\"u}hrl, Amelie  and\n      Klinger, Roman},\n    editor = \"Demner-Fushman, Dina  and\n      Ananiadou, Sophia  and\n      Miwa, Makoto  and\n      Tsujii, Junichi\",\n    booktitle = \"Proceedings of the 24th Workshop on Biomedical Language Processing\",\n    month = aug,\n    year = \"2025\",\n    address = \"Viena, Austria\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.bionlp-1.18/\",\n    doi = \"10.18653/v1/2025.bionlp-1.18\",\n    pages = \"201--216\",\n    ISBN = \"979-8-89176-275-6\"\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
