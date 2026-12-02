@@ -1,0 +1,32 @@
+{
+  "title": "Oculo Ocular Ultrasound Abnormalities",
+  "description": "Mark every abnormality visible in an ocular B-scan with multiselect and radio schemes, after Oculo. Sample items are real CC BY review figures.",
+  "overview": [
+    "Oculo is a multilabel dataset of ocular B-scan ultrasound images. Kumari, Shah, Ganatra, Mahesh, and Jain presented the dataset at MICCAI 2026. The dataset holds 1,630 images from 1,242 patients, 854 of which show no abnormality. Two senior ophthalmologists independently annotated eight binary labels for distinct ophthalmic abnormalities, and a senior retina specialist adjudicated ambiguous cases. The authors report a mean Cohen's kappa of 0.86.",
+    "The design reproduces the eight labels as a multiselect, with the glossary text of the paper's Table 2 as tooltips. Only a complete posterior vitreous detachment counts as that label, and a partial detachment was labeled a membranous echo when appropriate. A radio scheme records whether the optic nerve head is in view, a question taken from the dataset card and not from the paper. The design has no adjudication step, and a second annotator per item allows a comparison of labels. The authors' calibration set and consensus guidelines are not public.",
+    "Oculo images are CC BY-SA 4.0 and are not redistributed here. The seven sample items are figures of real ocular B-scans from an open-access review in the European Journal of Ophthalmology (Raharja and colleagues, 2026, CC BY 4.0), with attribution in media/LICENSE-media.txt. Each figure has two or three panels and none is an Oculo scan, so the items show the interface and carry no Oculo ground truth. No model_training block is included."
+  ],
+  "datasetStats": [
+    {"label": "Images", "value": "1,630 from 1,242 patients"},
+    {"label": "Images with no abnormality", "value": "854"},
+    {"label": "Binary labels", "value": "8"},
+    {"label": "Mean Cohen's kappa", "value": "0.86"},
+    {"label": "Items in this design", "value": "7 real CC BY review figures (illustrative)"}
+  ],
+  "category": "image",
+  "annotationTypes": ["multiselect", "radio"],
+  "domain": ["Ophthalmology", "Ultrasound Imaging", "Medical Imaging"],
+  "useCase": ["Multilabel Classification", "Abnormality Screening", "Dataset Annotation"],
+  "tags": ["oculo", "ocular ultrasound", "b-scan", "multilabel", "retinal detachment", "miccai 2026"],
+  "complexity": "beginner",
+  "paperReference": "Kumari et al., MICCAI 2026",
+  "paperUrl": "https://papers.miccai.org/miccai-2026/0723-Paper3020.html",
+  "datasetUrl": "https://huggingface.co/datasets/SankaraEyeHospital/Oculo",
+  "doi": "10.1007/978-3-032-38470-6_20",
+  "citation": "@inbook{Kumari_2026,\n  title = {Oculo: A Multilabel Dataset for the Identification of Ocular Abnormalities from Ultrasound Images},\n  ISBN = {9783032384706},\n  ISSN = {1611-3349},\n  url = {http://dx.doi.org/10.1007/978-3-032-38470-6_20},\n  DOI = {10.1007/978-3-032-38470-6_20},\n  booktitle = {Medical Image Computing and Computer Assisted Intervention – MICCAI 2026},\n  publisher = {Springer Nature Switzerland},\n  author = {Kumari, Sneha and Shah, Payal and Ganatra, Vaibhav and Mahesh, Meenakshi and Jain, Mohit},\n  year = {2026},\n  month = sep,\n  pages = {205–215}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

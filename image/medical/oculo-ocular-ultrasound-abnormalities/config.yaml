@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+#
+# Oculo: multilabel reading of ocular B-scan ultrasound
+#
+# Paper: Kumari, Shah, Ganatra, Mahesh and Jain (2026), "Oculo: A Multilabel Dataset for the
+#   Identification of Ocular Abnormalities from Ultrasound Images", MICCAI 2026.
+#   DOI 10.1007/978-3-032-38470-6_20
+#   https://papers.miccai.org/miccai-2026/0723-Paper3020.html
+# Dataset: https://huggingface.co/datasets/SankaraEyeHospital/Oculo (CC BY-SA 4.0, not gated).
+#   Project page: https://sri-kanchi-kamakoti-medical-trust.github.io/Oculo/
+#   The dataset holds 900 x 900 PNG images, 1,630 images from 1,242 patients, with identifiers
+#   inpainted away. Its images are CC BY-SA 4.0, which the showcase does not redistribute.
+#
+# Sample items: seven figures of real ocular B-scans from an open-access review, not Oculo images.
+#   Source: Raharja, Gooch, Diafas, Zambarakji and Kirkpatrick (2026), "Practical applications of
+#   ultrasound B-scan in vitreoretinal conditions: A narrative review", European Journal of
+#   Ophthalmology 36(6):1540-1552, DOI 10.1177/11206721261452073, PMC13672910, CC BY 4.0,
+#   (c) The Authors 2026. Files came from the PMC open-access bucket; media/LICENSE-media.txt
+#   lists figure numbers and URLs. Each file is a published review figure with two or three
+#   panels, so one item can show several scans, and none is an Oculo scan. They show the
+#   interface and carry no ground truth for the Oculo labels. Point image_url at Oculo's images
+#   to annotate its scans.
+#
+# Protocol (paper, "Data Annotation"): "The dataset was annotated for eight binary labels
+#   corresponding to distinct ophthalmic abnormalities (summarized in Table. 2). Two senior
+#   ophthalmologists with expertise in ocular ultrasound interpretation independently performed
+#   the annotations." A senior retina specialist then adjudicated ambiguous cases. Table 2 label
+#   glossary (quoted, shortened where marked):
+#     Vitreous Dot Echo      "Scattered bright specks in the vitreous cavity; commonly seen in vitreous hemorrhage or vitritis"
+#     Membranous Echo        "Presence of thin strands in the vitreous cavity"
+#     Retinal Detachment     "High-amplitude membranous echo tethered to the optic nerve head"
+#     Mass Lesion            "Solid well-defined bright mass on posterior globe wall; may cause posterior acoustic shadowing (e.g., retinoblastoma)"
+#     Abnormal Contour       "Deformed globe wall morphology; typically a bulge or flattening of the sclera (e.g., posterior staphyloma, coloboma)"
+#     Choroidal Detachment   "Thick, smooth, dome-shaped or biconvex membrane"
+#     Phthisis Bulbi         "Small, irregularly shaped globe with loss of anatomical landmarks"
+#     Posterior Vitreous Detachment  "Thin, linear membrane separated from the retinal surface; may (not) be separated from the optic disc"
+#   Paper note: only complete PVD counted as PVD; partial PVD was labeled membranous echo when
+#   appropriate. A scan can carry several labels or none (854 of 1,630 images show no abnormality).
+#
+# Adaptations:
+#  - The optic-nerve-head question reproduces the dataset's onh_scan column (dataset card, "optic-nerve-head
+#    view"); the paper's annotation section does not describe it.
+#  - Sample items are figures from a CC BY review article, not dataset scans (see above).
+#  - Single-annotator interface with no adjudication step. Run two annotators per item
+#    (max_annotations_per_item) to compute agreement, as the authors did (mean Cohen's kappa 0.86).
+#  - The calibration set and consensus guidelines the authors wrote are not public; the glossary
+#    above stands in for them.
+annotation_task_name: "Oculo: ocular ultrasound abnormalities"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+media_directory: media
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: image_url
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 2
+instance_display:
+  fields:
+    - key: image_url
+      type: image
+      label: "Ocular B-scan"
+      display_options:
+        zoomable: true
+annotation_instructions: |
+  Look at the B-scan and mark every abnormality that is present. A scan can have several, or none.
+  Count a posterior vitreous detachment only when it is complete. A partial detachment can be marked as a membranous echo where that fits.
+annotation_schemes:
+  - annotation_type: radio
+    name: onh_view
+    description: "Does the scan show the optic nerve head?"
+    labels:
+      - "Optic nerve head in view"
+      - "Optic nerve head not in view"
+  - annotation_type: multiselect
+    name: abnormalities
+    description: "Select every ophthalmic abnormality visible in the scan. Leave all boxes empty if the scan is normal."
+    labels:
+      - name: "Vitreous dot echo"
+        tooltip: "Scattered bright specks in the vitreous cavity; commonly seen in vitreous hemorrhage or vitritis"
+      - name: "Membranous echo"
+        tooltip: "Presence of thin strands in the vitreous cavity"
+      - name: "Retinal detachment"
+        tooltip: "High-amplitude membranous echo tethered to the optic nerve head"
+      - name: "Mass lesion"
+        tooltip: "Solid well-defined bright mass on posterior globe wall; may cause posterior acoustic shadowing (e.g., retinoblastoma)"
+      - name: "Abnormal contour"
+        tooltip: "Deformed globe wall morphology; typically a bulge or flattening of the sclera (e.g., posterior staphyloma, coloboma)"
+      - name: "Choroidal detachment"
+        tooltip: "Thick, smooth, dome-shaped or biconvex membrane"
+      - name: "Phthisis bulbi"
+        tooltip: "Small, irregularly shaped globe with loss of anatomical landmarks"
+      - name: "Posterior vitreous detachment (complete)"
+        tooltip: "Thin, linear membrane separated from the retinal surface; may (not) be separated from the optic disc"
