@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (record_audio).
+#
+# Medispeech: speech elicitation for sleepiness estimation
+# Paper: Beaumard, Martin, Brazier, Coelho, Rouas and Philip, "Medispeech: A French Reading and
+#   Spontaneous Speech Corpus for Sleepiness Estimation", LREC 2026, pp. 5737-5748.
+#   DOI 10.63317/569a46bcz7ez (Crossref, resolves to https://lrec.elra.info/lrec2026-main-452);
+#   ACL Anthology 2026.lrec-1.452.
+# Dataset: not released. Section 8 of the paper: "Due to the sensitive nature of the data contained
+#   in the Medispeech corpus, we are not allowed to share it with the community." This design
+#   reproduces the collection protocol, not the recordings.
+# Licence of the sample prompts: the questions are quoted from Tables 4 and 5 of the paper; the
+#   English versions are the paper's own translations ("only reported for this article").
+#
+# Protocol quoted from the paper (sections 3.2, 3.3, 5.3, 5.4):
+#   - Karolinska Sleepiness Scale: "a Likert scale (from 1 'Extremely alert' to 9 'Very sleepy,
+#     great effort to keep awake, fighting sleep')", answered "few minutes before each session".
+#   - Semi-spontaneous task: five questions are offered, the subject picks one; "Subjects were
+#     recorded with the instruction to talk for at least 30 seconds, and a timer was displayed
+#     on the smartphone screen to indicate the remaining time."
+#   - Spontaneous task: one medical question per session, "Subjects could take time to think
+#     before answering" and "we did not display any timer for a minimal duration."
+#   - Recording: subjects "use buttons to start and stop the recordings" in a smartphone app.
+#
+# Adaptations:
+#   - One item is one question. The KSS is asked on every item here, the paper asks it once per
+#     session.
+#   - A single `min_seconds: 20` floor replaces the two rules above. 20 seconds is the minimum
+#     speech duration the paper checks its recordings against, not an instruction to subjects.
+#   - Potato shows no countdown timer, so the remaining-time display is not reproduced.
+#   - The reading task (a text from Le Petit Prince, 219-248 words per session) is left out
+#     because the book is still under copyright.
+#   - Recordings are stored per annotator under annotation_output/recordings/ and are personal
+#     data. `potato recordings export` copies them into a rating task.
+
+annotation_task_name: "Medispeech: sleepiness and speech elicitation"
+
+task_dir: .
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: text
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  Answer the scale first, then press Record and answer the question aloud in French.
+  Speak for at least 20 seconds. You can listen back and record again before moving on.
+  The microphone works on https pages and on localhost only.
+  Your voice is recorded and stored on the study server, so state how recordings are used in
+  your consent text before running a real study.
+
+annotation_schemes:
+  - annotation_type: likert
+    name: kss
+    description: "How sleepy do you feel right now? (Karolinska Sleepiness Scale, 1 to 9)"
+    size: 9
+    min_label: "1 - Extremely alert"
+    max_label: "9 - Very sleepy, great effort to keep awake, fighting sleep"
+    label_requirement:
+      required: true
+
+  - annotation_type: record_audio
+    name: answer
+    description: "Record your answer to the question above"
+    max_seconds: 120
+    min_seconds: 20
+    allow_rerecord: true
+    label_requirement:
+      required: true

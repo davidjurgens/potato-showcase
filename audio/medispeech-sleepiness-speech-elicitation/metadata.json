@@ -1,0 +1,64 @@
+{
+  "title": "Medispeech Sleepiness Speech Elicitation",
+  "description": "Collect spoken French answers with record_audio and rate sleepiness on a 9-point scale with likert. Ten prompts are quoted from the paper, with no recordings.",
+  "overview": [
+    "Medispeech is a French speech corpus for estimating sleepiness, collected by Beaumard, Martin, Brazier, Coelho, Rouas, and Philip and published at LREC 2026. In the paper, 59 participants at a sleep clinic recorded themselves on a smartphone. The corpus is not released because of the sensitive nature of the data.",
+    "The design is a speech-elicitation instrument and not an annotation task. The participants are the data source, and the recordings are personal clinical data. Each item shows one question. The participant rates sleepiness on the Karolinska Sleepiness Scale, from 1 (extremely alert) to 9 (very sleepy, great effort to keep awake, fighting sleep), then presses Record and answers aloud. The ten questions come from Tables 4 and 5 of the paper and cover five semi-spontaneous prompts and five medical questions about daytime sleepiness, with the paper's English translations shown below the French.",
+    "Four adaptations are declared. The scale is asked on every item, while the paper asks it once per session. A single 20-second minimum replaces the paper's 30-second instruction for semi-spontaneous answers and the absence of a minimum for spontaneous ones, because 20 seconds is the threshold the paper applies when analyzing recordings. Potato shows no countdown timer. The reading task is left out because the text is still under copyright. The design uses record_audio, which needs Potato 2.15.0 or later. Recordings are stored per participant, play back only for that participant and for admins, and can be copied into a rating task with potato recordings export. The microphone works on https pages and on localhost only."
+  ],
+  "datasetStats": [
+    {
+      "label": "Participants recording themselves in the paper",
+      "value": "59"
+    },
+    {
+      "label": "Sleepiness scale",
+      "value": "Karolinska Sleepiness Scale, 1 to 9"
+    },
+    {
+      "label": "Sample questions in this design",
+      "value": "10 (quoted from Tables 4 and 5, no recordings)"
+    },
+    {
+      "label": "Minimum answer length in this design",
+      "value": "20 seconds"
+    }
+  ],
+  "category": "audio",
+  "annotationTypes": [
+    "record_audio",
+    "likert"
+  ],
+  "domain": [
+    "Sleep Medicine",
+    "Clinical Speech",
+    "French"
+  ],
+  "useCase": [
+    "Speech Elicitation",
+    "Sleepiness Estimation",
+    "Clinical Data Collection"
+  ],
+  "tags": [
+    "medispeech",
+    "sleepiness",
+    "speech elicitation",
+    "record audio",
+    "french",
+    "karolinska sleepiness scale",
+    "requires potato 2.15.0"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Beaumard et al., LREC 2026",
+  "paperUrl": "https://aclanthology.org/2026.lrec-1.452/",
+  "doi": "10.63317/569a46bcz7ez",
+  "citation": "@inproceedings{Beaumard_2026, series={LREC}, title={Medispeech: A French Reading and Spontaneous Speech Corpus for Sleepiness Estimation}, ISSN={2522-2686}, url={http://dx.doi.org/10.63317/569a46bcz7ez}, DOI={10.63317/569a46bcz7ez}, booktitle={Proceedings of the Fifteenth Language Resources and Evaluation Conference (LREC 2026)}, publisher={European Language Resources Association (ELRA)}, author={Beaumard, Colleen and Martin, Vincent P. and Brazier, Charles and Coelho, Julien and Rouas, Jean-Luc and Philip, Pierre}, year={2026}, month=May, pages={5737–5748}, collection={LREC} }",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
