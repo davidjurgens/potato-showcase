@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (tap_along).
+# GlobalTap: tapping to the beat of a music excerpt
+# Paper: Botticelli-Wells, Anglada-Tort, Celen, Far, Lee, Harrison and Jacoby,
+#   "GlobalTap: Globally Diverse Beat Tracking Benchmark via Crowdsourced Tapping",
+#   ISMIR 2026 (Abu Dhabi), listed on https://ismir2026.ismir.net/accepted-papers;
+#   open copy arXiv:2611.11137, https://arxiv.org/abs/2611.11137. DOI
+#   10.48550/arXiv.2611.11137 (the arXiv DOI; no proceedings DOI was found).
+# Dataset and code: https://github.com/williambotticelli-wells/GlobalTap
+#   (the paper says the benchmark's source recordings are not redistributed).
+#   The arXiv page lists CC BY 4.0 for the paper. No GlobalTap recording or tap is
+#   copied into this design.
+# Protocol (arXiv HTML, section 2.2): participants tapped to excerpts of about 30 s
+#   "to the perceived beat", collected with REPP, "a browser-based toolkit for
+#   sensorimotor-synchronization experiments". The instruction read: "Keep your taps
+#   simple, steady and evenly spaced. Adjust if the tempo changes." Participants
+#   "completed audio-volume calibration, a marker-recording check, and practice
+#   trials". "We did not assign a metrical level, so participants could tap the pulse
+#   they heard rather than one we imposed." The benchmark has 200 excerpts from 59
+#   countries, tapped by 746 participants in ten countries, with 114 to 120 tappers
+#   per excerpt (section 2.3).
+# Adaptations: the nine clips are public domain recordings from Wikimedia Commons
+#   (see media/LICENSE-media.txt), cut to 30 s, instead of the benchmark's popular
+#   music. Potato times each tap against the audio element's playback position. The
+#   paper records the stimulus and the taps in one audio stream and has calibration,
+#   marker and practice stages, and this design has none of them, so the timing is
+#   coarser than the paper's. Only beat taps are collected, as in the paper (the
+#   discussion mentions downbeats as a possible extension). min_taps: 8 is this
+#   design's own answer check, since the paper sets no minimum for a participant.
+#   Wired headphones are advised in the instructions because output latency adds
+#   to every tap. Nine clips, not ten.
+# DOI: 10.48550/arXiv.2611.11137
+#
+# Multi-stage protocol: the paper pools the taps of 114 to 120 tappers per excerpt
+#   and fits them to a beat grid. In Potato, many tappers per clip is
+#   num_annotators_per_item (verified in config_module.py); the pooling and the beat
+#   grid are analysis done on the exported taps and are not Potato features.
+#
+# No model_training block: no registered Potato trainer consumes tap_along answers.
+#
+# Run: potato start config.yaml -p 8000
+
+port: 8000
+annotation_task_name: "GlobalTap Beat Tapping"
+task_dir: "."
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: title
+
+media_directory: media
+
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+require_password: false
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_instructions: |
+  ## Tap to the beat
+
+  Press Play and tap the space bar along with the music. Keep the taps simple,
+  steady, and evenly spaced, and adjust if the tempo changes. You choose which
+  pulse to tap. Use wired headphones if you can, because wireless headphones delay
+  the sound and shift every tap. Press Start over to clear the taps and try again.
+
+annotation_schemes:
+  - annotation_type: tap_along
+    name: beat_taps
+    description: "Tap the space bar on the beat while the excerpt plays."
+    source_field: audio
+    tap_types:
+      - name: beat
+        key: space
+    min_taps: 8
+    allow_restart: true
+    label_requirement:
+      required: true

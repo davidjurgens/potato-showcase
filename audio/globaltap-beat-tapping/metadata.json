@@ -1,0 +1,32 @@
+{
+  "title": "GlobalTap Beat Tapping",
+  "description": "Tap the space bar to the beat of 30-second music excerpts with the tap_along scheme. Clips are public domain recordings, not GlobalTap audio.",
+  "overview": [
+    "GlobalTap is a beat-tracking benchmark of 200 popular-music excerpts from 59 countries, with beat annotations built from taps that 746 participants in ten countries made online. The paper pools 114 to 120 tappers per excerpt, aggregates the tap times into consensus beats, and flags perceptually difficult excerpts. The authors are Botticelli-Wells, Anglada-Tort, Celen, Far, Lee, Harrison, and Jacoby. The paper appears on the ISMIR 2026 accepted papers page, and the open copy is on arXiv. The paper's license on arXiv is CC BY 4.0, and its source recordings are not redistributed, so no GlobalTap audio is used here.",
+    "Participants were online participants recruited in ten country panels, who tapped to excerpts of about 30 seconds to the perceived beat, after audio-volume calibration, a marker-recording check, and practice trials. The instruction read \"Keep your taps simple, steady and evenly spaced. Adjust if the tempo changes.\" The paper assigns no metrical level, so each participant taps the pulse they hear. The design uses a tap_along scheme that plays the clip, stores each space-bar press with its time in the audio, and counts the item as answered after eight taps. The paper sets no such minimum, and this design adds it as an answer check. Only beat taps are collected, as in the paper. The paper's single-stream recording, calibration, and practice stages have no equivalent here, so the timing is coarser than the paper's. This design requires Potato 2.15.0 or later.",
+    "All nine clips are 30-second cuts from public domain recordings on Wikimedia Commons, mostly marches and dance music, with sources listed in media/LICENSE-media.txt. No model_training block is configured, because no registered Potato trainer consumes tap_along answers. Pooling the taps of many annotators and fitting a beat grid are analysis steps on the exported taps, and Potato does not do them."
+  ],
+  "datasetStats": [
+    {"label": "Benchmark excerpts", "value": "200"},
+    {"label": "Countries of the excerpts", "value": "59"},
+    {"label": "Participants", "value": "746 in ten countries"},
+    {"label": "Tappers per excerpt", "value": "114 to 120"},
+    {"label": "Clips in the design", "value": "9 public domain clips"}
+  ],
+  "category": "audio",
+  "annotationTypes": ["tap_along"],
+  "domain": ["Music Information Retrieval", "Music Perception", "Crowdsourcing"],
+  "useCase": ["Beat Tapping", "Beat Tracking Annotation", "Sensorimotor Synchronization"],
+  "tags": ["globaltap", "beat tracking", "tapping", "tap along", "music", "rhythm", "ismir"],
+  "complexity": "beginner",
+  "paperReference": "Botticelli-Wells et al., ISMIR 2026",
+  "paperUrl": "https://arxiv.org/abs/2611.11137",
+  "datasetUrl": "https://github.com/williambotticelli-wells/GlobalTap",
+  "doi": "10.48550/arXiv.2611.11137",
+  "citation": "@misc{BotticelliWells_2026,\n  doi = {10.48550/ARXIV.2611.11137},\n  url = {https://arxiv.org/abs/2611.11137},\n  author = {Botticelli-Wells, William T. and Anglada-Tort, Manuel and Celen, Elif and Far, Rena and Lee, Harin and Harrison, Peter M. C. and Jacoby, Nori},\n  title = {GlobalTap: Globally Diverse Beat Tracking Benchmark via Crowdsourced Tapping},\n  publisher = {arXiv},\n  year = {2026}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
