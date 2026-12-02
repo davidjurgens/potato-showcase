@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# VariErr NLI, Round 1: NLI labels with one explanation per label (ACL 2024 SAC award, Resources and Evaluation)
+#
+# Paper:   Weber-Genzel, Peng, de Marneffe and Plank, "VariErr NLI: Separating Annotation Error from
+#          Human Label Variation", ACL 2024, doi 10.18653/v1/2024.acl-long.123
+# Data:    https://github.com/mainlp/VariErr-NLI (no licence file or licence field found on the repository)
+# Protocol (paper section 3.1): "Annotators were asked to provide not only one or more NLI labels
+#          (E: Entailment, N: Neutral, C: Contradiction) to each item but also a one-sentence
+#          explanation for each label they chose ... Annotators could use a fourth 'I don't know'
+#          (IDK) label if none of the NLI labels seemed suitable." Four annotators labeled 500 MNLI
+#          items from ChaosNLI.
+# Multi-stage protocol: this is Round 1. Round 2 (validity judgments, section 3.2) is the sibling
+#          design varierr-nli-validity-judgments, which shows each label-explanation pair to a judge.
+# Adaptations: The study's self/peer validation is computed after
+#          collection and is not a config block. The items are illustrative premise-hypothesis pairs
+#          written for this design, not rows of MNLI or VariErr.
+
+annotation_task_name: "VariErr NLI round 1: labels and explanations"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: hypothesis
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+instance_display:
+  fields:
+    - key: premise
+      type: text
+      label: "Premise"
+    - key: hypothesis
+      type: text
+      label: "Hypothesis"
+
+annotation_schemes:
+  - annotation_type: multiselect
+    name: nli_labels
+    description: "Select every label that can be justified (one or more)."
+    labels:
+      - "Entailment"
+      - "Neutral"
+      - "Contradiction"
+      - "I don't know"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: explanation_entailment
+    description: "One-sentence explanation for Entailment"
+    display_logic:
+      show_when:
+        - schema: nli_labels
+          operator: contains
+          value: "Entailment"
+
+  - annotation_type: text
+    name: explanation_neutral
+    description: "One-sentence explanation for Neutral"
+    display_logic:
+      show_when:
+        - schema: nli_labels
+          operator: contains
+          value: "Neutral"
+
+  - annotation_type: text
+    name: explanation_contradiction
+    description: "One-sentence explanation for Contradiction"
+    display_logic:
+      show_when:
+        - schema: nli_labels
+          operator: contains
+          value: "Contradiction"
+
+user_config:
+  allow_all_users: true
+
+annotation_instructions: |
+  Decide whether the hypothesis is true (Entailment), false (Contradiction), or neither (Neutral),
+  assuming the premise is true. Choose more than one label when more than one is plausible, and
+  write one sentence of explanation for each label you choose. Use "I don't know" only when no label
+  seems suitable.
