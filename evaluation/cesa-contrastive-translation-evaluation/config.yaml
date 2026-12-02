@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Contrastive Error Span Annotation (cESA) for machine translation
+#
+# Paper: Zouhar et al. (2026), "Contrastive ESA: Human Evaluation of Multiple
+#   Translations at Once", Proceedings of the Eleventh Conference on Machine
+#   Translation, pp. 860-872. DOI 10.18653/2026.wmt-main.47
+#   https://aclanthology.org/2026.wmt-main.47/
+# Code and data: https://github.com/zouharvi/cESA (MIT). Reference tool: Pearmut.
+#
+# Protocol (paper Section 3 and Appendix A): one source document is shown with k
+# translations side by side. "The task of annotators is to mark error spans in
+# the translations with minor or major severity and assign a final score from 0%
+# to 100% to each translation", in steps of 5%.
+# Quoted guideline: "Minor error: Imperfections or stylistic issues that do not
+# impact the core message (e.g., awkward phrasing). Major error: Confuses
+# meaning, misrepresents the source, or violates the message."
+# Score anchors: 85-100 Very Good; 65-80 Good; 45-60 Acceptable;
+# 25-40 Borderline; 0-20 Not acceptable.
+#
+# Adaptations:
+#  - Sample items are illustrative sentences written for this design, not WMT25 data. The English
+#    sources and the German translations (some with planted errors) were written for the design.
+#  - Potato's error_span scheme requires an error_types list. cESA marks no error
+#    type, so a single neutral type is declared and only severity carries meaning.
+#  - Three translations per screen (the paper shows up to four). Each is an
+#    error_span scheme with its own source_field plus a 0-100 slider.
+#  - One item is one segment; the paper annotates whole documents of segments.
+#  - The slider starts at 50 because Potato sliders need a starting value.
+#  - The error popup shows the severity weights (-1 and -5), which are this
+#    design's own and not in the paper. The paper's [MISSING] tag for omitted text
+#    and its comment box are left out.
+annotation_task_name: "Contrastive error span annotation of translations"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: source
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: |
+  Read the source and the competing translations. Highlight every error in each translation, then rate each translation from 0 to 100.
+  Minor error: imperfections or stylistic issues that do not impact the core message. Major error: confuses meaning, misrepresents the source, or violates the message.
+  Rating scale: 85-100 very good, 65-80 good, 45-60 acceptable, 25-40 borderline, 0-20 not acceptable.
+annotation_schemes:
+  - annotation_type: error_span
+    name: errors_a
+    description: "Translation A: select text containing an error, then set its severity."
+    source_field: translation_a
+    error_types:
+      - name: "Error"
+    severities:
+      - name: Minor
+        weight: -1
+      - name: Major
+        weight: -5
+    show_score: false
+  - annotation_type: slider
+    name: score_a
+    description: "Translation A: overall score (0 = not acceptable, 100 = perfect)"
+    min_value: 0
+    max_value: 100
+    starting_value: 50
+    step: 5
+  - annotation_type: error_span
+    name: errors_b
+    description: "Translation B: select text containing an error, then set its severity."
+    source_field: translation_b
+    error_types:
+      - name: "Error"
+    severities:
+      - name: Minor
+        weight: -1
+      - name: Major
+        weight: -5
+    show_score: false
+  - annotation_type: slider
+    name: score_b
+    description: "Translation B: overall score (0 = not acceptable, 100 = perfect)"
+    min_value: 0
+    max_value: 100
+    starting_value: 50
+    step: 5
+  - annotation_type: error_span
+    name: errors_c
+    description: "Translation C: select text containing an error, then set its severity."
+    source_field: translation_c
+    error_types:
+      - name: "Error"
+    severities:
+      - name: Minor
+        weight: -1
+      - name: Major
+        weight: -5
+    show_score: false
+  - annotation_type: slider
+    name: score_c
+    description: "Translation C: overall score (0 = not acceptable, 100 = perfect)"
+    min_value: 0
+    max_value: 100
+    starting_value: 50
+    step: 5

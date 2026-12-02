@@ -1,0 +1,60 @@
+{
+  "title": "Contrastive ESA Error Spans for Competing Translations",
+  "description": "Mark minor and major error spans in three German translations of one English sentence and score each from 0 to 100 with error_span and slider.",
+  "overview": [
+    "Contrastive Error Span Annotation (cESA) is a method for evaluating machine translation in which one source text is shown with several translations side by side. Vilém Zouhar and colleagues published the method at the Eleventh Conference on Machine Translation. The code is on GitHub under an MIT license, with Pearmut as the reference tool.",
+    "Annotators mark error spans in each translation as minor or major and give each translation a score from 0 to 100 in steps of 5. The guideline defines a minor error as an imperfection or stylistic issue that does not affect the core message, and a major error as one that confuses meaning, misrepresents the source, or violates the message. The design shows three translations per screen, where the paper shows up to four, and one item is one segment rather than a whole document.",
+    "Potato's error_span scheme requires an error_types list, so a single neutral type named Error stands in and only severity carries meaning. The severity weights in the popup are the design's own, and the paper's missing-text tag and comment box are left out. The English sources and German translations are illustrative, with deliberate errors in some translations."
+  ],
+  "datasetStats": [
+    {
+      "label": "Translations per screen",
+      "value": "3 (the paper shows up to 4)"
+    },
+    {
+      "label": "Score step",
+      "value": "5 points on a 0 to 100 scale"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative English-German segments"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "error_span",
+    "slider"
+  ],
+  "domain": [
+    "Machine Translation",
+    "Computational Linguistics",
+    "Evaluation"
+  ],
+  "useCase": [
+    "Translation Quality Evaluation",
+    "Error Span Annotation",
+    "Contrastive Evaluation"
+  ],
+  "tags": [
+    "cesa",
+    "contrastive esa",
+    "machine translation",
+    "error span annotation",
+    "wmt",
+    "english-german"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Zouhar et al., WMT 2026",
+  "paperUrl": "https://aclanthology.org/2026.wmt-main.47/",
+  "datasetUrl": "https://github.com/zouharvi/cESA",
+  "doi": "10.18653/2026.wmt-main.47",
+  "citation": "@inproceedings{zouhar-etal-2026-contrastive,\n    title = \"Contrastive {ESA}: Human Evaluation of Multiple Translations at Once\",\n    author = \"Zouhar, Vil{\\'e}m  and\n      Grundkiewicz, Roman  and\n      Rajaee, Sara  and\n      Riley, Parker  and\n      Popel, Martin  and\n      Bawden, Rachel  and\n      Koehn, Philipp  and\n      Carpuat, Marine  and\n      Kocmi, Tom\",\n    editor = \"Haddow, Barry  and\n      Kocmi, Tom  and\n      Koehn, Philipp  and\n      Monz, Christof\",\n    booktitle = \"Proceedings of the Eleventh Conference on Machine Translation\",\n    month = oct,\n    year = \"2026\",\n    address = \"Budapest, Hungary\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.wmt-main.47/\",\n    doi = \"10.18653/2026.wmt-main.47\",\n    pages = \"860--872\",\n    ISBN = \"979-8-89176-474-3\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
