@@ -1,0 +1,34 @@
+{
+  "title": "LADI v2 Multi-Label Disaster Imagery Tagging",
+  "description": "Tag low-altitude disaster photographs with 15 damage and infrastructure labels in a multiselect scheme. The ten sample photographs are real LADI v2 test images.",
+  "overview": [
+    "LADI v2 is a dataset of low-altitude aerial photographs taken by Civil Air Patrol volunteers after declared federal disasters, released by MIT Lincoln Laboratory with a multi-label classification benchmark. The paper appeared at the EarthVision workshop at CVPR 2025. The labels were assigned by a team of 46 Civil Air Patrol volunteers who had been trained in the FEMA preliminary damage assessment process, and each image was shown to three volunteers, with majority vote deciding disagreements.",
+    "The design reproduces the v2 label set with one multiselect scheme holding the 15 labels, from bridges_any and buildings_destroyed to water_any. Building damage follows the four FEMA levels of affected, minor, major, and destroyed. The paper does not reproduce the volunteers' guideline or interface, so the instructions and the label tooltips are paraphrases written for this design. The config sets num_annotators_per_item to 3, as in the study, and the /admin/iaa page reports agreement over items that have reached three annotators.",
+    "The ten photographs are real test-split rows of the dataset, resized to 1200 pixels wide and shipped in the media folder under the dataset's CC BY 4.0 license. The dataset's own labels are not included. No model_training block is set, so the design shows the annotation step only."
+  ],
+  "datasetStats": [
+    { "label": "Annotators", "value": "46 trained Civil Air Patrol volunteers" },
+    { "label": "Labels per image", "value": "3 volunteers, majority vote" },
+    { "label": "Label set", "value": "15 labels (v2)" },
+    { "label": "Items in this design", "value": "10 real test-split photographs" }
+  ],
+  "category": "image",
+  "annotationTypes": ["multiselect"],
+  "domain": ["Remote Sensing", "Disaster Response", "Aerial Imagery"],
+  "useCase": ["Multi-Label Classification", "Damage Assessment", "Image Tagging"],
+  "tags": ["ladi v2", "low altitude disaster imagery", "civil air patrol", "earthvision", "fema"],
+  "complexity": "beginner",
+  "paperReference": "Scheele et al., CVPR 2025 Workshops (EarthVision)",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2025W/EarthVision/html/Scheele_LADI_v2_Multi-label_Dataset_and_Classifiers_for_Low-Altitude_Disaster_Imagery_CVPRW_2025_paper.html",
+  "datasetUrl": "https://huggingface.co/datasets/MITLL/LADI-v2-dataset",
+  "doi": "10.48550/arXiv.2406.02780",
+  "citation": "@misc{scheele2024ladiv2,\n  doi = {10.48550/ARXIV.2406.02780},\n  url = {https://arxiv.org/abs/2406.02780},\n  author = {Scheele, Samuel and Picchione, Katherine and Liu, Jeffrey},\n  title = {LADI v2: Multi-label Dataset and Classifiers for Low-Altitude Disaster Imagery},\n  publisher = {arXiv},\n  year = {2024},\n  copyright = {Creative Commons Attribution 4.0 International}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

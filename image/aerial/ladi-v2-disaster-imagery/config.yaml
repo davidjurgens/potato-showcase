@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# LADI v2: multi-label damage and infrastructure tagging of low-altitude disaster imagery (EarthVision workshop at CVPR 2025)
+#
+# Paper:   Scheele et al., "LADI v2: Multi-label Dataset and Classifiers for Low-Altitude Disaster Imagery",
+#          CVPR 2025 Workshops (EarthVision: Large Scale Computer Vision for Remote Sensing Imagery workshop,
+#          pp. 2260-2268), arXiv doi 10.48550/arXiv.2406.02780
+# Data:    https://huggingface.co/datasets/MITLL/LADI-v2-dataset (card: license cc-by-4.0) and
+#          https://github.com/LADI-Dataset/ . The ten sample images are test-split rows of that dataset, resized
+#          to 1200 px wide, redistributed under CC BY 4.0 with attribution to MIT Lincoln Laboratory and the Civil Air Patrol.
+# Protocol (paper section 3.1 and the dataset card): "Images were annotated by a team of 46 Civil Air Patrol
+#          volunteers who had been previously trained in the FEMA preliminary damage assessment process. Each
+#          image was shown to three volunteers, and labels were assigned by majority vote when there was
+#          disagreement between the annotators." The v2 label set has 15 labels, listed below. Damage levels
+#          for buildings follow the FEMA preliminary damage assessment criteria (affected, minor, major, destroyed).
+# Adaptations: the paper does not describe the labeling interface or the exact question wording, so the
+#          instructions and the label tooltips below are written for this design (the tooltips are paraphrases of the
+#          label names, not the volunteers' guideline, which the paper does not reproduce). The released
+#          v2a set merges the building damage levels, and this design keeps the original v2 labels.
+
+annotation_task_name: "LADI v2 disaster imagery tagging"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+media_directory: media
+# Three labels per image, as in the study. /admin/iaa (admin API key required) scores only items that have
+# reached this many annotators.
+num_annotators_per_item: 3
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  fields:
+    - key: image_url
+      type: image
+      label: "Aerial photograph"
+      display_options:
+        max_width: 900
+        zoomable: true
+        alt_text: "Low-altitude aerial photograph taken after a declared disaster"
+
+annotation_schemes:
+  - annotation_type: multiselect
+    name: ladi_labels
+    description: "Tick every label that applies to this photograph. Leave all boxes empty when none applies."
+    labels:
+      - name: bridges_any
+        tooltip: "A bridge is visible"
+      - name: bridges_damage
+        tooltip: "A visible bridge is damaged"
+      - name: buildings_any
+        tooltip: "At least one building is visible"
+      - name: buildings_affected
+        tooltip: "Building damage level 'affected' (FEMA preliminary damage assessment)"
+      - name: buildings_minor
+        tooltip: "Building damage level 'minor damage'"
+      - name: buildings_major
+        tooltip: "Building damage level 'major damage'"
+      - name: buildings_destroyed
+        tooltip: "Building damage level 'destroyed'"
+      - name: debris_any
+        tooltip: "Debris is visible"
+      - name: flooding_any
+        tooltip: "Flooding is visible"
+      - name: flooding_structures
+        tooltip: "Flood water reaches structures"
+      - name: roads_any
+        tooltip: "A road is visible"
+      - name: roads_damage
+        tooltip: "A visible road is damaged"
+      - name: trees_any
+        tooltip: "Trees are visible"
+      - name: trees_damage
+        tooltip: "Visible trees are damaged"
+      - name: water_any
+        tooltip: "Open water is visible"
+    display_config:
+      num_columns: 3
+
+annotation_instructions: |
+  Each photograph was taken from a small aircraft within 14 days of a declared federal disaster.
+  Tag what is visible. Building damage levels follow the FEMA preliminary damage assessment scale
+  (affected, minor, major, destroyed).

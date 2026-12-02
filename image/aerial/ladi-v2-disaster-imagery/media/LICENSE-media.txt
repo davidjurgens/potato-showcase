@@ -1,0 +1,12 @@
+LADI v2 sample images (ladi_001.jpg to ladi_010.jpg)
+
+Source:      LADI v2 dataset, https://huggingface.co/datasets/MITLL/LADI-v2-dataset (test split rows).
+Licence:     CC BY 4.0 (dataset card, license: cc-by-4.0). The underlying photographs are Civil Air Patrol
+             images taken after declared disasters. The paper (section 3.1) says they are sourced from the FEMA
+             Civil Air Patrol Image Uploader Repository, publicly hosted in an Amazon Web Services s3 bucket.
+             Dataset copyright notice: (c) 2024 Massachusetts Institute of Technology.
+Attribution: MIT Lincoln Laboratory and the Civil Air Patrol. Paper: Scheele, Picchione, and Liu,
+             "LADI v2: Multi-label Dataset and Classifiers for Low-Altitude Disaster Imagery",
+             CVPR 2025 Workshops (EarthVision), doi 10.48550/arXiv.2406.02780.
+Changes:     Resized to 1200 px wide and re-encoded as JPEG. No other edits.
+Note:        The dataset's own labels are not shipped and are not used by this design.
