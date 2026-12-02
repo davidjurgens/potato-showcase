@@ -1,6 +1,6 @@
 # Annotation Type Reference
 
-A guide to the 67 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
+A guide to the 72 annotation types used in this showcase, with example configurations for each. [Potato](https://www.potatoannotator.com) supports more scheme types than these; the [annotation types documentation](https://www.potatoannotator.com/docs/annotation-types/radio-multiselect) has the full list.
 
 ---
 
@@ -106,6 +106,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - See also [CEDAR Argument Mining in Chinese Debates](https://github.com/davidjurgens/potato-showcase/tree/main/text/argumentation-stance/cedar-chinese-debate-argument-mining) -- Mark claims with a stance attribute, evidence, and rhetorical figures in Chinese debate speeches…
 - See also [DocRED Document-Level Relation Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/information-extraction/docred-document-relation-extraction) -- Mark entities and link them with relations using span and span_link, plus an hf-relation model_training block. Sample documents are original and illustrative.
 - See also [LitVISTA Narrative Orchestration in Literary Text](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse/litvista-narrative-orchestration) -- Mark event anchors as Impulse, Resonance, or Pause and link them with span and span_link schemes.…
+- See also [BeLAS Repetitions in Autistic Children's Speech](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/belas-autistic-child-repetitions) -- Mark utterances in French and Dutch transcripts and link each repetition to its source, using span…
 
 ---
 
@@ -194,6 +195,8 @@ A guide to the 67 annotation types used in this showcase, with example configura
 **Example tasks:**
 - [Chatbot Arena BWS](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/chatbot-arena-pairwise-bws) -- Best-worst scaling of chatbot responses
 - [Ruddit Offensiveness BWS](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/ruddit-offensiveness-bws) -- Best-worst scaling of Reddit comment offensiveness (tuple size 4)
+- See also [AbsVis Abstract Concept Attributions for Images](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/absvis-abstract-concept-attributions) -- Write abstract concepts for a photo, rate a candidate concept, and pick the best and worst of four…
+- See also [LitEval Literary Translation MQM Error Spans](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/liteval-literary-translation-mqm) -- Mark MQM error spans, rate quality 0-6, and pick the best and worst of three German translations of…
 
 ---
 
@@ -215,6 +218,10 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - See also [Latin in Historical Books Page Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents/latin-in-historical-books) -- Box every Latin fragment on a printed page and pick its categories with image_annotation. Pages are…
 - See also [Spot The Ball Social Inference Guesses](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/spot-the-ball-social-inference) -- Three landmark guesses for where a removed ball sat, after Spot The Ball. Sample images are…
 - See also [TPC-268 Plant Counting by Points and Exemplar Boxes](https://github.com/davidjurgens/potato-showcase/tree/main/science/agriculture/tpc268-plant-counting) -- Count plants with landmark points and three exemplar boxes per image using image_annotation. Images…
+- See also [CoordiMap Verbal Elicitation Paths on a Stimulus](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding/coordimap-verbal-elicitation-paths) -- Anchor each unit of a spoken description on a picture with image_annotation points, polygons, and…
+- See also [DentalDS Pediatric Dental Staging](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/dentalds-pediatric-dental-staging) -- Box each left mandibular tooth and set the Demirjian stage with image_annotation attributes, after…
+- See also [IndicDLP Multilingual Document Layout Regions](https://github.com/davidjurgens/potato-showcase/tree/main/image/indicdlp-document-layout) -- Box each region of a document page and pick one of 42 classes with image_annotation. The three…
+- See also [Sahidic Coptic Manuscript Line Transcription](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents/sahidic-coptic-line-transcription) -- Outline each Coptic manuscript line as a polygon and type its diplomatic transcription with…
 
 ---
 
@@ -256,6 +263,8 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - See also [ExDDV Deepfake Artifact Clicks and Explanations](https://github.com/davidjurgens/potato-showcase/tree/main/video/exddv-explainable-deepfake-detection) -- Points on video frames, text explanations, and difficulty ratings for deepfake artifacts, after…
 - See also [Long-RVOS Referring Descriptions for Video Objects](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation/long-rvos-referring-descriptions) -- Video tracking with SAM 2 mask propagation and three referring descriptions per object, from the Long-RVOS protocol. Sample clips are illustrative.
 - See also [SHands Surgical Gesture and Error Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/shands-surgical-gestures-errors) -- Gesture segments with per-segment error tags on surgical video, after SHands. Sample clips are CC BY…
+- See also [CAT-SG Surgical Scene Graph Relations](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding/catsg-surgical-scene-graph-relations) -- Tool and tissue tracks with typed relations between them on cataract surgery video, after CAT-SG.…
+- See also [TutorTrace Learner Behavioral States in Programming Sessions](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/tutortrace-learner-states) -- Segment a screen recording into learner behavioral states with video_annotation, after TutorTrace.…
 
 ---
 
@@ -320,6 +329,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [BioNLP Gene Regulation Events](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific/bionlp-gene-regulation-events) -- Biomedical event extraction for gene regulation
+- See also [OblEx26 Obligations in Anti-Money Laundering Regulations](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal/oblex26-regulatory-obligations) -- Highlight each obligation's parts in anti-money laundering rules and group them into events, using…
 
 ---
 
@@ -334,6 +344,8 @@ A guide to the 67 annotation types used in this showcase, with example configura
 **Example tasks:**
 - [MMLU-Pro Tiered Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/preference-learning/mmlu-pro-tiered-eval) -- Tiered topic and subtopic categorization for multi-subject QA
 - See also [Indic DiarBench Joint Diarization and Transcript Correction](https://github.com/davidjurgens/potato-showcase/tree/main/audio/indic-diarbench-joint-diarization-asr) -- Correct speaker turns and draft transcripts with tiered_annotation and speech_transcript. Items are illustrative, with synthetic audio and invented text.
+- See also [GeoQuery-LSFB Gloss and HamNoSys Tiers for Belgian Sign Language](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language/geoquery-lsfb-gloss-hamnosys-tiers) -- Transcribe signed video with ID-gloss and HamNoSys text tiers for each hand using tiered_annotation.…
+- See also [ToneSwiper ToDI Transcription of Dutch Intonation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/toneswiper-todi-dutch-intonation) -- Transcribe Dutch intonation with ToDI labels on a point tier using tiered_annotation. Audio is three…
 
 ---
 
@@ -421,6 +433,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 - See also [Contrastive ESA Error Spans for Competing Translations](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/cesa-contrastive-translation-evaluation) -- Mark minor and major error spans in three German translations of one English sentence and score each…
 - See also [JuICE Cultural and Linguistic Error Spans in LLM Responses](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/juice-cultural-error-spans) -- Highlight culturally or linguistically wrong spans in long LLM answers and rate each error's…
 - See also [LitEval Literary Translation MQM Error Spans](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/liteval-literary-translation-mqm) -- Mark MQM error spans with category and severity in a German translation of English literature and…
+- See also [MQM Re-Annotation of Machine Translation Errors](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mqm-re-annotation-prior-errors) -- Correct earlier MQM error spans in English-German translations with error_span and pre_annotation.…
 
 ---
 
@@ -448,6 +461,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [RCV1 Hierarchical Topic Coding](https://github.com/davidjurgens/potato-showcase/tree/main/text/topic-classification/rcv1-hierarchical-topic-coding) -- Reuters topic hierarchy with the corpus's parent-propagation coding policy
+- See also [Whose Values Schwartz Values in Social Media Posts](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science/whose-values-schwartz-social-posts) -- Pick which of 19 Schwartz values a social media post expresses, using a hierarchical multiselect…
 
 ---
 
@@ -635,6 +649,7 @@ A guide to the 67 annotation types used in this showcase, with example configura
 **Example tasks:**
 - [LIDC-IDRI Lung Nodules](https://github.com/davidjurgens/potato-showcase/tree/main/science/medical-volumes/lidc-idri-lung-nodules) -- Outline nodules slice by slice on chest CT
 - [MSD Spleen CT Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/science/medical-volumes/msd-spleen-ct-segmentation) -- Segment the spleen on abdominal CT
+- See also [CORAL Neuron Tracing in Light-Microscopy Volumes](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy/coral-neuron-tracing-fmost) -- Trace neuron fibers as labeled skeleton nodes in a 3D volume, with SWC export, in the CORAL…
 
 ---
 
@@ -956,3 +971,70 @@ A guide to the 67 annotation types used in this showcase, with example configura
 
 **Example tasks:**
 - [Memo2496 Music Valence and Arousal Rating](https://github.com/davidjurgens/potato-showcase/tree/main/audio/memo2496-music-emotion-valence-arousal) -- Rate the valence and arousal of instrumental music on a circular affect grid traced during…
+
+## click_reveal
+
+**Description:** Click-to-reveal attention on a blurred image. Each click shows a sharp circle around the click, and the answer stores each click's position and time, up to `max_clicks`. Pair it with a `text` scheme for a caption. New in Potato 2.15.0.
+
+**Required fields:**
+- `source_field` defaults to `image`
+- Optional `blur`, `radius`, `max_clicks`, `min_clicks`
+
+**Example tasks:**
+- [CapMIT1003 Click-Contingent Image Captioning](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized/capmit1003-click-contingent-captioning) -- Reveal a blurred image with up to 10 clicks, then caption it, using click_reveal and text on eight…
+
+---
+
+## record_audio
+
+**Description:** Audio recording. The annotator records a short clip for each item, listens back, and can record again. The clip is stored under the output directory and the answer names the file. New in Potato 2.15.0.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `max_seconds`, `min_seconds`, `allow_rerecord`
+
+**Example tasks:**
+- [Actor's Challenge Prosody Audition](https://github.com/davidjurgens/potato-showcase/tree/main/audio/actors-challenge-prosody-audition) -- Record a target phrase in an assigned context with record_audio, as in a prosody game's Auditioner…
+- [GazeVaLM Real or Synthetic Chest X-ray Judgments](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical/gazevalm-xray-realism) -- Judge chest X-rays as real or synthetic and record the visual cues aloud with record_audio, after…
+- [Medispeech Sleepiness Speech Elicitation](https://github.com/davidjurgens/potato-showcase/tree/main/audio/medispeech-sleepiness-speech-elicitation) -- Collect spoken French answers with record_audio and rate sleepiness on a 9-point scale with likert.…
+
+---
+
+## tap_along
+
+**Description:** Tap along with audio. The annotator taps a key in time with the music, for example on every beat, and the answer is a list of tap times. Several tap types can have their own keys. New in Potato 2.15.0.
+
+**Required fields:**
+- No extra required fields. `tap_types` defaults to one type, `tap`, on the space bar
+- Optional `source_field`, `tap_types` (a list of `name` and `key`), `min_taps`, `allow_restart`
+
+**Example tasks:**
+- [GlobalTap Beat Tapping](https://github.com/davidjurgens/potato-showcase/tree/main/audio/globaltap-beat-tapping) -- Tap the space bar to the beat of 30-second music excerpts with the tap_along scheme. Clips are…
+
+---
+
+## cursor_reveal
+
+**Description:** Cursor-contingent reading. The text is blurred except for the words near the mouse pointer, and the pointer path is recorded with the word under it, which gives reading times without an eye tracker. New in Potato 2.15.0.
+
+**Required fields:**
+- No extra required fields beyond standard scheme fields
+- Optional `source_field`, `radius`, `blur`, `sample_ms`
+
+**Example tasks:**
+- [MoTR Mouse Tracking for Romanian Reading](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics/motr-romanian-mouse-tracking) -- Read blurred Romanian passages by moving the pointer, with cursor_reveal storing time per word, plus…
+
+---
+
+## confidence
+
+**Description:** Confidence rating that pairs with a primary scheme, as a likert scale or a slider.
+
+**Required fields:**
+- `target_schema`: Name of the scheme the rating belongs to
+- Optional `scale_type` (`likert` or `slider`), `scale_points`, `labels`, `min_value`, `max_value`, `step`, `left_label`, `right_label`
+
+**Example tasks:**
+- [Papers Past Genre Soft Labels for Historical Newspapers](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics/papers-past-genre-soft-labels) -- Give historical newspaper articles up to four genres with a confidence score each, plus topic words…
+
+---

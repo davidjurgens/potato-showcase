@@ -25,11 +25,12 @@ This category contains annotation task designs for evaluating AI-generated conte
 | [ifeval-instruction-following](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/ifeval-instruction-following) | IFEval is the instruction-following benchmark from Google Research with 541 prompts built around 25… | Zhou et al., arXiv 2023 |
 | [image-captioning-eval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/image-captioning-eval) | Rate AI-generated image captions for accuracy, level of detail, and hallucination | Template |
 | [juice-cultural-error-spans](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/juice-cultural-error-spans) | Highlight culturally or linguistically wrong spans in long LLM answers and rate each error's… | Jin et al., NeurIPS 2026 |
-| [liteval-literary-translation-mqm](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/liteval-literary-translation-mqm) | Mark MQM error spans with category and severity in a German translation of English literature and… | Zhang et al., NAACL 2025 |
+| [liteval-literary-translation-mqm](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/liteval-literary-translation-mqm) | Mark MQM error spans, rate quality 0-6, and pick the best and worst of three German translations of… | Zhang et al., NAACL 2025 |
 | [longeval-faithfulness](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/longeval-faithfulness) | LongEval is the EACL 2023 protocol for human evaluation of faithfulness in long-form summaries | Krishna et al., EACL 2023 |
 | [machine-translation-eval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/machine-translation-eval) | Evaluate machine translation quality with adequacy and fluency ratings | Template |
 | [mmlu-knowledge-eval](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mmlu-knowledge-eval) | Multiple-choice knowledge evaluation across diverse academic subjects, based on the Massive Multitask… | Hendrycks et al., ICLR 2021 |
 | [mqm-mt-error-annotation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mqm-mt-error-annotation) | Expert MQM (Multidimensional Quality Metrics) error annotation for machine translation based on Freitag,… | Freitag et al., TACL 2021 |
+| [mqm-re-annotation-prior-errors](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mqm-re-annotation-prior-errors) | Correct earlier MQM error spans in English-German translations with error_span and pre_annotation.… | Riley et al., ACL 2026 |
 | [mt-bench-judge-consistency](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mt-bench-judge-consistency) | Multi-turn conversation evaluation for LLM judge consistency, based on MT-Bench | Zheng et al., NeurIPS 2023 |
 | [mtbench-llm-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/mtbench-llm-evaluation) | MT-Bench is an 80-question multi-turn benchmark for rating LLM chat assistants with an LLM judge, from… | Zheng et al., NeurIPS 2023 |
 | [multichallenge-multi-turn-context-use](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/multichallenge-multi-turn-context-use) | Answer a yes/no question and tag which earlier turns a response uses, ignores, or invents. The… | Deshpande et al., Findings of ACL 2025 |
@@ -78,4 +79,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 37 evaluation tasks**
+**Total: 38 evaluation tasks**

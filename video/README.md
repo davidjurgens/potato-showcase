@@ -18,6 +18,7 @@ This category contains annotation task designs for video understanding research,
 | [finediving-procedure-aqa](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/finediving-procedure-aqa) | Fine-grained diving action quality assessment | Xu et al., CVPR 2022 |
 | [finegym-action-segments](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/finegym-action-segments) | FineGym is a hierarchical video dataset (CVPR 2020) for fine-grained gymnastics action recognition:… | Shao et al., CVPR 2020 |
 | [fisv-figure-skating-scoring](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/fisv-figure-skating-scoring) | Automatic figure skating scoring as video regression | Xu et al., IEEE TCSVT 2020 |
+| [mammalps-wildlife-behavior-clips](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/mammalps-wildlife-behavior-clips) | Label species, one activity, and up to two actions for wildlife clips with radio and capped… | Gabeff et al., CVPR 2025 |
 | [shands-surgical-gestures-errors](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/shands-surgical-gestures-errors) | Gesture segments with per-segment error tags on surgical video, after SHands. Sample clips are CC BY… | Ma et al., CVPR 2026 |
 | [soccernet-action-spotting](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/soccernet-action-spotting) | SoccerNet-v2 defines 17 action spotting classes (goal, corner, card, foul, substitution, and more) with… | Giancola et al., CVPR 2018 |
 | [thumos14-action-localization](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition/thumos14-action-localization) | Temporal action localization in untrimmed sports videos | Jiang et al., ECCV 2014 Workshop |
@@ -53,6 +54,12 @@ This category contains annotation task designs for video understanding research,
 | Design | Description | Reference |
 |--------|-------------|-----------|
 | [dgs-corpus-sign-language](https://github.com/davidjurgens/potato-showcase/tree/main/video/dgs-corpus-sign-language) | Multi-tier ELAN-style annotation of German Sign Language (DGS) corpus videos | Hanke et al., LREC 2020 |
+
+### [Caption Latency and Deaf and Hard of Hearing Ratings](https://github.com/davidjurgens/potato-showcase/tree/main/video/dhh-caption-latency-ratings)
+
+| Design | Description | Reference |
+|--------|-------------|-----------|
+| [dhh-caption-latency-ratings](https://github.com/davidjurgens/potato-showcase/tree/main/video/dhh-caption-latency-ratings) | Rate caption quality and understanding on 7-point likert scales, as in an ASSETS caption-latency… | Thompson et al., ASSETS '26 |
 
 ### [Ego4D: Egocentric Video Episodic Memory Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/video/ego4d-episodic-memory)
 
@@ -102,6 +109,7 @@ This category contains annotation task designs for video understanding research,
 |--------|-------------|-----------|
 | [howto100m-instructional](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/howto100m-instructional) | Annotate instructional video clips with step descriptions and visual grounding | Miech et al., ICCV 2019 |
 | [spacewalk-18-step-labeling](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/spacewalk-18-step-labeling) | Clip-level step labeling with a training gate, after Spacewalk-18. Sample clips are public-domain… | Tang et al., WACV 2026 |
+| [tutortrace-learner-states](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/tutortrace-learner-states) | Segment a screen recording into learner behavioral states with video_annotation, after TutorTrace.… | Barron et al., UIST '26 |
 | [youcook2-instructional](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional/youcook2-instructional) | YouCook2 contains 2,000 cooking videos across 89 recipes (176 hours), each segmented into recipe steps… | Zhou et al., AAAI 2018 |
 
 ### [InteractTrack Interactive Single-Object Tracking](https://github.com/davidjurgens/potato-showcase/tree/main/video/interacttrack-interactive-tracking)
@@ -132,6 +140,7 @@ This category contains annotation task designs for video understanding research,
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [catsg-surgical-scene-graph-relations](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding/catsg-surgical-scene-graph-relations) | Tool and tissue tracks with typed relations between them on cataract surgery video, after CAT-SG.… | Holm et al., MICCAI 2025 |
 | [movienet-scene-classification](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding/movienet-scene-classification) | Scene classification labeling on MovieNet, a 1,100-movie dataset with scene, place, action, and cinematic-style annotations | Huang et al., ECCV 2020 |
 
 ### [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation)
@@ -145,6 +154,7 @@ This category contains annotation task designs for video understanding research,
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [geoquery-lsfb-gloss-hamnosys-tiers](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language/geoquery-lsfb-gloss-hamnosys-tiers) | Transcribe signed video with ID-gloss and HamNoSys text tiers for each hand using tiered_annotation.… | De Vos et al., SignLang workshop at LREC 2026 |
 | [isharah-selfie-sign-gloss](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language/isharah-selfie-sign-gloss) | Write a gloss sequence and a spoken-language sentence for a signed video clip with the video display… | Hasanaath et al., arXiv 2026 |
 
 ### [Summarization](https://github.com/davidjurgens/potato-showcase/tree/main/video/summarization)
@@ -213,4 +223,4 @@ The `video_annotation` scheme takes a `mode` setting. In `segment` mode annotato
 
 ## Task Count
 
-**Total: 51 video annotation tasks** across 27 subcategories
+**Total: 56 video annotation tasks** across 29 subcategories

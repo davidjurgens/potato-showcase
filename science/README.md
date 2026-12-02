@@ -43,6 +43,7 @@ This category contains annotation task designs for scientific data, including mi
 
 | Design | Description | Reference |
 |--------|-------------|-----------|
+| [coral-neuron-tracing-fmost](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy/coral-neuron-tracing-fmost) | Trace neuron fibers as labeled skeleton nodes in a 3D volume, with SWC export, in the CORAL… | Yang et al., NeurIPS 2026 poster |
 | [dsb2018-nucleus-outlines](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy/dsb2018-nucleus-outlines) | Draw one polygon per nucleus on ten real images from the CC0 2018 Data Science Bowl set, with… | Caicedo et al., Nature Methods 2019 |
 | [hpa-protein-localization](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy/hpa-protein-localization) | Select every compartment a protein localizes to on four-channel microscopy images, using 28 HPA… | Ouyang et al., Nature Methods 2019 |
 | [nuinsseg-nuclei-ambiguous-areas](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy/nuinsseg-nuclei-ambiguous-areas) | Outline nuclei and mark ambiguous areas with polygons on ten real H&E patches, with Cellpose… | Mahbod et al., Scientific Data 2024 |
@@ -82,4 +83,4 @@ potato start config.yaml
 
 ## Task Count
 
-**Total: 19 science annotation tasks** across 9 subcategories
+**Total: 20 science annotation tasks** across 9 subcategories

@@ -6,8 +6,8 @@
 
 [Website](https://www.potatoannotator.com) · [Docs](https://www.potatoannotator.com/docs) · [Quick Start](https://www.potatoannotator.com/docs/getting-started/quick-start) · [Showcase](https://www.potatoannotator.com/showcase) · [Blog](https://www.potatoannotator.com/blog) · [Community](https://www.potatoannotator.com/community)
 
-![Designs](https://img.shields.io/badge/designs-569-ff6b35?style=flat-square)
-![Annotation types](https://img.shields.io/badge/annotation_types-67-555?style=flat-square)
+![Designs](https://img.shields.io/badge/designs-608-ff6b35?style=flat-square)
+![Annotation types](https://img.shields.io/badge/annotation_types-72-555?style=flat-square)
 ![SemEval tasks](https://img.shields.io/badge/SemEval_tasks-100-555?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-4c9a2a?style=flat-square)
 
@@ -15,7 +15,7 @@
 
 </div>
 
-These **569** [text and multimodal annotation](https://www.potatoannotator.com/why-potato) designs cover 67 Potato annotation types, 100 SemEval shared tasks (2013-2026), 33 agentic evaluation tasks, 19 science designs, and benchmarks from ACL, EMNLP, NeurIPS, ICML, ICLR, and CVPR.
+These **608** [text and multimodal annotation](https://www.potatoannotator.com/why-potato) designs cover 72 Potato annotation types, 100 SemEval shared tasks (2013-2026), 33 agentic evaluation tasks, 20 science designs, and benchmarks from ACL, EMNLP, NeurIPS, ICML, ICLR, and CVPR.
 
 The point is to save you from starting an annotation project at a blank config file. Find a task close to what you need, copy the folder, and change the labels and instructions. Most are built from a real dataset or paper, so they show how a published annotation scheme turns into a working Potato setup.
 
@@ -27,21 +27,21 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 
 | Category | Description | Tasks |
 |----------|-------------|-------|
-| [**text/**](./text/) | Text-based NLP tasks (emotion, NER, IE, QA, parsing, etc.) | 193 |
-| [**image/**](./image/) | Image annotation (classification, VQA, grounding, medical) | 47 |
-| [**video/**](./video/) | Video annotation (action recognition, QA, summarization) | 51 |
-| [**audio/**](./audio/) | Audio annotation (transcription, commands, captioning) | 35 |
-| [**evaluation/**](./evaluation/) | AI output evaluation (LLM judging, code, benchmarks) | 37 |
+| [**text/**](./text/) | Text-based NLP tasks (emotion, NER, IE, QA, parsing, etc.) | 209 |
+| [**image/**](./image/) | Image annotation (classification, VQA, grounding, medical) | 57 |
+| [**video/**](./video/) | Video annotation (action recognition, QA, summarization) | 56 |
+| [**audio/**](./audio/) | Audio annotation (transcription, commands, captioning) | 39 |
+| [**evaluation/**](./evaluation/) | AI output evaluation (LLM judging, code, benchmarks) | 38 |
 | [**preference-learning/**](./preference-learning/) | RLHF, DPO, and preference annotation tasks | 22 |
-| [**multimodal/**](./multimodal/) | Cross-modal tasks (robotics, chart analysis, science QA) | 12 |
+| [**multimodal/**](./multimodal/) | Cross-modal tasks (robotics, chart analysis, science QA) | 14 |
 | [**agentic/**](./agentic/) | Agent evaluation (traces, coding agents, PRM, safety) | 33 |
-| [**science/**](./science/) | Science annotation (microscopy, pathology, medical volumes, physiology, genomics) | 19 |
+| [**science/**](./science/) | Science annotation (microscopy, pathology, medical volumes, physiology, genomics) | 20 |
 | [**semeval/**](./semeval/) | SemEval shared tasks (2013-2026, 100 tasks) | 100 |
 | [**templates/**](./templates/) | Generic reusable annotation templates | 20 |
 
 ---
 
-## Text Annotation (193 tasks)
+## Text Annotation (209 tasks)
 
 *Guides: [Creating a sentiment task](https://www.potatoannotator.com/blog/sentiment-analysis-tutorial) · [Building an NER task](https://www.potatoannotator.com/blog/building-ner-task) · [Content moderation setup](https://www.potatoannotator.com/blog/content-moderation-annotation) · [Finding hallucinations with span annotation](https://www.potatoannotator.com/blog/finding-hallucinations-with-span-annotation)*
 
@@ -60,8 +60,8 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [Discourse](https://github.com/davidjurgens/potato-showcase/tree/main/text/discourse) | 7 | PDTB Discourse Trees, DISRPT, Timeline Relations |
 | [Coreference](https://github.com/davidjurgens/potato-showcase/tree/main/text/coreference) | 5 | OntoNotes, CorefUD, MAVEN-ERE, ECB+ cross-document events |
 | [Cross-lingual](https://github.com/davidjurgens/potato-showcase/tree/main/text/cross-lingual) | 10 | XNLI, Belebele, FLORES MT Quality, IndicNLP, MasakhaNEWS, NusaX, Aya instruction writing |
-| [Domain-specific](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific) | 11 | BioNLP, ChemProt, Clinical NER, Legal, Medical |
-| [Computational Social Science](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science) | 21 | OffensEval, Moral Foundations, Ruddit (best-worst scaling), conjoint profiles, QDA Mode designs (Pandemic Journaling Project, FTC non-compete comments, Senate Oversight of A.I. hearings), Gallup Most Important Problem, belief elicitation, free listing, list experiment |
+| [Domain-specific](https://github.com/davidjurgens/potato-showcase/tree/main/text/domain-specific) | 16 | BioNLP, ChemProt, Clinical NER, Legal, Medical |
+| [Computational Social Science](https://github.com/davidjurgens/potato-showcase/tree/main/text/computational-social-science) | 22 | OffensEval, Moral Foundations, Ruddit (best-worst scaling), conjoint profiles, QDA Mode designs (Pandemic Journaling Project, FTC non-compete comments, Senate Oversight of A.I. hearings), Gallup Most Important Problem, belief elicitation, free listing, list experiment |
 | [Relation Extraction](https://github.com/davidjurgens/potato-showcase/tree/main/text/relation-extraction) | 5 | MultiTACRED, CrossRE, RadGraph, SciER |
 | [Entity Linking](https://github.com/davidjurgens/potato-showcase/tree/main/text/entity-linking) | 4 | AIDA-CoNLL, MedMentions, DWIE document-level linking |
 | [Code Annotation](https://github.com/davidjurgens/potato-showcase/tree/main/text/code-annotation) | 3 | CodeXGLUE Defect Detection |
@@ -73,17 +73,17 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [Semantic Similarity](https://github.com/davidjurgens/potato-showcase/tree/main/text/semantic-similarity) | 1 | STS Benchmark |
 | [Word Sense](https://github.com/davidjurgens/potato-showcase/tree/main/text/word-sense) | 2 | SemEval-2007 WSD |
 | [Parsing](https://github.com/davidjurgens/potato-showcase/tree/main/text/parsing) | 3 | Universal Dependencies, MasakhaPOS, Interlinear Glossing |
-| [Education](https://github.com/davidjurgens/potato-showcase/tree/main/text/education) | 8 | Essay Scoring, MathDial Tutoring, JFLEG fluency rewriting |
-| [Financial](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial) | 4 | FinBERT, FLARE NER, Financial PhraseBank |
+| [Education](https://github.com/davidjurgens/potato-showcase/tree/main/text/education) | 10 | Essay Scoring, MathDial Tutoring, JFLEG fluency rewriting |
+| [Financial](https://github.com/davidjurgens/potato-showcase/tree/main/text/financial) | 5 | FinBERT, FLARE NER, Financial PhraseBank |
 | [Bias & Toxicity](https://github.com/davidjurgens/potato-showcase/tree/main/text/bias-toxicity) | 3 | Bias and toxicity annotation designs |
 | [Topic Classification](https://github.com/davidjurgens/potato-showcase/tree/main/text/topic-classification) | 2 | RCV1 hierarchical topic coding, RAFT few-shot text classification |
-| [Legal](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal) | 1 | CUAD contract clause extraction |
-| [Linguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics) | 7 | Dublin Language Garden perceptual dialectology, SIGMORPHON Lezgi interlinear glossing |
-| [Psycholinguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics) | 4 | Natural Stories self-paced reading |
+| [Legal](https://github.com/davidjurgens/potato-showcase/tree/main/text/legal) | 3 | CUAD contract clause extraction |
+| [Linguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/linguistics) | 10 | Dublin Language Garden perceptual dialectology, SIGMORPHON Lezgi interlinear glossing |
+| [Psycholinguistics](https://github.com/davidjurgens/potato-showcase/tree/main/text/psycholinguistics) | 6 | Natural Stories self-paced reading |
 
 ---
 
-## Image Annotation (47 tasks)
+## Image Annotation (57 tasks)
 
 *Guides: [Image classification](https://www.potatoannotator.com/blog/image-classification-tutorial) · [Bounding boxes for object detection](https://www.potatoannotator.com/blog/bounding-box-annotation) · [Polygon annotation for segmentation](https://www.potatoannotator.com/blog/polygon-annotation-guide) · [Medical image annotation](https://www.potatoannotator.com/blog/medical-imaging-annotation)*
 
@@ -92,40 +92,40 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [Classification](https://github.com/davidjurgens/potato-showcase/tree/main/image/classification) | 6 | MS-COCO, ImageNet, Places365, CUB-200 |
 | [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/image/segmentation) | 3 | Cityscapes, ADE20K, LIP Human Parsing |
 | [Visual QA](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-qa) | 3 | VQAv2, TextVQA |
-| [Visual Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding) | 4 | RefCOCO, PixMo-Points, Visual Genome region descriptions |
-| [Medical Imaging](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical) | 4 | CheXpert, MIMIC-CXR, Camelyon Pathology |
+| [Visual Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/image/visual-grounding) | 5 | RefCOCO, PixMo-Points, Visual Genome region descriptions |
+| [Medical Imaging](https://github.com/davidjurgens/potato-showcase/tree/main/image/medical) | 7 | CheXpert, MIMIC-CXR, Camelyon Pathology |
 | [Human Pose](https://github.com/davidjurgens/potato-showcase/tree/main/image/human-pose) | 1 | ViTPose Keypoint Annotation |
 | [Generation Evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/image/generation-eval) | 3 | T2I-CompBench |
 | [Autonomous Driving](https://github.com/davidjurgens/potato-showcase/tree/main/image/driving) | 2 | KITTI, BDD100K |
 | [Point Clouds](https://github.com/davidjurgens/potato-showcase/tree/main/image/point-clouds) | 1 | nuScenes 3D cuboids |
-| [Aerial & Remote Sensing](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial) | 4 | BigEarthNet, xView, DOTA, SpaceNet building footprints |
-| [Specialized Domains](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized) | 9 | MVTec-AD, DeepFashion, CelebA, iWildCam |
-| [Historical Documents](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents) | 1 | Latin in Historical Books page annotation |
-| [Document & Table Analysis](./image/) | 3 | DocLayNet, OmniDocBench, WTW wired tables |
+| [Aerial & Remote Sensing](https://github.com/davidjurgens/potato-showcase/tree/main/image/aerial) | 6 | BigEarthNet, xView, DOTA, SpaceNet building footprints |
+| [Specialized Domains](https://github.com/davidjurgens/potato-showcase/tree/main/image/specialized) | 10 | MVTec-AD, DeepFashion, CelebA, iWildCam |
+| [Historical Documents](https://github.com/davidjurgens/potato-showcase/tree/main/image/historical-documents) | 3 | Latin in Historical Books page annotation |
+| [Document & Table Analysis](./image/) | 4 | DocLayNet, IndicDLP, OmniDocBench, WTW wired tables |
 | [Other Image Tasks](./image/) | 3 | SA-1B, FLAIR land use, xBD building damage |
 
 ---
 
-## Video Annotation (51 tasks)
+## Video Annotation (56 tasks)
 
 *Guides: [Frame-by-frame video annotation](https://www.potatoannotator.com/blog/video-frame-annotation) · [Multi-object tracking](https://www.potatoannotator.com/blog/multi-object-tracking)*
 
 | Subcategory | Tasks | Examples |
 |-------------|-------|----------|
-| [Action Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition) | 11 | AVA, Charades, THUMOS14, EPIC-KITCHENS |
+| [Action Recognition](https://github.com/davidjurgens/potato-showcase/tree/main/video/action-recognition) | 12 | AVA, Charades, THUMOS14, EPIC-KITCHENS |
 | [Temporal Grounding](https://github.com/davidjurgens/potato-showcase/tree/main/video/temporal-grounding) | 4 | ActivityNet Captions, DiDeMo, Charades-STA, QVHighlights |
 | [Video Summarization](https://github.com/davidjurgens/potato-showcase/tree/main/video/summarization) | 4 | TVSum, SumMe, YouTube Highlights, LSMDC |
 | [Boundary Detection](https://github.com/davidjurgens/potato-showcase/tree/main/video/boundary-detection) | 3 | Scene/Shot Boundary, MovieScenes |
 | [Video QA](https://github.com/davidjurgens/potato-showcase/tree/main/video/video-qa) | 3 | NExT-QA, MVBench |
-| [Scene Understanding](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding) | 1 | MovieNet Scene Classification |
-| [Instructional Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional) | 3 | HowTo100M, YouCook2 |
-| [Sign Language](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language) | 1 | Isharah-Selfie gloss annotation |
+| [Scene Understanding](https://github.com/davidjurgens/potato-showcase/tree/main/video/scene-understanding) | 2 | MovieNet Scene Classification |
+| [Instructional Video](https://github.com/davidjurgens/potato-showcase/tree/main/video/instructional) | 4 | HowTo100M, YouCook2 |
+| [Sign Language](https://github.com/davidjurgens/potato-showcase/tree/main/video/sign-language) | 2 | Isharah-Selfie gloss annotation |
 | [Segmentation](https://github.com/davidjurgens/potato-showcase/tree/main/video/segmentation) | 2 | DAVIS, Long-RVOS |
-| [Other Video Tasks](./video/) | 19 | Video-ChatGPT, Sign Language, Child Language, etc. |
+| [Other Video Tasks](./video/) | 20 | Video-ChatGPT, Sign Language, Child Language, etc. |
 
 ---
 
-## Audio Annotation (35 tasks)
+## Audio Annotation (39 tasks)
 
 *Guides: [Audio transcription review](https://www.potatoannotator.com/blog/audio-transcription-task) · [Speaker diarization](https://www.potatoannotator.com/blog/speaker-diarization-annotation) · [Speech emotion classification](https://www.potatoannotator.com/blog/audio-emotion-classification) · [Music genre classification](https://www.potatoannotator.com/blog/music-genre-classification)*
 
@@ -146,11 +146,11 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [powdermill-bird-soundscape-boxes](https://github.com/davidjurgens/potato-showcase/tree/main/audio/bioacoustics/powdermill-bird-soundscape-boxes) | Bird sound boxes on a spectrogram (spectrogram_annotation) |
 | [crema-d-speech-emotion](https://github.com/davidjurgens/potato-showcase/tree/main/audio/crema-d-speech-emotion) | Speech emotion and intensity rating (radio, slider) |
 | [odaq-mushra-audio-quality](https://github.com/davidjurgens/potato-showcase/tree/main/audio/listening-tests/odaq-mushra-audio-quality) | MUSHRA listening test of audio quality (listening_test) |
-| + 20 more | DiSPLACE, DoReCo, EmoBox, VoiceMOS, BeatlesFC, CASTELLA, TurnBench, SingMOS-Pro, etc. |
+| + 24 more | DiSPLACE, DoReCo, EmoBox, VoiceMOS, BeatlesFC, CASTELLA, TurnBench, SingMOS-Pro, etc. |
 
 ---
 
-## Evaluation Tasks (37 tasks)
+## Evaluation Tasks (38 tasks)
 
 *Guides: [Calibrating LLM-as-judge against humans](https://www.potatoannotator.com/blog/trust-your-llm-judge-calibration) · [MT-Bench-style rubric evaluation](https://www.potatoannotator.com/blog/rubric-evaluation-mt-bench-style) · [Evaluating RAG systems](https://www.potatoannotator.com/blog/rag-evaluation-with-human-annotation)*
 
@@ -171,7 +171,7 @@ If you're new to Potato, the [quick-start guide](https://www.potatoannotator.com
 | [flask-skill-rubric-evaluation](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/flask-skill-rubric-evaluation) | FLASK (ICLR 2024) | rubric_eval, radio |
 | [godspeed-agent-perception](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/godspeed-agent-perception) | Godspeed (Int J Soc Robotics 2009) | semantic_differential |
 | [multichallenge-multi-turn-context-use](https://github.com/davidjurgens/potato-showcase/tree/main/evaluation/multichallenge-multi-turn-context-use) | MultiChallenge (Findings of ACL 2025) | radio, context_attribution, likert |
-| + 22 more | AlpacaEval, DoNotAnswer, ESA-MT, IFEval, PARETO, Ideation Arena, etc. |
+| + 23 more | AlpacaEval, DoNotAnswer, ESA-MT, IFEval, PARETO, Ideation Arena, etc. |
 
 ---
 
@@ -210,12 +210,12 @@ Tasks showcasing Potato's [agentic annotation](https://www.potatoannotator.com/d
 
 ---
 
-## Science Annotation (19 tasks)
+## Science Annotation (20 tasks)
 
 | Subcategory | Tasks | Examples |
 |-------------|-------|----------|
 | [Agriculture](https://github.com/davidjurgens/potato-showcase/tree/main/science/agriculture) | 1 | TPC-268 plant counting |
-| [Microscopy](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy) | 3 | DSB2018 nucleus outlines, HPA protein localization, NuInsSeg |
+| [Microscopy](https://github.com/davidjurgens/potato-showcase/tree/main/science/microscopy) | 4 | DSB2018 nucleus outlines, HPA protein localization, NuInsSeg |
 | [Pathology](https://github.com/davidjurgens/potato-showcase/tree/main/science/pathology) | 2 | BRACS breast ROI subtyping, PANDA prostate Gleason grading |
 | [Medical Volumes](https://github.com/davidjurgens/potato-showcase/tree/main/science/medical-volumes) | 2 | LIDC-IDRI lung nodules, MSD spleen CT |
 | [Physiology](https://github.com/davidjurgens/potato-showcase/tree/main/science/physiology) | 5 | CHB-MIT seizures, MIT-BIH rhythm episodes, PAMAP2 activities, PhysioNet 2018 sleep arousals, Sleep-EDF hypnograms |
@@ -249,77 +249,82 @@ Comprehensive coverage of SemEval shared tasks from 2013-2026. Browse by year be
 
 ## Annotation Type Coverage
 
-These designs use 67 distinct Potato annotation types. Counts below are scheme instances, so a task with three schemes appears in three rows.
+These designs use 72 distinct Potato annotation types. Counts below are scheme instances, so a task with three schemes appears in three rows.
 
 | Type | Count | Example Tasks |
 |------|-------|---------------|
-| radio | 651 | GoEmotions, SNLI, MMLU, most classification tasks |
-| text | 219 | SQuAD, Natural Questions, code review, translations |
-| likert | 149 | STS-B, essay scoring, MT quality, humor ratings |
-| multiselect | 139 | GoEmotions, moral foundations, persuasion techniques |
-| span | 128 | NER tasks, PICO extraction, DWIE entity linking |
-| video_annotation | 49 | Action recognition, temporal grounding, MVBench |
-| slider | 21 | STS-B similarity, essay scoring, word similarity |
-| pairwise | 19 | DPO, Arena Hard, WildBench, MT-Bench |
-| image_annotation | 12 | ViTPose, RefCOCO, Camelyon pathology, DSB2018, BRACS |
-| span_link | 9 | Chemical-disease relations, structured sentiment |
-| multirate | 7 | UltraFeedback, RewardBench, AgentRewardBench |
+| radio | 779 | GoEmotions, SNLI, MMLU, most classification tasks |
+| text | 267 | SQuAD, Natural Questions, code review, translations |
+| likert | 166 | STS-B, essay scoring, MT quality, humor ratings |
+| span | 163 | NER tasks, PICO extraction, DWIE entity linking |
+| multiselect | 149 | GoEmotions, moral foundations, persuasion techniques |
+| video_annotation | 57 | Action recognition, temporal grounding, MVBench |
+| slider | 24 | STS-B similarity, essay scoring, word similarity |
+| image_annotation | 22 | ViTPose, RefCOCO, Camelyon pathology, DSB2018, BRACS |
+| pairwise | 20 | DPO, Arena Hard, WildBench, MT-Bench |
+| span_link | 13 | Chemical-disease relations, structured sentiment |
+| multirate | 12 | UltraFeedback, RewardBench, AgentRewardBench |
+| vas | 12 | MLQE-PE direct assessment of translation quality |
+| number | 10 | GPQA confidence, HumanEval, NumEval, event counting |
+| select | 10 | MS MARCO, WSD, Financial PhraseBank |
+| audio_annotation | 8 | LibriSpeech, Speech Commands, CoVoST, AnuraSet, DCASE few-shot events |
 | interval_label | 7 | CHB-MIT seizures, MIT-BIH rhythm episodes, PAMAP2 activities, Sleep-EDF hypnograms |
-| number | 6 | GPQA confidence, HumanEval, NumEval, event counting |
-| select | 6 | MS MARCO, WSD, Financial PhraseBank |
-| semantic_differential | 5 | Godspeed agent perception |
-| audio_annotation | 5 | LibriSpeech, Speech Commands, CoVoST, AnuraSet, DCASE few-shot events |
+| error_span | 7 | MQM machine translation error annotation, LitEval, Contrastive ESA, MQM re-annotation |
+| semantic_differential | 6 | Godspeed agent perception |
 | geo_annotation | 4 | SpaceNet building footprints, Dublin Language Garden maps |
+| bws | 4 | Chatbot Arena, Ruddit offensiveness, LitEval translation choice, AbsVis concepts |
+| tiered_annotation | 4 | MMLU-Pro tiered evaluation, ToneSwiper ToDI intonation, LSFB gloss and HamNoSys tiers |
+| confidence | 4 | Papers Past genre soft labels |
 | tree_annotation | 3 | PDTB, UD parsing, RumourEval thread structure |
 | text_edit | 3 | JFLEG fluency rewriting, Aya instruction writing |
-| bws | 2 | Chatbot Arena, Ruddit offensiveness |
+| volume_annotation | 3 | LIDC-IDRI lung nodules, MSD spleen CT, CORAL neuron tracing |
+| record_audio | 3 | Actor's Challenge prosody audition, Medispeech sleepiness elicitation, GazeVaLM |
 | grounding_eval | 2 | RefCOCO grounding, PixMo-Points pointing |
 | triage | 2 | CoNLL-2003 triage, triage template |
 | episode_annotation | 2 | LeRobot and RoboMIND robot episode review |
 | process_reward | 2 | ProcessBench earliest-error identification, PRMBench error types |
 | spatial_annotation | 2 | KITTI and nuScenes 3D cuboids |
 | viewer_selection | 2 | BioLiP2 binding sites, ClinVar variant classification |
-| volume_annotation | 2 | LIDC-IDRI lung nodules, MSD spleen CT |
+| event_annotation | 2 | BioNLP gene regulation events, OblEx26 regulatory obligations |
+| hierarchical_multiselect | 2 | RCV1 hierarchical topic coding, Whose Values Schwartz values |
+| ranking | 2 | WMT15 relative ranking of translations |
+| speech_transcript | 2 | PodcastFillers disfluency tagging |
+| trajectory_eval | 2 | TRAIL agent trace issue localization |
+| listening_test | 2 | ODAQ MUSHRA audio quality |
+| free_list | 2 | Cavity-nesting birds free list, Papers Past topic words |
 | video | 1 | Video-ChatGPT display, TVSum |
 | agent_scorecard | 1 | MultiAgentBench collaboration scorecard |
 | conjoint | 1 | Conjoint analysis of candidate/immigrant profiles |
 | coreference | 1 | OntoNotes coreference resolution |
-| error_span | 1 | MQM machine translation error annotation |
-| event_annotation | 1 | BioNLP gene regulation events |
 | failure_attribution | 1 | Who&When multi-agent failure attribution |
 | gui_trajectory | 1 | Android in the Wild mobile trajectory review |
-| hierarchical_multiselect | 1 | RCV1 hierarchical topic coding |
 | multi_document_event | 1 | ECB+ cross-document event coreference |
 | pure_display | 1 | HELM model card display |
-| ranking | 1 | WMT15 relative ranking of translations |
 | rubric_eval | 1 | FLASK skill-based rubric evaluation |
 | soft_label | 1 | ChaosNLI label distributions |
-| speech_transcript | 1 | PodcastFillers disfluency tagging |
 | table_grid | 1 | WTW wired table structure annotation |
 | temporal_grounding | 1 | QVHighlights moment grounding and saliency |
-| tiered_annotation | 1 | MMLU-Pro tiered evaluation |
 | tool_call_review | 1 | API-Bank tool call review |
 | peak_picking | 1 | MassBank MS2 peak annotation |
 | microscopy | 1 | HPA protein localization |
-| trajectory_eval | 1 | TRAIL agent trace issue localization |
 | region_caption | 1 | Visual Genome region descriptions |
 | handoff_review | 1 | AgentAsk handoff error types |
 | agent_interaction_graph | 1 | TraceElephant failure attribution graph |
 | voice_interaction | 1 | TurnBench interruption and backchannel labels |
 | ego_network | 1 | GSS core discussion network |
-| vas | 1 | MLQE-PE direct assessment of translation quality |
 | cloze | 1 | Peelle sentence completion norms |
 | triad_test | 1 | THINGS odd-one-out triplets |
 | affect_grid | 1 | Memo2496 music valence and arousal |
 | rollout_evaluation | 1 | VideoPhy-2 rollout evaluation |
-| listening_test | 1 | ODAQ MUSHRA audio quality |
 | spectrogram_annotation | 1 | Powdermill bird soundscape boxes |
 | context_attribution | 1 | MultiChallenge multi-turn context use |
-| free_list | 1 | Cavity-nesting birds free list |
 | list_experiment | 1 | List experiment on sensitive questions |
 | belief_elicitation | 1 | Binarized scoring rule belief elicitation |
 | interlinear_gloss | 1 | SIGMORPHON Lezgi interlinear glossing |
 | extractive_qa | 1 | CUAD contract clause extraction |
+| click_reveal | 1 | CapMIT1003 click-contingent captioning |
+| tap_along | 1 | GlobalTap beat tapping |
+| cursor_reveal | 1 | MoTR Romanian mouse tracking |
 
 See [ANNOTATION-TYPES.md](./ANNOTATION-TYPES.md) for a per-type reference with required fields and example configurations.
 
