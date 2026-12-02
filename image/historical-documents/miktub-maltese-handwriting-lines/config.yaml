@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Miktub: line-by-line transcription of historical Maltese manuscripts (LT4HALA 2026 at LREC)
+#
+# Paper:   Koppens and Borg, "Miktub: A Manuscript Dataset of Historical Maltese for Handwritten Text Recognition",
+#          Proceedings of LT4HALA 2026, pages 380-388, https://aclanthology.org/2026.lt4hala-1.39/
+#          (doi 10.63317/4g7kcupa8ezp, resolves through Crossref).
+# Data:    https://github.com/MLRS/Miktub (MIT license for the repository). No Miktub image is shipped or linked here.
+# Stand-in images: the paper states no rights for the 20th-century manuscripts, so the ten line images are crops from a
+#          public-domain page on Wikimedia Commons, "Peter Caxaro - Cantilena.jpg" (c. 1450, the oldest known Maltese text,
+#          shown as a printed reproduction with show-through). They are earlier and harder than Miktub's 20th-century hands,
+#          and no reference transcription is stored because none could be sourced. See media/LICENSE-media.txt.
+# Protocol (paper abstract and sections 3.3 and 3.4, README): 35 scanned 20th-century pages "transcribed by specialists and
+#          converted into a line-level HTR dataset"; the README says the pages "were scanned, automatically transcribed using
+#          Transkribus, and then manually corrected by experts at the University of Malta Special Collections Department".
+#          Line images were cut semi-automatically, then adjusted by hand "to preserve the full vertical context of the
+#          handwriting (ascenders/descenders)". The corrected variant, Miktub-COR, applies "a standardisation pass with
+#          explicit guidelines for punctuation and stylistic consistency ... while largely maintaining a diplomatic stance
+#          (transcribing what is written rather than 'correcting' author misspellings)", with one exception: where "marks
+#          are clearly displaced (e.g., a delayed cross or dot shifting position), the intended character may be
+#          transcribed". Pages hold "struck-through text, fading, and other degradations" and interlinear corrections.
+# Adaptations: the specialists corrected Transkribus output, and the paper does not say which tool the correction was done in.
+#          Here the annotator transcribes each line image from scratch in one text box. The legibility question is added
+#          and is not in the paper. Page-level context and the ORG variant are left out.
+
+annotation_task_name: "Miktub Maltese line transcription"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: line_id
+
+task_dir: .
+media_directory: media
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+instance_display:
+  layout:
+    direction: vertical
+    gap: 12px
+  fields:
+    - key: line_image
+      type: image
+      label: "Manuscript line"
+      display_options:
+        max_width: 900
+        zoomable: true
+
+annotation_schemes:
+  - annotation_type: text
+    name: transcription
+    description: "Transcribe the line as written, letter by letter. Keep the scribe's spelling."
+    placeholder: "Type the transcription of the line"
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: line_condition
+    description: "How legible is this line?"
+    labels:
+      - "Clear"
+      - "Faded or degraded, but readable"
+      - "Partly unreadable"
+    horizontal: true
+
+annotation_instructions: |
+  Transcribe what is written. Keep the scribe's spelling rather than correcting it. If a dot or cross has
+  clearly shifted away from its letter, write the character that was intended. The sample lines come from a
+  c. 1450 page and not from Miktub, so there is no single correct reading.

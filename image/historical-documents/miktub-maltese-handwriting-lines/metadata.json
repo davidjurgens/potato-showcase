@@ -1,0 +1,60 @@
+{
+  "title": "Miktub Historical Maltese Handwriting Line Transcription",
+  "description": "Transcribe handwritten line images and rate legibility, using text and radio. The lines are public-domain stand-ins from a c. 1450 Maltese page.",
+  "overview": [
+    "Miktub is a line-level handwritten text recognition dataset of historical Maltese, introduced by Koppens and Borg at the LT4HALA workshop held with LREC 2026. It holds 35 scanned 20th-century pages from the University of Malta Library Special Collections, which total 1076 line images in the corrected variant.",
+    "According to the repository, the pages were scanned, transcribed automatically with Transkribus, and corrected by experts at the Special Collections Department. The corrected variant, Miktub-COR, keeps a largely diplomatic stance and transcribes what is written rather than correcting the author's misspellings. This design asks for a required transcription of each line image, plus a legibility question that the paper does not ask. Annotators transcribe each line from scratch, where the specialists corrected Transkribus output.",
+    "The sample images are stand-ins and are not Miktub lines. The paper states no rights for the 20th-century manuscripts, so no Miktub image is shipped or linked. The ten line crops come from a public-domain Wikimedia Commons page image of Peter Caxaro's c. 1450 Cantilena, a printed reproduction with show-through from the reverse. The hand is older and harder than Miktub's, and no reference transcription is stored. Replace the images with Miktub lines under the right permissions to reproduce the task. No model_training block is included."
+  ],
+  "datasetStats": [
+    {
+      "label": "Scanned pages",
+      "value": "35"
+    },
+    {
+      "label": "Line images in Miktub-COR",
+      "value": "1076"
+    },
+    {
+      "label": "Items in this design",
+      "value": "10 public-domain stand-in line crops"
+    }
+  ],
+  "category": "image",
+  "annotationTypes": [
+    "text",
+    "radio"
+  ],
+  "domain": [
+    "Historical Documents",
+    "Digital Humanities",
+    "Handwriting Recognition"
+  ],
+  "useCase": [
+    "Line Transcription",
+    "Diplomatic Transcription",
+    "Legibility Rating"
+  ],
+  "tags": [
+    "miktub",
+    "maltese",
+    "manuscripts",
+    "handwritten text recognition",
+    "line transcription",
+    "lt4hala 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Koppens and Borg, LT4HALA 2026",
+  "paperUrl": "https://aclanthology.org/2026.lt4hala-1.39/",
+  "datasetUrl": "https://github.com/MLRS/Miktub",
+  "doi": "10.63317/4g7kcupa8ezp",
+  "citation": "@inproceedings{koppens-borg-2026-miktub,\n    title = \"Miktub: A Manuscript Dataset of Historical {M}altese for Handwritten Text Recognition\",\n    author = \"Koppens, Thomas  and\n      Borg, Claudia\",\n    editor = \"Sprugnoli, Rachele  and\n      Passarotti, Marco\",\n    booktitle = \"Proceedings of the Fourth Workshop on Language Technologies for Historical and Ancient Languages ({LT}4{HALA} 2026) @ {LREC} 2026\",\n    month = may,\n    year = \"2026\",\n    address = \"Palma, Mallorca (Spain)\",\n    publisher = \"ELRA Language Resources Association (ELRA)\",\n    url = \"https://aclanthology.org/2026.lt4hala-1.39/\",\n    doi = \"10.63317/4g7kcupa8ezp\",\n    pages = \"380--388\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
