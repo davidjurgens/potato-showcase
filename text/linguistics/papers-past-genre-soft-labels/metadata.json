@@ -1,0 +1,66 @@
+{
+  "title": "Papers Past Genre Soft Labels for Historical Newspapers",
+  "description": "Give historical newspaper articles up to four genres with a confidence score each, plus topic words, using select, confidence, and free_list.",
+  "overview": [
+    "The Papers Past genre dataset annotates historical New Zealand newspaper articles from the National Library of New Zealand's Papers Past collection. Karin Stahel, Irenie How, Lauren Millar, Luis Paterson, Daniel Steel, and Kaspar Middendorf published it at the 5th International Conference on Natural Language Processing for Digital Humanities (NLP4DH) in 2025. The paper says the dataset will eventually be released openly, so this design uses ten invented articles in the style of 1839 to 1903 newspapers, with made-up newspaper names.",
+    "Six annotators took part, including the lead researcher, a doctoral student in data science. Two had recent history PhDs, and the others were a doctoral student in sociology and creative practice, a master's student in linguistics, and the manager of a humanities research lab. Annotators first said whether an article was legible, then chose a primary genre with a confidence percentage in ten percent steps. They could add up to three more genres with their own scores, which did not have to sum to 100, and up to four topic words. The design uses the 22 genres of the paper's Table 2, select schemes for the genres, a confidence scheme as a 0 to 100 slider for each score, and a free_list scheme with at most four entries for the topic words. The paper's interface was a Google Colab notebook, and two radio questions stand in for its legibility and single-or-multiple-item questions.",
+    "This is the first showcase design that uses the confidence type. The confidence slider opens at 50, and an untouched slider stores nothing. A score of exactly 50 therefore needs a drag away from 50 and back, because the slider records a value only after the first input event. Annotators should fill genres in order and leave later genres empty, and an analysis would need to ignore scores whose genre is blank."
+  ],
+  "datasetStats": [
+    {
+      "label": "Genres",
+      "value": "22 (paper Table 2)"
+    },
+    {
+      "label": "Genre slots per article",
+      "value": "up to 4, each with a confidence score"
+    },
+    {
+      "label": "Topic words per article",
+      "value": "up to 4"
+    },
+    {
+      "label": "Sample articles in this design",
+      "value": "10 illustrative articles"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "select",
+    "confidence",
+    "free_list"
+  ],
+  "domain": [
+    "Digital Humanities",
+    "Historical Newspapers",
+    "New Zealand"
+  ],
+  "useCase": [
+    "Genre Classification",
+    "Soft Labels",
+    "Annotator Confidence"
+  ],
+  "tags": [
+    "papers past",
+    "historical newspapers",
+    "genre",
+    "soft labels",
+    "confidence scores",
+    "topic words",
+    "nlp4dh"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Stahel et al., NLP4DH 2025",
+  "paperUrl": "https://aclanthology.org/2025.nlp4dh-1.33/",
+  "doi": "10.18653/v1/2025.nlp4dh-1.33",
+  "citation": "@inproceedings{stahel-etal-2025-bit,\n    title = \"A Bit of This, a Bit of That: Building a Genre and Topic Annotated Dataset of Historical Newspaper Articles with Soft Labels and Confidence Scores\",\n    author = \"Stahel, Karin  and\n      How, Irenie  and\n      Millar, Lauren  and\n      Paterson, Luis  and\n      Steel, Daniel  and\n      Middendorf, Kaspar\",\n    editor = {H{\\\"a}m{\\\"a}l{\\\"a}inen, Mika  and\n      {\\\"O}hman, Emily  and\n      Bizzoni, Yuri  and\n      Miyagawa, So  and\n      Alnajjar, Khalid},\n    booktitle = \"Proceedings of the 5th International Conference on Natural Language Processing for Digital Humanities\",\n    month = may,\n    year = \"2025\",\n    address = \"Albuquerque, USA\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2025.nlp4dh-1.33/\",\n    doi = \"10.18653/v1/2025.nlp4dh-1.33\",\n    pages = \"377--392\",\n    ISBN = \"979-8-89176-234-3\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
