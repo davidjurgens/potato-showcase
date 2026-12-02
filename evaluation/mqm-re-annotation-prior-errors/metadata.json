@@ -1,0 +1,63 @@
+{
+  "title": "MQM Re-Annotation of Machine Translation Errors",
+  "description": "Correct earlier MQM error spans in English-German translations with error_span and pre_annotation. The ten segments are illustrative and copy no WMT rows.",
+  "overview": [
+    "MQM re-annotation was introduced by Riley, Deutsch, Finkelstein, DiIanni, Juraska, and Freitag at ACL 2026. A rater opens a translation that already carries error spans from an earlier annotation, changes or deletes them, and adds any that are missing. In the paper the raters were professional translators who regularly do MQM annotation, and the segments came from the WMT 2023 Metrics Shared Task news data in English-German and Chinese-English.",
+    "The paper compares three sources for the earlier errors, the same rater's own annotation, another human's annotation, and an automatic system's annotation, and raters were not told which source they had. This design shows the interface only. The earlier errors sit in an earlier field on each item, so the design cannot say whether a person or a system produced them. A rater can change a span, category, or severity, delete an error, or add one. Minor and Major severities and a shortened category tree stand in for the paper's full MQM tree and the Anthea interface.",
+    "The ten segments are illustrative news-style sentences written for this design, because the rights in the WMT news text are not stated in the data repository. Three segments have no earlier errors, and the others have one each. The design needs Potato 2.15.0 or later. Potato loads the earlier errors through pre_annotation, marks them as earlier in the list, and stores each one with prior set to true, with revised set to true when the rater changed it. A deleted error is absent from the answer, and comparing the answer with the earlier field gives the deletions."
+  ],
+  "datasetStats": [
+    {
+      "label": "Language pairs in the paper",
+      "value": "English-German and Chinese-English (WMT 2023 news)"
+    },
+    {
+      "label": "Source segments in the paper",
+      "value": "247 Chinese-English, 100 English-German"
+    },
+    {
+      "label": "Raters in the paper",
+      "value": "8 Chinese-English, 10 English-German"
+    },
+    {
+      "label": "Segments in this design",
+      "value": "10 (illustrative)"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "error_span"
+  ],
+  "domain": [
+    "NLP",
+    "Machine Translation",
+    "Evaluation"
+  ],
+  "useCase": [
+    "MT Quality Evaluation",
+    "Re-annotation",
+    "Error Analysis"
+  ],
+  "tags": [
+    "mqm re-annotation",
+    "mqm",
+    "machine translation",
+    "prior errors",
+    "pre-annotation",
+    "requires potato 2.15.0"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Riley et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.1553/",
+  "datasetUrl": "https://github.com/google/wmt-mqm-human-evaluation",
+  "doi": "10.18653/v1/2026.acl-long.1553",
+  "citation": "@inproceedings{riley-etal-2026-mqm,\n    title = \"{MQM} Re-Annotation: A Technique for Collaborative Evaluation of Machine Translation\",\n    author = \"Riley, Parker  and\n      Deutsch, Daniel  and\n      Finkelstein, Mara  and\n      DiIanni, Colten  and\n      Juraska, Juraj  and\n      Freitag, Markus\",\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.1553/\",\n    doi = \"10.18653/v1/2026.acl-long.1553\",\n    pages = \"33673--33684\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

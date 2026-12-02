@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# MQM re-annotation: raters correct an earlier MQM annotation (ACL 2026)
+# Requires Potato 2.15.0 or later (error_span prior errors through pre_annotation, editable errors).
+#
+# Paper:   Riley, Deutsch, Finkelstein, DiIanni, Juraska and Freitag, "MQM Re-Annotation: A Technique for
+#          Collaborative Evaluation of Machine Translation", ACL 2026, doi 10.18653/v1/2026.acl-long.1553
+# Data:    https://github.com/google/wmt-mqm-human-evaluation (generalMT2023, Apache 2.0). The segments
+#          here are illustrative news-style sentences written for this design, not rows from the release,
+#          because the rights in the WMT news text are not stated in the repository.
+# Protocol (paper section 3): "MQM re-annotation functions the same as standard MQM annotation, except that
+#          some error spans are already present when raters first load the interface. Raters have the
+#          ability to modify any component of a prior error (span start/end, category, severity),
+#          delete it entirely, and add new errors." Severity is Major or Minor, where "Major error
+#          significantly degrade the quality of the translation, while Minor errors do not."
+#          Raters "were not told the origin of the initial annotations" (section 4.2). In the paper the
+#          raters were professional translators who regularly do MQM annotation (section 4.1), and the
+#          data were WMT 2023 Metrics Shared Task news segments in English-German and Chinese-English.
+# Adaptations: the paper uses the Anthea interface and the MQM category tree of Freitag et al. (2021), and
+#          this design lists a shortened version of the categories. Prior errors are loaded from the
+#          "earlier" field of each item, so the design cannot say whether they came from a person or
+#          a system. Items hold one segment, not a document.
+annotation_task_name: "MQM re-annotation"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: source
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+
+pre_annotation:
+  enabled: true
+  field: earlier
+  allow_modification: true
+
+instance_display:
+  fields:
+    - key: source
+      type: text
+      label: "Source (English)"
+
+annotation_schemes:
+  - annotation_type: error_span
+    name: mqm_errors
+    description: "Review the marked errors in the German translation. Change, delete or add errors until the list is right."
+    source_field: translation
+    error_types:
+      - name: Accuracy
+        subtypes: ["Addition", "Omission", "Mistranslation", "Untranslated text"]
+      - name: Fluency
+        subtypes: ["Punctuation", "Spelling", "Grammar", "Register", "Inconsistency"]
+      - name: Terminology
+        subtypes: ["Inappropriate for context", "Inconsistent use"]
+      - name: Style
+        subtypes: ["Awkward"]
+      - name: Non-translation
+    severities:
+      - name: Minor
+        weight: -1
+      - name: Major
+        weight: -5
+    show_score: false
+
+annotation_instructions: |
+  Some errors are already marked in the translation. Click a marked error to change its span, category or
+  severity, or delete it if it is not an error. Add any error that is missing. Major errors significantly
+  degrade the quality of the translation, and minor errors do not.
