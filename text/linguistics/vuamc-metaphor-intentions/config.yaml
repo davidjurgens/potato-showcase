@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (multiselect max_selections).
+#
+# Intentions behind metaphor use
+#
+# Paper: Michelli, Tong and Shutova (2026), "A framework for annotating and
+#   modelling intentions behind metaphor use", Proceedings of the 15th Joint
+#   Conference on Lexical and Computational Semantics (*SEM 2026), pp. 63-82.
+#   DOI 10.18653/v1/2026.starsem-conference.4
+#   https://aclanthology.org/2026.starsem-conference.4/
+# Guidelines, data and analysis: https://github.com/GMichelli/intentions-behind-metaphor
+#   (CC BY 4.0). The annotated metaphors come from the VU Amsterdam Metaphor
+#   Corpus, which this design does not redistribute.
+#
+# Protocol (paper Section 4, guidelines Appendix A):
+#  Step 1: "decide if the metaphoric expression could be avoided. If there are
+#   (literal) paraphrases that would convey roughly the same message in the given
+#   context, please continue ... If you cannot think of any paraphrase that
+#   avoids the metaphor and would work just fine, then mark the metaphor as
+#   Lexicalized metaphor and skip Step 2."
+#  Step 2: "select categories from the taxonomy of intentions ... feel free to
+#   select multiple categories, up to a maximum of 3." The categories are
+#   Artistic metaphor, Visualization, Persuasiveness, Explanation, Argumentative
+#   metaphor, Social interaction, Humour and Heuristic reasoning.
+#
+# Adaptations:
+#  - Sample sentences are illustrative and written for this design, apart from
+#    item meta_001, which is the sentence the guidelines use as a worked
+#    example. Item meta_002 follows the guidelines' lexicalized example "Do you
+#    follow?" with slightly different wording.
+#  - The target word is marked with double square brackets in the text.
+#  - The paper's guidelines give a description and examples for every category.
+#    Here the descriptions are condensed into the instructions text and the
+#    category labels carry no tooltips. The paper's own wording is in the
+#    guidelines PDF in the repository.
+#  - Reliability in the paper (alpha 0.77) was computed on the 301 of
+#    360 doubly annotated metaphors where both annotators gave at least one
+#    intention. This design does not compute agreement.
+annotation_task_name: "Intentions behind metaphor use"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: |
+  Annotate the word in double square brackets.
+  Step 1: decide whether the metaphor could be avoided. If a literal paraphrase would convey roughly the same message, the metaphor is not lexicalized and you go on to Step 2.
+  Step 2: choose the communicative goals the metaphor achieves better than its paraphrases, up to three. Artistic metaphor stimulates the receiver's creative interpretation. Visualization helps the receiver form an intuitive picture of an abstract Topic. Persuasiveness invites the audience to adopt the utterer's positive or negative attitude. Explanation conveys a new or familiar concept for didactic purposes. Argumentative metaphor supports an explicit argument. Social interaction creates or strengthens a bond between the utterer and the audience. Humour entertains the addressee. Heuristic reasoning provides an interpretative model for a theory or an abstract domain that is otherwise difficult to structure.
+annotation_schemes:
+  - annotation_type: radio
+    name: avoidable
+    description: "Step 1: could the metaphor be avoided with a literal paraphrase that conveys roughly the same message?"
+    labels:
+      - "Avoidable (go to Step 2)"
+      - "Not avoidable: lexicalized metaphor"
+  - annotation_type: multiselect
+    name: intentions
+    description: "Step 2: select the intentions behind the metaphor (at most 3)."
+    max_selections: 3
+    labels:
+      - Artistic metaphor
+      - Visualization
+      - Persuasiveness
+      - Explanation
+      - Argumentative metaphor
+      - Social interaction
+      - Humour
+      - Heuristic reasoning
+    display_logic:
+      show_when:
+        - schema: avoidable
+          operator: equals
+          value: ["Avoidable (go to Step 2)"]

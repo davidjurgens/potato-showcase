@@ -1,0 +1,64 @@
+{
+  "title": "Intentions Behind Metaphor Use in the VU Amsterdam Metaphor Corpus",
+  "description": "Decide whether a metaphor is avoidable, then pick up to three intentions behind it with radio, multiselect, and display logic. Sentences are illustrative.",
+  "overview": [
+    "The framework by Gianluca Michelli, Xiaoyu Tong, and Ekaterina Shutova annotates why speakers use a metaphor, rather than only whether a word is metaphorical. The annotated metaphors come from the VU Amsterdam Metaphor Corpus, and the guidelines, data, and analysis are on GitHub under CC BY 4.0. The paper appeared at *SEM 2026.",
+    "Step 1 asks whether the metaphor could be avoided with a literal paraphrase, and a metaphor with no good paraphrase is marked as lexicalized. Step 2 asks for up to three intentions from eight categories, namely artistic metaphor, visualization, persuasiveness, explanation, argumentative metaphor, social interaction, humour, and heuristic reasoning. The design uses a radio scheme for Step 1 and a multiselect scheme for Step 2, shown only after an avoidable answer through display_logic. The paper reports alpha 0.77 on the 301 of 360 doubly annotated metaphors where both annotators gave at least one intention.",
+    "The three-intention cap uses max_selections on multiselect, which needs Potato 2.15.0 or later. Category descriptions are condensed into the instructions. The sentences are illustrative because the corpus text is not redistributed, apart from the guidelines' own worked example."
+  ],
+  "datasetStats": [
+    {
+      "label": "Intention categories",
+      "value": "8"
+    },
+    {
+      "label": "Maximum intentions per metaphor",
+      "value": "3"
+    },
+    {
+      "label": "Doubly annotated metaphors",
+      "value": "360 (alpha 0.77 on the 301 where both gave an intention)"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative sentences"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio",
+    "multiselect"
+  ],
+  "domain": [
+    "Computational Linguistics",
+    "Figurative Language",
+    "Pragmatics"
+  ],
+  "useCase": [
+    "Metaphor Analysis",
+    "Intention Annotation",
+    "Conditional Questions"
+  ],
+  "tags": [
+    "vuamc",
+    "metaphor",
+    "intentions",
+    "figurative language",
+    "lexicalized metaphor",
+    "star-sem"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Michelli et al., *SEM 2026",
+  "paperUrl": "https://aclanthology.org/2026.starsem-conference.4/",
+  "datasetUrl": "https://github.com/GMichelli/intentions-behind-metaphor",
+  "doi": "10.18653/v1/2026.starsem-conference.4",
+  "citation": "@inproceedings{michelli-etal-2026-framework,\n    title = \"A framework for annotating and modelling intentions behind metaphor use\",\n    author = \"Michelli, Gianluca  and\n      Tong, Xiaoyu  and\n      Shutova, Ekaterina\",\n    editor = \"Mohammad, Saif M.  and\n      Ousidhoum, Nedjma\",\n    booktitle = \"Proceedings of the 15th Joint Conference on Lexical and Computational Semantics (*{SEM} 2026)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.starsem-conference.4/\",\n    doi = \"10.18653/v1/2026.starsem-conference.4\",\n    pages = \"63--82\",\n    ISBN = \"979-8-89176-413-2\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
