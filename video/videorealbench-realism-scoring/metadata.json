@@ -1,0 +1,61 @@
+{
+  "title": "VideoRealBench Realism Scoring of Generated Video",
+  "description": "Realism error descriptions and a 5-point score for generated human-centric video, from VideoRealBench. Sample clips are real CC0 footage.",
+  "overview": [
+    "VideoRealBench is a benchmark for judging the realism of generated human-centric videos, built by Min Yang, Xinwen Zhang, Jialei Tang, Xin Zhou, Kehan Li, Zeyi Huang, and Limin Wang and published at CVPR 2026. Annotators describe realism errors in three classes, human states, object states, and human-object interactions, each with guiding questions.",
+    "In the protocol, three annotators are assigned to each generated video. The guiding questions come from Table 1 of the paper, and the 5-point scale in Table 2 is defined by the share of the frame and the share of the duration that errors affect. The final score is the majority rating, or the rounded mean when all three differ. The design shows three text schemes that carry the Table 1 questions, a radio scheme with the scale, and a text scheme for standard adherence, with num_annotators_per_item set to 3. Aggregation happens at export, and the paper's LLM polishing of rationales is not modeled. The paper says annotators give three separate ratings, and the design collects one overall score.",
+    "The sample clips are real CC0 footage from Wikimedia Commons rather than generated videos, and the prompts are written for the demo. The clips therefore show the interface mechanics and contain no generator errors. No VideoRealBench video is shipped, because the repository has no license file."
+  ],
+  "datasetStats": [
+    {
+      "label": "Error classes with guiding questions",
+      "value": "3"
+    },
+    {
+      "label": "Realism scale",
+      "value": "5 points"
+    },
+    {
+      "label": "Annotators per generated video",
+      "value": "3"
+    },
+    {
+      "label": "Sample clips in this design",
+      "value": "9 (real CC0 footage)"
+    }
+  ],
+  "category": "video",
+  "annotationTypes": [
+    "text",
+    "radio"
+  ],
+  "domain": [
+    "Computer Vision",
+    "Video Generation",
+    "Evaluation"
+  ],
+  "useCase": [
+    "Realism Evaluation",
+    "Generative Model Evaluation"
+  ],
+  "tags": [
+    "videorealbench",
+    "generated video",
+    "realism",
+    "human-centric",
+    "cvpr"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Yang et al., CVPR 2026",
+  "paperUrl": "https://openaccess.thecvf.com/content/CVPR2026/html/Yang_VideoRealBench_A_Chain-of-Thought_Realism_Evaluation_Benchmark_for_Generated_Human-Centric_Videos_CVPR_2026_paper.html",
+  "datasetUrl": "https://github.com/MCG-NJU/VideoRealBench",
+  "citation": "@InProceedings{Yang_2026_CVPR,\n  author = {Yang, Min and Zhang, Xinwen and Tang, Jialei and Zhou, Xin and Li, Kehan and Huang, Zeyi and Wang, Limin},\n  title = {VideoRealBench: A Chain-of-Thought Realism Evaluation Benchmark for Generated Human-Centric Videos},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  month = {June},\n  year = {2026},\n  pages = {18565--18575}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

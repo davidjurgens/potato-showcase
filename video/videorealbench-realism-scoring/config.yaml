@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# VideoRealBench: A Chain-of-Thought Realism Evaluation Benchmark for Generated Human-Centric Videos
+# Yang, Zhang, Tang, Zhou, Li, Huang, and Wang. CVPR 2026, pp. 18565-18575.
+# Open copy: https://openaccess.thecvf.com/content/CVPR2026/html/Yang_VideoRealBench_A_Chain-of-Thought_Realism_Evaluation_Benchmark_for_Generated_Human-Centric_Videos_CVPR_2026_paper.html
+# No DOI or arXiv record found (Crossref search empty). Dataset page: https://github.com/MCG-NJU/VideoRealBench (no licence file;
+# the repository carries data/videorealbench_test.csv). No VideoRealBench video is shipped here.
+# Licence of the sample items: nine real CC0 clips from Wikimedia Commons (cats, football and volleyball, a charity run, a speaker,
+# a person using a calculator), not generated videos. The prompts are written for this design from the Commons file titles.
+#
+# Protocol (paper section 3, Table 1 and Table 2): annotators report realism errors "in three classes: human states, object
+# states, and human-object interactions", each with guiding questions (for example "Is the human body structure realistic?",
+# "Does the human body adhere to physical laws?", "Is the object's state realistic?", "Are there any visual anomalies during
+# the interaction?"). They "provide three separate ratings for the generated video, along with corresponding problem
+# description and standard adherence". "We have assigned three annotators to each generated video." The 5-point scale is
+# "strictly define[d] ... based on the proportion of erroneous content relative to the whole video frame, and the proportion
+# of frames containing errors relative to the total video duration": 1 (Bad) over 40% of the visual composition or over 80%
+# of the duration; 2 (Poor) over 20% or over 40%; 3 (Normal) over 10% or over 20%; 4 (Good) one or two minor errors under
+# 10% lasting a few frames; 5 (Excellent) no issues.
+#
+# Adaptations:
+#   1. The paper says annotators give "three separate ratings" with a problem description and standard adherence. This design
+#      collects one overall realism score.
+#   2. The paper's final score is the majority rating, or the rounded mean when all three differ. Potato stores the three
+#      ratings per video through num_annotators_per_item and leaves aggregation to export.
+#   3. The paper polishes the rationales with an LLM. That step is not modelled.
+#   4. The guiding questions in the three description fields are Table 1's questions verbatim. Only the "in order of appearance,
+#      or write none" instruction, the field prompts, and the standard_adherence wording are written for this design.
+
+annotation_task_name: "Realism of generated human-centric video"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: video_url
+
+num_annotators_per_item: 3
+
+instance_display:
+  fields:
+    - key: video_url
+      type: video
+      label: "Generated video"
+      display_options:
+        max_width: 640
+        controls: true
+    - key: prompt
+      type: text
+      label: "Generation prompt"
+
+annotation_instructions: |
+  Watch the video, then name the realism errors you see in three classes. Score the whole video on the 5-point scale by how
+  much of the picture and how much of the duration the errors affect.
+
+annotation_schemes:
+  - annotation_type: text
+    name: human_states
+    description: "Human states: Is the human movement natural and realistic? Is the human body structure realistic? Does the human body adhere to physical laws? Describe any anomaly in order of appearance, or write 'none'."
+    multiline: true
+    rows: 3
+    cols: 60
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: object_states
+    description: "Object states: Is the object's state realistic? Are the object's properties reasonable? Does the object comply with physical laws? Describe any anomaly in order of appearance, or write 'none'."
+    multiline: true
+    rows: 3
+    cols: 60
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: human_object_interactions
+    description: "Human-object interactions: Are there any visual anomalies during the interaction? Do causal logic issues arise during the interaction? Describe any anomaly in order of appearance, or write 'none'."
+    multiline: true
+    rows: 3
+    cols: 60
+    label_requirement:
+      required: true
+
+  - annotation_type: radio
+    name: realism_score
+    description: "Realism score (the proportion of the picture and of the duration that the errors affect)."
+    labels:
+      - "1 (Bad): errors over 40% of the visual composition, or over 80% of the duration"
+      - "2 (Poor): errors over 20% of the composition, or over 40% of the duration"
+      - "3 (Normal): errors over 10% of the composition, or over 20% of the duration"
+      - "4 (Good): one or two minor errors, under 10% of the composition, lasting a few frames"
+      - "5 (Excellent): no issues; indistinguishable from authentic footage"
+    label_requirement:
+      required: true
+
+  - annotation_type: text
+    name: standard_adherence
+    description: "Standard adherence: which row of the scale did you apply, and why does the video meet it?"
+    multiline: true
+    rows: 3
+    cols: 60
+    label_requirement:
+      required: true
+
+user_config:
+  allow_all_users: true
+  users: []
