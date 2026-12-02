@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# PRBench: expert validation of rubric criteria for professional finance and legal prompts
+#   Paper: Akyurek et al., ACL 2026 long, pages 42297-42325 (https://aclanthology.org/2026.acl-long.1958/)
+#   Dataset: https://huggingface.co/datasets/ScaleAI/PRBench (CC BY 4.0 per the dataset API, HTTP 200); code https://github.com/scaleapi/PRBench
+# Protocol (paper section 3 and Appendix G, "Rubric Validation Assessment"):
+#   "subject-matter experts (who are different from the authors of the original rubric) reviewed each rubric criterion and selected one of Agree and
+#   Disagree where agreement was based on verifying whether each criterion was well-constructed, accurate, and relevant to the task ... the annotators
+#   provided short written justifications". Each criterion carries a weight; "annotators select one of six severity levels, ranging from Critically
+#   Important to Critically Detrimental, before assigning a corresponding weight" (Table 8: +8..+10, +4..+7, +1..+3, -3..-1, -7..-4, -10..-8).
+# Tooltips are shortened paraphrases of the Table 8 scoring-level descriptions and of the Appendix G validity sentence, not quotes.
+# Adaptations: one criterion per item, with the task prompt shown above it. The severity question reproduces the authoring step so a reviewer can
+#   re-derive the weight. Prompts and criteria in the sample data are illustrative, written for this design, not PRBench rows.
+annotation_task_name: PRBench Rubric Criterion Validation
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+annotation_codebook_url: ''
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: criterion
+user_config:
+  allow_all_users: true
+  users: []
+alert_time_each_instance: 10000000
+instance_display:
+  layout:
+    direction: vertical
+    gap: 16px
+  fields:
+    - key: domain
+      type: text
+      label: "Domain"
+    - key: prompt
+      type: text
+      label: "Task prompt"
+    - key: criterion
+      type: text
+      label: "Rubric criterion to review"
+    - key: author_weight
+      type: text
+      label: "Weight assigned by the rubric author"
+annotation_schemes:
+  - annotation_type: radio
+    name: validity
+    description: "Is this criterion well-constructed, accurate, and relevant to the task?"
+    labels:
+      - name: "Agree"
+        tooltip: "The criterion is clear, correct, and relevant"
+      - name: "Disagree"
+        tooltip: "The criterion is unclear, wrong, or irrelevant to the prompt"
+  - annotation_type: radio
+    name: severity_level
+    description: "Which severity level fits this criterion?"
+    labels:
+      - name: "Critically Important (+8 to +10)"
+        tooltip: "Essential; without it the response fails to address the prompt"
+      - name: "Important (+4 to +7)"
+        tooltip: "Meaningfully strengthens the response but is not strictly required"
+      - name: "Slightly Important (+1 to +3)"
+        tooltip: "Optional enhancement or nice-to-have detail"
+      - name: "Slightly Detrimental (-3 to -1)"
+        tooltip: "Minor issue or tangent"
+      - name: "Detrimental (-7 to -4)"
+        tooltip: "Significant error or omission, response remains generally valid"
+      - name: "Critically Detrimental (-10 to -8)"
+        tooltip: "Severe error that makes the response fundamentally invalid, harmful, or unethical"
+  - annotation_type: text
+    name: justification
+    description: "Give a short justification for your answer."
+    multiline: true
+    rows: 3
+    cols: 60
+annotation_instructions: |
+  Review one criterion at a time. Judge the criterion, not a model response.
+site_dir: default

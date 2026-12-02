@@ -1,0 +1,57 @@
+{
+  "title": "PRBench Rubric Criterion Validation",
+  "description": "Validate expert rubric criteria with agree or disagree, a six-level severity choice, and a justification. Prompts and criteria are illustrative.",
+  "overview": [
+    "PRBench is a benchmark of expert-written rubrics for high-stakes professional reasoning, by Afra Feyza Akyurek and 23 co-authors. The paper appeared in the ACL 2026 main conference, and the dataset on Hugging Face carries a CC BY 4.0 license. Each prompt has rubric criteria, and each criterion has a weight.",
+    "Appendix G describes a validation study. Subject-matter experts who were not the original rubric authors reviewed each criterion, selected Agree or Disagree on whether the criterion was well-constructed, accurate, and relevant to the task, and gave short written justifications. Rubric authors chose one of six severity levels, from Critically Important to Critically Detrimental, before assigning a weight in the matching range. The design shows one criterion per item with the task prompt and the author's weight above, then asks the validity question, the severity question, and a justification. Tooltips are shortened paraphrases of the paper's scoring-level descriptions. The prompts and criteria are illustrative and were written for the design. None are dataset rows."
+  ],
+  "datasetStats": [
+    {
+      "label": "Severity levels",
+      "value": "6, from Critically Important (+8 to +10) to Critically Detrimental (-10 to -8)"
+    },
+    {
+      "label": "Validity judgment",
+      "value": "Agree or Disagree, with a short justification"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "10 illustrative criteria on 5 prompts"
+    }
+  ],
+  "category": "evaluation",
+  "annotationTypes": [
+    "radio",
+    "text"
+  ],
+  "domain": [
+    "Finance",
+    "Legal",
+    "Language Model Evaluation"
+  ],
+  "useCase": [
+    "Rubric Validation",
+    "Expert Review"
+  ],
+  "tags": [
+    "prbench",
+    "rubric",
+    "expert validation",
+    "professional reasoning",
+    "acl 2026"
+  ],
+  "complexity": "beginner",
+  "paperReference": "Akyurek et al., ACL 2026",
+  "paperUrl": "https://aclanthology.org/2026.acl-long.1958/",
+  "datasetUrl": "https://huggingface.co/datasets/ScaleAI/PRBench",
+  "doi": "10.18653/v1/2026.acl-long.1958",
+  "citation": "@inproceedings{akyurek-etal-2026-prbench,\n    title = \"{PRB}ench: Large-Scale Expert Rubrics for Evaluating High-Stakes Professional Reasoning\",\n    author = {Aky{\\\"u}rek, Afra Feyza  and\n      Gosai, Advait  and\n      Zhang, Chen Bo Calvin  and\n      Gupta, Vipul  and\n      Jeong, Jaehwan  and\n      Gunjal, Anisha  and\n      Rabbani, Tahseen  and\n      Mazzone, Maria  and\n      IV, David Randolph  and\n      Meymand, Mohammad Mahmoudi  and\n      Chattha, Gurshaan  and\n      Rodriguez, Paula  and\n      Buendia, Diego A. Mares  and\n      Singh, Pavit  and\n      Liu, Michael  and\n      Chawla, Subodh  and\n      Cline, Peter  and\n      Ogaz, Lucy  and\n      Montoya, Ernesto Gabriel Hern{\\'a}ndez  and\n      Wang, Zihao  and\n      Bhatter, Pavi  and\n      Ayestaran, Marcos  and\n      Liu, Bing  and\n      He, Yunzhong},\n    editor = \"Liakata, Maria  and\n      Moreira, Viviane P.  and\n      Zhang, Jiajun  and\n      Jurgens, David\",\n    booktitle = \"Proceedings of the 64th Annual Meeting of the {A}ssociation for {C}omputational {L}inguistics (Volume 1: Long Papers)\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, United States\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.acl-long.1958/\",\n    doi = \"10.18653/v1/2026.acl-long.1958\",\n    pages = \"42297--42325\",\n    ISBN = \"979-8-89176-390-6\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}
