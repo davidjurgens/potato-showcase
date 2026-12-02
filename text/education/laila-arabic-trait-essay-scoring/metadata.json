@@ -1,0 +1,67 @@
+{
+  "title": "LAILA Trait-Based Arabic Essay Scoring",
+  "description": "Score Arabic essays on relevance and six writing traits with radio schemes and display logic. Essays are illustrative and need a native reader's check.",
+  "overview": [
+    "Walid Massoud, Houda Bouamor, Abdelrahman Hussein, and Abdullah Zekri describe a methodology for writing annotation guidelines for trait-based Arabic automated essay scoring, which produced the LAILA dataset. The seven traits come from the Core Academic Skills Test rubric. The paper appeared at the 20th Linguistic Annotation Workshop (LAW XX) in 2026.",
+    "Relevance (REL) uses a three-point scale, from not relevant to fully relevant. Six further traits, namely ORG, VOC, STY, DEV, MEC, and GRA, use a six-point scale from 0 to 5. When REL is 0, the guideline scores all other traits 0 automatically. The design uses one radio scheme per trait, and display_logic hides the six trait questions when relevance is 0. Annotators score each trait independently, which the guideline asks for to avoid halo effects.",
+    "The holistic score is the sum of all traits, so the design does not collect it. Trait descriptions use the short descriptions of the paper's Table 1, not the guidebook's full Arabic level descriptors. The six essays and prompts are illustrative texts written for this design, and a native Arabic reader should check them. The dataset has no license file and the paper says that the dataset is released for research use only, so no LAILA essay is copied."
+  ],
+  "datasetStats": [
+    {
+      "label": "Traits scored",
+      "value": "7 (relevance plus 6 writing traits)"
+    },
+    {
+      "label": "Relevance scale",
+      "value": "0 to 2"
+    },
+    {
+      "label": "Writing trait scale",
+      "value": "0 to 5"
+    },
+    {
+      "label": "Reported agreement (QWK)",
+      "value": "0.66 to 0.75"
+    },
+    {
+      "label": "Sample items in this design",
+      "value": "6 illustrative essays"
+    }
+  ],
+  "category": "text",
+  "annotationTypes": [
+    "radio"
+  ],
+  "domain": [
+    "Education",
+    "Arabic NLP",
+    "Automated Essay Scoring"
+  ],
+  "useCase": [
+    "Essay Scoring",
+    "Rubric Annotation",
+    "Conditional Questions"
+  ],
+  "tags": [
+    "laila",
+    "arabic",
+    "essay scoring",
+    "trait scoring",
+    "rubric",
+    "law-xx"
+  ],
+  "complexity": "intermediate",
+  "paperReference": "Massoud et al., LAW XX 2026",
+  "paperUrl": "https://aclanthology.org/2026.law-main.11/",
+  "datasetUrl": "https://gitlab.com/bigirqu/laila",
+  "doi": "10.18653/v1/2026.law-main.11",
+  "citation": "@inproceedings{massoud-etal-2026-designing,\n    title = \"Designing Annotation Guidelines for Trait-Based {A}rabic Automated Essay Scoring: A Systematic Methodology\",\n    author = \"Massoud, Walid  and\n      Bouamor, Houda  and\n      Hussein, Abdelrahman Abdel Latif  and\n      Zekri, Abdullah Mohamed Mohamed\",\n    editor = \"Liu, Yang Janet  and\n      Gessler, Luke\",\n    booktitle = \"Proceedings of the 20th Linguistic Annotation Workshop ({LAW} {XX})\",\n    month = jul,\n    year = \"2026\",\n    address = \"San Diego, California, USA\",\n    publisher = \"Association for Computational Linguistics\",\n    url = \"https://aclanthology.org/2026.law-main.11/\",\n    doi = \"10.18653/v1/2026.law-main.11\",\n    pages = \"146--157\",\n    ISBN = \"979-8-89176-404-0\"\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-01",
+  "updatedAt": "2026-12-01",
+  "featured": false
+}

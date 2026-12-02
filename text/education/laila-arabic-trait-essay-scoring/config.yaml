@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Trait-based scoring of Arabic high-school essays
+#
+# Paper: Massoud, Bouamor, Hussein and Zekri (2026), "Designing Annotation
+#   Guidelines for Trait-Based Arabic Automated Essay Scoring: A Systematic
+#   Methodology", Proceedings of the 20th Linguistic Annotation Workshop
+#   (LAW XX), pp. 146-157. DOI 10.18653/v1/2026.law-main.11
+#   https://aclanthology.org/2026.law-main.11/
+# Dataset: LAILA, https://gitlab.com/bigirqu/laila (public project, no licence
+#   file; the paper says "The dataset is released for research use only").
+#   Guidebook: https://gitlab.com/bigirqu/laila/-/raw/main/rubrics/annotation_guidebook.pdf
+#
+# Protocol (paper Sections 3.2 and 4): seven traits adopted from the Core
+# Academic Skills Test rubric. REL (relevance) uses a 3-point scale (0 = not
+# relevant, 1 = partially relevant, 2 = fully relevant). Six traits (ORG, VOC,
+# STY, DEV, MEC, GRA) use a 6-point scale from 0 (lowest) to 5 (highest). "If
+# REL = 0, all other traits are automatically scored 0." Traits are judged
+# independently. The holistic score HOL (0-32) is the sum of all traits.
+#
+# Adaptations:
+#  - Essays below are short illustrative Arabic texts written for this design and
+#    should be checked by a native reader before publication. LAILA essays are
+#    not copied. The prompt wording echoes the paper's example prompt "Staying Up Late".
+#  - The guidebook's full per-level Arabic descriptors are not reproduced. Trait
+#    descriptions here use the short descriptions of the paper's Table 1.
+#  - HOL is not collected, since it is the sum of the other traits.
+annotation_task_name: "Trait-based Arabic essay scoring"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: essay
+instance_display:
+  fields:
+    - key: prompt
+      type: text
+      label: "Essay prompt"
+    - key: essay
+      type: text
+      label: "Student essay"
+user_config:
+  allow_all_users: true
+  users: []
+annotation_instructions: |
+  Score the essay on seven traits, each independently, so that correct spelling does not make up for weak content. Start with relevance. If the essay is not relevant to the prompt (REL = 0), all other traits are scored 0 and are not shown. The six other traits use 0 (lowest) to 5 (highest).
+annotation_schemes:
+  - annotation_type: radio
+    name: rel
+    description: "REL: relevance to the Arabic prompt topic"
+    horizontal: true
+    labels:
+      - "0 not relevant"
+      - "1 partially relevant"
+      - "2 fully relevant"
+  - annotation_type: radio
+    name: org
+    description: "ORG: Structure per Arabic essay conventions (0-5)"
+    horizontal: true
+    labels: ["0", "1", "2", "3", "4", "5"]
+    display_logic:
+      show_when:
+        - schema: rel
+          operator: not_equals
+          value: ["0 not relevant"]
+  - annotation_type: radio
+    name: voc
+    description: "VOC: Arabic lexical range, precision and MSA use (0-5)"
+    horizontal: true
+    labels: ["0", "1", "2", "3", "4", "5"]
+    display_logic:
+      show_when:
+        - schema: rel
+          operator: not_equals
+          value: ["0 not relevant"]
+  - annotation_type: radio
+    name: sty
+    description: "STY: Arabic cohesive devices and discourse patterns (0-5)"
+    horizontal: true
+    labels: ["0", "1", "2", "3", "4", "5"]
+    display_logic:
+      show_when:
+        - schema: rel
+          operator: not_equals
+          value: ["0 not relevant"]
+  - annotation_type: radio
+    name: dev
+    description: "DEV: Idea clarity, evidence and argument quality (0-5)"
+    horizontal: true
+    labels: ["0", "1", "2", "3", "4", "5"]
+    display_logic:
+      show_when:
+        - schema: rel
+          operator: not_equals
+          value: ["0 not relevant"]
+  - annotation_type: radio
+    name: mec
+    description: "MEC: Arabic spelling and punctuation (0-5)"
+    horizontal: true
+    labels: ["0", "1", "2", "3", "4", "5"]
+    display_logic:
+      show_when:
+        - schema: rel
+          operator: not_equals
+          value: ["0 not relevant"]
+  - annotation_type: radio
+    name: gra
+    description: "GRA: Syntactic variety and Arabic grammatical accuracy (0-5)"
+    horizontal: true
+    labels: ["0", "1", "2", "3", "4", "5"]
+    display_logic:
+      show_when:
+        - schema: rel
+          operator: not_equals
+          value: ["0 not relevant"]
