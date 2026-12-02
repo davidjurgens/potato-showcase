@@ -1,0 +1,35 @@
+{
+  "title": "CLAMP Haptic Object Material Label Verification",
+  "description": "Re-check released material, surface, and compliance labels for household objects with radio and text schemes. The ten photographs are real CLAMP images.",
+  "overview": [
+    "CLAMP is a crowd-sourced haptic dataset recorded in homes with an open-source reacher-grabber device that carries sensors on two suction cups, described in a CoRL 2025 paper by Thakkar and twelve co-authors. Each grasp comes with a photograph and a spoken description, and the object property labels are produced by a pipeline that transcribes the speech and prompts GPT-4o with the transcription and the photograph. Expert annotators then verify the transcription and the material labels and re-run the pipeline for any corrections. The paper does not describe those experts further.",
+    "The design asks an annotator to re-check the labels that the dataset releases, because the dataset does not say whether the label files were written before or after the experts' verification. The paper has the experts verify the transcription and the material labels only. Each item shows the photograph, the released transcription, and the released labels, then asks for one of the paper's 16 materials, whether the surfaces are heterogeneous, and a soft or hard compliance label, plus an optional transcription correction. The question wording is written for this design, because the paper does not give the verification interface. The 16 materials form one radio list in four columns, a layout that needs Potato 2.15.0.",
+    "The ten photographs and transcriptions come from one device folder of the dataset and carry its CC BY 4.0 license. The spoken recordings are not shipped because they are voices. Potato 2.15.0 has a record_audio scheme that could collect the spoken description, and this design does not use it. No model_training block is set."
+  ],
+  "datasetStats": [
+    { "label": "Material labels", "value": "16" },
+    { "label": "Other object labels", "value": "heterogeneous surfaces (yes or no), compliance (soft or hard)" },
+    { "label": "Verification", "value": "expert annotators, not described further in the paper" },
+    { "label": "Items in this design", "value": "10 real photographs with released labels" }
+  ],
+  "category": "multimodal",
+  "annotationTypes": ["radio", "text"],
+  "domain": ["Robotics", "Haptic Perception", "Materials"],
+  "useCase": ["Label Verification", "Object Property Annotation", "Crowdsourced Data Review"],
+  "tags": ["clamp", "haptic", "materials", "corl 2025", "robot perception"],
+  "complexity": "beginner",
+  "paperReference": "Thakkar et al., CoRL 2025",
+  "paperUrl": "https://proceedings.mlr.press/v305/thakkar25a.html",
+  "datasetUrl": "https://doi.org/10.7910/DVN/HNS2Z4",
+  "doi": "10.48550/arXiv.2505.21495",
+  "datasetDoi": "10.7910/DVN/HNS2Z4",
+  "citation": "@inproceedings{thakkar2025clamp,\n  title = {CLAMP: Crowdsourcing a LArge-scale in-the-wild haptic dataset with an open-source device for Multimodal robot Perception},\n  author = {Thakkar, Pranav N. and Sinha, Shubhangi and Baijal, Karan and Bian, Yuhan (Anjelica) and Lackey, Leah and Dodson, Ben and Kong, Heisen and Kwon, Jueun and Li, Amber and Hu, Yifei and Rekoutis, Alexios and Silver, Tom and Bhattacharjee, Tapomayukh},\n  booktitle = {Proceedings of The 9th Conference on Robot Learning},\n  pages = {941--960},\n  year = {2025},\n  series = {Proceedings of Machine Learning Research},\n  volume = {305},\n  publisher = {PMLR},\n  doi = {10.48550/arXiv.2505.21495},\n  url = {https://proceedings.mlr.press/v305/thakkar25a.html}\n}",
+  "author": {
+    "name": "Potato Team",
+    "github": "davidjurgens"
+  },
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}
