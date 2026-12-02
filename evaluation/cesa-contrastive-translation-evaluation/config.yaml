@@ -7,6 +7,8 @@
 #   https://aclanthology.org/2026.wmt-main.47/
 # Code and data: https://github.com/zouharvi/cESA (MIT). Reference tool: Pearmut.
 #
+# Requires Potato 2.15.0 or later (error_span without error_types).
+#
 # Protocol (paper Section 3 and Appendix A): one source document is shown with k
 # translations side by side. "The task of annotators is to mark error spans in
 # the translations with minor or major severity and assign a final score from 0%
@@ -20,8 +22,8 @@
 # Adaptations:
 #  - Sample items are illustrative sentences written for this design, not WMT25 data. The English
 #    sources and the German translations (some with planted errors) were written for the design.
-#  - Potato's error_span scheme requires an error_types list. cESA marks no error
-#    type, so a single neutral type is declared and only severity carries meaning.
+#  - cESA marks no error type, so the error_span schemes declare no error_types and the
+#    popup asks for severity alone.
 #  - Three translations per screen (the paper shows up to four). Each is an
 #    error_span scheme with its own source_field plus a 0-100 slider.
 #  - One item is one segment; the paper annotates whole documents of segments.
@@ -50,8 +52,6 @@ annotation_schemes:
     name: errors_a
     description: "Translation A: select text containing an error, then set its severity."
     source_field: translation_a
-    error_types:
-      - name: "Error"
     severities:
       - name: Minor
         weight: -1
@@ -69,8 +69,6 @@ annotation_schemes:
     name: errors_b
     description: "Translation B: select text containing an error, then set its severity."
     source_field: translation_b
-    error_types:
-      - name: "Error"
     severities:
       - name: Minor
         weight: -1
@@ -88,8 +86,6 @@ annotation_schemes:
     name: errors_c
     description: "Translation C: select text containing an error, then set its severity."
     source_field: translation_c
-    error_types:
-      - name: "Error"
     severities:
       - name: Minor
         weight: -1

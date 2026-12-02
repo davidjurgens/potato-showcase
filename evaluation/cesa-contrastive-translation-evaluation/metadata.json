@@ -4,7 +4,7 @@
   "overview": [
     "Contrastive Error Span Annotation (cESA) is a method for evaluating machine translation in which one source text is shown with several translations side by side. Vilém Zouhar and colleagues published the method at the Eleventh Conference on Machine Translation. The code is on GitHub under an MIT license, with Pearmut as the reference tool.",
     "Annotators mark error spans in each translation as minor or major and give each translation a score from 0 to 100 in steps of 5. The guideline defines a minor error as an imperfection or stylistic issue that does not affect the core message, and a major error as one that confuses meaning, misrepresents the source, or violates the message. The design shows three translations per screen, where the paper shows up to four, and one item is one segment rather than a whole document.",
-    "Potato's error_span scheme requires an error_types list, so a single neutral type named Error stands in and only severity carries meaning. The severity weights in the popup are the design's own, and the paper's missing-text tag and comment box are left out. The English sources and German translations are illustrative, with deliberate errors in some translations."
+    "The error_span schemes declare no error_types, as cESA marks severity only, so the popup asks for severity alone. The design requires Potato 2.15.0 or later. The severity weights in the popup are the design's own, and the paper's missing-text tag and comment box are left out. The English sources and German translations are illustrative, with deliberate errors in some translations."
   ],
   "datasetStats": [
     {
@@ -55,6 +55,6 @@
   },
   "version": "1.0.0",
   "createdAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "featured": false
 }
