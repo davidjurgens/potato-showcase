@@ -1,0 +1,31 @@
+{
+  "title": "IndicDLP Multilingual Document Layout Regions",
+  "description": "Box each region of a document page and pick one of 42 classes with image_annotation. The three sample pages are public-domain scans from Wikimedia Commons.",
+  "overview": [
+    "IndicDLP is a document layout dataset from Nath, Kukkala, Khapra, and Sarvadevabhatla, published in the proceedings of ICDAR 2025. It spans 11 Indic languages alongside English and 12 common document domains, and it labels page regions in scripts where English-trained layout parsers do little.",
+    "The annotators were trained teams of native speakers of each language, working with a reviewer per language and with supercheckers who re-reviewed validated documents, all in Shoonya, an open-source framework based on Label Studio. They followed a 150-page guideline and drew rectangular bounding boxes, which the paper chose for their consistency across languages and domains. The label set has 42 region classes, from paragraph, headline, and table to figure-caption and website-link. This design reproduces the box-and-class step with the image_annotation bbox tool and all 42 class names.",
+    "The reviewer and superchecker passes, the guideline, and the 12 domains are study design and are not configured here. The three sample pages are public-domain scans from Wikimedia Commons (an 1853 newspaper, a report on Hindi manuscripts, and a printed Hindi book), so they are not IndicDLP pages and carry no benchmark labels. Only the Prema-sagara page is mainly Devanagari text. The other two are mainly English-language print, so the samples show the box-and-class step and not Indic-script layouts. No model_training block is included."
+  ],
+  "datasetStats": [
+    {"label": "Languages", "value": "11 Indic languages plus English"},
+    {"label": "Document domains", "value": "12"},
+    {"label": "Region classes", "value": "42"},
+    {"label": "Items in this design", "value": "3 (public-domain scans)"}
+  ],
+  "category": "image",
+  "annotationTypes": ["image_annotation"],
+  "domain": ["Document AI", "Layout Analysis", "Multilingual Text"],
+  "useCase": ["Document Layout Detection", "Bounding Box Annotation", "Indic Language Documents"],
+  "tags": ["indicdlp", "document layout", "indic languages", "bounding box", "icdar 2025"],
+  "complexity": "intermediate",
+  "paperReference": "Nath et al., ICDAR 2025",
+  "paperUrl": "https://doi.org/10.1007/978-3-032-04614-7_2",
+  "datasetUrl": "https://indicdlp.github.io/",
+  "doi": "10.1007/978-3-032-04614-7_2",
+  "citation": "@inbook{Nath_2025,\n  title = {IndicDLP: A Foundational Dataset for Multi-lingual and Multi-domain Document Layout Parsing},\n  ISBN = {9783032046147},\n  ISSN = {1611-3349},\n  url = {http://dx.doi.org/10.1007/978-3-032-04614-7_2},\n  DOI = {10.1007/978-3-032-04614-7_2},\n  booktitle = {Document Analysis and Recognition – ICDAR 2025},\n  publisher = {Springer Nature Switzerland},\n  author = {Nath, Oikantik and Kukkala, Sahithi and Khapra, Mitesh and Sarvadevabhatla, Ravi Kiran},\n  year = {2025},\n  month = sep,\n  pages = {23–39}\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

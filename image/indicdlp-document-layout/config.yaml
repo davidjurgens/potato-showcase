@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# IndicDLP: A Foundational Dataset for Multi-Lingual and Multi-Domain Document Layout Parsing
+# Nath, Kukkala, Khapra and Sarvadevabhatla, ICDAR 2025.
+# Published: Document Analysis and Recognition - ICDAR 2025, LNCS pp. 23-39, https://doi.org/10.1007/978-3-032-04614-7_2 (Crossref; authors
+# Nath, Kukkala, Khapra, Sarvadevabhatla). Open copy: https://doi.org/10.48550/arXiv.2512.20236
+# Project page: https://indicdlp.github.io/ (HF: huggingface.co/datasets/IndicDLP/IndicDLP-dataset, card metadata licence "mit"). The paper
+# and project page state no dataset licence; the arXiv article itself is CC BY-NC-SA 4.0.
+# No IndicDLP page is shipped here.
+# Protocol (paper section 3.5): "All annotations were performed using Shoonya, an open-source annotation framework based on Label
+# Studio." "Rectangular bounding boxes were chosen for their consistency across languages and domains." "We developed a 150-page
+# guideline to ensure clear and consistent region-based annotation." Annotators were native speakers, with a reviewer per language
+# and supercheckers who re-reviewed validated documents. 42 region classes (paper Table 3).
+# Adaptations: the 150-page guideline, reviewer and superchecker passes and the 12 document domains are study design, not config.
+# Media: three public-domain pages from Wikimedia Commons scans (Hindi manuscripts report, Prema-sagara, Bombay Guardian 1853);
+# they are Latin-script or Devanagari books and papers, not IndicDLP pages, and carry no benchmark labels.
+
+annotation_task_name: "Document layout regions"
+
+data_files:
+  - sample-data.json
+
+item_properties:
+  id_key: id
+  text_key: image_url
+
+task_dir: .
+output_annotation_dir: annotation_output
+export_annotation_format: jsonl
+
+user_config:
+  allow_all_users: true
+  users: []
+
+annotation_schemes:
+  - annotation_type: image_annotation
+    name: layout_regions
+    description: "Draw a rectangular box around every layout region on the page and choose its class."
+    source_field: image_url
+    tools:
+      - bbox
+    labels:
+      - name: advertisement
+      - name: answer
+      - name: author
+      - name: chapter-title
+      - name: contact-info
+      - name: dateline
+      - name: figure
+      - name: figure-caption
+      - name: first-level-question
+      - name: flag
+      - name: folio
+      - name: footer
+      - name: footnote
+      - name: formula
+      - name: header
+      - name: headline
+      - name: index
+      - name: jumpline
+      - name: options
+      - name: ordered-list
+      - name: page-number
+      - name: paragraph
+      - name: placeholder-text
+      - name: quote
+      - name: reference
+      - name: second-level-question
+      - name: section-title
+      - name: sidebar
+      - name: sub-headline
+      - name: sub-ordered-list
+      - name: sub-section-title
+      - name: sub-unordered-list
+      - name: subsub-headline
+      - name: subsub-ordered-list
+      - name: subsub-section-title
+      - name: subsub-unordered-list
+      - name: table
+      - name: table-caption
+      - name: table-of-contents
+      - name: third-level-question
+      - name: unordered-list
+      - name: website-link
+    zoom_enabled: true
+    pan_enabled: true
+
+annotation_instructions: |
+  Mark each region of the page with one rectangular box and the class that fits it. Text inside a figure is not marked
+  separately. Plots, graphs, barcodes, seals, QR codes and logos are all "figure".
