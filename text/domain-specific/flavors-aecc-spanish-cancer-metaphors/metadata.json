@@ -1,0 +1,31 @@
+{
+  "title": "Medical-FLAVORS-AECC Spanish Cancer Metaphors",
+  "description": "Mark metaphors in Spanish cancer forum posts and fill span attributes for meanings and themes. Posts are illustrative. Needs Potato 2.15.0 or later.",
+  "overview": [
+    "Medical-FLAVORS-AECC is a Spanish dataset of metaphors in posts from a cancer patient forum run by the Asociación Española Contra el Cáncer, built by Lucia Pitarch and colleagues and published at the CL4Health workshop at LREC 2026. Five native Spanish speakers annotated the posts, four of them trained linguists, so the labels come from expert annotation and not from crowd work.",
+    "The protocol adapts the metaphor identification procedure MIP to Spanish medical discourse. For each metaphorical unit, annotators write the basic meaning and the contextual meaning, choose one or more cancer-related themes from a closed list, and can add a note. This design reproduces those fields as span attributes on a Metaphor span. Multiword expressions have their own label. The theme list carries the 38 entries printed in the authors' guidelines, while the paper reports 46 target domains in the released vocabulary. The attributes need Potato 2.15.0 or later.",
+    "The annotated dataset is available from the authors on request, so the ten posts are illustrative Spanish texts written for this design. A native reader has not checked the posts. Tooltips are English paraphrases of the paper's definition."
+  ],
+  "datasetStats": [
+    {"label": "Annotators", "value": "5 native Spanish speakers, 4 trained linguists"},
+    {"label": "Agreement", "value": "0.49 overlap F1, two annotators per post"},
+    {"label": "Theme entries in this design", "value": "38 (paper reports 46 target domains)"},
+    {"label": "Sample items in this design", "value": "10 illustrative posts"}
+  ],
+  "category": "text",
+  "annotationTypes": ["span"],
+  "domain": ["Medicine", "Oncology", "Spanish"],
+  "useCase": ["Metaphor Annotation", "Patient Language"],
+  "tags": ["medical-flavors-aecc", "metaphor", "cancer", "spanish", "span attributes", "cl4health 2026"],
+  "complexity": "advanced",
+  "paperReference": "Pitarch et al., CL4Health 2026",
+  "paperUrl": "https://aclanthology.org/2026.cl4health-1.15/",
+  "datasetUrl": "https://github.com/LuciaPitarch/MedicalFLAVORS-AECC",
+  "doi": "10.63317/5dfcbwok85xr",
+  "citation": "@inproceedings{pitarch-etal-2026-medical,\n    title = \"Medical-{FLAVORS}-{AECC}: {S}panish Oncological Metaphors Dataset\",\n    author = \"Pitarch, Lucia  and\n      Bernad, Jordi  and\n      Ojeda Trueba, Sergio LUIS  and\n      S{\\'a}nchez-Montero, Alec  and\n      Ionov, Maxim  and\n      Angl{\\'e}s-Herrero, Emma  and\n      Corona Beomont, {\\'A}ngel {\\'O}scar  and\n      Bel-Enguix, Gemma\",\n    editor = \"Gupta, Deepak  and\n      Thompson, Paul  and\n      Ananiadou, Sophia  and\n      Demner-Fushman, Dina\",\n    booktitle = \"Proceedings of the Third Workshop on Patient-Oriented Language Processing ({CL}4{H}ealth) @ {LREC} 2026\",\n    month = may,\n    year = \"2026\",\n    address = \"Palma, Mallorca (Spain)\",\n    publisher = \"ELRA Language Resources Association (ELRA)\",\n    url = \"https://aclanthology.org/2026.cl4health-1.15/\",\n    doi = \"10.63317/5dfcbwok85xr\",\n    pages = \"159--170\"\n}",
+  "author": {"name": "Potato Team", "github": "davidjurgens"},
+  "version": "1.0.0",
+  "createdAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "featured": false
+}

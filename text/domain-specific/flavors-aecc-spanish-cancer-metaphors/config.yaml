@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
+# Requires Potato 2.15.0 or later (span attributes).
+#
+# Medical-FLAVORS-AECC: Spanish cancer metaphors in forum posts
+#
+# Paper: Pitarch, Bernad, Ojeda Trueba, Sanchez-Montero, Ionov, Angles-Herrero, Corona Beomont and
+#   Bel-Enguix (2026), "Medical-FLAVORS-AECC: Spanish Oncological Metaphors Dataset",
+#   Proceedings of the Third Workshop on Patient-Oriented Language Processing (CL4Health) @ LREC 2026,
+#   pp. 159-170. DOI 10.63317/5dfcbwok85xr  https://aclanthology.org/2026.cl4health-1.15/
+# Guidelines, vocabularies and a three-post sample: https://github.com/LuciaPitarch/MedicalFLAVORS-AECC
+#   (the repository states no license, so none of its text is copied here). The ten posts in
+#   sample-data.json are illustrative Spanish forum-style posts written for this design.
+#
+# Protocol (paper Section 4, guidelines in Spanish): annotators followed MIP and MIPVU adapted to
+#   Spanish medical discourse, in four steps: "(1) segmenting the text into lexical units,
+#   (2) determining each unit's basic meaning (the more concrete, physical, or older sense),
+#   (3) identifying its contextual meaning, and (4) labeling the unit as metaphorical if a contrast
+#   exists between the two meanings." Lexical units are flexible and can be clusters of words after
+#   Cameron's "metaphorical vehicles".
+#   "we chose to explicitly annotate the BM and CM for each metaphorical unit" (BasicMeaning and
+#   ContextualMeaning fields), and each metaphor receives one or more cancer-related themes from a
+#   closed list: "Annotators selected the most appropriate theme(s) from a predefined list in the
+#   Target-Domain field. Multiple themes could be tagged". A Note field records "uncertainties,
+#   interpretation challenges, or contextual ambiguities". Multiword expressions (light-verb and
+#   modal-verb constructions, fixed expressions) sit in a second layer.
+#   Agreement was measured by overlap F1: 0.49 overall, five annotators, two per post.
+#
+# Adaptations:
+#  - The authors annotated in INCEpTION with Open Multilingual WordNet and RAE lookups for the basic
+#    and contextual meanings. Here both fields are free text and there is no dictionary panel.
+#  - The Target-Domain options are the closed list printed in the guidelines
+#    (AnnotationGuidelines.pdf, "Detalles anotacion III"), 38 entries as listed there. The paper reports
+#    46 target domains in the released dataset, so the list here may be shorter than the final one.
+#  - The authors' posts have a main author followed by comments; the sample posts mimic that layout.
+#  - The Target-Domain entries carry their guideline group as a prefix ("Emociones: miedo"); the guideline
+#    prints the groups as headings. "Molestia (fisica o mental)" is shortened to "Molestia", and
+#    "Estar enfermo con cancer" to "Estar enfermo". The tooltips are English paraphrases of the paper's
+#    definition (Section 4.1.1) and the guideline examples, not quotations.
+#  - The annotated dataset is "available upon request" (paper, Introduction). The README states 74 annotated
+#    posts, Table 4 of the paper 72 (83,316 words), and the Data Statement 74 (88,196 words); none is used here.
+#  - Who annotated: five native Spanish speakers trained in MIP with metaphor-annotation experience, four of
+#    them trained linguists (Section 4 and Table 3). This is expert annotation, not crowd work.
+#  - The ten posts are illustrative Spanish texts written for this design. They were not checked by a native
+#    reader. Nothing in them is a real post.
+annotation_task_name: "Spanish cancer metaphors (Medical-FLAVORS-AECC)"
+task_dir: .
+output_annotation_dir: annotation_output/
+export_annotation_format: jsonl
+data_files:
+  - sample-data.json
+item_properties:
+  id_key: id
+  text_key: text
+user_config:
+  allow_all_users: true
+  users: []
+max_annotations_per_item: 2
+annotation_instructions: |
+  Read the forum post. Highlight every word or phrase that talks about cancer or being ill with cancer through a more concrete image (a battle, a journey, a weight, a wall) and label it Metaphor. Then write the most basic meaning of the key word, write what it means here, and choose the topic or topics of cancer experience the metaphor is about.
+  Label fixed expressions, light-verb phrases and similar multiword units as Multiword expression. Use the note field to record doubts.
+annotation_schemes:
+  - annotation_type: span
+    name: metaphors
+    description: "Highlight metaphorical expressions and multiword expressions, then fill in the panel."
+    labels:
+      - name: Metaphor
+        tooltip: "A more concrete, physical or perceptually imaginable concept used to refer to a more abstract domain of experience, such as describing cancer as a battle"
+      - name: Multiword expression
+        tooltip: "A light-verb, modal-verb or fixed expression, for example recibir tratamiento or pasar por tratamiento"
+    attributes:
+      - name: basic_meaning
+        type: text
+        labels: [Metaphor]
+        required: true
+        description: "The most concrete or prototypical meaning of the lexical unit (WordNet or RAE wording if you have one)"
+      - name: contextual_meaning
+        type: text
+        labels: [Metaphor]
+        required: true
+        description: "What the unit means in this post"
+      - name: target_domain
+        type: multi
+        labels: [Metaphor]
+        required: true
+        description: "Which aspect of the cancer experience the metaphor is about. Choose more than one if needed."
+        options:
+          - "Cáncer: cáncer como entidad"
+          - "Cáncer: tecnicismo"
+          - "Cáncer: otros"
+          - "Estar enfermo: cambios vitales derivados del cáncer"
+          - "Estar enfermo: curarse y recuperarse"
+          - "Estar enfermo: efectos secundarios"
+          - "Estar enfermo: recaída"
+          - "Estar enfermo: dolor"
+          - "Estar enfermo: muerte"
+          - "Estar enfermo: estilo de vida"
+          - "Emociones: esperanza y control de expectativas"
+          - "Emociones: miedo"
+          - "Emociones: molestia"
+          - "Emociones: optimismo"
+          - "Emociones: cansancio"
+          - "Emociones: soledad"
+          - "Emociones: identidad"
+          - "Emociones: confusión"
+          - "Emociones: otros"
+          - "Prevención del cáncer"
+          - "Diagnóstico: toma de decisiones"
+          - "Diagnóstico: prognosis"
+          - "Diagnóstico: recibir información"
+          - "Tratamiento: cirugía"
+          - "Tratamiento: quimioterapia"
+          - "Tratamiento: radioterapia"
+          - "Tratamiento: otros"
+          - "Personas: paciente"
+          - "Personas: profesional de la salud"
+          - "Personas: familia, pareja, hijos"
+          - "Personas: Dios"
+          - "Personas: amigos"
+          - "Personas: otros"
+          - "Otros: hablar sobre el cáncer"
+          - "Otros: cuerpo"
+          - "Otros: estabilización"
+          - "Otros: sistema sanitario"
+          - "Otros: medicina"
+      - name: note
+        type: text
+        description: "Doubts, ambiguities or problems with this unit"
