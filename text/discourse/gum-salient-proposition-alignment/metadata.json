@@ -1,10 +1,10 @@
 {
   "title": "GUM Salient Propositions Aligned to Human Summaries",
-  "description": "Highlight propositions that a summary mentions and mark each alignment as a match or approximate with span attributes. Passages are illustrative.",
+  "description": "Click propositions that a summary mentions and mark each alignment as a match or approximate with span units and span attributes. Passages are illustrative.",
   "overview": [
     "Salient proposition annotation asks which parts of a document a human-written summary actually mentions. Amir Zeldes, Katherine Conhaim, and Lauren Levine present a pilot study at the 20th Linguistic Annotation Workshop, using texts and summaries from the GUM corpus. The original interface, GlowLyter, is on GitHub under Apache-2.0.",
     "The protocol has three steps, namely identifying propositions, aligning them to summaries, and categorizing properties of the alignment. A strong match means the summary refers to the same event or predicate. Otherwise the proposition triggers content in the summary, as a normal trigger or as a component of an aggregation. Propositions that are redundant for the same summary content are marked as duplicates.",
-    "The design uses a span scheme with per-span attributes for the alignment kind, the approximate kind, and the duplicate flag, and the approximate kind appears only after an approximate answer. Per-span attributes need Potato 2.15.0 or later. The paper pre-segments texts into elementary discourse units that annotators click, and Potato has no such option, so annotators highlight free spans instead. The passages are illustrative because the annotation release was not found in the GUM repository."
+    "The design uses a span scheme with per-span attributes for the alignment kind, the approximate kind, and the duplicate flag, and the approximate kind appears only after an approximate answer. Each item lists its own elementary units in a field, and span_units snaps every selection to them, so a click marks one unit as in the paper's interface. Per-span attributes and span_units need Potato 2.15.0 or later. The units are sentences and clauses written for the design, not the GUM segmentation. The passages are illustrative because the annotation release was not found in the GUM repository."
   ],
   "datasetStats": [
     {
@@ -32,7 +32,8 @@
   "useCase": [
     "Summary Alignment",
     "Salience Annotation",
-    "Span Attributes"
+    "Span Attributes",
+    "Span Units"
   ],
   "tags": [
     "gum",
@@ -54,6 +55,6 @@
   },
   "version": "1.0.0",
   "createdAt": "2026-12-01",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "featured": false
 }

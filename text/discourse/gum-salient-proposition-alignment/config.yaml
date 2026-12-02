@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://potatoannotator.readthedocs.io/en/latest/schemas/potato-config.schema.json
-# Requires Potato 2.15.0 or later (span attributes: per-span select and bool fields).
+# Requires Potato 2.15.0 or later (span attributes: per-span select and bool fields; span_units).
 #
 # Salient proposition alignment against a human summary
 #
@@ -26,8 +26,9 @@
 #
 # Adaptations:
 #  - The paper pre-segments the text into GUM elementary discourse units that
-#    annotators click. Potato has no pre-segmented click units, so annotators
-#    highlight the proposition as a free span.
+#    annotators click. Each item lists its own units in the "units" field (sentences
+#    and clauses written for this design, not GUM's segmentation), and span_units
+#    snaps every selection to them, so a click marks one unit.
 #  - One item is one document-summary pair; the paper shows several summaries
 #    per document and stores a separate highlight set for each.
 #  - Sample items are short illustrative passages written for this design.
@@ -56,12 +57,14 @@ user_config:
   allow_all_users: true
   users: []
 annotation_instructions: |
-  Highlight each proposition in the document that the summary mentions. Choose "match" when the summary refers to the same event or predicate (or, for a fragment such as a heading, the same entity). Choose "approximate" when the proposition only triggers content in the summary. For an approximate alignment, say whether it is a normal trigger or one component of an aggregation. Tick "duplicate" when several propositions are responsible for the same summary content.
+  Click or select each proposition in the document that the summary mentions. Choose "match" when the summary refers to the same event or predicate (or, for a fragment such as a heading, the same entity). Choose "approximate" when the proposition only triggers content in the summary. For an approximate alignment, say whether it is a normal trigger or one component of an aggregation. Tick "duplicate" when several propositions are responsible for the same summary content.
 annotation_schemes:
   - annotation_type: span
     name: summary_alignment
     description: "Highlight every proposition that the summary mentions."
     target_field: document
+    span_units:
+      field: units
     labels:
       - name: aligned_proposition
         tooltip: "A proposition (roughly one clause) that the summary mentions or that triggers summary content."
